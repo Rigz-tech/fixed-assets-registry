@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Create Contract ID</h2>
+
+  <form method="post">
+    {% csrf_token %}
+    
+    <!-- Render the form as usual -->
+    <div class="form-group">
+      <label for="id_country">{{ form.country.label }}</label>
+      
+      <!-- Country select field -->
+      {{ form.country }}
+
+      <!-- Add country button next to the select field -->
+      <a href="{% url 'add_country' %}" class="btn btn-primary btn-sm ml-2">Add Country</a>
+      
+      <!-- If no countries exist, show a message -->
+      {% if not countries_exist %}
+        <p class="text-danger mt-2">No countries available. Please add a country.</p>
+      {% endif %}
+    </div>
+
+    <!-- Render other form fields -->
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-success">Create Contract ID</button>
+  </form>
+{% endblock %}

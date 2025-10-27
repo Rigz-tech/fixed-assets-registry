@@ -1,0 +1,40 @@
+.mini-friend-card {
+    display: flex;
+    align-items: center;
+    height: 77px;
+    width: 350px;
+    background-color: #270b01d5; /* Coffee theme background color */
+    border-radius: 50px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Increased box shadow for depth */
+    overflow: hidden;
+    overflow-y: hidden;
+    margin-bottom: 15px; /* Increased space between cards */
+    flex-wrap: nowrap;
+    overflow-x: hidden;
+    align-content: center;
+}
+
+.mini-profile-image {
+    flex: 0 0 77px;
+    height: 77px;
+    width: 77px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.mini-profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mini-friend-details {
+    flex: 1;
+    padding: 12px;
+    color: #fff; /* Text color for better contrast */
+}
+
+.mini-friend-details h3 {
+    margin: 0;
+    font-size: 16px;
+}

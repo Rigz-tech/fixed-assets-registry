@@ -1,0 +1,84 @@
+{% extends 'pharmacy/crud_templates/list_base.html' %}
+{% load static %}
+{% block model_content %}
+<div class="mb-1 model-title">
+    <div>
+        <span class="btn btn-primary btn-pill btn-icon-only mr-2">
+            <i class="fas fa-truck"></i>
+        </span>
+    </div>
+    <div class="h3">{{ model_name }}</div>
+    <div class="ml-2">
+        <span>
+            <a href="{% url 'inventory:supplier_create' %}" title="Add Item"
+                class="btn btn-primary btn-pill btn-icon-only">
+                <i class="fas fa-plus-circle"></i>
+            </a>
+        </span>
+    </div>
+</div>
+<div class="info mb-2 mt-2"> Click on <span class="fas fa-plus-circle"></span> to ADD a new item or click on each item
+    to expand for further actions
+</div>
+{% if messages %}
+<div id="message-container">
+    {% for message in messages %}
+    <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-success{% endif %} alert-dismissible fade show custom-alert"
+        role="alert">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+<div class="row mt-4">
+    {% for supplier in page_obj %}
+    <div class="col-md-4 col-sm-6 mb-4">
+        <div class="accordion-card">
+            <div class="accordion-header">
+                <span><i class="fas fa-truck mr-2"></i> {{ supplier|truncatechars:10 }}</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+                <div class="item-details text-center mb-3" style="font-weight: bold;">
+                        <div>{{ supplier }}</div>
+                        <div style="font-weight: normal;">{{ supplier.address }}</div> 
+                </div>
+                
+                <div class="action-buttons">
+                    <div>
+                    <a href="{% url 'inventory:supplier_create' %}"
+                        class="btn btn-sm btn-success btn-pill btn-icon-only"
+                        title="See Supplier Details">
+                        <i class="fas fa-plus-circle"></i>
+                    </a>
+                </div>
+                <div>
+                    <a href="{% url 'inventory:supplier_detail' supplier.pk %}"
+                        class="btn btn-sm btn-info btn-pill btn-icon-only"
+                        title="See Supplier Details">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                </div>
+
+                <div>
+                    <a href="{% url 'inventory:supplier_update' supplier.pk %}"
+                        class="btn btn-sm btn-warning btn-pill btn-icon-only"
+                        title="Update Supplier">
+                        <i class="fa fa-edit"></i>
+                    </a>
+                </div>
+                <div>
+                    <a href="{% url 'inventory:supplier_delete' supplier.pk %}"
+                        class="btn btn-sm btn-danger btn-pill btn-icon-only"
+                        title="DELETE Supplier">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+                </div>
+            </div>
+            <div class="accordion-footer pt-1 pb-1" style="background: silver; font-weight: bold;">{{ supplier }}</div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock model_content %}

@@ -1,0 +1,277 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block page_title %}
+    {% if is_update %}Update Maintenance{% else %}Add Maintenance{% endif %}
+{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:maintenance_list' %}" class="text-blue-600 hover:text-blue-800">Vehicle Maintenance</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-gray-500">
+            {% if is_update %}Update{% else %}Add{% endif %} Maintenance
+        </span>
+    </div>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <!-- Header -->
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">
+                {% if is_update %}Update Maintenance Record{% else %}Add New Maintenance Record{% endif %}
+            </h2>
+            <p class="text-gray-600 mt-1">
+                {% if is_update %}Modify the maintenance details below{% else %}Record a new maintenance activity for a vehicle{% endif %}
+            </p>
+        </div>
+
+        <!-- Form -->
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            <!-- Error Messages -->
+            {% if form.errors %}
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                    <div class="flex">
+                        <i class="fas fa-exclamation-circle text-red-400 mt-0.5 mr-3"></i>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-medium text-red-800">Please correct the following errors:</h3>
+                            <ul class="mt-2 text-sm text-red-700">
+                                {% for field, errors in form.errors.items %}
+                                    {% for error in errors %}
+                                        <li>{{ field|title }}: {{ error }}</li>
+                                    {% endfor %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Vehicle Selection -->
+                <div class="md:col-span-2">
+                    <label for="{{ form.item.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.item.label }}
+                        {% if form.item.field.required %}
+                            <span class="text-red-500">*</span>
+                        {% endif %}
+                    </label>
+                    <select name="{{ form.item.name }}" id="{{ form.item.id_for_label }}"
+                            class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 {% if form.item.errors %}border-red-300{% endif %}"
+                            {% if form.item.field.required %}required{% endif %}>
+                        <option value="">Select a vehicle...</option>
+                        {% for item in form.fields.item.queryset %}
+                            <option value="{{ item.id }}" {% if form.item.value == item.id %}selected{% endif %}>
+                                {{ item.name }} ({{ item.sku }}) - {{ item.category.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    {% if form.item.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.item.errors.0 }}</p>
+                    {% endif %}
+                    {% if form.item.help_text %}
+                        <p class="mt-1 text-sm text-gray-500">{{ form.item.help_text }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Maintenance Type -->
+                <div>
+                    <label for="{{ form.maintenance_type.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.maintenance_type.label }}
+                        {% if form.maintenance_type.field.required %}
+                            <span class="text-red-500">*</span>
+                        {% endif %}
+                    </label>
+                    <select name="{{ form.maintenance_type.name }}" id="{{ form.maintenance_type.id_for_label }}"
+                            class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 {% if form.maintenance_type.errors %}border-red-300{% endif %}"
+                            {% if form.maintenance_type.field.required %}required{% endif %}>
+                        <option value="">Select maintenance type...</option>
+                        {% for value, label in form.fields.maintenance_type.choices %}
+                            <option value="{{ value }}" {% if form.maintenance_type.value == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    {% if form.maintenance_type.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.maintenance_type.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Service Date -->
+                <div>
+                    <label for="{{ form.service_date.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.service_date.label }}
+                        {% if form.service_date.field.required %}
+                            <span class="text-red-500">*</span>
+                        {% endif %}
+                    </label>
+                    <input type="date" name="{{ form.service_date.name }}" id="{{ form.service_date.id_for_label }}"
+                           value="{{ form.service_date.value|date:'Y-m-d' }}"
+                           class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 {% if form.service_date.errors %}border-red-300{% endif %}"
+                           {% if form.service_date.field.required %}required{% endif %}>
+                    {% if form.service_date.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.service_date.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Cost -->
+                <div>
+                    <label for="{{ form.cost.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.cost.label }}
+                        {% if form.cost.field.required %}
+                            <span class="text-red-500">*</span>
+                        {% endif %}
+                    </label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">$</span>
+                        <input type="number" name="{{ form.cost.name }}" id="{{ form.cost.id_for_label }}"
+                               value="{{ form.cost.value|default:'' }}"
+                               step="0.01" min="0"
+                               class="w-full pl-8 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 {% if form.cost.errors %}border-red-300{% endif %}"
+                               {% if form.cost.field.required %}required{% endif %}
+                               placeholder="0.00">
+                    </div>
+                    {% if form.cost.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.cost.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Service Provider -->
+                <div>
+                    <label for="{{ form.service_provider.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.service_provider.label }}
+                    </label>
+                    <input type="text" name="{{ form.service_provider.name }}" id="{{ form.service_provider.id_for_label }}"
+                           value="{{ form.service_provider.value|default:'' }}"
+                           class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 {% if form.service_provider.errors %}border-red-300{% endif %}"
+                           placeholder="Enter service provider name">
+                    {% if form.service_provider.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.service_provider.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Odometer Reading -->
+                <div>
+                    <label for="{{ form.odometer_reading.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.odometer_reading.label }}
+                    </label>
+                    <input type="number" name="{{ form.odometer_reading.name }}" id="{{ form.odometer_reading.id_for_label }}"
+                           value="{{ form.odometer_reading.value|default:'' }}"
+                           min="0"
+                           class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 {% if form.odometer_reading.errors %}border-red-300{% endif %}"
+                           placeholder="Current odometer reading">
+                    {% if form.odometer_reading.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.odometer_reading.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Is Scheduled -->
+                <div>
+                    <label class="flex items-center">
+                        <input type="checkbox" name="{{ form.is_scheduled.name }}" id="{{ form.is_scheduled.id_for_label }}"
+                               {% if form.is_scheduled.value %}checked{% endif %}
+                               class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        <span class="ml-2 text-sm font-medium text-gray-700">{{ form.is_scheduled.label }}</span>
+                    </label>
+                    {% if form.is_scheduled.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.is_scheduled.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Cadence (shown only if scheduled) -->
+                <div id="cadence-fields" class="{% if not form.is_scheduled.value %}hidden{% endif %}">
+                    <label for="{{ form.cadence.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.cadence.label }}
+                    </label>
+                    <select name="{{ form.cadence.name }}" id="{{ form.cadence.id_for_label }}"
+                            class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 {% if form.cadence.errors %}border-red-300{% endif %}">
+                        <option value="">Select cadence...</option>
+                        {% for value, label in form.fields.cadence.choices %}
+                            <option value="{{ value }}" {% if form.cadence.value == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    {% if form.cadence.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.cadence.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Interval Days (shown only if scheduled) -->
+                <div id="interval-fields" class="{% if not form.is_scheduled.value %}hidden{% endif %}">
+                    <label for="{{ form.interval_days.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.interval_days.label }}
+                    </label>
+                    <input type="number" name="{{ form.interval_days.name }}" id="{{ form.interval_days.id_for_label }}"
+                           value="{{ form.interval_days.value|default:'' }}"
+                           min="1"
+                           class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 {% if form.interval_days.errors %}border-red-300{% endif %}"
+                           placeholder="Number of days between services">
+                    {% if form.interval_days.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.interval_days.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label for="{{ form.description.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    {{ form.description.label }}
+                </label>
+                <textarea name="{{ form.description.name }}" id="{{ form.description.id_for_label }}"
+                          rows="4"
+                          class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 {% if form.description.errors %}border-red-300{% endif %}"
+                          placeholder="Describe the maintenance work performed...">{{ form.description.value|default:'' }}</textarea>
+                {% if form.description.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ form.description.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+                <a href="{% url 'inventory:maintenance_list' %}" class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-6 py-2 rounded-lg transition-colors duration-200 font-medium">
+                    <i class="fas fa-times mr-2"></i>
+                    Cancel
+                </a>
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors duration-200 font-medium">
+                    <i class="fas fa-save mr-2"></i>
+                    {% if is_update %}Update{% else %}Create{% endif %} Record
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Show/hide cadence fields based on scheduled checkbox
+document.addEventListener('DOMContentLoaded', function() {
+    const isScheduledCheckbox = document.getElementById('{{ form.is_scheduled.id_for_label }}');
+    const cadenceFields = document.getElementById('cadence-fields');
+    const intervalFields = document.getElementById('interval-fields');
+
+    function toggleCadenceFields() {
+        if (isScheduledCheckbox.checked) {
+            cadenceFields.classList.remove('hidden');
+            intervalFields.classList.remove('hidden');
+        } else {
+            cadenceFields.classList.add('hidden');
+            intervalFields.classList.add('hidden');
+        }
+    }
+
+    isScheduledCheckbox.addEventListener('change', toggleCadenceFields);
+    toggleCadenceFields(); // Initial check
+});
+</script>
+{% endblock %}

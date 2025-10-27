@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Hive - Text-Based Honeycomb</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --honey-gold: #D4A017;
+            --honey-gold-light: #FFD700;
+            --honey-gold-dark: #B8860B;
+            --honey-black: #1A1A1A;
+            --honey-gray: #333333;
+            --honey-light-gray: #555555;
+            --honey-white: #F5F5F5;
+            --honey-comb: #E6C229;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--honey-black);
+            color: var(--honey-white);
+        }
+
+        .honeycomb-container {
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--honey-gold-light), var(--honey-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .honeycomb {
+            display: flex;
+            justify-content: center;
+            --hexagon-shape: polygon(0% 25%, 0% 75%, 50% 100%, 100% 75%, 100% 25%, 50% 0%);
+            max-width: 872px;
+            margin: 0 auto;
+            padding: 1em 1em 4em 1em;
+        }
+
+        .container {
+            font-size: 0;
+        }
+
+        .hexagon {
+            width: 160px;
+            margin: 4px;
+            display: inline-block;
+            font-size: initial;
+            clip-path: var(--hexagon-shape);
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .hexagon:hover {
+            transform: scale(1.1);
+            z-index: 10;
+        }
+
+        .inner {
+            background: var(--honey-gold-dark);
+            width: calc(160px - 20px);
+            height: 160px;
+            margin: 0.8em auto 0.8em auto;
+            color: var(--honey-white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+            position: relative;
+            clip-path: var(--hexagon-shape);
+            transition: all 0.3s;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .hexagon::before {
+            content: "";
+            background: var(--honey-gold);
+            width: calc(160px + 20px);
+            height: calc(160px + 20px);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            clip-path: var(--hexagon-shape);
+        }
+
+        .hexagon:hover .inner {
+            background: var(--honey-gold);
+        }
+
+        .hex-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--honey-white);
+        }
+
+        .hex-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .hex-desc {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        /* Honeycomb color variations */
+        .honeycomb-1 .inner { background: var(--honey-gold-dark); }
+        .honeycomb-1::before { background: var(--honey-gold); }
+        .honeycomb-1:hover .inner { background: var(--honey-gold); }
+
+        .honeycomb-2 .inner { background: var(--honey-gray); }
+        .honeycomb-2::before { background: var(--honey-light-gray); }
+        .honeycomb-2:hover .inner { background: var(--honey-light-gray); }
+
+        .honeycomb-3 .inner { background: var(--honey-black); }
+        .honeycomb-3::before { background: var(--honey-gray); }
+        .honeycomb-3:hover .inner { background: var(--honey-gray); }
+
+        /* Layout adjustments */
+        .hexagon:nth-child(1) {
+            margin-left: 5.5em;
+        }
+
+        @media screen and (min-width: 873px) {
+            .hexagon:nth-child(10) {
+                margin-left: 5.5em;
+            }
+        }
+
+        @media screen and (max-width: 873px) and (min-width: 721px) {
+            .honeycomb {
+                max-width: 704px;
+            }
+            .hexagon:nth-child(7n + 1):nth-child(n + 8) {
+                margin-left: 5.5em;
+            }
+        }
+
+        @media screen and (max-width: 721px) and (min-width: 554px) {
+            .honeycomb {
+                max-width: 536px;
+            }
+            .hexagon:nth-child(5n + 1):nth-child(n + 6) {
+                margin-left: 5.5em;
+            }
+        }
+
+        @media screen and (max-width: 554px) and (min-width: 369px) {
+            .honeycomb {
+                max-width: 368px;
+            }
+            .hexagon:nth-child(3n + 1):nth-child(n + 4) {
+                margin-left: 5.5em;
+            }
+        }
+
+        @media screen and (max-width: 369px) {
+            .honeycomb {
+                max-width: 280px;
+            }
+            .hexagon:nth-child(2n + 1):nth-child(n + 1) {
+                margin-left: 5.5em;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="honeycomb-container">
+        <div class="section-title">
+            <h2>Honeycomb Features</h2>
+            <p>Explore our golden hexagonal modules</p>
+        </div>
+        
+        <div class="honeycomb">
+            <div class="container">
+                <!-- Row 1 -->
+                <div class="hexagon honeycomb-1">
+                    <div class="inner">
+                        <i class="fas fa-honey-pot hex-icon"></i>
+                        <div class="hex-title">Golden Design</div>
+                        <div class="hex-desc">Nature-inspired patterns</div>
+                    </div>
+                </div>
+                
+                <div class="hexagon honeycomb-2">
+                    <div class="inner">
+                        <i class="fas fa-bee hex-icon"></i>
+                        <div class="hex-title">Hive Mind</div>
+                        <div class="hex-desc">Collaborative approach</div>
+                    </div>
+                </div>
+                
+                <div class="hexagon honeycomb-3">
+                    <div class="inner">
+                        <i class="fas fa-hexagon hex-icon"></i>
+                        <div class="hex-title">Hex Modules</div>
+                        <div class="hex-desc">Perfectly fitting components</div>
+                    </div>
+                </div>
+                
+                <!-- Row 2 -->
+                <div class="hexagon honeycomb-1">
+                    <div class="inner">
+                        <i class="fas fa-weight-hanging hex-icon"></i>
+                        <div class="hex-title">Structural Strength</div>
+                        <div class="hex-desc">Maximum efficiency</div>
+                    </div>
+                </div>
+                
+                <div class="hexagon honeycomb-2">
+                    <div class="inner">
+                        <i class="fas fa-project-diagram hex-icon"></i>
+                        <div class="hex-title">Networked</div>
+                        <div class="hex-desc">Optimal connections</div>
+                    </div>
+                </div>
+                
+                <div class="hexagon honeycomb-3">
+                    <div class="inner">
+                        <i class="fas fa-border-style hex-icon"></i>
+                        <div class="hex-title">Patterns</div>
+                        <div class="hex-desc">Beautiful repetition</div>
+                    </div>
+                </div>
+                
+                <div class="hexagon honeycomb-1">
+                    <div class="inner">
+                        <i class="fas fa-ruler-combined hex-icon"></i>
+                        <div class="hex-title">Precision</div>
+                        <div class="hex-desc">Mathematical perfection</div>
+                    </div>
+                </div>
+                
+                <!-- Row 3 -->
+                <div class="hexagon honeycomb-2">
+                    <div class="inner">
+                        <i class="fas fa-shapes hex-icon"></i>
+                        <div class="hex-title">Geometry</div>
+                        <div class="hex-desc">Elegant forms</div>
+                    </div>
+                </div>
+                
+                <div class="hexagon honeycomb-3">
+                    <div class="inner">
+                        <i class="fas fa-cubes hex-icon"></i>
+                        <div class="hex-title">Modular</div>
+                        <div class="hex-desc">Scalable systems</div>
+                    </div>
+                </div>
+                
+                <div class="hexagon honeycomb-1">
+                    <div class="inner">
+                        <i class="fas fa-chart-pie hex-icon"></i>
+                        <div class="hex-title">Efficiency</div>
+                        <div class="hex-desc">Optimal space usage</div>
+                    </div>
+                </div>
+                
+                <!-- Row 4 -->
+                <div class="hexagon honeycomb-2">
+                    <div class="inner">
+                        <i class="fas fa-vector-square hex-icon"></i>
+                        <div class="hex-title">Vectors</div>
+                        <div class="hex-desc">Clean lines</div>
+                    </div>
+                </div>
+                
+                <div class="hexagon honeycomb-3">
+                    <div class="inner">
+                        <i class="fas fa-palette hex-icon"></i>
+                        <div class="hex-title">Golden Hue</div>
+                        <div class="hex-desc">Warm colors</div>
+                    </div>
+                </div>
+                
+                <div class="hexagon honeycomb-1">
+                    <div class="inner">
+                        <i class="fas fa-lightbulb hex-icon"></i>
+                        <div class="hex-title">Innovation</div>
+                        <div class="hex-desc">Nature-inspired</div>
+                    </div>
+                </div>
+                
+                <div class="hexagon honeycomb-2">
+                    <div class="inner">
+                        <i class="fas fa-cogs hex-icon"></i>
+                        <div class="hex-title">Mechanics</div>
+                        <div class="hex-desc">Precision engineering</div>
+                    </div>
+                </div>
+                
+                <!-- Row 5 -->
+                <div class="hexagon honeycomb-3">
+                    <div class="inner">
+                        <i class="fas fa-expand hex-icon"></i>
+                        <div class="hex-title">Growth</div>
+                        <div class="hex-desc">Scalable design</div>
+                    </div>
+                </div>
+                
+                <div class="hexagon honeycomb-1">
+                    <div class="inner">
+                        <i class="fas fa-shield-alt hex-icon"></i>
+                        <div class="hex-title">Protection</div>
+                        <div class="hex-desc">Strong structure</div>
+                    </div>
+                </div>
+                
+                <div class="hexagon honeycomb-2">
+                    <div class="inner">
+                        <i class="fas fa-sync-alt hex-icon"></i>
+                        <div class="hex-title">Harmony</div>
+                        <div class="hex-desc">Perfect repetition</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animate honeycomb hexagons on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const hexagons = document.querySelectorAll(".hexagon");
+            let delay = 300;
+            
+            hexagons.forEach(hexagon => {
+                hexagon.style.opacity = "0";
+                hexagon.style.animation = "fadeUp 200ms linear forwards";
+                hexagon.style.animationDelay = delay + "ms";
+                delay += 200;
+            });
+        });
+    </script>
+</body>
+</html>

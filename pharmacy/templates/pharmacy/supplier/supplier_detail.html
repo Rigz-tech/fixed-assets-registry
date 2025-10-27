@@ -1,0 +1,119 @@
+{% extends '../../contract/layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .action-btns {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        align-content: center;
+        justify-content: space-around;
+
+    }
+    .supplier-name {
+        text-transform: uppercase;
+        letter-spacing: 0.1rem;
+        background: linear-gradient(to bottom, rgba(112, 128, 144, 0.407), var(--primary));
+        border-top-right-radius: 1rem;
+        border-top-left-radius: 1rem;
+    }
+    .supplier-name .h4 {
+        color: steelblue;
+        font-weight: bold;
+        padding-top: 0.3rem;
+    }
+</style>
+
+<div class="section bg-soft pb-5 overflow-hidden">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-8 text-center">
+                <div class="mb-4">
+                    <h2 class="h1">
+                        <i class="fas fa-truck mr-2"></i>
+                        Supplier Details
+                    </h2>
+                </div>
+                
+                <div class="card shadow-soft border-light mb-5">
+                    <div class="card-body p-4">
+                        <div class="row mb-4">
+                            <div class="col-12 text-center supplier-name">
+                                <h3 class="h4">{{ supplier.name }}</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <h5 class="mb-1">Address</h5>
+                                    <p>{{ supplier.address }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <h5 class="mb-1">Contact</h5>
+                                    <p>{{ supplier.contact }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 action-btns">
+                            <div>
+                                <a href="{% url 'pharmacy:supplier_list' %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left mr-2"></i>
+                                Back to List
+                                </a>
+                            </div>
+                        {% if perms.pharmacy.change_supplier %}
+                            <div>
+                                <a href="{% url 'pharmacy:supplier_update' supplier.pk %}" class="btn btn-warning">
+                                        <i class="fas fa-edit mr-2"></i>
+                                        Edit
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Batches Section -->
+                <div class="card shadow-soft border-light">
+                    <div class="card-header">
+                        <h5 class="mb-0">Supplied Batches</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if batches %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Batch Number</th>
+                                        <th>Drug</th>
+                                        <th>Quantity</th>
+                                        <th>Expiry</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for batch in batches %}
+                                    <tr>
+                                        <td>{{ batch.batch_number }}</td>
+                                        <td>{{ batch.drug.brand_name }}</td>
+                                        <td>{{ batch.remaining_quantity }}/{{ batch.initial_quantity }}</td>
+                                        <td>{{ batch.expiration_date|date:"Y-m-d" }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <p class="text-muted">No batches supplied by this supplier yet.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

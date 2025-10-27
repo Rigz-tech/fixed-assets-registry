@@ -1,0 +1,601 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Asset Classification Guide - Inventory Management System{% endblock %}
+
+{% block page_title %}Asset Classification Guide{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:item_list' %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">Items</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:inventory_help' %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">Help Guide</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-sm font-medium text-gray-500">Asset Classification</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block page_actions %}
+<div class="flex space-x-3">
+    <a href="{% url 'inventory:inventory_help' %}"
+        class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+        <i class="fas fa-arrow-left mr-2"></i> Back to Help Guide
+    </a>
+    <a href="{% url 'inventory:item_list' %}"
+        class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+        <i class="fas fa-list mr-2"></i> View Items
+    </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-6 sm:px-6 lg:px-8">
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-indigo-600 to-purple-700 rounded-lg shadow-lg p-8 text-white mb-8">
+        <h1 class="text-3xl font-bold mb-4">Asset Classification Guide</h1>
+        <p class="text-xl opacity-90">Learn how to properly categorize and classify different types of assets in your inventory</p>
+    </div>
+
+    <!-- What is Asset Classification -->
+    <div class="bg-white shadow rounded-lg mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">🏷️ What is Asset Classification?</h2>
+        </div>
+        <div class="p-6">
+            <div class="prose max-w-none">
+                <p class="text-gray-600 mb-4">
+                    <strong>Asset Classification</strong> is the process of grouping assets into categories based on their type, usage, and characteristics. Proper classification helps in better management, reporting, and decision-making.
+                </p>
+                
+                <div class="bg-indigo-50 border-l-4 border-indigo-400 p-4 mb-6">
+                    <p class="text-indigo-700">
+                        <strong>Simple Explanation:</strong> Just like you organize files in folders, asset classification helps you organize your inventory into meaningful groups for easier management.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Asset Categories -->
+    <div class="bg-white shadow rounded-lg mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">📊 Main Asset Categories</h2>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Vehicles -->
+                <div class="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-car text-blue-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-blue-800">🚗 Vehicles</h3>
+                    </div>
+                    <ul class="text-blue-700 space-y-2 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-blue-500"></i>
+                            <span>Cars, trucks, vans</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-blue-500"></i>
+                            <span>Motorcycles</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-blue-500"></i>
+                            <span>Special vehicles</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-blue-100 rounded">
+                        <p class="text-xs text-blue-800">
+                            <strong>Key Fields:</strong> Registration, engine number, service routing
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Buildings & Property -->
+                <div class="bg-green-50 rounded-lg p-6 border border-green-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-building text-green-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-green-800">🏢 Buildings & Property</h3>
+                    </div>
+                    <ul class="text-green-700 space-y-2 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-green-500"></i>
+                            <span>Office buildings</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-green-500"></i>
+                            <span>Land parcels</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-green-500"></i>
+                            <span>Warehouses</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-green-100 rounded">
+                        <p class="text-xs text-green-800">
+                            <strong>Key Fields:</strong> Section, allotment, property components
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Equipment & Machinery -->
+                <div class="bg-purple-50 rounded-lg p-6 border border-purple-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-tools text-purple-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-purple-800">🔧 Equipment & Machinery</h3>
+                    </div>
+                    <ul class="text-purple-700 space-y-2 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-purple-500"></i>
+                            <span>Office equipment</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-purple-500"></i>
+                            <span>Industrial machinery</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-purple-500"></i>
+                            <span>IT equipment</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-purple-100 rounded">
+                        <p class="text-xs text-purple-800">
+                            <strong>Key Fields:</strong> Model number, serial number, warranty
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Furniture & Fixtures -->
+                <div class="bg-yellow-50 rounded-lg p-6 border border-yellow-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-couch text-yellow-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-yellow-800">🛋️ Furniture & Fixtures</h3>
+                    </div>
+                    <ul class="text-yellow-700 space-y-2 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-yellow-500"></i>
+                            <span>Office furniture</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-yellow-500"></i>
+                            <span>Storage units</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-yellow-500"></i>
+                            <span>Display fixtures</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-yellow-100 rounded">
+                        <p class="text-xs text-yellow-800">
+                            <strong>Key Fields:</strong> Condition, location, officer
+                        </p>
+                    </div>
+                </div>
+
+                <!-- IT & Electronics -->
+                <div class="bg-red-50 rounded-lg p-6 border border-red-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-laptop text-red-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-red-800">💻 IT & Electronics</h3>
+                    </div>
+                    <ul class="text-red-700 space-y-2 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-red-500"></i>
+                            <span>Computers & laptops</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-red-500"></i>
+                            <span>Servers & networking</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-red-500"></i>
+                            <span>Electronic devices</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-red-100 rounded">
+                        <p class="text-xs text-red-800">
+                            <strong>Key Fields:</strong> Serial number, warranty, specifications
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Other Assets -->
+                <div class="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-boxes text-gray-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800">📦 Other Assets</h3>
+                    </div>
+                    <ul class="text-gray-700 space-y-2 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-gray-500"></i>
+                            <span>Miscellaneous items</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-gray-500"></i>
+                            <span>Specialized equipment</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check mt-1 mr-2 text-gray-500"></i>
+                            <span>Unique assets</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-gray-100 rounded">
+                        <p class="text-xs text-gray-800">
+                            <strong>Key Fields:</strong> Custom fields as needed
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Classification Guidelines -->
+    <div class="bg-white shadow rounded-lg mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">🎯 Classification Guidelines</h2>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- When to Use Each Category -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">📝 Choosing the Right Category</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                                <i class="fas fa-car text-blue-600 text-xs"></i>
+                            </div>
+                            <div>
+                                <strong class="text-gray-700">Vehicles Category</strong>
+                                <p class="text-sm text-gray-600 mt-1">Use for any motorized transport with registration requirements</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                                <i class="fas fa-building text-green-600 text-xs"></i>
+                            </div>
+                            <div>
+                                <strong class="text-gray-700">Buildings Category</strong>
+                                <p class="text-sm text-gray-600 mt-1">Use for immovable property, land, and structures</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                                <i class="fas fa-tools text-purple-600 text-xs"></i>
+                            </div>
+                            <div>
+                                <strong class="text-gray-700">Equipment Category</strong>
+                                <p class="text-sm text-gray-600 mt-1">Use for machinery and tools used in operations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Best Practices -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">💡 Classification Best Practices</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Be consistent with naming conventions</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Use specific categories rather than "Other" when possible</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Consider asset lifespan and depreciation methods</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Align with organizational chart of accounts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Field Requirements by Asset Type -->
+    <div class="bg-white shadow rounded-lg mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">📋 Field Requirements by Asset Type</h2>
+        </div>
+        <div class="p-6">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Asset Type</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Required Fields</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Optional Fields</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Not Applicable</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <!-- Vehicles -->
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center">
+                                    <i class="fas fa-car text-blue-500 mr-2"></i>
+                                    <span class="font-medium text-gray-900">Vehicles</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-gray-900 space-y-1">
+                                    <div>• Vehicle Registration</div>
+                                    <div>• Registration Expiry</div>
+                                    <div>• Engine Number</div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-gray-600 space-y-1">
+                                    <div>• Service Routing</div>
+                                    <div>• Mechanical Identifiers</div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-gray-400 space-y-1">
+                                    <div>• Section/Allotment</div>
+                                    <div>• Property Components</div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Buildings -->
+                        <tr class="bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center">
+                                    <i class="fas fa-building text-green-500 mr-2"></i>
+                                    <span class="font-medium text-gray-900">Buildings</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-gray-900 space-y-1">
+                                    <div>• Section</div>
+                                    <div>• Allotment</div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-gray-600 space-y-1">
+                                    <div>• White Goods</div>
+                                    <div>• Property Components</div>
+                                    <div>• Is WIP</div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-gray-400 space-y-1">
+                                    <div>• Vehicle Registration</div>
+                                    <div>• Engine Number</div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Equipment -->
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center">
+                                    <i class="fas fa-tools text-purple-500 mr-2"></i>
+                                    <span class="font-medium text-gray-900">Equipment</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-gray-900 space-y-1">
+                                    <div>• Model Number</div>
+                                    <div>• Serial Number</div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-gray-600 space-y-1">
+                                    <div>• Warranty Expiration</div>
+                                    <div>• Current Condition</div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-gray-400 space-y-1">
+                                    <div>• Vehicle Fields</div>
+                                    <div>• Property Fields</div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- IT Equipment -->
+                        <tr class="bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center">
+                                    <i class="fas fa-laptop text-red-500 mr-2"></i>
+                                    <span class="font-medium text-gray-900">IT Equipment</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-gray-900 space-y-1">
+                                    <div>• Serial Number</div>
+                                    <div>• Warranty Expiration</div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-gray-600 space-y-1">
+                                    <div>• Model Number</div>
+                                    <div>• Purchased via Procurement</div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm text-gray-400 space-y-1">
+                                    <div>• Vehicle Fields</div>
+                                    <div>• Property Fields</div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Common Classification Scenarios -->
+    <div class="bg-white shadow rounded-lg mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">🔄 Common Classification Scenarios</h2>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Scenario 1 -->
+                <div class="border border-blue-200 rounded-lg p-6 bg-blue-50">
+                    <h3 class="text-lg font-semibold text-blue-800 mb-3">🏍️ Company Motorcycle</h3>
+                    <div class="space-y-2 text-sm text-blue-700">
+                        <p><strong>Asset:</strong> Delivery motorcycle</p>
+                        <p><strong>Category:</strong> Vehicles</p>
+                        <p><strong>Required Fields:</strong></p>
+                        <ul class="list-disc list-inside ml-2">
+                            <li>Vehicle registration number</li>
+                            <li>Registration expiry date</li>
+                            <li>Engine number</li>
+                        </ul>
+                        <p><strong>Depreciation:</strong> 5-7 years useful life</p>
+                    </div>
+                </div>
+
+                <!-- Scenario 2 -->
+                <div class="border border-green-200 rounded-lg p-6 bg-green-50">
+                    <h3 class="text-lg font-semibold text-green-800 mb-3">🏢 Office Building</h3>
+                    <div class="space-y-2 text-sm text-green-700">
+                        <p><strong>Asset:</strong> Headquarters building</p>
+                        <p><strong>Category:</strong> Buildings</p>
+                        <p><strong>Required Fields:</strong></p>
+                        <ul class="list-disc list-inside ml-2">
+                            <li>Section from property register</li>
+                            <li>Allotment number</li>
+                            <li>Property components</li>
+                        </ul>
+                        <p><strong>Depreciation:</strong> 30-50 years useful life</p>
+                    </div>
+                </div>
+
+                <!-- Scenario 3 -->
+                <div class="border border-purple-200 rounded-lg p-6 bg-purple-50">
+                    <h3 class="text-lg font-semibold text-purple-800 mb-3">💻 Office Computers</h3>
+                    <div class="space-y-2 text-sm text-purple-700">
+                        <p><strong>Asset:</strong> Desktop computers</p>
+                        <p><strong>Category:</strong> IT Equipment</p>
+                        <p><strong>Required Fields:</strong></p>
+                        <ul class="list-disc list-inside ml-2">
+                            <li>Serial numbers</li>
+                            <li>Model numbers</li>
+                            <li>Warranty information</li>
+                        </ul>
+                        <p><strong>Depreciation:</strong> 3-5 years useful life</p>
+                    </div>
+                </div>
+
+                <!-- Scenario 4 -->
+                <div class="border border-yellow-200 rounded-lg p-6 bg-yellow-50">
+                    <h3 class="text-lg font-semibold text-yellow-800 mb-3">🛋️ Office Furniture</h3>
+                    <div class="space-y-2 text-sm text-yellow-700">
+                        <p><strong>Asset:</strong> Conference room furniture</p>
+                        <p><strong>Category:</strong> Furniture & Fixtures</p>
+                        <p><strong>Required Fields:</strong></p>
+                        <ul class="list-disc list-inside ml-2">
+                            <li>Current condition</li>
+                            <li>Location/Office assignment</li>
+                            <li>Responsible officer</li>
+                        </ul>
+                        <p><strong>Depreciation:</strong> 8-12 years useful life</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Reference Guide -->
+    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg shadow-lg p-6 text-white">
+        <h2 class="text-xl font-bold mb-4">💡 Asset Classification Quick Reference</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="flex items-start">
+                <i class="fas fa-car-side mt-1 mr-3"></i>
+                <span>Vehicles: Anything with registration and engine numbers</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-building mt-1 mr-3"></i>
+                <span>Buildings: Immovable property with section/allotment</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-tools mt-1 mr-3"></i>
+                <span>Equipment: Machinery and tools for operations</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-couch mt-1 mr-3"></i>
+                <span>Furniture: Office and facility furnishings</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-laptop mt-1 mr-3"></i>
+                <span>IT Equipment: Computers, servers, and electronics</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-boxes mt-1 mr-3"></i>
+                <span>Other: Items that don't fit other categories</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-check-circle mt-1 mr-3"></i>
+                <span>Always use the most specific category available</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-exclamation-triangle mt-1 mr-3"></i>
+                <span>Review category choices during annual inventory audits</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Troubleshooting -->
+    <div class="bg-white shadow rounded-lg mt-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">❓ Classification Troubleshooting</h2>
+        </div>
+        <div class="p-6">
+            <div class="space-y-4">
+                <div class="flex items-start">
+                    <i class="fas fa-question-circle text-blue-500 mt-1 mr-3"></i>
+                    <div>
+                        <strong class="text-gray-700">What if an asset fits multiple categories?</strong>
+                        <p class="text-sm text-gray-600 mt-1">Choose the primary function category. For example, a mobile computer in a vehicle should be classified as IT Equipment, not Vehicles.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <i class="fas fa-question-circle text-blue-500 mt-1 mr-3"></i>
+                    <div>
+                        <strong class="text-gray-700">How to handle assets with missing information?</strong>
+                        <p class="text-sm text-gray-600 mt-1">Use the best available information and mark fields as "Unknown" if necessary. Update when information becomes available.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <i class="fas fa-question-circle text-blue-500 mt-1 mr-3"></i>
+                    <div>
+                        <strong class="text-gray-700">When to create new categories?</strong>
+                        <p class="text-sm text-gray-600 mt-1">Create new categories only when you have multiple similar assets that don't fit existing categories. Consult with your administrator.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

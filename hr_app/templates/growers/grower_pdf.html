@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grower Profile PDF</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .profile-img { width: 80px; height: 80px; border-radius: 50%; }
+        .qr-img { width: 60px; height: 60px; }
+        .section-title { font-size: 14px; font-weight: bold; margin-bottom: 5px; }
+        .content-box { font-size: 12px; line-height: 1.4; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Grower Profile</h2>
+    <p><strong>ID:</strong> {{ grower.id }}</p>
+    <img src="{{ grower.profile_pic.url }}" class="profile-img">
+    <p><strong>Name:</strong> {{ grower.given_name }} {{ grower.surname }}</p>
+    <p><strong>Email:</strong> {{ grower.email }}</p>
+    <p><strong>Phone:</strong> {{ grower.phone_number }}</p>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{% load static %}
+
+<form id="user-form" method="post" enctype="multipart/form-data" 
+      hx-post="{% url 'landing_page' %}" hx-target="#results-container"
+      hx-encoding="multipart/form-data">
+    <input type="hidden" name="form_type" value="user">
+    {% csrf_token %}
+    
+    <h4 class="mb-4 border-bottom pb-2">
+        <i class="fas fa-user me-2"></i>User Management
+    </h4>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label for="{{ form.username.id_for_label }}" class="form-label">Username</label>
+                {{ form.username }}
+                <div class="form-text">Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="{{ form.email.id_for_label }}" class="form-label">Email</label>
+                {{ form.email }}
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="{{ form.first_name.id_for_label }}" class="form-label">First Name</label>
+                    {{ form.first_name }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="{{ form.last_name.id_for_label }}" class="form-label">Last Name</label>
+                    {{ form.last_name }}
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="{{ form.user_type.id_for_label }}" class="form-label">User Type</label>
+                {{ form.user_type }}
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="mb-3 text-center">
+                <img id="avatar-preview" src="{% if form.instance.avatar %}{{ form.instance.avatar.url }}{% else %}{% static 'users_img/default_avatar.svg' %}{% endif %}" 
+                     class="avatar-preview mb-2" alt="Avatar Preview">
+                <label for="{{ form.avatar.id_for_label }}" class="form-label">Profile Picture</label>
+                {{ form.avatar }}
+                <div class="form-text">Recommended size: 300x300 pixels</div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="{{ form.gender.id_for_label }}" class="form-label">Gender</label>
+                    {{ form.gender }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="{{ form.date_of_birth.id_for_label }}" class="form-label">Date of Birth</label>
+                    {{ form.date_of_birth }}
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="{{ form.phone_number.id_for_label }}" class="form-label">Phone Number</label>
+                {{ form.phone_number }}
+            </div>
+        </div>
+    </div>
+    
+    <div class="d-flex justify-content-between mt-4">
+        <button type="button" class="btn btn-outline-secondary" onclick="resetForm('user-form')">
+            <i class="fas fa-undo me-1"></i> Reset
+        </button>
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save me-1"></i> Save User
+        </button>
+    </div>
+</form>

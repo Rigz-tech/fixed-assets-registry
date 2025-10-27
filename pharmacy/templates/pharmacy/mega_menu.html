@@ -1,0 +1,1113 @@
+<style>
+    .mega-menu {
+        position: relative;
+    }
+
+    .mega-menu .mega-menu-content {
+        width: 1000px;
+        padding: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+        background-color: #fff;
+        border-radius: 0.5rem;
+        position: absolute;
+        z-index: 1000;
+        margin-top: 12px;
+        min-height: auto;
+        height: auto;
+        overflow: visible;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+    }
+
+    .mega-menu-column {
+        padding: 0 20px;
+        border-right: 1px solid #f5f5f5;
+    }
+
+    .mega-menu-column:last-child {
+        border-right: none;
+    }
+
+    .mega-menu-title {
+        padding: 10px 0;
+        margin-bottom: 12px;
+        border-bottom: 2px solid #f0f0f0;
+        font-weight: 700;
+        color: #2c3e50;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+    }
+
+    .banner {
+        background: linear-gradient(135deg, teal, slategray, purple);
+        border-top-left-radius: 2rem;
+        border-top-right-radius: 2rem;
+        color: white;
+        width: 100%;
+        margin: 0 auto 1.5rem;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-content: center;
+        align-items: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .app-name {
+        color: #f0fff0;
+        text-transform: uppercase;
+        letter-spacing: 0.1rem;
+        font-weight: bold;
+        font-size: 1rem;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .task-menu {
+        color: #a5d8ff;
+        text-transform: uppercase;
+        font-weight: 600;
+        font-size: 1rem;
+        letter-spacing: 0.05rem;
+        display: flex;
+        align-items: center;
+        transition: all 0.2s ease;
+    }
+
+    .task-menu:hover {
+        color: #74c0fc;
+        text-decoration: none;
+        transform: translateY(-1px);
+    }
+
+    .nav-link-arrow {
+        transition: all 0.3s ease;
+    }
+
+    .nav-item.dropdown.show .nav-link-arrow {
+        transform: rotate(180deg);
+    }
+
+    .full-width-row {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+
+    .d-flex {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .banner-title {
+        color: black;
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        letter-spacing: 0.1rem;
+        text-transform: uppercase;
+        background: linear-gradient(to right, lightgray, white, lightgray);
+        padding: 0 1rem 0 1rem;
+        border-radius: 7rem;
+        align-content: center;
+        text-align: center;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: slateblue;
+    }
+
+    /* Pill-style Menu Item Design */
+    .pill-card {
+        display: flex;
+        width: 12rem;
+        margin: 1rem auto;
+        height: 2rem;
+        border-radius: 60px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        font-family: Arial, sans-serif;
+        font-size: 0.7rem;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pill-card i {
+        font-size: 1rem;
+        color: slategray;
+    }
+
+    .pill-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .pill-left,
+    .pill-center,
+    .pill-right {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        line-height: 1.2;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        overflow-wrap: break-word;
+        white-space: wrap;
+    }
+
+    .pill-left {
+        width: 3rem;
+        background: linear-gradient(to right, #e63946, #8e0c17);
+        font-size: 0.7rem;
+    }
+
+    .pill-left:hover {
+        background: linear-gradient(to right, #8e0c17, #c63946);
+    }
+
+    .pill-center {
+        width: 6rem;
+        background: linear-gradient(to right, #1d3557, #1b509a);
+        font-size: 0.7rem;
+        text-align: center;
+        padding: 0 7px;
+    }
+
+    .pill-center:hover {
+        background: linear-gradient(to right, #1b509a, #1b509a);
+    }
+
+    .pill-right {
+        width: 3rem;
+        background: linear-gradient(to right, #16aa99, #09a492);
+        font-size: 0.7rem;
+    }
+
+    .pill-left i:hover {
+        color: white;
+    }
+
+    .pill-right i:hover {
+        color: white;
+    }
+
+    .pill-right:hover {
+        background: linear-gradient(to right, blue, cyan);
+    }
+
+    /* NEUMORPHIC THEME */
+    .theme-neumorphic .pill-card {
+        background: #e0e5ec;
+        box-shadow:
+            8px 8px 16px #a3b1c6,
+            -8px -8px 16px #ffffff;
+        border: none;
+    }
+
+    .theme-neumorphic .pill-left,
+    .pill-right {
+        background: #e0e5ec;
+        box-shadow:
+            inset 3px 3px 5px #a3b1c6,
+            inset -3px -3px 5px #ffffff;
+        color: #e63946;
+    }
+
+    .theme-neumorphic .pill-left:hover {
+        background: rgba(112, 128, 144, 0.3);
+        color: white;
+    }
+
+    .theme-neumorphic .pill-right:hover {
+        background: rgba(112, 128, 144, 0.3);
+        color: white;
+    }
+
+    .theme-neumorphic .pill-left i:hover {
+        color: blueviolet;
+    }
+
+    .theme-neumorphic .pill-right i:hover {
+        color: green;
+    }
+
+    .theme-neumorphic .pill-center {
+        background: #e0e5ec;
+        box-shadow:
+            inset 3px 3px 5px #a3b1c6,
+            inset -3px -3px 5px #ffffff;
+        color: #1d3557;
+    }
+
+    .theme-neumorphic .pill-center:hover {
+        background: rgba(112, 128, 144, 0.3);
+        color: maroon;
+    }
+
+    .theme-neumorphic .pill-center i:hover {
+        color: maroon;
+    }
+
+    .theme-neumorphic .pill-card:hover {
+        box-shadow:
+            4px 4px 8px #a3b1c6,
+            -4px -4px 8px #ffffff;
+    }
+
+    /* GLASSMORPHISM THEME */
+    .theme-glass .pill-card {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    }
+
+    .theme-glass .pill-card a {
+        color: rgb(219, 211, 211);
+    }
+
+    .theme-glass .pill-left {
+        background: rgba(230, 57, 70, 0.7);
+        border-right: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .theme-glass .pill-center {
+        background: rgba(29, 53, 87, 0.7);
+        border-right: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .theme-glass .pill-right {
+        background: rgba(22, 170, 153, 0.7);
+    }
+
+    .theme-glass .pill-card:hover {
+        background: rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.5);
+    }
+
+    /* Keep original icon colors in glass theme */
+    .theme-glass .pill-left i,
+    .theme-glass .pill-right i {
+        color: white;
+    }
+
+    /* Theme Toggle Switch */
+    .theme-switcher {
+        position: fixed;
+        bottom: 100px;
+        right: 20px;
+        z-index: 1000;
+    }
+
+    .theme-toggle {
+        appearance: none;
+        width: 60px;
+        height: 30px;
+        background: #1d3557;
+        border-radius: 30px;
+        position: relative;
+        cursor: pointer;
+        outline: none;
+        border: none;
+    }
+
+    .theme-toggle:after {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 26px;
+        height: 26px;
+        background: white;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+    }
+
+    .theme-toggle:checked:after {
+        left: calc(100% - 28px);
+    }
+
+    .theme-toggle-label {
+        color: white;
+        margin-right: 10px;
+        font-family: Arial, sans-serif;
+    }
+
+    .home-btn i {
+        margin-right: 2rem;
+        color: #a5d8ff;
+    }
+
+    .home-btn:hover i {
+        color: white;
+    }
+
+    .home-btn:hover {
+        padding-bottom: 0.1rem;
+        transition: ease-in-out;
+    }
+
+    /* Animation for menu appearance */
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    }
+
+    .mega-menu-content {
+        animation: fadeInDown 0.3s ease-out;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+        .mega-menu .mega-menu-content {
+            width: 95%;
+            left: 0;
+            transform: none;
+            animation: none;
+        }
+
+        .mega-menu-column {
+            padding: 0 15px 20px;
+            border-right: none;
+            border-bottom: 1px solid #f5f5f5;
+            margin-bottom: 15px;
+        }
+
+        .mega-menu-column:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .d-flex a {
+            flex: 1 0 calc(33% - 12px);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .banner {
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 1rem;
+            width: 95%;
+        }
+
+        .app-name {
+            font-size: 1rem;
+        }
+
+        .d-flex a {
+            flex: 1 0 calc(50% - 12px);
+        }
+    }
+</style>
+
+<div class="banner text-center mt-4 mb-4 pt-3 pb-3">
+    <div style="display: flex; justify-content: space-between; align-items: center; align-content: center;">
+        <div class="mr-2 home-btn">
+            <a href="{% url 'pharmacy:home' %}"><i class="fas fa-home mr-2"></i></a>
+        </div>
+        <div class="nav-item dropdown mega-menu">
+            <a href="#" class="nav-link" data-toggle="dropdown" aria-expanded="false">
+                <div style="display: flex; justify-content: space-between; align-items: center; align-content: center;">
+                    <div class="nav-link-inner-text task-menu">
+                        <i class="fas fa-pills mr-2"></i>
+                        {{ app_name }} MENU
+                    </div>
+                    <div style="color: #a5d8ff;" class="fas fa-angle-down nav-link-arrow ml-2"></div>
+                </div>
+            </a>
+            <div class="dropdown-menu mega-menu-content">
+                <div class="row" style="height: 100%; width: 100%;">
+                    <!-- People Column -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="mega-menu-column">
+                            <h6 class="mega-menu-title"><i class="fas fa-users mr-2"></i>People</h6>
+                            <ul class="list-unstyled">
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:staff_list' %}">
+                                                <i class="fas fa-user-nurse"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a href="{% url 'pharmacy:staff_list' %}"><strong>Staff</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:staff_create' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:patient_list' %}">
+                                                <i class="fas fa-procedures"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a
+                                                    href="{% url 'pharmacy:patient_list' %}"><strong>Patients</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:patient_create' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:staff_list' %}?staff_type=NURSE">
+                                                <i class="fas fa-user-nurse"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a
+                                                    href="{% url 'pharmacy:staff_list' %}?staff_type=NURSE"><strong>Nurses</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:staff_create_with_type' staff_type='NURSE' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:staff_list' %}?staff_type=DOCTOR">
+                                                <i class="fas fa-user-md"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a
+                                                    href="{% url 'pharmacy:staff_list' %}?staff_type=DOCTOR"><strong>Doctors</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:staff_create_with_type' staff_type='DOCTOR' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:staff_list' %}?staff_type=PHARMACIST">
+                                                <i class="fas fa-user-md"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a
+                                                    href="{% url 'pharmacy:staff_list' %}?staff_type=PHARMACIST"><strong>Pharmacists</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:staff_create_with_type' staff_type='PHARMACIST' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Drugs Column -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="mega-menu-column">
+                            <h6 class="mega-menu-title"><i class="fas fa-pills mr-2"></i>Drugs Mgt</h6>
+                            <ul class="list-unstyled">
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:drug_list' %}">
+                                                <i class="fas fa-pills"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a href="{% url 'pharmacy:drug_list' %}"><strong>Drugs</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:drug_create' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:drugbatch_list' %}">
+                                                <i class="fas fa-boxes"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a
+                                                    href="{% url 'pharmacy:drugbatch_list' %}"><strong>Batches</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:drugbatch_create' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:expired_drugs' %}">
+                                                <i class="fas fa-calendar-times"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a href="{% url 'pharmacy:expired_drugs' %}"><strong>Expired
+                                                        Drugs</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:expired_drugs' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="#">
+                                                <i class="fas fa-procedures"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a href="#"><strong>Patient Report</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="#">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:diagnosis_list' %}">
+                                                <i class="fas fa-procedures"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a
+                                                    href="{% url 'pharmacy:diagnosis_list' %}"><strong>Diagnosis</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:diagnosis_create' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Prescriptions Column -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="mega-menu-column">
+                            <h6 class="mega-menu-title"><i class="fas fa-prescription-bottle-alt mr-2"></i>Prescriptions
+                            </h6>
+                            <ul class="list-unstyled">
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:prescription_list' %}">
+                                                <i class="fas fa-file-medical"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a
+                                                    href="{% url 'pharmacy:prescription_list' %}"><strong>Prescriptions</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:prescription_create' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:dispensation_list' %}">
+                                                <i class="fas fa-capsules"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a
+                                                    href="{% url 'pharmacy:dispensation_list' %}"><strong>Dispensations</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:dispensation_create' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:prescription_list' %}">
+                                                <i class="fas fa-chart-bar"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a href="{% url 'pharmacy:prescription_list' %}"><strong>Prescription
+                                                        Items</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:prescription_list' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:specialization_list' %}">
+                                                <i class="fas fa-certificate"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a
+                                                    href="{% url 'pharmacy:specialization_list' %}"><strong>Specializations</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:specialization_create' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:medical_consumption_list' %}">
+                                                <i class="fas fa-procedures"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a href="{% url 'pharmacy:medical_consumption_list' %}"><strong>Medical
+                                                        Consumptions</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:medical_consumption_list' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Inventory Column -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="mega-menu-column">
+                            <h6 class="mega-menu-title"><i class="fas fa-clipboard-list mr-2"></i>Inventory</h6>
+                            <ul class="list-unstyled">
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:stockalert_list' %}">
+                                                <i class="fas fa-exclamation-triangle"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a href="{% url 'pharmacy:stockalert_list' %}"><strong>Stock
+                                                        Alerts</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:stockalert_list' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:low_stock' %}">
+                                                <i class="fas fa-box-open"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a href="{% url 'pharmacy:low_stock' %}"><strong>Low
+                                                        Stock</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:low_stock' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:inventory_report' %}">
+                                                <i class="fas fa-chart-pie"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a href="{% url 'pharmacy:inventory_report' %}"><strong>Inventory
+                                                        Reports</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:inventory_report' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:supplier_list' %}">
+                                                <i class="fas fa-truck"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a
+                                                    href="{% url 'pharmacy:supplier_list' %}"><strong>Suppliers</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:supplier_create' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="pill-card">
+                                        <div class="pill-left">
+                                            <a href="{% url 'pharmacy:appointment_list' %}">
+                                                <i class="fas fa-truck"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pill-center">
+                                            <div>
+                                                <a
+                                                    href="{% url 'pharmacy:appointment_list' %}"><strong>Appointments</strong></a><br>
+                                            </div>
+                                        </div>
+                                        <div class="pill-right">
+                                            <a href="{% url 'pharmacy:appointment_create' %}">
+                                                <i class="fas fa-plus-circle"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Addresses Section -->
+                <div class="row full-width-row">
+                    <div class="col-12">
+                        <div class="mega-menu-column">
+                            <h6 class="mega-menu-title"><i class="fas fa-map-marked-alt mr-2"></i>Address Management
+                            </h6>
+                            <div class="theme-switcher">
+                                <span class="theme-toggle-label">Theme:</span>
+                                <label>
+                                    <input type="checkbox" class="theme-toggle" id="themeToggle">
+                                    <span class="theme-toggler-slider"></span>
+                                </label>
+                            </div>
+                            <div class="d-flex">
+                                <div class="pill-card">
+                                    <div class="pill-left">
+                                        <a href="{% url 'locations:province_list' %}">
+                                            <i class="fas fa-globe"></i>
+                                        </a>
+                                    </div>
+                                    <div class="pill-center">
+                                        <div>
+                                            <a
+                                                href="{% url 'locations:province_list' %}"><strong>Provinces</strong></a><br>
+                                        </div>
+                                    </div>
+                                    <div class="pill-right">
+                                        <a href="{% url 'locations:province_create' %}">
+                                            <i class="fas fa-plus-circle"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="pill-card">
+                                    <div class="pill-left">
+                                        <a href="{% url 'locations:district_list' %}">
+                                            <i class="fas fa-map"></i>
+                                        </a>
+                                    </div>
+                                    <div class="pill-center">
+                                        <div>
+                                            <a
+                                                href="{% url 'locations:district_list' %}"><strong>Districts</strong></a><br>
+                                        </div>
+                                    </div>
+                                    <div class="pill-right">
+                                        <a href="{% url 'locations:district_create' %}">
+                                            <i class="fas fa-plus-circle"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="pill-card">
+                                    <div class="pill-left">
+                                        <a href="{% url 'locations:llgward_list' %}">
+                                            <i class="fas fa-map-marked"></i>
+                                        </a>
+                                    </div>
+                                    <div class="pill-center">
+                                        <div>
+                                            <a href="{% url 'locations:llgward_list' %}"><strong>LLG
+                                                    Wards</strong></a><br>
+                                        </div>
+                                    </div>
+                                    <div class="pill-right">
+                                        <a href="{% url 'locations:llgward_create' %}">
+                                            <i class="fas fa-plus-circle"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="pill-card">
+                                    <div class="pill-left">
+                                        <a href="{% url 'locations:village_list' %}">
+                                            <i class="fas fa-home"></i>
+                                        </a>
+                                    </div>
+                                    <div class="pill-center">
+                                        <div>
+                                            <a
+                                                href="{% url 'locations:village_list' %}"><strong>Villages</strong></a><br>
+                                        </div>
+                                    </div>
+                                    <div class="pill-right">
+                                        <a href="{% url 'locations:village_create' %}">
+                                            <i class="fas fa-plus-circle"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Section -->
+                <div class="row full-width-row">
+                    <div class="col-12">
+                        <div class="mega-menu-column">
+                            <h6 class="mega-menu-title"><i class="fas fa-chart-line mr-2"></i>Reports</h6>
+                            <div class="d-flex">
+                                <div class="pill-card">
+                                    <div class="pill-left">
+                                        <a href="{% url 'pharmacy:inventory_report' %}">
+                                            <i class="fas fa-boxes"></i>
+                                        </a>
+                                    </div>
+                                    <div class="pill-center">
+                                        <div>
+                                            <a href="{% url 'pharmacy:inventory_report' %}"><strong>Inventory
+                                                    Report</strong></a><br>
+                                        </div>
+                                    </div>
+                                    <div class="pill-right">
+                                        <a href="{% url 'pharmacy:inventory_report' %}">
+                                            <i class="fas fa-plus-circle"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="pill-card">
+                                    <div class="pill-left">
+                                        <a href="{% url 'pharmacy:prescription_report' %}">
+                                            <i class="fas fa-file-prescription"></i>
+                                        </a>
+                                    </div>
+                                    <div class="pill-center">
+                                        <div>
+                                            <a href="{% url 'pharmacy:prescription_report' %}"><strong>Prescription
+                                                    Report</strong></a><br>
+                                        </div>
+                                    </div>
+                                    <div class="pill-right">
+                                        <a href="{% url 'pharmacy:prescription_report' %}">
+                                            <i class="fas fa-plus-circle"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="pill-card">
+                                    <div class="pill-left">
+                                        <a href="{% url 'pharmacy:dispensation_report' %}">
+                                            <i class="fas fa-capsules"></i>
+                                        </a>
+                                    </div>
+                                    <div class="pill-center">
+                                        <div>
+                                            <a href="{% url 'pharmacy:dispensation_report' %}"><strong>Dispensation
+                                                    Report</strong></a><br>
+                                        </div>
+                                    </div>
+                                    <div class="pill-right">
+                                        <a href="{% url 'pharmacy:dispensation_report' %}">
+                                            <i class="fas fa-plus-circle"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="pill-card">
+                                    <div class="pill-left">
+                                        <a href="#">
+                                            <i class="fas fa-file-invoice-dollar"></i>
+                                        </a>
+                                    </div>
+                                    <div class="pill-center">
+                                        <div>
+                                            <a href="#"><strong>Financial Report</strong></a><br>
+                                        </div>
+                                    </div>
+                                    <div class="pill-right">
+                                        <a href="#">
+                                            <i class="fas fa-plus-circle"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="banner-title">
+        <div>Pharmacy Management</div>
+    </div>
+    <div class="app-name">
+        <span style="color: #fef08a;">
+            <i class="fas fa-clinic-medical mr-2"></i>
+            {{ app_name|default:"PHARMACY PORTAL" }}
+        </span>
+        <span style="color: #7dd3fc;">
+            <i class="fas fa-greater-than mr-2"></i>
+        </span> {{ model_name|default:"APP" }}
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        // Check for saved theme preference
+        const currentTheme = localStorage.getItem('theme') || 'default';
+
+        if (currentTheme === 'neumorphic') {
+            body.classList.add('theme-neumorphic');
+            themeToggle.checked = true;
+        } else if (currentTheme === 'glass') {
+            body.classList.add('theme-glass');
+            themeToggle.checked = false;
+        }
+
+        // Theme toggle functionality
+        themeToggle.addEventListener('change', function () {
+            // Remove all theme classes first
+            body.classList.remove('theme-neumorphic', 'theme-glass');
+
+            if (this.checked) {
+                body.classList.add('theme-neumorphic');
+                localStorage.setItem('theme', 'neumorphic');
+            } else {
+                body.classList.add('theme-glass');
+                localStorage.setItem('theme', 'glass');
+            }
+        });
+
+        // For cycling through all three themes (optional)
+        let themeIndex = 0;
+        const themes = ['default', 'neumorphic', 'glass'];
+
+        themeToggle.addEventListener('click', function (e) {
+            if (e.shiftKey) { // Hold shift to cycle through all three themes
+                themeIndex = (themeIndex + 1) % themes.length;
+
+                // Remove all theme classes
+                body.classList.remove('theme-neumorphic', 'theme-glass');
+
+                switch (themes[themeIndex]) {
+                    case 'neumorphic':
+                        body.classList.add('theme-neumorphic');
+                        this.checked = true;
+                        localStorage.setItem('theme', 'neumorphic');
+                        break;
+                    case 'glass':
+                        body.classList.add('theme-glass');
+                        this.checked = false;
+                        localStorage.setItem('theme', 'glass');
+                        break;
+                    default:
+                        this.checked = false;
+                        localStorage.setItem('theme', 'default');
+                }
+            }
+        });
+    });
+</script>

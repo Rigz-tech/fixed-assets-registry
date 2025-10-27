@@ -1,0 +1,64 @@
+{% load static %}
+{% for supplier in suppliers %}
+<tr>
+    <!-- Name Column -->
+    <td class="text-left">
+        <a href="{% url 'pharmacy:supplier_detail' supplier.pk %}" title="View Details">
+            <strong>{{ supplier.name }}</strong>
+        </a>
+    </td>
+
+    <!-- Address Column -->
+    <td>
+        {{ supplier.address|truncatewords:8 }}
+    </td>
+
+    <!-- Contact Column -->
+    <td class="supplier-contact">
+        {{ supplier.contact }}
+    </td>
+
+    <!-- Actions Column -->
+    <td>
+        <div class="crud-btns">
+            <!-- View Button -->
+            <div>
+                <a href="{% url 'pharmacy:supplier_detail' supplier.pk %}"
+                    class="btn btn-icon-only btn-outline-info btn-sm btn-pill"
+                    title="View Details">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+
+            {% if perms.pharmacy.change_supplier %}
+                <!-- Edit Button -->
+                <div>
+                    <a href="{% url 'pharmacy:supplier_update' supplier.pk %}" 
+                        class="btn btn-icon-only btn-warning btn-sm btn-pill"
+                        title="Edit">
+                        <i class="fa fa-edit"></i>
+                    </a>
+                </div>
+            {% endif %}
+
+            {% if perms.pharmacy.delete_supplier %}
+                <!-- Delete Button -->
+                <div>
+                    <a href="{% url 'pharmacy:supplier_delete' supplier.pk %}"
+                        class="btn btn-icon-only btn-outline-danger btn-sm btn-pill"
+                        title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="4" class="text-center text-muted py-4">
+        No suppliers found matching your filters.
+        {% if request.GET %}Try adjusting your search criteria.{% endif %}
+    </td>
+</tr>
+{% endfor %}

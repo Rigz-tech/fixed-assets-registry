@@ -1,0 +1,675 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inventory Management System - Automation Documentation{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <div class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-robot text-3xl text-blue-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h1 class="text-3xl font-bold text-gray-900">Inventory Automation Documentation</h1>
+                        <p class="text-lg text-gray-600">Complete guide to automated workflows and system triggers</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-sm text-gray-500">
+                        Version 2.0 | {{ "now"|date:"F Y" }}
+                    </div>
+                    <a href="{% url 'inventory:automation_documentation_pdf' %}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 transition-colors duration-200">
+                        <i class="fas fa-download mr-2"></i>
+                        Download PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar Navigation -->
+            <div class="lg:w-80 flex-shrink-0">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 sticky top-8">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-semibold text-gray-900">Automation Features</h2>
+                    </div>
+                    <nav class="px-4 py-4 space-y-2">
+                        <!-- Overview -->
+                        <div class="space-y-1">
+                            <a href="#overview" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200">
+                                <i class="fas fa-home mr-2 text-gray-400"></i>
+                                Overview
+                            </a>
+                        </div>
+
+                        <!-- Core Automation -->
+                        <div class="space-y-1">
+                            <div class="px-3 py-2">
+                                <div class="text-sm font-medium text-gray-900 uppercase tracking-wide">Core Automation</div>
+                            </div>
+                            <a href="#sku-auto" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-barcode mr-2 text-gray-400"></i>
+                                SKU & Barcodes
+                            </a>
+                            <a href="#cost-auto" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-calculator mr-2 text-gray-400"></i>
+                                Cost Calculation
+                            </a>
+                            <a href="#depreciation-auto" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-chart-line mr-2 text-gray-400"></i>
+                                Depreciation
+                            </a>
+                        </div>
+
+                        <!-- Business Workflows -->
+                        <div class="space-y-1">
+                            <div class="px-3 py-2">
+                                <div class="text-sm font-medium text-gray-900 uppercase tracking-wide">Business Workflows</div>
+                            </div>
+                            <a href="#tender-auto" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-gavel mr-2 text-gray-400"></i>
+                                Tender Management
+                            </a>
+                            <a href="#maintenance-auto" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-tools mr-2 text-gray-400"></i>
+                                Maintenance
+                            </a>
+                            <a href="#disposal-auto" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-trash-alt mr-2 text-gray-400"></i>
+                                Disposal Workflow
+                            </a>
+                        </div>
+
+                        <!-- System Automation -->
+                        <div class="space-y-1">
+                            <div class="px-3 py-2">
+                                <div class="text-sm font-medium text-gray-900 uppercase tracking-wide">System Automation</div>
+                            </div>
+                            <a href="#checklist-auto" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-clipboard-check mr-2 text-gray-400"></i>
+                                Officer Checklists
+                            </a>
+                            <a href="#validation-auto" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-check-circle mr-2 text-gray-400"></i>
+                                Field Validation
+                            </a>
+                            <a href="#history-auto" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-history mr-2 text-gray-400"></i>
+                                Audit History
+                            </a>
+                            <a href="#notification-auto" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-bell mr-2 text-gray-400"></i>
+                                Notifications
+                            </a>
+                        </div>
+
+                        <!-- Development Guide -->
+                        <div class="space-y-1">
+                            <div class="px-3 py-2">
+                                <div class="text-sm font-medium text-gray-900 uppercase tracking-wide">Development Guide</div>
+                            </div>
+                            <a href="#patterns" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-code mr-2 text-gray-400"></i>
+                                Code Patterns
+                            </a>
+                            <a href="#integration" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-plug mr-2 text-gray-400"></i>
+                                Integration Points
+                            </a>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-1">
+                <div class="prose prose-lg max-w-none">
+                    <!-- Overview Section -->
+                    <section id="overview" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-robot text-2xl text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Automation Overview</h2>
+                                    <p class="text-lg text-gray-600">Complete guide to automated workflows and system triggers</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                                    This documentation covers the automated workflows and system triggers built into the Inventory Management System. These automation features reduce manual data entry, ensure consistency, and maintain comprehensive audit trails across all inventory operations.
+                                </p>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div class="bg-blue-50 rounded-lg p-6">
+                                        <h3 class="text-lg font-semibold text-blue-900 mb-3">Automation Benefits</h3>
+                                        <ul class="space-y-2 text-blue-800">
+                                            <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Reduced manual data entry</li>
+                                            <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Consistent data quality</li>
+                                            <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Comprehensive audit trails</li>
+                                            <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Real-time calculations</li>
+                                            <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Automatic notifications</li>
+                                            <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Workflow enforcement</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="bg-green-50 rounded-lg p-6">
+                                        <h3 class="text-lg font-semibold text-green-900 mb-3">Key Automation Areas</h3>
+                                        <ul class="space-y-2 text-green-800">
+                                            <li class="flex items-center"><i class="fas fa-bolt text-yellow-600 mr-2"></i>SKU and barcode generation</li>
+                                            <li class="flex items-center"><i class="fas fa-bolt text-yellow-600 mr-2"></i>Cost price calculations</li>
+                                            <li class="flex items-center"><i class="fas fa-bolt text-yellow-600 mr-2"></i>Asset depreciation tracking</li>
+                                            <li class="flex items-center"><i class="fas fa-bolt text-yellow-600 mr-2"></i>Tender management workflows</li>
+                                            <li class="flex items-center"><i class="fas fa-bolt text-yellow-600 mr-2"></i>Maintenance scheduling</li>
+                                            <li class="flex items-center"><i class="fas fa-bolt text-yellow-600 mr-2"></i>Disposal processes</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-6 text-white">
+                                    <h3 class="text-xl font-semibold mb-4">Automation Statistics</h3>
+                                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                                        <div>
+                                            <div class="text-2xl font-bold">15+</div>
+                                            <div class="text-sm opacity-90">Automated Features</div>
+                                        </div>
+                                        <div>
+                                            <div class="text-2xl font-bold">100%</div>
+                                            <div class="text-sm opacity-90">Audit Coverage</div>
+                                        </div>
+                                        <div>
+                                            <div class="text-2xl font-bold">24/7</div>
+                                            <div class="text-sm opacity-90">Auto-Processing</div>
+                                        </div>
+                                        <div>
+                                            <div class="text-2xl font-bold">0</div>
+                                            <div class="text-sm opacity-90">Manual Steps</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SKU & Barcode Automation -->
+                    <section id="sku-auto" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-barcode text-2xl text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">SKU & Barcode Automation</h2>
+                                    <p class="text-lg text-gray-600">Automatic identification and tracking code generation</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                                    <div class="feature-card bg-blue-50 rounded-lg p-6">
+                                        <h3 class="font-semibold text-lg mb-3 flex items-center">
+                                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800 mr-2">Trigger</span>
+                                            Item Creation
+                                        </h3>
+                                        <p class="text-gray-600 mb-4">Automatically triggered when new inventory items are created</p>
+                                        <ul class="text-sm text-gray-700 space-y-2">
+                                            <li class="flex items-center">
+                                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                                SKU generation with pattern: CAT-OFF-YEAR-ID
+                                            </li>
+                                            <li class="flex items-center">
+                                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                                Barcode string assignment
+                                            </li>
+                                            <li class="flex items-center">
+                                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                                QR code image generation
+                                            </li>
+                                            <li class="flex items-center">
+                                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                                Barcode image generation
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="feature-card bg-green-50 rounded-lg p-6">
+                                        <h3 class="font-semibold text-lg mb-3">Dependencies</h3>
+                                        <div class="space-y-3">
+                                            <div>
+                                                <span class="text-sm font-medium text-gray-500">Category Code</span>
+                                                <div class="text-sm text-gray-700">From Category model (e.g., VEH for Vehicle)</div>
+                                            </div>
+                                            <div>
+                                                <span class="text-sm font-medium text-gray-500">Office Acronym</span>
+                                                <div class="text-sm text-gray-700">From Office model (e.g., HQ for Head Office)</div>
+                                            </div>
+                                            <div>
+                                                <span class="text-sm font-medium text-gray-500">Purchase Date</span>
+                                                <div class="text-sm text-gray-700">Used for year component in SKU</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gray-900 text-green-400 p-6 rounded-lg font-mono text-sm mb-6">
+                                    <span class="text-gray-400"># Auto-generated in InventoryItem.save()</span><br>
+                                    <span class="text-blue-400">def</span> <span class="text-yellow-400">save</span>(<span class="text-green-400">self</span>, *args, **kwargs):<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-blue-400">if not</span> <span class="text-green-400">self</span>.sku:<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;category_code = <span class="text-green-400">self</span>.category.code <span class="text-blue-400">if</span> <span class="text-green-400">self</span>.category <span class="text-blue-400">else</span> <span class="text-red-400">'UNK'</span><br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;office_acronym = <span class="text-green-400">self</span>.office.acronym <span class="text-blue-400">if</span> <span class="text-green-400">self</span>.office <span class="text-blue-400">else</span> <span class="text-red-400">'UNK'</span><br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;year = <span class="text-green-400">self</span>.purchase_date.year <span class="text-blue-400">if</span> <span class="text-green-400">self</span>.purchase_date <span class="text-blue-400">else</span> date.today().year<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-green-400">self</span>.sku = <span class="text-red-400">f"</span>{category_code}<span class="text-red-400">-</span>{office_acronym}<span class="text-red-400">-</span>{year}<span class="text-red-400">-</span>{<span class="text-green-400">self</span>.pk:03d}<span class="text-red-400">"</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Cost Calculation Automation -->
+                    <section id="cost-auto" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-calculator text-2xl text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Cost Calculation Automation</h2>
+                                    <p class="text-lg text-gray-600">Automatic cost price calculation and inventory valuation</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                                    <div class="feature-card bg-blue-50 rounded-lg p-6">
+                                        <h3 class="font-semibold text-lg mb-3 flex items-center">
+                                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800 mr-2">Triggers</span>
+                                            Multiple Events
+                                        </h3>
+                                        <ul class="text-sm text-gray-700 space-y-2">
+                                            <li class="flex items-center">
+                                                <i class="fas fa-save text-blue-500 mr-2"></i>
+                                                Item save operations
+                                            </li>
+                                            <li class="flex items-center">
+                                                <i class="fas fa-exchange-alt text-purple-500 mr-2"></i>
+                                                Transaction changes
+                                            </li>
+                                            <li class="flex items-center">
+                                                <i class="fas fa-sync text-green-500 mr-2"></i>
+                                                Inventory method changes
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="feature-card bg-green-50 rounded-lg p-6">
+                                        <h3 class="font-semibold text-lg mb-3">Valuation Methods</h3>
+                                        <div class="space-y-2">
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-sm font-medium">FIFO</span>
+                                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">Auto</span>
+                                            </div>
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-sm font-medium">LIFO</span>
+                                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">Auto</span>
+                                            </div>
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-sm font-medium">Weighted Average</span>
+                                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">Auto</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="feature-card bg-purple-50 rounded-lg p-6">
+                                        <h3 class="font-semibold text-lg mb-3">Automated Outputs</h3>
+                                        <ul class="text-sm text-gray-700 space-y-2">
+                                            <li class="flex items-center">
+                                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                                Updates cost_price field
+                                            </li>
+                                            <li class="flex items-center">
+                                                <i class="fas fa-database text-blue-500 mr-2"></i>
+                                                Purchase transaction analysis
+                                            </li>
+                                            <li class="flex items-center">
+                                                <i class="fas fa-calculator text-purple-500 mr-2"></i>
+                                                Real-time cost calculations
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tender Management Automation -->
+                    <section id="tender-auto" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-gavel text-2xl text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Tender Management Automation</h2>
+                                    <p class="text-lg text-gray-600">Complete tender workflow automation</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <div class="mb-6">
+                                    <h3 class="text-lg font-semibold mb-4">Workflow Cascade System</h3>
+                                    <div class="bg-white rounded-xl p-6 border border-gray-200">
+                                        <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                                            <div class="text-center">
+                                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                                    <i class="fas fa-upload text-blue-600"></i>
+                                                </div>
+                                                <div class="font-medium">Put on Tender</div>
+                                                <div class="text-sm text-gray-500">Triggers backup</div>
+                                            </div>
+                                            <div class="hidden md:block">
+                                                <i class="fas fa-arrow-right text-gray-400 text-xl"></i>
+                                            </div>
+                                            <div class="text-center">
+                                                <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                                    <i class="fas fa-trophy text-yellow-600"></i>
+                                                </div>
+                                                <div class="font-medium">Award Tender</div>
+                                                <div class="text-sm text-gray-500">Triggers sale</div>
+                                            </div>
+                                            <div class="hidden md:block">
+                                                <i class="fas fa-arrow-right text-gray-400 text-xl"></i>
+                                            </div>
+                                            <div class="text-center">
+                                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                                    <i class="fas fa-check text-green-600"></i>
+                                                </div>
+                                                <div class="font-medium">Complete Sale</div>
+                                                <div class="text-sm text-gray-500">Updates status</div>
+                                            </div>
+                                            <div class="hidden md:block">
+                                                <i class="fas fa-arrow-right text-gray-400 text-xl"></i>
+                                            </div>
+                                            <div class="text-center">
+                                                <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                                    <i class="fas fa-times text-red-600"></i>
+                                                </div>
+                                                <div class="font-medium">Cancel/Return</div>
+                                                <div class="text-sm text-gray-500">Restores data</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    <div class="feature-card bg-blue-50 rounded-lg p-6">
+                                        <h4 class="font-semibold mb-3">On Tender Placement</h4>
+                                        <ul class="text-sm space-y-2">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-database text-blue-500 mt-1 mr-2"></i>
+                                                <span>Backs up pre-tender data (quantity, location, officer)</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-cube text-red-500 mt-1 mr-2"></i>
+                                                <span>Sets quantity to 0</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-tag text-green-500 mt-1 mr-2"></i>
+                                                <span>Updates asset status to 'TENDERED'</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="feature-card bg-green-50 rounded-lg p-6">
+                                        <h4 class="font-semibold mb-3">On Tender Award</h4>
+                                        <ul class="text-sm space-y-2">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-receipt text-purple-500 mt-1 mr-2"></i>
+                                                <span>Creates TENDER_SALE transaction</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-history text-orange-500 mt-1 mr-2"></i>
+                                                <span>Logs to inventory history</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-bell text-yellow-500 mt-1 mr-2"></i>
+                                                <span>Sends notifications</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-trash-alt text-gray-500 mt-1 mr-2"></i>
+                                                <span>Updates asset status to 'DISPOSED'</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Code Patterns Section -->
+                    <section id="patterns" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-code text-2xl text-orange-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Development Patterns</h2>
+                                    <p class="text-lg text-gray-600">Reusable code patterns for new features</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    <div class="feature-card bg-blue-50 rounded-lg p-6">
+                                        <h3 class="font-semibold text-lg mb-4">History Logging Pattern</h3>
+                                        <div class="bg-gray-900 text-green-400 p-4 rounded font-mono text-sm mb-4">
+                                            <span class="text-blue-400"># REUSE existing automation</span><br>
+                                            InventoryHistory.objects.create(<br>
+                                            &nbsp;&nbsp;&nbsp;&nbsp;item=<span class="text-green-400">self</span>,<br>
+                                            &nbsp;&nbsp;&nbsp;&nbsp;action=<span class="text-red-400">'YOUR_NEW_ACTION'</span>,<br>
+                                            &nbsp;&nbsp;&nbsp;&nbsp;quantity_before=before_qty,<br>
+                                            &nbsp;&nbsp;&nbsp;&nbsp;quantity_after=after_qty,<br>
+                                            &nbsp;&nbsp;&nbsp;&nbsp;note=<span class="text-red-400">"Your business logic description"</span>,<br>
+                                            &nbsp;&nbsp;&nbsp;&nbsp;user=request.user<br>
+                                            )
+                                        </div>
+                                        <p class="text-sm text-gray-600">Embed this in any new feature for automatic audit trails</p>
+                                    </div>
+                                    
+                                    <div class="feature-card bg-green-50 rounded-lg p-6">
+                                        <h3 class="font-semibold text-lg mb-4">Notification Pattern</h3>
+                                        <div class="bg-gray-900 text-green-400 p-4 rounded font-mono text-sm mb-4">
+                                            <span class="text-blue-400"># REUSE existing system</span><br>
+                                            Notification.objects.create(<br>
+                                            &nbsp;&nbsp;&nbsp;&nbsp;user=target_user,<br>
+                                            &nbsp;&nbsp;&nbsp;&nbsp;notification_type=<span class="text-red-400">'YOUR_EVENT_TYPE'</span>,<br>
+                                            &nbsp;&nbsp;&nbsp;&nbsp;message=<span class="text-red-400">"Your notification message"</span>,<br>
+                                            &nbsp;&nbsp;&nbsp;&nbsp;item=related_item  <span class="text-gray-400"># if applicable</span><br>
+                                            )
+                                        </div>
+                                        <p class="text-sm text-gray-600">Automatic emails and in-app notifications</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Continue with other sections... -->
+                    <section id="integration" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-teal-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-plug text-2xl text-teal-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Integration Points</h2>
+                                    <p class="text-lg text-gray-600">Where to plug new features into existing automation</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    <div class="feature-card bg-white border border-gray-200 rounded-lg p-6">
+                                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
+                                            <i class="fas fa-plus-circle text-blue-600"></i>
+                                        </div>
+                                        <h3 class="font-semibold mb-2">New Asset Types</h3>
+                                        <p class="text-sm text-gray-600">Extend Category.ASSET_TYPE_CHOICES and update clean methods</p>
+                                    </div>
+                                    
+                                    <div class="feature-card bg-white border border-gray-200 rounded-lg p-6">
+                                        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mb-3">
+                                            <i class="fas fa-project-diagram text-green-600"></i>
+                                        </div>
+                                        <h3 class="font-semibold mb-2">New Workflows</h3>
+                                        <p class="text-sm text-gray-600">Use existing history/notification patterns</p>
+                                    </div>
+                                    
+                                    <div class="feature-card bg-white border border-gray-200 rounded-lg p-6">
+                                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mb-3">
+                                            <i class="fas fa-calculator text-purple-600"></i>
+                                        </div>
+                                        <h3 class="font-semibold mb-2">New Calculations</h3>
+                                        <p class="text-sm text-gray-600">Follow depreciation/cost calculation patterns</p>
+                                    </div>
+                                    
+                                    <div class="feature-card bg-white border border-gray-200 rounded-lg p-6">
+                                        <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center mb-3">
+                                            <i class="fas fa-chart-bar text-orange-600"></i>
+                                        </div>
+                                        <h3 class="font-semibold mb-2">New Reports</h3>
+                                        <p class="text-sm text-gray-600">Use classmethod report generation pattern</p>
+                                    </div>
+                                    
+                                    <div class="feature-card bg-white border border-gray-200 rounded-lg p-6">
+                                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mb-3">
+                                            <i class="fas fa-exchange-alt text-red-600"></i>
+                                        </div>
+                                        <h3 class="font-semibold mb-2">Bulk Operations</h3>
+                                        <p class="text-sm text-gray-600">Embed automation in loop operations</p>
+                                    </div>
+                                    
+                                    <div class="feature-card bg-white border border-gray-200 rounded-lg p-6">
+                                        <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center mb-3">
+                                            <i class="fas fa-check-double text-indigo-600"></i>
+                                        </div>
+                                        <h3 class="font-semibold mb-2">Approval Workflows</h3>
+                                        <p class="text-sm text-gray-600">Leverage status transition framework</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Smooth scrolling for navigation links
+document.addEventListener('DOMContentLoaded', function() {
+    const links = document.querySelectorAll('a[href^="#"]');
+
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Update active navigation based on scroll position
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    function updateActiveNavigation() {
+        const scrollPosition = window.scrollY + 100;
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+            const sectionId = section.getAttribute('id');
+
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                navLinks.forEach(link => {
+                    link.classList.remove('text-blue-600', 'bg-blue-50');
+                    link.classList.add('text-gray-600');
+
+                    if (link.getAttribute('href') === '#' + sectionId) {
+                        link.classList.remove('text-gray-600');
+                        link.classList.add('text-blue-600', 'bg-blue-50');
+                    }
+                });
+            }
+        });
+    }
+
+    window.addEventListener('scroll', updateActiveNavigation);
+    updateActiveNavigation(); // Initial call
+});
+</script>
+
+<style>
+.prose {
+    max-width: none;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+    margin-top: 0;
+}
+
+.prose pre {
+    background-color: #1f2937;
+    color: #10b981;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+}
+
+.prose code:not(pre code) {
+    background-color: #f3f4f6;
+    color: #374151;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-size: 0.875em;
+}
+
+.prose ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.prose li {
+    margin: 0.5rem 0;
+}
+
+.sticky {
+    position: sticky;
+    top: 2rem;
+}
+
+.feature-card {
+    transition: transform 0.2s ease-in-out;
+}
+
+.feature-card:hover {
+    transform: translateY(-2px);
+}
+</style>
+{% endblock %}

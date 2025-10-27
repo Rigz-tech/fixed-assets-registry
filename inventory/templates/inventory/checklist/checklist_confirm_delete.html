@@ -1,0 +1,168 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block page_title %}Delete Checklist{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:checklist_list' %}" class="text-blue-600 hover:text-blue-800">Officer Checklists</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-gray-500">Delete Checklist</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <!-- Header -->
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">Delete Checklist</h2>
+            <p class="text-gray-600 mt-1">Are you sure you want to delete this checklist?</p>
+        </div>
+
+        <!-- Warning Alert -->
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+            <div class="flex">
+                <i class="fas fa-exclamation-triangle text-red-400 mt-0.5 mr-3"></i>
+                <div class="flex-1">
+                    <h3 class="text-sm font-medium text-red-800">This action cannot be undone</h3>
+                    <p class="mt-1 text-sm text-red-700">
+                        Deleting this checklist will permanently remove it from the system.
+                        All verification data and associated records will be lost.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checklist Details -->
+        <div class="bg-gray-50 rounded-lg p-6 mb-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Checklist Details</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Officer</label>
+                    <div class="mt-1 text-sm text-gray-900 font-medium">
+                        {{ checklist.officer.get_full_name }}
+                    </div>
+                    <div class="text-xs text-gray-500">{{ checklist.officer.email }}</div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Reason</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {{ checklist.get_reason_display }}
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Status</label>
+                    <div class="mt-1">
+                        {% if checklist.status == 'PENDING' %}
+                            <span class="inline-flex items-center px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                <i class="fas fa-clock mr-1"></i>
+                                Pending
+                            </span>
+                        {% elif checklist.status == 'SUBMITTED' %}
+                            <span class="inline-flex items-center px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
+                                <i class="fas fa-paper-plane mr-1"></i>
+                                Submitted
+                            </span>
+                        {% elif checklist.status == 'APPROVED' %}
+                            <span class="inline-flex items-center px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                <i class="fas fa-check mr-1"></i>
+                                Approved
+                            </span>
+                        {% elif checklist.status == 'REJECTED' %}
+                            <span class="inline-flex items-center px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">
+                                <i class="fas fa-times mr-1"></i>
+                                Rejected
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Created</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {{ checklist.created_at|date:"F d, Y" }}
+                    </div>
+                    <div class="text-xs text-gray-500">
+                        by {{ checklist.created_by.get_full_name }}
+                    </div>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-500">Assets</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {{ checklist.items.count }} items assigned
+                    </div>
+                </div>
+
+                {% if checklist.notes %}
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-500">Notes</label>
+                    <div class="mt-1 text-sm text-gray-900 bg-white rounded p-3 border">
+                        {{ checklist.notes|truncatechars:200 }}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Impact Information -->
+        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+            <div class="flex">
+                <i class="fas fa-info-circle text-yellow-400 mt-0.5 mr-3"></i>
+                <div class="flex-1">
+                    <h3 class="text-sm font-medium text-yellow-800">Impact of Deletion</h3>
+                    <p class="mt-1 text-sm text-yellow-700">
+                        Deleting this checklist will remove all verification records and asset assignments.
+                        The officer will need to be notified and may need to complete a new checklist.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+
+            <!-- Hidden confirmation field -->
+            <input type="hidden" name="confirm_delete" value="1">
+
+            <!-- Action Buttons -->
+            <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+                <a href="{% url 'inventory:checklist_detail' checklist.pk %}" class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-6 py-2 rounded-lg transition-colors duration-200 font-medium">
+                    <i class="fas fa-times mr-2"></i>
+                    Cancel
+                </a>
+                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition-colors duration-200 font-medium">
+                    <i class="fas fa-trash mr-2"></i>
+                    Delete Checklist
+                </button>
+            </div>
+        </form>
+
+        <!-- Alternative Actions -->
+        <div class="mt-6 pt-6 border-t border-gray-200">
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="{% url 'inventory:checklist_update' checklist.pk %}" class="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200 text-sm font-medium text-gray-700">
+                    <i class="fas fa-edit mr-2"></i>
+                    Edit Instead
+                </a>
+                <a href="{% url 'inventory:checklist_create' %}" class="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200 text-sm font-medium text-gray-700">
+                    <i class="fas fa-plus mr-2"></i>
+                    Create New Checklist
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

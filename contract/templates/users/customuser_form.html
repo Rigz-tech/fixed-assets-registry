@@ -1,0 +1,484 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {% if form.instance.pk %}
+        Edit User - {{ form.instance.get_full_name|default:form.instance.username }}
+    {% else %}
+        Create New User
+    {% endif %}
+{% endblock %}
+
+{% block page_title %}
+    {% if form.instance.pk %}
+        Edit User - {{ form.instance.get_full_name|default:form.instance.username }}
+    {% else %}
+        Create New User
+    {% endif %}
+{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'customuser_list' %}"
+            class="text-sm font-medium text-gray-500 hover:text-gray-700">Users</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-sm font-medium text-gray-400">
+            {% if form.instance.pk %}Edit User{% else %}Create User{% endif %}
+        </span>
+    </div>
+</li>
+{% endblock %}
+
+{% block page_actions %}
+<div class="mb-4">
+    <a href="{% url 'customuser_list' %}"
+        class="mr-3 inline-flex items-center px-4 py-2 border border-gray-600 shadow-sm text-sm font-medium rounded-md text-gray-300 bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        <i class="fas fa-arrow-left mr-2"></i> Back to Users
+    </a>
+    {% if form.instance.pk %}
+    <a href="{% url 'customuser_detail' form.instance.pk %}"
+        class="mr-3 inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        <i class="fas fa-eye mr-2"></i> View User
+    </a>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="bg-gray-800 shadow rounded-lg overflow-hidden">
+    <!-- Form Header -->
+    <div class="px-6 py-6 border-b border-gray-700 bg-gray-700 rounded-t-lg">
+        <div class="flex items-center space-x-3">
+            <div class="flex-shrink-0">
+                {% if form.instance.pk %}
+                    <div class="h-12 w-12 rounded-full bg-indigo-600 flex items-center justify-center">
+                        <i class="fas fa-edit text-xl text-white"></i>
+                    </div>
+                {% else %}
+                    <div class="h-12 w-12 rounded-full bg-green-600 flex items-center justify-center">
+                        <i class="fas fa-user-plus text-xl text-white"></i>
+                    </div>
+                {% endif %}
+            </div>
+            <div>
+                <h2 class="text-2xl font-bold text-white">
+                    {% if form.instance.pk %}
+                        Edit User - {{ form.instance.get_full_name|default:form.instance.username }}
+                    {% else %}
+                        Create New User
+                    {% endif %}
+                </h2>
+                <p class="text-sm text-gray-400 mt-1">
+                    {% if form.instance.pk %}
+                        Update user information and permissions
+                    {% else %}
+                        Add a new user to the system
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Content -->
+    <div class="p-6">
+        <form method="post" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+
+            <!-- Non-field errors -->
+            {% if form.non_field_errors %}
+            <div class="bg-red-900 border border-red-700 rounded-md p-4">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-exclamation-circle text-red-400"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-red-400">Please fix the following errors:</h3>
+                        <div class="mt-2 text-sm text-red-300">
+                            {{ form.non_field_errors }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Form Fields -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Left Column -->
+                <div class="space-y-6">
+                    <!-- Basic Information -->
+                    <div class="bg-gray-700 rounded-lg border border-gray-600 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-600">
+                            <h3 class="text-lg font-semibold text-white flex items-center">
+                                <i class="fas fa-user-circle mr-3 text-indigo-400"></i>
+                                Basic Information
+                            </h3>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <!-- Username -->
+                            <div>
+                                <label for="{{ form.username.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.username.label }}
+                                    {% if form.username.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                <div class="relative">
+                                    {{ form.username }}
+                                    {% if form.username.errors %}
+                                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-exclamation-circle text-red-400"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                {% if form.username.help_text %}
+                                    <p class="mt-1 text-sm text-gray-400">{{ form.username.help_text }}</p>
+                                {% endif %}
+                                {% for error in form.username.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                            <!-- First Name -->
+                            <div>
+                                <label for="{{ form.first_name.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.first_name.label }}
+                                    {% if form.first_name.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                {{ form.first_name }}
+                                {% for error in form.first_name.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Last Name -->
+                            <div>
+                                <label for="{{ form.last_name.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.last_name.label }}
+                                    {% if form.last_name.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                {{ form.last_name }}
+                                {% for error in form.last_name.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Email -->
+                            <div>
+                                <label for="{{ form.email.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.email.label }}
+                                    {% if form.email.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                {{ form.email }}
+                                {% for error in form.email.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div>
+                                <label for="{{ form.phone_number.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.phone_number.label }}
+                                    {% if form.phone_number.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                {{ form.phone_number }}
+                                {% for error in form.phone_number.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Settings -->
+                    <div class="bg-gray-700 rounded-lg border border-gray-600 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-600">
+                            <h3 class="text-lg font-semibold text-white flex items-center">
+                                <i class="fas fa-cog mr-3 text-green-400"></i>
+                                Account Settings
+                            </h3>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <!-- User Type -->
+                            <div>
+                                <label for="{{ form.user_type.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.user_type.label }}
+                                    {% if form.user_type.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                {{ form.user_type }}
+                                {% for error in form.user_type.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Gender -->
+                            <div>
+                                <label for="{{ form.gender.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.gender.label }}
+                                    {% if form.gender.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                {{ form.gender }}
+                                {% for error in form.gender.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Date of Birth -->
+                            <div>
+                                <label for="{{ form.date_of_birth.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.date_of_birth.label }}
+                                    {% if form.date_of_birth.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                {{ form.date_of_birth }}
+                                {% for error in form.date_of_birth.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="space-y-6">
+                    <!-- Security Settings -->
+                    <div class="bg-gray-700 rounded-lg border border-gray-600 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-600">
+                            <h3 class="text-lg font-semibold text-white flex items-center">
+                                <i class="fas fa-shield-alt mr-3 text-yellow-400"></i>
+                                Security & Permissions
+                            </h3>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <!-- Is Active -->
+                            <div class="flex items-center justify-between">
+                                <div class="flex-1">
+                                    <label for="{{ form.is_active.id_for_label }}" class="block text-sm font-medium text-gray-300">
+                                        {{ form.is_active.label }}
+                                        {% if form.is_active.field.required %}
+                                            <span class="text-red-400">*</span>
+                                        {% endif %}
+                                    </label>
+                                    {% if form.is_active.help_text %}
+                                        <p class="mt-1 text-sm text-gray-400">{{ form.is_active.help_text }}</p>
+                                    {% endif %}
+                                </div>
+                                <div class="ml-4">
+                                    {{ form.is_active }}
+                                </div>
+                            </div>
+
+                            <!-- Is Staff -->
+                            <div class="flex items-center justify-between">
+                                <div class="flex-1">
+                                    <label for="{{ form.is_staff.id_for_label }}" class="block text-sm font-medium text-gray-300">
+                                        {{ form.is_staff.label }}
+                                        {% if form.is_staff.field.required %}
+                                            <span class="text-red-400">*</span>
+                                        {% endif %}
+                                    </label>
+                                    {% if form.is_staff.help_text %}
+                                        <p class="mt-1 text-sm text-gray-400">{{ form.is_staff.help_text }}</p>
+                                    {% endif %}
+                                </div>
+                                <div class="ml-4">
+                                    {{ form.is_staff }}
+                                </div>
+                            </div>
+
+                            <!-- Is Superuser -->
+                            <div class="flex items-center justify-between">
+                                <div class="flex-1">
+                                    <label for="{{ form.is_superuser.id_for_label }}" class="block text-sm font-medium text-gray-300">
+                                        {{ form.is_superuser.label }}
+                                        {% if form.is_superuser.field.required %}
+                                            <span class="text-red-400">*</span>
+                                        {% endif %}
+                                    </label>
+                                    {% if form.is_superuser.help_text %}
+                                        <p class="mt-1 text-sm text-gray-400">{{ form.is_superuser.help_text }}</p>
+                                    {% endif %}
+                                </div>
+                                <div class="ml-4">
+                                    {{ form.is_superuser }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Picture -->
+                    <div class="bg-gray-700 rounded-lg border border-gray-600 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-600">
+                            <h3 class="text-lg font-semibold text-white flex items-center">
+                                <i class="fas fa-camera mr-3 text-purple-400"></i>
+                                Profile Picture
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            {% if form.instance.avatar %}
+                            <div class="mb-4">
+                                <p class="text-sm text-gray-400 mb-2">Current Profile Picture:</p>
+                                <img src="{{ form.instance.avatar.url }}" alt="Current Avatar"
+                                     class="h-20 w-20 rounded-full object-cover border-2 border-gray-600">
+                            </div>
+                            {% endif %}
+
+                            <div>
+                                <label for="{{ form.avatar.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.avatar.label }}
+                                    {% if form.avatar.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                {{ form.avatar }}
+                                {% if form.avatar.help_text %}
+                                    <p class="mt-1 text-sm text-gray-400">{{ form.avatar.help_text }}</p>
+                                {% endif %}
+                                {% for error in form.avatar.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Password Fields (only show for new users) -->
+                    {% if not form.instance.pk %}
+                    <div class="bg-gray-700 rounded-lg border border-gray-600 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-600">
+                            <h3 class="text-lg font-semibold text-white flex items-center">
+                                <i class="fas fa-key mr-3 text-red-400"></i>
+                                Password Settings
+                            </h3>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <!-- Password 1 -->
+                            <div>
+                                <label for="{{ form.password1.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.password1.label }}
+                                    {% if form.password1.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                {{ form.password1 }}
+                                {% for error in form.password1.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Password 2 -->
+                            <div>
+                                <label for="{{ form.password2.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.password2.label }}
+                                    {% if form.password2.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                {{ form.password2 }}
+                                {% for error in form.password2.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex items-center justify-between pt-6 border-t border-gray-700">
+                <div class="flex space-x-3">
+                    <a href="{% url 'customuser_list' %}"
+                        class="inline-flex items-center px-4 py-2 border border-gray-600 shadow-sm text-sm font-medium rounded-md text-gray-300 bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <i class="fas fa-times mr-2"></i> Cancel
+                    </a>
+                </div>
+
+                <div class="flex space-x-3">
+                    <button type="submit"
+                        class="inline-flex items-center px-6 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <i class="fas fa-save mr-2"></i>
+                        {% if form.instance.pk %}Update User{% else %}Create User{% endif %}
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    /* Custom form styling */
+    .form-input {
+        background-color: #374151;
+        border: 1px solid #4b5563;
+        color: #f9fafb;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .form-input:invalid {
+        border-color: #dc2626;
+    }
+
+    .form-checkbox:checked {
+        background-color: #6366f1;
+        border-color: #6366f1;
+    }
+
+    .form-select {
+        background-color: #374151;
+        border: 1px solid #4b5563;
+        color: #f9fafb;
+    }
+
+    .form-select:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add custom styling to form inputs
+        const inputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="password"], select, textarea');
+        inputs.forEach(input => {
+            input.classList.add('form-input');
+        });
+
+        // Style checkboxes
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(checkbox => {
+            checkbox.classList.add('form-checkbox');
+        });
+
+        // Style select elements
+        const selects = document.querySelectorAll('select');
+        selects.forEach(select => {
+            select.classList.add('form-select');
+        });
+    });
+</script>
+
+{% endblock content %}

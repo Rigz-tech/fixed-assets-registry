@@ -1,0 +1,385 @@
+{% load static %}
+<!-- Honeycomb Grid -->
+<div class="honeycomb-container">
+    <!-- Row 1 -->
+    <div class="honeycomb-row">
+        <!-- Forms Button 1 -->
+        <a href="{% url 'get_forms_tabs' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-file"></i></div>
+                    <div class="honeycomb-title">Forms</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Exports Button 2 -->
+        <a href="{% url 'home' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-file-export"></i></div>
+                    <div class="honeycomb-title">Exports</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Staff Club Button 3 -->
+        <a href="{% url 'staffclub:staffclub_home' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-users"></i></div>
+                    <div class="honeycomb-title">Staff Club</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- User Form Button 4 -->
+        <a href="{% url 'customuser_list' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-user"></i></div>
+                    <div class="honeycomb-title">User</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Forms Button 5 -->
+        <a href="http://localhost:8080/" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-users"></i></div>
+                    <div class="honeycomb-title">HR</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Country Form Button 6 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('country'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-globe"></i></div>
+                    <div class="honeycomb-title">Country</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Region Form Button 7 -->
+        <a href="{% url 'course_generator' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-book"></i></div>
+                    <div class="honeycomb-title">Course Generator</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <!-- Row 2 -->
+    <div class="honeycomb-row">
+        <!-- Forms Button 8 -->
+        <a href="{% url 'inventory:tender_dashboard' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-briefcase"></i></div>
+                    <div class="honeycomb-title">TENDERS</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Country Form Button 9 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('country'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-globe"></i></div>
+                    <div class="honeycomb-title">Country</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Region Form Button 10 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('major_region'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-map"></i></div>
+                    <div class="honeycomb-title">Region</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Forms Button 11 -->
+        <a href="{% url 'dashboard_pharmacy:q3_progress_report' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-file"></i></div>
+                    <div class="honeycomb-title">Reports</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Forms Button 12 -->
+        <a href="{% url 'inventory:multi_forms' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-file"></i></div>
+                    <div class="honeycomb-title">FAR Forms</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Staff Club Button 13 -->
+        <a href="{% url 'staffclub:staffclub_home' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-users"></i></div>
+                    <div class="honeycomb-title">Staff Club</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Forms Button 14 -->
+        <a href="{% url 'get_forms_tabs' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-file"></i></div>
+                    <div class="honeycomb-title">Forms</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Staff Club Button 15 -->
+        <a href="{% url 'staffclub:staffclub_home' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-users"></i></div>
+                    <div class="honeycomb-title">Staff Club</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <!-- Row 3 -->
+    <div class="honeycomb-row">
+        <!-- User Form Button 16 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('user'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-user"></i></div>
+                    <div class="honeycomb-title">User</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Subregion Form Button 17 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('sub_region'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-map-marked"></i></div>
+                    <div class="honeycomb-title">Subregion</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Variety Form Button 18 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('variety'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-seedling"></i></div>
+                    <div class="honeycomb-title">Variety</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Inventory Button 19 -->
+        <a href="{% url 'inventory:index' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-boxes"></i></div>
+                    <div class="honeycomb-title">C-FAR</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Logistics Button 20 -->
+        <a href="#" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-truck"></i></div>
+                    <div class="honeycomb-title">Logistics</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Finance Button 21 -->
+        <a href="#" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <div class="honeycomb-title">Finance</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Forms Button 22 -->
+        <a href="{% url 'get_forms_tabs' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-file"></i></div>
+                    <div class="honeycomb-title">Forms</div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="honeycomb-row">
+
+        <!-- Country Form Button 23 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('country'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-globe"></i></div>
+                    <div class="honeycomb-title">Country</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Region Form Button 24 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('major_region'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-map"></i></div>
+                    <div class="honeycomb-title">Region</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Forms Button 25 -->
+        <a href="{% url 'get_forms_tabs' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-file"></i></div>
+                    <div class="honeycomb-title">Forms</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Forms Button 26 -->
+        <a href="{% url 'get_forms_tabs' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-file"></i></div>
+                    <div class="honeycomb-title">Forms</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Exporter Form Button 27 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('exporter'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-truck-loading"></i></div>
+                    <div class="honeycomb-title">Exporter</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Country Form Button 28 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('country'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-globe"></i></div>
+                    <div class="honeycomb-title">Country</div>
+                </div>
+            </div>
+        </a>
+        <!-- Exporter Form Button 29 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('exporter'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-truck-loading"></i></div>
+                    <div class="honeycomb-title">Exporter</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Country Form Button 30 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('country'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-globe"></i></div>
+                    <div class="honeycomb-title">Country</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <!-- Row 5 -->
+    <div class="honeycomb-row">
+
+        <!-- Region Form Button 31 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('major_region'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-map"></i></div>
+                    <div class="honeycomb-title">Region</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Projects Button 32 -->
+        <a href="#" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-project-diagram"></i></div>
+                    <div class="honeycomb-title">Projects</div>
+                </div>
+            </div>
+        </a>
+        <!-- Quality Control Button 33 -->
+        <a href="#" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-clipboard-check"></i></div>
+                    <div class="honeycomb-title">Quality Control</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Warehousing Button 34 -->
+        <a href="#" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-warehouse"></i></div>
+                    <div class="honeycomb-title">Warehousing</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Forms Button 35 -->
+        <a href="{% url 'get_forms_tabs' %}" class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-file"></i></div>
+                    <div class="honeycomb-title">Forms</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Country Form Button 36 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('country'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-globe"></i></div>
+                    <div class="honeycomb-title">Country</div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Region Form Button 37 -->
+        <a href="#" class="hexagon-menu-item" onclick="showForm('major_region'); return false;">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-map"></i></div>
+                    <div class="honeycomb-title">Region</div>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>

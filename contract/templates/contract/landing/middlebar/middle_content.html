@@ -1,0 +1,143 @@
+{% load static %}
+<script src="{% static 'assets/htmx/htmx.min.js' %}"></script>
+
+{% if messages %}
+<div id="messages" class="messages">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="nav nav-tabs mb-4 navbar-nav" id="formTabs" role="tablist" style="margin-top: 0;">
+    <!-- Region Tab -->
+    <div class="nav-item" role="presentation">
+        <div class="neumorphic-nav-item icon-container">
+            <div class="link-item nav-link" id="region-tab" data-form-type="major_region" type="button" role="tab">
+                <div><i class="fas fa-globe"></i></div>
+                <div>REGIONS</div>
+            </div>
+            <div class="popup-links p-2">
+                <div>
+                    <a href="#" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill" 
+                    onclick="loadForm('major_region')">
+                        <i class="fas fa-plus-circle"></i>
+                    </a>
+                </div>
+                <div>
+                    <a href="#" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill" 
+                    onclick="loadForm('major_region')">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sub Region Tab -->
+    <div class="nav-item" role="presentation">
+        <div class="neumorphic-nav-item icon-container">
+            <div class="link-item nav-link" id="sub-region-tab" data-form-type="sub_region" type="button" role="tab">
+                <div><i class="fas fa-globe-americas"></i></div>
+                <div>SUB REGIONS</div>
+            </div>
+            <div class="popup-links p-2">
+                <div>
+                    <a href="#" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill" 
+                    onclick="loadForm('sub_region')">
+                        <i class="fas fa-plus-circle"></i>
+                    </a>
+                </div>
+                <div>
+                    <a href="#" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill" 
+                    onclick="loadForm('sub_region')">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- User Tab -->
+    <div class="nav-item" role="presentation">
+        <div class="neumorphic-nav-item icon-container">
+            <div class="link-item nav-link active" id="user-tab" data-form-type="user" type="button" role="tab">
+                <div><i class="fas fa-users"></i></div>
+                <div>USERS</div>
+            </div>
+            <div class="popup-links p-2">
+                <div>
+                    <a href="#" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill"
+                    onclick="loadForm('user')">
+                        <i class="fas fa-plus-circle"></i>
+                    </a>
+                </div>
+                <div>
+                    <a href="#" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill"
+                    onclick="loadUserList();">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Country Tab -->
+    <div class="nav-item" role="presentation">
+        <div class="neumorphic-nav-item icon-container">
+            <div class="link-item nav-link" id="country-tab" data-form-type="country" type="button" role="tab">
+                <div><i class="fas fa-flag"></i></div>
+                <div>COUNTRIES</div>
+            </div>
+            <div class="popup-links p-2">
+                <div>
+                    <a href="#" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill" 
+                    onclick="loadForm('country')">
+                        <i class="fas fa-plus-circle"></i>
+                    </a>
+                </div>
+                <div>
+                    <a href="#" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill" 
+                    onclick="loadForm('country')">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exporter Tab -->
+    <div class="nav-item" role="presentation">
+        <div class="neumorphic-nav-item icon-container">
+            <div class="link-item nav-link" id="exporter-tab" data-form-type="exporter" type="button" role="tab">
+                <div><i class="fas fa-ship"></i></div>
+                <div>EXPORTERS</div>
+            </div>
+            <div class="popup-links p-2">
+                <div>
+                    <a href="#" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill" 
+                    onclick="loadForm('exporter')">
+                        <i class="fas fa-plus-circle"></i>
+                    </a>
+                </div>
+                <div>
+                    <a href="#" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill" 
+                    onclick="loadForm('exporter')">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content Container -->
+<div class="content-container">
+    <!-- Form Container -->
+    <div id="form-container" hx-target="this" hx-swap="innerHTML" style="margin: 0 auto; width: 100%; padding: 0;">
+        {% include 'contract/partials/form.html' with form=forms.user form_title="User Management" form_icon="users" %}
+    </div>
+</div>

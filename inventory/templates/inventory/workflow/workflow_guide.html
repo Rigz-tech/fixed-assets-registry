@@ -1,0 +1,381 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}User Workflow - Inventory Management System{% endblock %}
+
+{% block page_title %}Inventory System Workflow Guide{% endblock %}
+
+{% block content %}
+<div class="bg-white shadow rounded-lg overflow-hidden p-6">
+    <!-- User Role Selection -->
+    <div class="mb-8">
+        <h2 class="text-xl font-bold mb-4">Select Your Role</h2>
+        <div class="flex space-x-4">
+            <button onclick="showWorkflow('admin')" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 focus:outline-none">
+                System Administrator
+            </button>
+            <button onclick="showWorkflow('manager')" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 focus:outline-none">
+                Inventory Manager
+            </button>
+            <button onclick="showWorkflow('officer')" class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700 focus:outline-none">
+                Asset Officer
+            </button>
+            <button onclick="showWorkflow('procurement')" class="px-4 py-2 bg-orange-600 text-white rounded hover:bg-orange-700 focus:outline-none">
+                Procurement Officer
+            </button>
+        </div>
+    </div>
+
+    <!-- System Administrator Workflow -->
+    <div id="admin-workflow" class="workflow-section">
+        <h2 class="text-2xl font-bold mb-6 text-blue-700 border-b-2 border-blue-200 pb-2">System Administrator Workflow</h2>
+        
+        <!-- Phase 1: System Setup -->
+        <div class="mb-8">
+            <h3 class="text-lg font-semibold mb-4 bg-blue-100 p-3 rounded">Phase 1: System Setup & Configuration</h3>
+            <div class="space-y-4 ml-6">
+                <!-- Step 1 -->
+                <div class="border-l-4 border-blue-500 pl-4 py-2 bg-blue-50 rounded-r">
+                    <h4 class="font-semibold text-blue-700">1. User Account Creation</h4>
+                    <p class="text-sm text-gray-600 mb-2">Create user accounts for all system users</p>
+                    <a href="{% url 'account_signup' %}" class="text-blue-600 hover:underline text-sm">Create User Account</a>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="border-l-4 border-blue-500 pl-4 py-2 bg-blue-50 rounded-r">
+                    <h4 class="font-semibold text-blue-700">2. Configure System Categories</h4>
+                    <p class="text-sm text-gray-600 mb-2">Set up asset categories and classifications</p>
+                    <div class="space-x-2">
+                        <a href="{% url 'inventory:inventory_category_create' %}" class="text-blue-600 hover:underline text-sm">Add Categories</a>
+                        <a href="{% url 'inventory:inventory_category_list' %}" class="text-blue-600 hover:underline text-sm">Manage Categories</a>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="border-l-4 border-blue-500 pl-4 py-2 bg-blue-50 rounded-r">
+                    <h4 class="font-semibold text-blue-700">3. Setup Organizational Structure</h4>
+                    <p class="text-sm text-gray-600 mb-2">Configure programs, offices, and locations</p>
+                    <div class="space-x-2">
+                        <a href="{% url 'inventory:inventory_program_create' %}" class="text-blue-600 hover:underline text-sm">Add Programs</a>
+                        <a href="{% url 'inventory:office_create' %}" class="text-blue-600 hover:underline text-sm">Add Offices</a>
+                        <a href="{% url 'inventory:location_create' %}" class="text-blue-600 hover:underline text-sm">Add Locations</a>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="border-l-4 border-blue-500 pl-4 py-2 bg-blue-50 rounded-r">
+                    <h4 class="font-semibold text-blue-700">4. Configure Suppliers & Units</h4>
+                    <p class="text-sm text-gray-600 mb-2">Add supplier information and measurement units</p>
+                    <div class="space-x-2">
+                        <a href="{% url 'inventory:supplier_create' %}" class="text-blue-600 hover:underline text-sm">Add Suppliers</a>
+                        <a href="{% url 'inventory:unit_create' %}" class="text-blue-600 hover:underline text-sm">Add Units</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 2: User Management -->
+        <div class="mb-8">
+            <h3 class="text-lg font-semibold mb-4 bg-blue-100 p-3 rounded">Phase 2: User Management & Permissions</h3>
+            <div class="space-y-4 ml-6">
+                <!-- Step 5 -->
+                <div class="border-l-4 border-green-500 pl-4 py-2 bg-green-50 rounded-r">
+                    <h4 class="font-semibold text-green-700">5. Assign User Roles & Permissions</h4>
+                    <p class="text-sm text-gray-600 mb-2">Configure user access levels and permissions</p>
+                    <span class="text-sm text-gray-500">(Admin panel configuration)</span>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="border-l-4 border-green-500 pl-4 py-2 bg-green-50 rounded-r">
+                    <h4 class="font-semibold text-green-700">6. Create Officer Checklists</h4>
+                    <p class="text-sm text-gray-600 mb-2">Setup asset handover procedures for officers</p>
+                    <a href="{% url 'inventory:checklist_create' %}" class="text-green-600 hover:underline text-sm">Create Checklist</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 3: System Monitoring -->
+        <div class="mb-8">
+            <h3 class="text-lg font-semibold mb-4 bg-blue-100 p-3 rounded">Phase 3: System Monitoring & Reporting</h3>
+            <div class="space-y-4 ml-6">
+                <!-- Step 7 -->
+                <div class="border-l-4 border-purple-500 pl-4 py-2 bg-purple-50 rounded-r">
+                    <h4 class="font-semibold text-purple-700">7. Monitor System Activity</h4>
+                    <p class="text-sm text-gray-600 mb-2">Track user activities and system usage</p>
+                    <a href="{% url 'inventory:history_list' %}" class="text-purple-600 hover:underline text-sm">View Activity History</a>
+                </div>
+
+                <!-- Step 8 -->
+                <div class="border-l-4 border-purple-500 pl-4 py-2 bg-purple-50 rounded-r">
+                    <h4 class="font-semibold text-purple-700">8. Generate System Reports</h4>
+                    <p class="text-sm text-gray-600 mb-2">Create comprehensive system reports</p>
+                    <div class="space-x-2">
+                        <a href="{% url 'inventory:report_dashboard' %}" class="text-purple-600 hover:underline text-sm">Reports Dashboard</a>
+                        <a href="{% url 'inventory:report_inventory_summary' %}" class="text-purple-600 hover:underline text-sm">Inventory Summary</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inventory Manager Workflow -->
+    <div id="manager-workflow" class="workflow-section hidden">
+        <h2 class="text-2xl font-bold mb-6 text-green-700 border-b-2 border-green-200 pb-2">Inventory Manager Workflow</h2>
+        
+        <!-- Phase 1: Daily Operations -->
+        <div class="mb-8">
+            <h3 class="text-lg font-semibold mb-4 bg-green-100 p-3 rounded">Phase 1: Daily Inventory Operations</h3>
+            <div class="space-y-4 ml-6">
+                <!-- Step 1 -->
+                <div class="border-l-4 border-green-500 pl-4 py-2 bg-green-50 rounded-r">
+                    <h4 class="font-semibold text-green-700">1. Review Dashboard</h4>
+                    <p class="text-sm text-gray-600 mb-2">Check inventory status and alerts</p>
+                    <a href="{% url 'inventory:dashboard' %}" class="text-green-600 hover:underline text-sm">Go to Dashboard</a>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="border-l-4 border-green-500 pl-4 py-2 bg-green-50 rounded-r">
+                    <h4 class="font-semibold text-green-700">2. Monitor Low Stock Items</h4>
+                    <p class="text-sm text-gray-600 mb-2">Review items needing reorder</p>
+                    <a href="{% url 'inventory:report_low_stock' %}" class="text-green-600 hover:underline text-sm">Low Stock Report</a>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="border-l-4 border-green-500 pl-4 py-2 bg-green-50 rounded-r">
+                    <h4 class="font-semibold text-green-700">3. Process Inventory Transactions</h4>
+                    <p class="text-sm text-gray-600 mb-2">Record purchases, sales, and adjustments</p>
+                    <div class="space-x-2">
+                        <a href="{% url 'inventory:transaction_create' %}" class="text-green-600 hover:underline text-sm">Add Transaction</a>
+                        <a href="{% url 'inventory:transaction_list' %}" class="text-green-600 hover:underline text-sm">View Transactions</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 2: Asset Management -->
+        <div class="mb-8">
+            <h3 class="text-lg font-semibold mb-4 bg-green-100 p-3 rounded">Phase 2: Asset Lifecycle Management</h3>
+            <div class="space-y-4 ml-6">
+                <!-- Step 4 -->
+                <div class="border-l-4 border-blue-500 pl-4 py-2 bg-blue-50 rounded-r">
+                    <h4 class="font-semibold text-blue-700">4. Add New Assets</h4>
+                    <p class="text-sm text-gray-600 mb-2">Register new inventory items</p>
+                    <a href="{% url 'inventory:item_create' %}" class="text-blue-600 hover:underline text-sm">Add Inventory Item</a>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="border-l-4 border-blue-500 pl-4 py-2 bg-blue-50 rounded-r">
+                    <h4 class="font-semibold text-blue-700">5. Update Asset Information</h4>
+                    <p class="text-sm text-gray-600 mb-2">Modify asset details and status</p>
+                    <a href="{% url 'inventory:item_list' %}" class="text-blue-600 hover:underline text-sm">Manage Items</a>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="border-l-4 border-blue-500 pl-4 py-2 bg-blue-50 rounded-r">
+                    <h4 class="font-semibold text-blue-700">6. Manage Asset Depreciation</h4>
+                    <p class="text-sm text-gray-600 mb-2">Track and update asset values</p>
+                    <a href="{% url 'inventory:depreciation_report' %}" class="text-blue-600 hover:underline text-sm">Depreciation Report</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 3: Tender Management -->
+        <div class="mb-8">
+            <h3 class="text-lg font-semibold mb-4 bg-green-100 p-3 rounded">Phase 3: Tender & Disposal Management</h3>
+            <div class="space-y-4 ml-6">
+                <!-- Step 7 -->
+                <div class="border-l-4 border-purple-500 pl-4 py-2 bg-purple-50 rounded-r">
+                    <h4 class="font-semibold text-purple-700">7. Create Tenders</h4>
+                    <p class="text-sm text-gray-600 mb-2">Setup tender processes for asset disposal</p>
+                    <a href="{% url 'inventory:tender_create' %}" class="text-purple-600 hover:underline text-sm">Create Tender</a>
+                </div>
+
+                <!-- Step 8 -->
+                <div class="border-l-4 border-purple-500 pl-4 py-2 bg-purple-50 rounded-r">
+                    <h4 class="font-semibold text-purple-700">8. Assign Items to Tenders</h4>
+                    <p class="text-sm text-gray-600 mb-2">Select assets for tender disposal</p>
+                    <a href="{% url 'inventory:bulk_tender_assignment' %}" class="text-purple-600 hover:underline text-sm">Bulk Tender Assignment</a>
+                </div>
+
+                <!-- Step 9 -->
+                <div class="border-l-4 border-purple-500 pl-4 py-2 bg-purple-50 rounded-r">
+                    <h4 class="font-semibold text-purple-700">9. Evaluate Bids & Award Tenders</h4>
+                    <p class="text-sm text-gray-600 mb-2">Review bids and complete tender process</p>
+                    <a href="{% url 'inventory:tender_dashboard' %}" class="text-purple-600 hover:underline text-sm">Tender Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Asset Officer Workflow -->
+    <div id="officer-workflow" class="workflow-section hidden">
+        <h2 class="text-2xl font-bold mb-6 text-purple-700 border-b-2 border-purple-200 pb-2">Asset Officer Workflow</h2>
+        
+        <!-- Phase 1: Asset Assignment -->
+        <div class="mb-8">
+            <h3 class="text-lg font-semibold mb-4 bg-purple-100 p-3 rounded">Phase 1: Asset Assignment & Management</h3>
+            <div class="space-y-4 ml-6">
+                <!-- Step 1 -->
+                <div class="border-l-4 border-purple-500 pl-4 py-2 bg-purple-50 rounded-r">
+                    <h4 class="font-semibold text-purple-700">1. Review Assigned Assets</h4>
+                    <p class="text-sm text-gray-600 mb-2">Check assets assigned to you</p>
+                    <span class="text-sm text-gray-500">(View in personal dashboard)</span>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="border-l-4 border-purple-500 pl-4 py-2 bg-purple-50 rounded-r">
+                    <h4 class="font-semibold text-purple-700">2. Update Asset Condition</h4>
+                    <p class="text-sm text-gray-600 mb-2">Report asset status and maintenance needs</p>
+                    <a href="{% url 'inventory:item_list' %}" class="text-purple-600 hover:underline text-sm">Manage Assets</a>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="border-l-4 border-purple-500 pl-4 py-2 bg-purple-50 rounded-r">
+                    <h4 class="font-semibold text-purple-700">3. Request Maintenance</h4>
+                    <p class="text-sm text-gray-600 mb-2">Schedule vehicle/equipment maintenance</p>
+                    <a href="{% url 'inventory:maintenance_create' %}" class="text-purple-600 hover:underline text-sm">Schedule Maintenance</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 2: Offboarding Process -->
+        <div class="mb-8">
+            <h3 class="text-lg font-semibold mb-4 bg-purple-100 p-3 rounded">Phase 2: Offboarding & Asset Handover</h3>
+            <div class="space-y-4 ml-6">
+                <!-- Step 4 -->
+                <div class="border-l-4 border-orange-500 pl-4 py-2 bg-orange-50 rounded-r">
+                    <h4 class="font-semibold text-orange-700">4. Complete Officer Checklist</h4>
+                    <p class="text-sm text-gray-600 mb-2">Submit asset handover checklist</p>
+                    <a href="{% url 'inventory:checklist_list' %}" class="text-orange-600 hover:underline text-sm">My Checklists</a>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="border-l-4 border-orange-500 pl-4 py-2 bg-orange-50 rounded-r">
+                    <h4 class="font-semibold text-orange-700">5. Verify Asset Condition</h4>
+                    <p class="text-sm text-gray-600 mb-2">Confirm asset status before handover</p>
+                    <span class="text-sm text-gray-500">(Part of checklist process)</span>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="border-l-4 border-orange-500 pl-4 py-2 bg-orange-50 rounded-r">
+                    <h4 class="font-semibold text-orange-700">6. Submit for Approval</h4>
+                    <p class="text-sm text-gray-600 mb-2">Submit completed checklist for review</p>
+                    <span class="text-sm text-gray-500">(Checklist submission process)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Procurement Officer Workflow -->
+    <div id="procurement-workflow" class="workflow-section hidden">
+        <h2 class="text-2xl font-bold mb-6 text-orange-700 border-b-2 border-orange-200 pb-2">Procurement Officer Workflow</h2>
+        
+        <!-- Phase 1: Procurement Process -->
+        <div class="mb-8">
+            <h3 class="text-lg font-semibold mb-4 bg-orange-100 p-3 rounded">Phase 1: Procurement & Acquisition</h3>
+            <div class="space-y-4 ml-6">
+                <!-- Step 1 -->
+                <div class="border-l-4 border-orange-500 pl-4 py-2 bg-orange-50 rounded-r">
+                    <h4 class="font-semibold text-orange-700">1. Identify Procurement Needs</h4>
+                    <p class="text-sm text-gray-600 mb-2">Review inventory for procurement requirements</p>
+                    <a href="{% url 'inventory:report_low_stock' %}" class="text-orange-600 hover:underline text-sm">Stock Analysis</a>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="border-l-4 border-orange-500 pl-4 py-2 bg-orange-50 rounded-r">
+                    <h4 class="font-semibold text-orange-700">2. Process Purchases</h4>
+                    <p class="text-sm text-gray-600 mb-2">Record new inventory acquisitions</p>
+                    <a href="{% url 'inventory:transaction_create' %}" class="text-orange-600 hover:underline text-sm">Record Purchase</a>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="border-l-4 border-orange-500 pl-4 py-2 bg-orange-50 rounded-r">
+                    <h4 class="font-semibold text-orange-700">3. Update Supplier Information</h4>
+                    <p class="text-sm text-gray-600 mb-2">Maintain supplier database</p>
+                    <a href="{% url 'inventory:supplier_list' %}" class="text-orange-600 hover:underline text-sm">Manage Suppliers</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 2: Tender Participation -->
+        <div class="mb-8">
+            <h3 class="text-lg font-semibold mb-4 bg-orange-100 p-3 rounded">Phase 2: Tender Management</h3>
+            <div class="space-y-4 ml-6">
+                <!-- Step 4 -->
+                <div class="border-l-4 border-blue-500 pl-4 py-2 bg-blue-50 rounded-r">
+                    <h4 class="font-semibold text-blue-700">4. Review Active Tenders</h4>
+                    <p class="text-sm text-gray-600 mb-2">Monitor tender opportunities</p>
+                    <a href="{% url 'inventory:tender_list' %}" class="text-blue-600 hover:underline text-sm">Active Tenders</a>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="border-l-4 border-blue-500 pl-4 py-2 bg-blue-50 rounded-r">
+                    <h4 class="font-semibold text-blue-700">5. Submit Bids</h4>
+                    <p class="text-sm text-gray-600 mb-2">Participate in tender processes</p>
+                    <span class="text-sm text-gray-500">(Bid submission process)</span>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="border-l-4 border-blue-500 pl-4 py-2 bg-blue-50 rounded-r">
+                    <h4 class="font-semibold text-blue-700">6. Track Bid Status</h4>
+                    <p class="text-sm text-gray-600 mb-2">Monitor bid evaluation progress</p>
+                    <a href="{% url 'inventory:tender_dashboard' %}" class="text-blue-600 hover:underline text-sm">Tender Status</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Access Section -->
+    <div class="mt-12 p-6 bg-gray-100 rounded-lg">
+        <h3 class="text-lg font-semibold mb-4">Quick Access Links</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a href="{% url 'inventory:dashboard' %}" class="bg-white p-3 rounded shadow text-center hover:bg-blue-50">
+                <div class="font-semibold text-blue-600">Dashboard</div>
+            </a>
+            <a href="{% url 'inventory:multi_forms' %}" class="bg-white p-3 rounded shadow text-center hover:bg-green-50">
+                <div class="font-semibold text-green-600">Quick Forms</div>
+            </a>
+            <a href="{% url 'inventory:report_dashboard' %}" class="bg-white p-3 rounded shadow text-center hover:bg-purple-50">
+                <div class="font-semibold text-purple-600">Reports</div>
+            </a>
+            <a href="{% url 'inventory:notification_list' %}" class="bg-white p-3 rounded shadow text-center hover:bg-orange-50">
+                <div class="font-semibold text-orange-600">Notifications</div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+function showWorkflow(role) {
+    // Hide all workflow sections
+    document.querySelectorAll('.workflow-section').forEach(section => {
+        section.classList.add('hidden');
+    });
+    
+    // Show selected workflow
+    document.getElementById(role + '-workflow').classList.remove('hidden');
+    
+    // Update active button styles
+    document.querySelectorAll('button').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-offset-2');
+    });
+    event.target.classList.add('ring-2', 'ring-offset-2', 'ring-blue-500');
+}
+
+// Show admin workflow by default
+document.addEventListener('DOMContentLoaded', function() {
+    showWorkflow('admin');
+});
+</script>
+
+<style>
+.workflow-section {
+    transition: all 0.3s ease;
+}
+.hidden {
+    display: none;
+}
+.border-l-4 {
+    border-left-width: 4px;
+}
+</style>
+{% endblock %}

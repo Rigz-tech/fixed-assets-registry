@@ -1,0 +1,11 @@
+<div class="pt-4">
+    <div class="container shadow-inset border border-light rounded pt-4 pb-5">
+        <form method="post"
+            hx-post="{% if contract %}{% url 'update_contract' contract.id %}{% else %}{% url 'contract_list' %}{% endif %}"
+            hx-target="#modal-content" hx-swap="outerHTML">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-2"></i>Save</button>
+        </form>
+    </div>
+</div>

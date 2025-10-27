@@ -1,0 +1,735 @@
+{% load static %}
+<div id="ui-tabs-forms" class="wrapper">
+    <div class="container">
+        <div class="card tabs">
+            <input id="tab-1" type="radio" class="tab tab-selector" checked="checked" name="tab" />
+            <label for="tab-1" class="tab tab-primary">
+                <i class="fas fa-user-plus"></i>
+                <span>Add User</span>
+            </label>
+
+            <input id="tab-2" type="radio" class="tab tab-selector" name="tab" />
+            <label for="tab-2" class="tab tab-success">
+                <i class="fas fa-truck"></i>
+                <span>Add Exporter</span>
+            </label>
+
+            <input id="tab-3" type="radio" class="tab tab-selector" name="tab" />
+            <label for="tab-3" class="tab tab-default">
+                <i class="fas fa-globe-americas"></i>
+                <span>Regions</span>
+            </label>
+
+            <input id="tab-4" type="radio" class="tab tab-selector" name="tab" />
+            <label for="tab-4" class="tab tab-warning">
+                <i class="fas fa-flag"></i>
+                <span>Add Country</span>
+            </label>
+
+            <div class="glider"></div>
+
+            <section class="content">
+                <div class="item" id="content-1">
+                    <h2 class="tab-title tab-primary">
+                        <i class="fas fa-user-plus"></i> Add User
+                    </h2>
+                    <div id="user-form-template">
+                        <form method="post" class="honey-form" enctype="multipart/form-data" novalidate>
+                            {% csrf_token %}
+
+                            <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+                            <input type="hidden" name="form_type" value="user">
+
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {% for error in form.non_field_errors %}
+                                <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            {% if messages %}
+                            <div class="alert alert-success">
+                                {% for message in messages %}
+                                <p>{{ message }}</p>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="{{ form.username.id_for_label }}" class="form-label">
+                                        <i class="fas fa-user"></i> Username
+                                    </label>
+                                    {{ form.username }}
+                                    {% if form.username.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.username.errors }}</div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="{{ form.email.id_for_label }}" class="form-label">
+                                        <i class="fas fa-envelope"></i> Email
+                                    </label>
+                                    {{ form.email }}
+                                    {% if form.email.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.email.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="{{ form.first_name.id_for_label }}" class="form-label">
+                                        <i class="fas fa-signature"></i> {{ form.first_name.label }}
+                                    </label>
+                                    {{ form.first_name }}
+                                    {% if form.first_name.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.first_name.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.last_name.id_for_label }}" class="form-label">
+                                        <i class="fas fa-signature"></i> {{ form.last_name.label }}
+                                    </label>
+                                    {{ form.last_name }}
+                                    {% if form.last_name.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.last_name.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="{{ form.user_type.id_for_label }}" class="form-label">
+                                        <i class="fas fa-user-tag"></i> {{ form.user_type.label }}
+                                    </label>
+                                    {{ form.user_type }}
+                                    {% if form.user_type.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.user_type.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.gender.id_for_label }}" class="form-label">
+                                        <i class="fas fa-venus-mars"></i> {{ form.gender.label }}
+                                    </label>
+                                    {{ form.gender }}
+                                    {% if form.gender.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.gender.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="{{ form.date_of_birth.id_for_label }}" class="form-label">
+                                        <i class="fas fa-birthday-cake"></i> {{ form.date_of_birth.label }}
+                                    </label>
+                                    {{ form.date_of_birth }}
+                                    {% if form.date_of_birth.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.date_of_birth.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.phone_number.id_for_label }}" class="form-label">
+                                        <i class="fas fa-phone"></i> {{ form.phone_number.label }}
+                                    </label>
+                                    {{ form.phone_number }}
+                                    {% if form.phone_number.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.phone_number.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="{{ form.avatar.id_for_label }}" class="form-label">
+                                    <i class="fas fa-image"></i> {{ form.avatar.label }}
+                                </label>
+                                <div class="file-upload-wrapper">
+                                    <label class="file-upload-label">
+                                        <i class="fas fa-upload"></i>
+                                        <span>Choose file</span>
+                                        {{ form.avatar }}
+                                        <span class="file-name">No file selected</span>
+                                    </label>
+                                </div>
+                                <img id="avatarPreview" class="preview-image" style="display:none;">
+                                {% if form.avatar.errors %}
+                                <div class="invalid-feedback d-block">{{ form.avatar.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="{{ form.password1.id_for_label }}" class="form-label">
+                                        <i class="fas fa-lock"></i> {{ form.password1.label }}
+                                    </label>
+                                    {{ form.password1 }}
+                                    {% if form.password1.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.password1.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.password2.id_for_label }}" class="form-label">
+                                        <i class="fas fa-lock"></i> {{ form.password2.label }}
+                                    </label>
+                                    {{ form.password2 }}
+                                    {% if form.password2.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.password2.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="form-footer">
+                                <button type="submit" class="honey-btn primary">
+                                    <i class="fas fa-save"></i> Save User
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Exporter Form -->
+                <div class="item" id="content-2">
+                    <h2 class="tab-title tab-success">
+                        <i class="fas fa-truck"></i> Add Exporter
+                    </h2>
+                    <div id="exporter-form-template">
+                        <form method="post" class="honey-form" enctype="multipart/form-data" novalidate>
+                            {% csrf_token %}
+
+                            <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+                            <input type="hidden" name="form_type" value="exporter">
+
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {% for error in form.non_field_errors %}
+                                <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            {% if messages %}
+                            <div class="alert alert-success">
+                                {% for message in messages %}
+                                <p>{{ message }}</p>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            <div class="form-group">
+                                <label for="{{ form.user.id_for_label }}" class="form-label">
+                                    <i class="fas fa-user"></i> {{ form.user.label }}
+                                </label>
+                                {{ form.user }}
+                                {% if form.user.errors %}
+                                <div class="invalid-feedback d-block">{{ form.user.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="{{ form.exporter_name.id_for_label }}" class="form-label">
+                                        <i class="fas fa-building"></i> {{ form.exporter_name.label }}
+                                    </label>
+                                    {{ form.exporter_name }}
+                                    {% if form.exporter_name.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.exporter_name.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.contact_person.id_for_label }}" class="form-label">
+                                        <i class="fas fa-user-tie"></i> {{ form.contact_person.label }}
+                                    </label>
+                                    {{ form.contact_person }}
+                                    {% if form.contact_person.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.contact_person.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="{{ form.id_number.id_for_label }}" class="form-label">
+                                        <i class="fas fa-id-card"></i> {{ form.id_number.label }}
+                                    </label>
+                                    {{ form.id_number }}
+                                    {% if form.id_number.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.id_number.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.license_no.id_for_label }}" class="form-label">
+                                        <i class="fas fa-file-alt"></i> {{ form.license_no.label }}
+                                    </label>
+                                    {{ form.license_no }}
+                                    {% if form.license_no.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.license_no.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="{{ form.address.id_for_label }}" class="form-label">
+                                    <i class="fas fa-map-marker-alt"></i> {{ form.address.label }}
+                                </label>
+                                <textarea name="{{ form.address.name }}" id="{{ form.address.id_for_label }}" 
+                                    class="form-control" rows="3">{{ form.address.value|default:'' }}</textarea>
+                                {% if form.address.errors %}
+                                <div class="invalid-feedback d-block">{{ form.address.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="{{ form.exporter_email.id_for_label }}" class="form-label">
+                                        <i class="fas fa-envelope"></i> {{ form.exporter_email.label }}
+                                    </label>
+                                    {{ form.exporter_email }}
+                                    {% if form.exporter_email.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.exporter_email.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.exporter_status.id_for_label }}" class="form-label">
+                                        <i class="fas fa-info-circle"></i> {{ form.exporter_status.label }}
+                                    </label>
+                                    {{ form.exporter_status }}
+                                    {% if form.exporter_status.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.exporter_status.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="form-footer">
+                                <button type="submit" class="honey-btn primary">
+                                    <i class="fas fa-save"></i> Save Exporter
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Region Form -->
+                <div class="item" id="content-3">
+                    <h2 class="tab-title tab-default">
+                        <i class="fas fa-globe-americas"></i> Region Management
+                    </h2>
+
+                    <!-- Major Region Section -->
+                    <div class="region-section">
+                        <h3 class="section-header">
+                            <i class="fas fa-globe"></i> Major Regions
+                            <small class="text-muted">(Continents)</small>
+                        </h3>
+
+                        <form method="post" class="honey-form compact-form" enctype="multipart/form-data" novalidate>
+                            {% csrf_token %}
+
+                            <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+                            <input type="hidden" name="form_type" value="major_region">
+
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {% for error in form.non_field_errors %}
+                                <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            {% if messages %}
+                            <div class="alert alert-success">
+                                {% for message in messages %}
+                                <p>{{ message }}</p>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="{{ major_region_form.major_region.id_for_label }}"
+                                        class="form-label">
+                                        <i class="fas fa-globe-americas"></i> {{ major_region_form.major_region.label }}
+                                    </label>
+                                    {{ major_region_form.major_region }}
+                                    {% if major_region_form.major_region.errors %}
+                                    <div class="invalid-feedback d-block">{{ major_region_form.major_region.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group form-group-action">
+                                    <button type="submit" class="honey-btn primary">
+                                        <i class="fas fa-plus-circle"></i> Add Major Region
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Major Region List (optional) -->
+                        <div class="region-list">
+                            <h4><i class="fas fa-list"></i> Existing Major Regions</h4>
+                            <ul class="list-group">
+                                {% for region in world_major_regions %}
+                                <li class="list-group-item">
+                                    <i class="fas fa-globe"></i> {{ region.get_major_region_display }}
+                                    <span class="badge">{{ region.code }}</span>
+                                </li>
+                                {% empty %}
+                                <li class="list-group-item text-muted">No major regions added yet</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="divider"><span>Sub-Regions</span></div>
+
+                    <!-- Sub-Region Section -->
+                    <div class="region-section">
+                        <h3 class="section-header">
+                            <i class="fas fa-map-marked-alt"></i> Sub-Regions
+                            <small class="text-muted">(Geographical subdivisions)</small>
+                        </h3>
+
+                        <form method="post" class="honey-form" enctype="multipart/form-data" novalidate>
+                            {% csrf_token %}
+
+                            <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+                            <input type="hidden" name="form_type" value="sub_region">
+
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {% for error in form.non_field_errors %}
+                                <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            {% if messages %}
+                            <div class="alert alert-success">
+                                {% for message in messages %}
+                                <p>{{ message }}</p>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="{{ sub_region_form.major_region.id_for_label }}" class="form-label">
+                                        <i class="fas fa-globe"></i> {{ sub_region_form.major_region.label }}
+                                    </label>
+                                    {{ sub_region_form.major_region }}
+                                    {% if sub_region_form.major_region.errors %}
+                                    <div class="invalid-feedback d-block">{{ sub_region_form.major_region.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ sub_region_form.region_name.id_for_label }}" class="form-label">
+                                        <i class="fas fa-map-marked-alt"></i> {{ sub_region_form.region_name.label }}
+                                    </label>
+                                    {{ sub_region_form.region_name }}
+                                    {% if sub_region_form.region_name.errors %}
+                                    <div class="invalid-feedback d-block">{{ sub_region_form.region_name.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="{{ sub_region_form.code.id_for_label }}" class="form-label">
+                                        <i class="fas fa-code"></i> {{ sub_region_form.code.label }}
+                                    </label>
+                                    <input type="text" name="{{ sub_region_form.code.name }}" id="{{ sub_region_form.code.id_for_label }}" 
+                                        class="form-control" value="{{ sub_region_form.code.value|default:'' }}"
+                                        oninput="this.value = this.value.toUpperCase()">
+                                    {% if sub_region_form.code.errors %}
+                                    <div class="invalid-feedback d-block">{{ sub_region_form.code.errors }}</div>
+                                    {% endif %}
+                                    <small class="text-muted">2-5 character code (e.g., CAF, SEA)</small>
+                                </div>
+
+                                <div class="form-group form-group-action">
+                                    <button type="submit" class="honey-btn primary">
+                                        <i class="fas fa-plus-circle"></i> Add Sub-Region
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Sub-Region List (optional) -->
+                        <div class="region-list">
+                            <h4><i class="fas fa-list"></i> Existing Sub-Regions</h4>
+                            <ul class="list-group">
+                                {% for subregion in world_sub_regions %}
+                                <li class="list-group-item">
+                                    <i class="fas fa-map-marker-alt"></i> {{ subregion.get_region_name_display }}
+                                    <span class="badge">{{ subregion.code }}</span>
+                                    <small class="text-muted">({{ subregion.major_region }})</small>
+                                </li>
+                                {% empty %}
+                                <li class="list-group-item text-muted">No sub-regions added yet</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Country Form -->
+                <div class="item" id="content-4">
+                    <h2 class="tab-title tab-warning">
+                        <i class="fas fa-flag"></i> Add Country
+                    </h2>
+                    <div id="country-form-template">
+                        <form method="post" class="honey-form" enctype="multipart/form-data" novalidate>
+                            {% csrf_token %}
+
+                            <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+                            <input type="hidden" name="form_type" value="country">
+
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {% for error in form.non_field_errors %}
+                                <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            {% if messages %}
+                            <div class="alert alert-success">
+                                {% for message in messages %}
+                                <p>{{ message }}</p>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="{{ form.country_name.id_for_label }}" class="form-label">
+                                        <i class="fas fa-flag"></i> {{ form.country_name.label }}
+                                    </label>
+                                    {{ form.country_name }}
+                                    {% if form.country_name.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.country_name.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.iso_code.id_for_label }}" class="form-label">
+                                        <i class="fas fa-hashtag"></i> {{ form.iso_code.label }}
+                                    </label>
+                                    {{ form.iso_code }}
+                                    {% if form.iso_code.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.iso_code.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="{{ form.member_status.id_for_label }}" class="form-label">
+                                        <i class="fas fa-users"></i> {{ form.member_status.label }}
+                                    </label>
+                                    {{ form.member_status }}
+                                    {% if form.member_status.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.member_status.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.sub_region.id_for_label }}" class="form-label">
+                                        <i class="fas fa-map-marked-alt"></i> {{ form.sub_region.label }}
+                                    </label>
+                                    {{ form.sub_region }}
+                                    {% if form.sub_region.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.sub_region.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="{{ form.country_flag.id_for_label }}" class="form-label">
+                                    <i class="fas fa-image"></i> {{ form.country_flag.label }}
+                                </label>
+                                <<div class="file-upload-wrapper">
+                                    <label class="file-upload-label">
+                                        <i class="fas fa-upload"></i>
+                                        <span>Choose file</span>
+                                        {{ form.country_flag }}
+                                        <span class="file-name">No file selected</span>
+                                    </label>
+                                </div>
+                                <img id="countryFlagPreview" class="preview-image" style="display:none;">
+                                {% if form.country_flag.errors %}
+                                <div class="invalid-feedback d-block">{{ form.country_flag.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-footer">
+                                <button type="submit" class="honey-btn primary">
+                                    <i class="fas fa-save"></i> Save Country
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Preview image functionality
+    document.getElementById('id_avatar')?.addEventListener('change', function (e) {
+        const preview = document.getElementById('avatarPreview');
+        if (this.files && this.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+            }
+            reader.readAsDataURL(this.files[0]);
+        }
+    });
+
+    document.getElementById('id_country_flag')?.addEventListener('change', function (e) {
+        const preview = document.getElementById('countryFlagPreview');
+        if (this.files && this.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+            }
+            reader.readAsDataURL(this.files[0]);
+        }
+    });
+
+    // Dynamic height adjustment for tabs
+    function adjustContentHeight() {
+        const items = document.querySelectorAll('.item');
+        let maxHeight = 0;
+
+        // First make all visible to measure their heights
+        items.forEach(item => {
+            item.style.opacity = '1';
+            item.style.visibility = 'visible';
+            item.style.position = 'relative';
+        });
+
+        // Find the tallest content
+        items.forEach(item => {
+            maxHeight = Math.max(maxHeight, item.offsetHeight);
+        });
+
+        // Reset visibility and set container height
+        items.forEach(item => {
+            item.style.opacity = '';
+            item.style.visibility = '';
+            item.style.position = '';
+        });
+
+        document.querySelector('.content').style.minHeight = maxHeight + 'px';
+    }
+
+    // Run on load and when tabs change
+    window.addEventListener('load', adjustContentHeight);
+    document.querySelectorAll('.tab-selector').forEach(tab => {
+        tab.addEventListener('change', adjustContentHeight);
+    });
+
+    // File upload display
+    document.querySelectorAll('.file-upload-input').forEach(input => {
+        input.addEventListener('change', function (e) {
+            const fileName = this.files[0]?.name || 'No file selected';
+            const fileDisplay = this.closest('.file-upload-wrapper').querySelector('.file-name');
+            fileDisplay.textContent = fileName;
+
+            // For avatar preview
+            if (this.id === 'id_avatar') {
+                const preview = document.getElementById('avatarPreview');
+                if (this.files && this.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                    }
+                    reader.readAsDataURL(this.files[0]);
+                }
+            }
+        });
+    });
+
+    // Password visibility toggle
+    document.querySelectorAll('.toggle-password').forEach(button => {
+        button.addEventListener('click', function () {
+            const input = this.closest('.password-wrapper').querySelector('input');
+            const icon = this.querySelector('i');
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        });
+    });
+
+    // Password strength indicator (basic example)
+    document.getElementById('id_password1')?.addEventListener('input', function () {
+        const strengthBars = document.querySelectorAll('.strength-bar');
+        const strengthText = document.querySelector('.strength-text');
+        const password = this.value;
+
+        // Reset
+        strengthBars.forEach(bar => bar.style.background = 'var(--border-color)');
+        strengthText.textContent = 'Password strength';
+
+        if (password.length > 0) {
+            strengthBars[0].style.background = '#f72585'; // Weak
+            strengthText.textContent = 'Weak';
+        }
+
+        if (password.length >= 6) {
+            strengthBars[1].style.background = '#ff9e00'; // Medium
+            strengthText.textContent = 'Medium';
+        }
+
+        if (password.length >= 8 && /[A-Z]/.test(password) && /[0-9]/.test(password)) {
+            strengthBars[2].style.background = '#4cc9f0'; // Strong
+            strengthText.textContent = 'Strong';
+        }
+    });
+
+    // Password match indicator
+    const password1 = document.getElementById('id_password1');
+    const password2 = document.getElementById('id_password2');
+    const matchIcon = document.querySelector('.match-icon');
+    const matchText = document.querySelector('.match-text');
+
+    [password1, password2].forEach(input => {
+        input?.addEventListener('input', function () {
+            if (password1.value && password2.value) {
+                if (password1.value === password2.value) {
+                    matchIcon.style.color = '#4cc9f0';
+                    matchIcon.className = 'fas fa-check-circle match-icon';
+                    matchText.textContent = 'Passwords match';
+                } else {
+                    matchIcon.style.color = '#f72585';
+                    matchIcon.className = 'fas fa-times-circle match-icon';
+                    matchText.textContent = 'Passwords do not match';
+                }
+            }
+        });
+    });
+</script>

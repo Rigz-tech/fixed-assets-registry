@@ -1,0 +1,301 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block page_title %}Tender Status Report{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:report_dashboard' %}" class="text-blue-600 hover:text-blue-800">Reports</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-gray-500">Tender Status</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900">Tender Status Report</h2>
+                <p class="text-gray-600 mt-1">Items currently in the tender process and their status</p>
+                <p class="text-sm text-gray-500 mt-1">Generated on {{ report_date|date:"F d, Y" }}</p>
+            </div>
+            <div class="flex space-x-3">
+                <a href="{% url 'inventory:export_report_csv' 'tender_status' %}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center">
+                    <i class="fas fa-download mr-2"></i>
+                    Export CSV
+                </a>
+                <a href="{% url 'inventory:report_dashboard' %}" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to Reports
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-circle text-green-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Open Tenders</h3>
+                    <p class="text-2xl font-bold text-green-600">
+                        {% for item in tender_items %}
+                            {% if item.tender_status == 'ON_TENDER' %}1{% endif %}
+                        {% empty %}0{% endfor %}
+                    </p>
+                    <p class="text-sm text-gray-500">Active tenders</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-gavel text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Total Items</h3>
+                    <p class="text-2xl font-bold text-blue-600">{{ tender_items|length }}</p>
+                    <p class="text-sm text-gray-500">In tender process</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-dollar-sign text-yellow-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Reserve Value</h3>
+                    <p class="text-2xl font-bold text-yellow-600">
+                        ${{ tender_items|length|default:0 }}
+                    </p>
+                    <p class="text-sm text-gray-500">Total reserve</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-trophy text-purple-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Sold Items</h3>
+                    <p class="text-2xl font-bold text-purple-600">
+                        {% for item in tender_items %}
+                            {% if item.tender_sale_price %}1{% endif %}
+                        {% empty %}0{% endfor %}
+                    </p>
+                    <p class="text-sm text-gray-500">Successfully sold</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tender Items -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-6">Items in Tender Process</h3>
+
+        {% if tender_items %}
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Item</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tender Status</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tender Details</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pricing</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for item in tender_items %}
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <div>
+                                    <div class="text-sm font-medium text-gray-900">
+                                        <a href="{% url 'inventory:item_detail' item.sku %}" class="text-blue-600 hover:text-blue-800">
+                                            {{ item.name }}
+                                        </a>
+                                    </div>
+                                    <div class="text-sm text-gray-500">{{ item.sku }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            {{ item.category|default:"Uncategorized" }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            {% if item.tender_status == 'ON_TENDER' %}
+                                <span class="inline-flex items-center px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                    <i class="fas fa-circle mr-1"></i>
+                                    On Tender
+                                </span>
+                            {% elif item.tender_status == 'SOLD' %}
+                                <span class="inline-flex items-center px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
+                                    <i class="fas fa-check mr-1"></i>
+                                    Sold
+                                </span>
+                            {% elif item.tender_status == 'WITHDRAWN' %}
+                                <span class="inline-flex items-center px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">
+                                    <i class="fas fa-times mr-1"></i>
+                                    Withdrawn
+                                </span>
+                            {% else %}
+                                <span class="inline-flex items-center px-2 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-800">
+                                    {{ item.get_tender_status_display }}
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">
+                                {% if item.tender_number %}
+                                    <a href="{% url 'inventory:tender_detail' item.tender_id %}" class="text-blue-600 hover:text-blue-800 font-medium">
+                                        {{ item.tender_number }}
+                                    </a>
+                                {% else %}
+                                    <span class="text-gray-400">No tender assigned</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">
+                                <div class="font-medium">Reserve: ${{ item.tender_reserve_price|default:0|floatformat:2 }}</div>
+                                {% if item.tender_sale_price %}
+                                <div class="text-green-600 font-medium">Sold: ${{ item.tender_sale_price|floatformat:2 }}</div>
+                                {% endif %}
+                                {% if item.tender_buyer %}
+                                <div class="text-xs text-gray-500">Buyer: {{ item.tender_buyer }}</div>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <div class="flex space-x-2">
+                                <a href="{% url 'inventory:item_detail' item.sku %}" class="text-blue-600 hover:text-blue-900">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                {% if item.tender_id %}
+                                <a href="{% url 'inventory:tender_detail' item.tender_id %}" class="text-indigo-600 hover:text-indigo-900">
+                                    <i class="fas fa-gavel"></i>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-8">
+            <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-gavel text-blue-600 text-3xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">No Items on Tender</h3>
+            <p class="text-gray-600">No items are currently in the tender process.</p>
+            <a href="{% url 'inventory:tender_list' %}" class="mt-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+                <i class="fas fa-plus mr-2"></i>
+                Create Tender
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Tender Performance -->
+    {% if tender_items %}
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-6">Tender Performance Summary</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-gray-900">
+                        {% for item in tender_items %}
+                            {% if item.tender_sale_price %}1{% endif %}
+                        {% empty %}0{% endfor %}
+                    </div>
+                    <div class="text-sm text-gray-500">Items Sold</div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-gray-900">
+                        {% for item in tender_items %}
+                            {% if not item.tender_sale_price %}1{% endif %}
+                        {% empty %}0{% endfor %}
+                    </div>
+                    <div class="text-sm text-gray-500">Items Pending</div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-gray-900">
+                        {% if tender_items %}
+                            {% for item in tender_items %}
+                                {% if item.tender_sale_price %}
+                                    {{ item.tender_sale_price|add:0 }}
+                                {% endif %}
+                            {% endfor %}
+                        {% else %}0{% endif %}
+                    </div>
+                    <div class="text-sm text-gray-500">Total Profit</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Quick Actions -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="{% url 'inventory:report_dashboard' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-chart-bar text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">All Reports</span>
+            </a>
+
+            <a href="{% url 'inventory:tender_list' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-gavel text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">View Tenders</span>
+            </a>
+
+            <a href="{% url 'inventory:tender_create' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-plus text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Create Tender</span>
+            </a>
+
+            <a href="{% url 'inventory:dashboard' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-tachometer-alt text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Dashboard</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

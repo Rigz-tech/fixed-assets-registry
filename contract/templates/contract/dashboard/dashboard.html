@@ -1,0 +1,617 @@
+{% extends './base.html' %}
+
+{% block title %}Coffee Export Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background-color: #2c2c2c; /* Dark background */
+        color: #f8f5f2; /* Light text color */
+        font-family: 'Roboto', sans-serif;
+    }
+    .dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+    .chart-container {
+        background-color: #3a3a3a; /* Darker container */
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        padding: 20px;
+        transition: all 0.3s ease;
+    }
+    .chart-container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+    }
+    h1, h2, h4 {
+        color: #d4af37; /* Gold color for headings */
+        font-weight: 700;
+    }
+    .stats-container {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+    .stat-card {
+        background-color: #6f4e37; /* Coffee brown */
+        color: #ffffff;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        flex: 1;
+        margin: 0 10px;
+    }
+    .stat-card h3 {
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+    .stat-card p {
+        font-size: 0.9rem;
+        margin: 0;
+    }
+    .chart-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+    .chart-title i {
+        margin-right: 10px;
+    }
+    /* Add styles for filter controls */
+    .filter-controls {
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .filter-controls select {
+        margin: 0 10px;
+        padding: 5px;
+        border-radius: 5px;
+    }
+    .filter-controls button {
+        padding: 5px 10px;
+        background-color: #d4af37;
+        color: #2c2c2c;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+{% endblock extra_css %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="text-center my-4"><i class="fas fa-chart-line"></i> Coffee Export Dashboard</h1>
+    
+    <div class="filter-controls">
+        <label for="year-select"><i class="far fa-calendar-alt"></i> Year:</label>
+        <select id="year-select">
+            <option value="">All Years</option>
+            {% for year in available_years %}
+                <option value="{{ year }}">{{ year }}</option>
+            {% endfor %}
+        </select>
+        <label for="month-select"><i class="far fa-calendar"></i> Month:</label>
+        <select id="month-select">
+            <option value="">All Months</option>
+            {% for month in available_months %}
+                <option value="{{ month }}">{{ month }}</option>
+            {% endfor %}
+        </select>
+        <button id="apply-filter"><i class="fas fa-filter"></i> Apply Filter</button>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3 id="total-contracts"><i class="fas fa-file-contract"></i> {{ total_contracts }}</h3>
+            <p>Total Contracts</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="total-bags"><i class="fas fa-shopping-bag"></i> {{ total_bags }}</h3>
+            <p>Total Bags Exported</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="total-fob-value"><i class="fas fa-dollar-sign"></i> {{ total_fob_value|floatformat:2 }}</h3>
+            <p>Total FOB Value (PGK)</p>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="chart-container">
+            <div class="chart-title"><i class="fas fa-coffee"></i> Coffee Grade Distribution</div>
+            <canvas id="gradeChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <div class="chart-title"><i class="fas fa-globe-americas"></i> Top Exporting Countries</div>
+            <canvas id="bagsChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <div class="chart-title"><i class="fas fa-exchange-alt"></i> FOB Price vs Exchange Rate</div>
+            <canvas id="fobExchangeChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <div class="chart-title"><i class="fas fa-cogs"></i> Processing Methods</div>
+            <canvas id="processingChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <div class="chart-title"><i class="fas fa-ship"></i> Shipment Mode Distribution</div>
+            <canvas id="shipmentModeChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <div class="chart-title"><i class="fas fa-tasks"></i> Contract Status Overview</div>
+            <canvas id="statusChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <div class="chart-title"><i class="fas fa-chart-line"></i> Monthly Average Exchange Rate</div>
+            <canvas id="monthlyExchangeChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <div class="chart-title"><i class="fas fa-chart-bar"></i> Monthly Average FOB Price</div>
+            <canvas id="monthlyFobChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <div class="chart-title"><i class="fas fa-balance-scale"></i> Highest vs Lowest FOB Price</div>
+            <canvas id="fobExtremesChart"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Add this function at the beginning of your script
+function createCircularLegendPlugin() {
+    return {
+        id: 'circularLegend',
+        beforeDraw: (chart) => {
+            const legendItems = chart.legend.legendItems;
+            legendItems.forEach(item => {
+                item.pointStyle = 'circle';
+            });
+        }
+    };
+}
+// Define color palette
+const colors = {
+    red: '#FF6384', orange: '#FF9F40', yellow: '#FFCD56', green: '#4BC0C0',
+    blue: '#36A2EB', purple: '#9966FF', grey: '#C9CBCF', teal: '#4DB6AC',
+    pink: '#FF80AB', indigo: '#3F51B5', lime: '#CDDC39', brown: '#795548'
+};
+
+// Circular legend plugin
+function createCircularLegendPlugin() {
+    return {
+        id: 'circularLegend',
+        beforeDraw: (chart) => {
+            chart.legend.legendItems.forEach(item => {
+                item.pointStyle = 'circle';
+            });
+        }
+    };
+}
+
+// Common chart options
+const commonOptions = {
+    responsive: true,
+    plugins: {
+        legend: {
+            labels: {
+                color: '#ffffff',
+                usePointStyle: true,
+                pointStyle: 'circle'
+            }
+        }
+    },
+    scales: {
+        x: {
+            ticks: { color: '#ffffff' },
+            grid: { color: '#444444' }
+        },
+        y: {
+            ticks: { color: '#ffffff' },
+            grid: { color: '#444444' }
+        }
+    }
+};
+
+// Chart creation functions
+function createGradeChart() {
+    return {
+        type: 'pie',
+        data: {
+            labels: [{% for item in grade_data %}'{{ item.coffee_grade }}'{% if not forloop.last %}, {% endif %}{% endfor %}],
+            datasets: [{
+                data: [{% for item in grade_data %}{{ item.count }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+                backgroundColor: Object.values(colors)
+            }]
+        },
+        options: {
+            ...commonOptions,
+            plugins: {
+                ...commonOptions.plugins,
+                title: {
+                    display: true,
+                    text: 'Coffee Grade Distribution',
+                    color: '#ffffff'
+                }
+            }
+        },
+        plugins: [createCircularLegendPlugin()]
+    };
+}
+
+function createBagsChart() {
+    return {
+        type: 'bar',
+        data: {
+            labels: [{% for item in bags_data %}'{{ item.country__country_name }}'{% if not forloop.last %}, {% endif %}{% endfor %}],
+            datasets: [{
+                label: 'Number of Bags',
+                data: [{% for item in bags_data %}{{ item.total_bags }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+                backgroundColor: colors.green
+            }]
+        },
+        options: {
+            ...commonOptions,
+            indexAxis: 'y',
+            scales: {
+                x: {
+                    ...commonOptions.scales.x,
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Number of Bags',
+                        color: '#ffffff'
+                    }
+                },
+                y: {
+                    ...commonOptions.scales.y,
+                    title: {
+                        display: true,
+                        text: 'Countries',
+                        color: '#ffffff'
+                    }
+                }
+            }
+        }
+    };
+}
+
+function createFobExchangeChart() {
+    return {
+        type: 'line',
+        data: { 
+            labels: [{% for item in fob_exchange_data %}'{{ item.month_of_export|date:"M Y" }}'{% if not forloop.last %}, {% endif %}{% endfor %}],
+            datasets: [
+                { 
+                    label: 'FOB Price (PGK)', 
+                    data: [{% for item in fob_exchange_data %}{{ item.avg_fob }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+                    borderColor: colors.blue,
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    fill: false,
+                    yAxisID: 'y-fob',
+                },
+                { 
+                    label: 'Exchange Rate', 
+                    data: [{% for item in fob_exchange_data %}{{ item.avg_exchange }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+                    borderColor: colors.red,
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    fill: false,
+                    yAxisID: 'y-exchange',
+                }
+            ] 
+        }, 
+        options: { 
+            ...commonOptions,
+            scales: { 
+                x: {
+                    ...commonOptions.scales.x,
+                    title: {
+                        display: true,
+                        text: 'Month',
+                        color: '#ffffff'
+                    }
+                },
+                'y-fob': {
+                    type: 'linear',
+                    display: true,
+                    position: 'left',
+                    title: {
+                        display: true,
+                        text: 'FOB Price (PGK)',
+                        color: '#ffffff'
+                    },
+                    ticks: { color: '#ffffff' },
+                    grid: { color: '#444444' }
+                },
+                'y-exchange': {
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    title: {
+                        display: true,
+                        text: 'Exchange Rate',
+                        color: '#ffffff'
+                    },
+                    ticks: { color: '#ffffff' },
+                    grid: {
+                        drawOnChartArea: false,
+                        color: '#444444'
+                    }
+                }
+            },
+            plugins: {
+                ...commonOptions.plugins,
+                tooltip: {
+                    mode: 'index',
+                    intersect: false,
+                }
+            }
+        },
+        plugins: [createCircularLegendPlugin()]
+    };
+}
+
+function createProcessingChart() {
+    return {
+        type: 'doughnut',
+        data: { 
+            labels: [{% for item in processing_data %}'{{ item.processing_method|default:"Unknown" }}'{% if not forloop.last %}, {% endif %}{% endfor %}],
+            datasets: [{
+                data: [{% for item in processing_data %}{{ item.count }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+                backgroundColor: [colors.red, colors.blue, colors.green, colors.yellow, colors.purple, colors.orange, colors.teal, colors.pink]
+            }] 
+        }, 
+        options: { 
+            ...commonOptions,
+            plugins: { 
+                ...commonOptions.plugins,
+                legend: { 
+                    ...commonOptions.plugins.legend,
+                    position: 'bottom',
+                }, 
+                title: { 
+                    display: true, 
+                    text: 'Processing Methods',
+                    color: '#ffffff'
+                } 
+            }
+        },
+        plugins: [createCircularLegendPlugin()]
+    };
+}
+
+function createShipmentModeChart() {
+    return {
+        type: 'pie',
+        data: { 
+            labels: [{% for item in shipment_mode_data %}'{{ item.shipment_mode }}'{% if not forloop.last %}, {% endif %}{% endfor %}],
+            datasets: [{ 
+                data: [{% for item in shipment_mode_data %}{{ item.count }}{% if not forloop.last %}, {% endif %}{% endfor %}], 
+                backgroundColor: [colors.orange, colors.blue, colors.green]
+            }] 
+        }, 
+        options: { 
+            ...commonOptions,
+            plugins: { 
+                ...commonOptions.plugins,
+                legend: { 
+                    ...commonOptions.plugins.legend,
+                    position: 'bottom',
+                }, 
+                title: { 
+                    display: true, 
+                    text: 'Shipment Mode Distribution',
+                    color: '#ffffff'
+                } 
+            } 
+        },
+        plugins: [createCircularLegendPlugin()]
+    };
+}
+
+function createStatusChart() {
+    return {
+        type: 'bar', 
+        data: { 
+            labels: [{% for item in status_data %}'{{ item.status }}'{% if not forloop.last %}, {% endif %}{% endfor %}], 
+            datasets: [{ 
+                label: 'Contracts Count', 
+                data: [{% for item in status_data %}{{ item.count }}{% if not forloop.last %}, {% endif %}{% endfor %}], 
+                backgroundColor: Object.values(colors)
+            }] 
+        }, 
+        options: { 
+            ...commonOptions,
+            indexAxis: 'y',
+            scales: { 
+                x: { 
+                    ...commonOptions.scales.x,
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Number of Contracts',
+                        color: '#ffffff'
+                    }
+                }, 
+                y: { 
+                    ...commonOptions.scales.y,
+                    title: {
+                        display: true,
+                        text: 'Contract Status',
+                        color: '#ffffff'
+                    }
+                } 
+            },
+            plugins: {
+                ...commonOptions.plugins,
+                legend: {
+                    display: false,
+                }
+            }
+        } 
+    };
+}
+
+function createMonthlyExchangeChart() {
+    return {
+        type: 'line',
+        data: {
+            labels: [{% for item in monthly_data %}'{{ item.month }}'{% if not forloop.last %}, {% endif %}{% endfor %}],
+            datasets: [{
+                label: 'Average Exchange Rate',
+                data: [{% for item in monthly_data %}{{ item.avg_exchange }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+                borderColor: colors.blue,
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                fill: false,
+            }]
+        },
+        options: {
+            ...commonOptions,
+            scales: {
+                ...commonOptions.scales,
+                y: {
+                    ...commonOptions.scales.y,
+                    title: {
+                        display: true,
+                        text: 'Exchange Rate',
+                        color: '#ffffff'
+                    }
+                }
+            }
+        },
+        plugins: [createCircularLegendPlugin()]
+    };
+}
+
+function createMonthlyFobChart() {
+    return {
+        type: 'line',
+        data: {
+            labels: [{% for item in monthly_data %}'{{ item.month }}'{% if not forloop.last %}, {% endif %}{% endfor %}],
+            datasets: [{
+                label: 'Average FOB Price (PGK)',
+                data: [{% for item in monthly_data %}{{ item.avg_fob }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+                borderColor: colors.green,
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                fill: false,
+            }]
+        },
+        options: {
+            ...commonOptions,
+            scales: {
+                ...commonOptions.scales,
+                y: {
+                    ...commonOptions.scales.y,
+                    title: {
+                        display: true,
+                        text: 'FOB Price (PGK)',
+                        color: '#ffffff'
+                    }
+                }
+            }
+        },
+        plugins: [createCircularLegendPlugin()]
+    };
+}
+
+function createFobExtremesChart() {
+    return {
+        type: 'pie',
+        data: {
+            labels: ['Highest FOB', 'Lowest FOB'],
+            datasets: [{
+                data: [
+                    {{ highest_fob|default:0 }},
+                    {{ lowest_fob|default:0 }}
+                ],
+                backgroundColor: [colors.green, colors.red],
+                borderColor: [colors.green, colors.red],
+            }]
+        },
+        options: {
+            ...commonOptions,
+            plugins: {
+                ...commonOptions.plugins,
+                legend: {
+                    ...commonOptions.plugins.legend,
+                    position: 'bottom',
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.label || '';
+                            if (label) {
+                                label += ': ';
+                            }
+                            if (context.parsed !== null) {
+                                label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'PGK' }).format(context.parsed);
+                            }
+                            return label;
+                        }
+                    }
+                }
+            }
+        },
+        plugins: [createCircularLegendPlugin()]
+    };
+}
+
+// Chart configurations
+const chartConfigs = {
+    gradeChart: createGradeChart(),
+    bagsChart: createBagsChart(),
+    fobExchangeChart: createFobExchangeChart(),
+    processingChart: createProcessingChart(),
+    shipmentModeChart: createShipmentModeChart(),
+    statusChart: createStatusChart(),
+    monthlyExchangeChart: createMonthlyExchangeChart(),
+    monthlyFobChart: createMonthlyFobChart(),
+    fobExtremesChart: createFobExtremesChart()
+};
+
+// Create charts
+Object.entries(chartConfigs).forEach(([chartId, config]) => {
+    new Chart(document.getElementById(chartId), config);
+});
+
+    function calculateTrendLine(data) {
+    let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
+    const n = data.length;
+
+    for (let i = 0; i < n; i++) {
+        sumX += data[i].x;
+        sumY += data[i].y;
+        sumXY += data[i].x * data[i].y;
+        sumX2 += data[i].x * data[i].x;
+    }
+
+    const slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+    const intercept = (sumY - slope * sumX) / n;
+
+    const minX = Math.min(...data.map(point => point.x));
+    const maxX = Math.max(...data.map(point => point.x));
+
+    return [
+        {x: minX, y: slope * minX + intercept},
+        {x: maxX, y: slope * maxX + intercept}
+    ];
+}
+// Create charts
+Object.entries(chartConfigs).forEach(([chartId, config]) => {
+    if (chartId === 'fobExchangeChart') {
+        const scatterData = config.data.datasets[0].data;
+        const trendLineData = calculateTrendLine(scatterData);
+        config.data.datasets[1].data = trendLineData;
+    }
+    new Chart(document.getElementById(chartId), config);
+});
+    </script>
+{% endblock extra_js %}
+

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pill Card Layout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .pill-card {
+            display: flex;
+            width: 8rem;
+            margin: 1rem auto;
+            height: 2rem;
+            border-radius: 60px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+        }
+
+        .pill-left,
+        .pill-center,
+        .pill-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .pill-left {
+            width: 2rem;
+            background-color: #e63946;
+            /* red tone */
+            font-size: 0.8rem;
+        }
+
+        .pill-center {
+            width: 4rem;
+            background-color: #1d3557;
+            /* dark blue */
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        .pill-right {
+            width: 2rem;
+            background-color: #2a9d8f;
+            /* greenish blue */
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="pill-card">
+        <div class="pill-left">
+            <i class="fas fa-user"></i>
+        </div>
+        <div class="pill-center">
+            <div>
+                <strong>CONTENT</strong><br>
+            </div>
+        </div>
+        <div class="pill-right">
+            <i class="fas fa-cog"></i>
+        </div>
+    </div>
+
+</body>
+
+</html>
+
+
+
+<div class="flex-hexagon-item">
+    <div class="flex-hex-shape">
+        <div class="flex-hex-content">
+            <div class="icon"><i class="fas fa-pills"></i></div>
+            <div class="title">Drugs</div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,85 @@
+{% extends "account/auth_base.html" %}
+{% load static %}
+{% load i18n %}
+{% load account socialaccount %}
+
+{% load widget_tweaks %}
+
+{% block head_title %}Sign In - CEMFS{% endblock %}
+
+{% block content %}
+<div class="grid gap-8 z-10">
+    <div id="back-div"
+        class="bg-gradient-to-r from-maroon-600 via-navy-600 to-gold-600 rounded-[26px] m-4 shadow-2xl transition-all duration-500 hover:shadow-gold-400/30">
+        <div
+            class="border-[16px] border-transparent rounded-[20px] bg-white/95 dark:bg-coffee-900/95 backdrop-blur-md shadow-xl xl:p-10 2xl:p-10 lg:p-10 md:p-10 sm:p-4 m-2">
+
+            <!-- Logo -->
+            <div class="flex justify-center mb-4">
+                <img src="{% static 'assets/img/brand/ciclogo.svg' %}" alt="CIC Logo"
+                    class="w-20 h-20 rounded-full bg-white/80 p-2 shadow-md">
+            </div>
+
+            <h1 class="pt-4 pb-6 font-bold text-4xl text-center text-maroon-700 dark:text-gold-500 cursor-default">
+                Log in
+            </h1>
+
+            <form method="POST" class="space-y-4">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <div>
+                    <label for="id_login" class="mb-2 block text-lg text-gray-700 dark:text-gold-400">Email</label>
+                    {{ form.login|add_class:"border p-3 rounded-lg w-full shadow-md border-gray-300 focus:scale-105 transition duration-300 ease-in-out dark:bg-navy-600 dark:text-gold-300 dark:border-gray-700" }}
+                </div>
+                <div>
+                    <label for="id_password"
+                        class="mb-2 block text-lg text-gray-700 dark:text-gold-400">Password</label>
+                    {{ form.password|add_class:"border p-3 rounded-lg w-full shadow-md border-gray-300 focus:scale-105 transition duration-300 ease-in-out dark:bg-navy-600 dark:text-gold-300 dark:border-gray-700" }}
+                </div>
+
+                <div class="flex justify-between items-center">
+                    <a href="{% url 'account_reset_password' %}"
+                        class="text-sm text-navy-500 hover:text-maroon-600 font-medium transition">Forgot Password?</a>
+                </div>
+
+                <button
+                    class="bg-gradient-to-r from-maroon-600 to-navy-600 shadow-lg mt-6 p-2 text-white rounded-lg w-full hover:scale-105 hover:from-gold-500 hover:to-maroon-600 transition duration-300 ease-in-out font-semibold">
+                    LOG IN
+                </button>
+            </form>
+
+            <!-- Sign Up Link -->
+            <div class="flex flex-col mt-4 items-center justify-center text-sm">
+                <p class="text-gray-600 dark:text-gold-300">
+                    Don't have an account?
+                    <a href="{% url 'account_signup' %}"
+                        class="text-gold-500 font-semibold hover:text-maroon-600 transition">Sign Up</a>
+                </p>
+            </div>
+
+            <!-- Third Party Login -->
+            {% if socialaccount_providers %}
+            <div id="third-party-auth" class="flex items-center justify-center mt-5 flex-wrap">
+                {% for provider in socialaccount_providers %}
+                <a href="{% provider_login_url provider.id %}"
+                    class="hover:scale-105 ease-in-out duration-300 shadow-lg p-2 rounded-lg m-1 bg-white dark:bg-navy-700">
+                    <img src="{% static 'assets/img/brand/'|add:provider.id|add:'.png' %}" alt="{{ provider.name }}"
+                        class="max-w-[25px] dark:invert">
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Terms & Privacy -->
+            <div class="text-gray-500 text-center mt-6 text-xs">
+                <p>
+                    By signing in, you agree to our
+                    <a href="#" class="text-navy-600 hover:text-maroon-600 font-medium">Terms</a>
+                    and
+                    <a href="#" class="text-navy-600 hover:text-maroon-600 font-medium">Privacy Policy</a>.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

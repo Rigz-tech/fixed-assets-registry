@@ -1,0 +1,103 @@
+{% extends 'pharmacy/crud_templates/base_list.html' %}
+{% load static %}
+
+{% block list_stylesheets %}
+{{ block.super }}
+<style>
+    .item-dispensed {
+        background-color: rgba(40, 167, 69, 0.05);
+    }
+    .item-pending {
+        background-color: rgba(255, 193, 7, 0.05);
+    }
+    .dosage-badge {
+        font-size: 0.8rem;
+        font-weight: normal;
+    }
+    .instructions-short {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 150px;
+    }
+</style>
+{% endblock list_stylesheets %}
+
+{% block list_icon %}fa-pills{% endblock %}
+{% block list_title %}PRESCRIPTION ITEMS{% endblock %}
+{% block list_url %}{% url 'pharmacy:prescriptionitem_list' %}{% endblock %}
+{% block create_url %}href="#"{% endblock %}
+
+{% block main_title %}
+<i class="fas fa-pills mr-2"></i>Prescription Items
+{% endblock main_title %}
+
+{% block list_filters %}
+<div class="input-group">
+    <div class="input-group-append" title="Refresh">
+        <a href="#" class="btn btn-primary">
+            <i class="fas fa-redo"></i>
+        </a>
+    </div>
+    <input type="text" name="q" class="form-control" placeholder="Search items..." value="{{ search_query }}">
+    <select name="prescription" class="form-control">
+        <option value="all">All Prescriptions</option>
+        {% for prescription in prescriptions %}
+        <option value="{{ prescription.id }}" {% if selected_prescription == prescription.id|stringformat:"s" %}selected{% endif %}>
+            RX-{{ prescription.id|stringformat:"06d" }} ({{ prescription.patient.user.get_full_name }})
+        </option>
+        {% endfor %}
+    </select>
+    <select name="drug" class="form-control">
+        <option value="all">All Drugs</option>
+        {% for drug in drugs %}
+        <option value="{{ drug.id }}" {% if selected_drug == drug.id|stringformat:"s" %}selected{% endif %}>
+            {{ drug.name }} ({{ drug.brand_name }})
+        </option>
+        {% endfor %}
+    </select>
+    <div class="input-group-append">
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+</div>
+<div class="row mt-4" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <select name="status" class="form-control">
+            <option value="all">All Statuses</option>
+            <option value="dispensed" {% if selected_status == 'dispensed' %}selected{% endif %}>Dispensed</option>
+            <option value="pending" {% if selected_status == 'pending' %}selected{% endif %}>Pending</option>
+        </select>
+    </div>
+    <div>
+        <select name="dosage" class="form-control">
+            <option value="all">All Dosages</option>
+            {% for dosage in dosage_choices %}
+            <option value="{{ dosage.0 }}" {% if selected_dosage == dosage.0 %}selected{% endif %}>{{ dosage.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <input type="date" name="date_from" class="form-control" placeholder="From Date" value="{{ date_from }}">
+    </div>
+    <div>
+        <input type="date" name="date_to" class="form-control" placeholder="To Date" value="{{ date_to }}">
+    </div>
+</div>
+{% endblock list_filters %}
+
+{% block table_headers %}
+<th class="border-0" scope="col"><i class="fas fa-prescription mr-2"></i>Prescription</th>
+<th class="border-0" scope="col"><i class="fas fa-user mr-2"></i>Patient</th>
+<th class="border-0" scope="col"><i class="fas fa-pills mr-2"></i>Drug</th>
+<th class="border-0" scope="col"><i class="fas fa-prescription-bottle-alt mr-2"></i>Dosage</th>
+<th class="border-0" scope="col"><i class="fas fa-clock mr-2"></i>Frequency</th>
+<th class="border-0" scope="col"><i class="fas fa-calendar-day mr-2"></i>Duration</th>
+<th class="border-0" scope="col"><i class="fas fa-info-circle mr-2"></i>Instructions</th>
+<th class="border-0" scope="col"><i class="fas fa-tasks mr-2"></i>Actions</th>
+{% endblock table_headers %}
+
+{% block table_body %}
+{% include 'pharmacy/prescriptionitem/partials/prescriptionitem_list_rows.html' %}
+{% endblock table_body %}

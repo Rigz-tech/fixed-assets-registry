@@ -1,0 +1,119 @@
+{% extends 'inventory/base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}
+{% if form.instance.pk %} Update {% else %} Add {% endif %}
+Program - Inventory Management System
+{% endblock title %}
+
+{% block page_title %}
+{% if form.instance.pk %} Update Program {% else %} Add New Program {% endif %}
+{% endblock page_title %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:inventory_program_list' %}"
+            class="text-sm font-medium text-gray-500 hover:text-gray-700">Programs</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-sm font-medium text-gray-500">{% if form.instance.pk %}Update{% else %}Add{% endif %}</span>
+    </div>
+</li>
+{% endblock breadcrumb_items %}
+
+{% block page_actions %}
+<a href="{% url 'inventory:inventory_program_list' %}"
+    class="my-4 ml-3 inline-flex items-center px-4 py-2 border border-gray-600 shadow-sm text-sm font-medium rounded-md text-gray-300 bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200">
+    <i class="fas fa-arrow-left mr-2"></i> Back to List
+</a>
+{% endblock page_actions %}
+
+{% block content %}
+<div class="max-w-2xl w-full mx-auto">
+    {% if messages %}
+    <div id="messages" class="mb-4">
+        {% for message in messages %}
+        <div class="bg-{{ message.tags }}-600 text-white p-4 rounded-md mb-2">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden border border-gray-700">
+        <div class="p-8">
+            <h2 class="text-center text-3xl font-extrabold text-white mb-2">
+                {% if form.instance.pk %}Update Program{% else %}Add New Program{% endif %}
+            </h2>
+            <p class="text-center text-gray-400 mb-6">Manage your inventory programs</p>
+
+            <form method="post"
+                hx-post="{% if form.instance.pk %}{% url 'inventory:inventory_program_update' form.instance.pk %}{% else %}{% url 'inventory:inventory_program_create' %}{% endif %}"
+                hx-target="#main-content"
+                class="space-y-6">
+                {% csrf_token %}
+
+                <!-- Form Errors -->
+                {% if form.errors %}
+                <div class="rounded-md bg-red-900 p-4 mb-6">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-exclamation-circle text-red-400"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-medium text-red-200">There were errors with your submission</h3>
+                            <div class="mt-2 text-sm text-red-300">
+                                <ul class="list-disc pl-5 space-y-1">
+                                    {% for field in form %}
+                                        {% for error in field.errors %}
+                                            <li>{{ field.label }}: {{ error }}</li>
+                                        {% endfor %}
+                                    {% endfor %}
+                                    {% for error in form.non_field_errors %}
+                                        <li>{{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Program Information -->
+                <div class="bg-gray-700 p-6 rounded-lg space-y-4">
+                    <div>
+                        <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-1">
+                            {{ form.name.label }}{% if form.name.field.required %} <span class="text-red-400">*</span>{% endif %}
+                        </label>
+                        {% render_field form.name class="form-control appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-800 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder=form.name.field.widget.attrs.placeholder %}
+                    </div>
+
+                    <div>
+                        <label for="{{ form.description.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-1">
+                            {{ form.description.label }}{% if form.description.field.required %} <span class="text-red-400">*</span>{% endif %}
+                        </label>
+                        {% render_field form.description class="form-control appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-800 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" rows=form.description.field.widget.attrs.rows placeholder=form.description.field.widget.attrs.placeholder %}
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-between">
+                    <a href="{% url 'inventory:inventory_program_list' %}"
+                        class="inline-flex justify-center py-2 px-4 border border-gray-600 shadow-sm text-sm font-medium rounded-md text-gray-300 bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200">
+                        Cancel
+                    </a>
+                    <button type="submit"
+                            class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-500 hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200">
+                        {% if form.instance.pk %}Update Program{% else %}Create Program{% endif %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+<div class="form-container">
+    <h3>Country Form</h3>
+    <form hx-post="{% url 'load_country_form' %}" hx-target="#myModalMiddle" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+    {% if success %}
+    <div class="success-message">Country created successfully!</div>
+    {% endif %}
+</div>

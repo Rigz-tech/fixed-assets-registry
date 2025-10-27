@@ -1,0 +1,11 @@
+<div class="form-container">
+    <h3>Exporter Form</h3>
+    <form hx-post="{% url 'load_exporter_form' %}" hx-target="#myModalMiddle">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+    {% if success %}
+    <div class="success-message">Exporter created successfully!</div>
+    {% endif %}
+</div>

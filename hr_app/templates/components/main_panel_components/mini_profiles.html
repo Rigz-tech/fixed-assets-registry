@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-color: #f4f4f4;
+    }
+
+    .friend-card {
+      display: flex;
+      align-items: center;
+      height: 77px;
+      width: 300px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .profile-image {
+      flex: 0 0 77px;
+      height: 77px;
+      width: 77px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .profile-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .friend-details {
+      flex: 1;
+      padding: 12px;
+    }
+
+    .friend-details h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="friend-card">
+  <div class="profile-image">
+    <img src="path/to/your/profile-image.jpg" alt="Profile Image">
+  </div>
+  <div class="friend-details">
+    <h3>Friend's Name</h3>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-size: 24px;
+}
+
+.flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    width: 400px;
+}
+
+.row1 {
+    flex: 1 0 100%;
+    background: lightblue;
+    text-align: center;
+}
+
+.row2 {
+    flex: 1 0 50%;
+    background: lightcoral;
+    text-align: center;
+}
+
+.row3 {
+    flex: 1 0 25%;
+    background: lightgreen;
+    text-align: center;
+}

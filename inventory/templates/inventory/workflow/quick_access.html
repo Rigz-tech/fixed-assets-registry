@@ -1,0 +1,120 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Quick Access - Inventory Management System{% endblock %}
+
+{% block page_title %}Quick Access Dashboard{% endblock %}
+
+{% block content %}
+<div class="bg-white shadow rounded-lg overflow-hidden p-6">
+    <!-- User Role Badge -->
+    <div class="mb-6 p-4 bg-{{ user_role }}-100 rounded-lg">
+        <div class="flex items-center justify-between">
+            <div>
+                <h2 class="text-xl font-bold text-{{ user_role }}-800">Welcome, {{ request.user.get_full_name|default:request.user.username }}</h2>
+                <p class="text-{{ user_role }}-600">Role: <span class="font-semibold capitalize">{{ user_role }}</span></p>
+            </div>
+            <div class="text-right">
+                <p class="text-sm text-{{ user_role }}-600">Last login: {{ request.user.last_login|date:"M d, Y H:i" }}</p>
+                <a href="{% url 'inventory:workflow_guide' %}" class="text-{{ user_role }}-700 hover:underline text-sm">View Full Workflow</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links Grid -->
+    <div class="mb-8">
+        <h3 class="text-lg font-semibold mb-4">Quick Access Links</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {% for link in quick_links %}
+            <a href="{{ link.url }}" class="block p-4 border rounded-lg hover:shadow-md transition-shadow duration-200 
+                {% if link.color == 'blue' %}border-blue-200 hover:bg-blue-50
+                {% elif link.color == 'green' %}border-green-200 hover:bg-green-50
+                {% elif link.color == 'purple' %}border-purple-200 hover:bg-purple-50
+                {% elif link.color == 'red' %}border-red-200 hover:bg-red-50
+                {% elif link.color == 'orange' %}border-orange-200 hover:bg-orange-50
+                {% elif link.color == 'yellow' %}border-yellow-200 hover:bg-yellow-50
+                {% elif link.color == 'teal' %}border-teal-200 hover:bg-teal-50
+                {% elif link.color == 'pink' %}border-pink-200 hover:bg-pink-50
+                {% else %}border-gray-200 hover:bg-gray-50{% endif %}">
+                <div class="flex items-center">
+                    <i class="{{ link.icon }} 
+                        {% if link.color == 'blue' %}text-blue-600
+                        {% elif link.color == 'green' %}text-green-600
+                        {% elif link.color == 'purple' %}text-purple-600
+                        {% elif link.color == 'red' %}text-red-600
+                        {% elif link.color == 'orange' %}text-orange-600
+                        {% elif link.color == 'yellow' %}text-yellow-600
+                        {% elif link.color == 'teal' %}text-teal-600
+                        {% elif link.color == 'pink' %}text-pink-600
+                        {% else %}text-gray-600{% endif %} 
+                        text-xl mr-3"></i>
+                    <span class="font-semibold 
+                        {% if link.color == 'blue' %}text-blue-700
+                        {% elif link.color == 'green' %}text-green-700
+                        {% elif link.color == 'purple' %}text-purple-700
+                        {% elif link.color == 'red' %}text-red-700
+                        {% elif link.color == 'orange' %}text-orange-700
+                        {% elif link.color == 'yellow' %}text-yellow-700
+                        {% elif link.color == 'teal' %}text-teal-700
+                        {% elif link.color == 'pink' %}text-pink-700
+                        {% else %}text-gray-700{% endif %}">
+                        {{ link.name }}
+                    </span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="mb-8">
+        <h3 class="text-lg font-semibold mb-4">Recent Activity</h3>
+        <div class="bg-gray-50 p-4 rounded-lg">
+            <p class="text-gray-600 text-sm">Your recent activities will appear here.</p>
+            <!-- You can add actual recent activity data here -->
+        </div>
+    </div>
+
+    <!-- System Status -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+            <div class="flex items-center">
+                <i class="fas fa-boxes text-blue-600 text-xl mr-3"></i>
+                <div>
+                    <p class="text-sm text-blue-600">Total Items</p>
+                    <p class="text-lg font-bold text-blue-800">{{ workflow_stats.total_items }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+            <div class="flex items-center">
+                <i class="fas fa-bell text-green-600 text-xl mr-3"></i>
+                <div>
+                    <p class="text-sm text-green-600">Notifications</p>
+                    <p class="text-lg font-bold text-green-800">{{ workflow_stats.unread_notifications }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-purple-50 p-4 rounded-lg border border-purple-200">
+            <div class="flex items-center">
+                <i class="fas fa-tasks text-purple-600 text-xl mr-3"></i>
+                <div>
+                    <p class="text-sm text-purple-600">Pending Tasks</p>
+                    <p class="text-lg font-bold text-purple-800">{{ workflow_stats.pending_checklists }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-orange-50 p-4 rounded-lg border border-orange-200">
+            <div class="flex items-center">
+                <i class="fas fa-tools text-orange-600 text-xl mr-3"></i>
+                <div>
+                    <p class="text-sm text-orange-600">Maintenance Due</p>
+                    <p class="text-lg font-bold text-orange-800">{{ workflow_stats.upcoming_maintenance }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

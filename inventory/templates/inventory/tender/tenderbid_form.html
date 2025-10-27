@@ -1,0 +1,196 @@
+{% extends 'inventory/base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}{% if form.instance.pk %}Edit{% else %}Create{% endif %} Bid - Inventory Management System{% endblock %}
+
+{% block page_title %}{% if form.instance.pk %}Edit Bid{% else %}Submit New Bid{% endif %}{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:tender_list' %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">Tenders</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:tender_detail' tender.pk %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">{{ tender.tender_number }}</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-sm font-medium text-gray-300">{% if form.instance.pk %}Edit Bid{% else %}New Bid{% endif %}</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="bg-gray-800 shadow rounded-lg overflow-hidden">
+    <div class="px-6 py-6 border-b border-gray-700 bg-gray-700 rounded-t-lg">
+        <h2 class="text-2xl font-bold text-white">
+            {% if form.instance.pk %}Edit Bid{% else %}Submit New Bid{% endif %}
+        </h2>
+        <p class="text-sm text-gray-400 mt-1">for {{ tender.tender_number }} - {{ tender.title }}</p>
+    </div>
+
+    <div class="p-6">
+        <!-- Tender Information -->
+        <div class="mb-6 bg-blue-900 bg-opacity-20 border border-blue-700 rounded-lg p-4">
+            <div class="flex items-start">
+                <i class="fas fa-info-circle text-blue-400 mt-1 mr-3"></i>
+                <div>
+                    <h4 class="text-blue-300 font-medium mb-2">Tender Information</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <span class="text-blue-200">Tender:</span>
+                            <span class="text-white ml-2">{{ tender.tender_number }}</span>
+                        </div>
+                        <div>
+                            <span class="text-blue-200">Status:</span>
+                            <span class="text-white ml-2">{{ tender.get_status_display }}</span>
+                        </div>
+                        <div>
+                            <span class="text-blue-200">Closing:</span>
+                            <span class="text-white ml-2">{{ tender.bid_closing_date }}</span>
+                        </div>
+                        <div>
+                            <span class="text-blue-200">Items:</span>
+                            <span class="text-white ml-2">{{ tender.tender_items.count }} items</span>
+                        </div>
+                    </div>
+                    {% if tender.estimated_value %}
+                    <div class="mt-2">
+                        <span class="text-blue-200">Estimated Value:</span>
+                        <span class="text-green-400 ml-2 font-medium">${{ tender.estimated_value }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+            <div class="bg-red-900 border border-red-700 text-red-200 px-4 py-3 rounded relative" role="alert">
+                {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Bidder Information -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-medium text-white border-b border-gray-600 pb-2">Bidder Information</h3>
+                    
+                    <div>
+                        <label for="{{ form.bidder_name.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                            Bidder Name *
+                        </label>
+                        {{ form.bidder_name|add_class:"form-control" }}
+                        {% if form.bidder_name.errors %}
+                        <p class="mt-1 text-sm text-red-400">{{ form.bidder_name.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <label for="{{ form.bidder_contact.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                            Contact Person
+                        </label>
+                        {{ form.bidder_contact|add_class:"form-control" }}
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="{{ form.bidder_email.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                Email *
+                            </label>
+                            {{ form.bidder_email|add_class:"form-control" }}
+                            {% if form.bidder_email.errors %}
+                            <p class="mt-1 text-sm text-red-400">{{ form.bidder_email.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label for="{{ form.bidder_phone.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                Phone *
+                            </label>
+                            {{ form.bidder_phone|add_class:"form-control" }}
+                            {% if form.bidder_phone.errors %}
+                            <p class="mt-1 text-sm text-red-400">{{ form.bidder_phone.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="{{ form.bidder_address.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                            Address
+                        </label>
+                        {{ form.bidder_address|add_class:"form-control" }}
+                    </div>
+                </div>
+
+                <!-- Bid Details -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-medium text-white border-b border-gray-600 pb-2">Bid Details</h3>
+                    
+                    <div>
+                        <label for="{{ form.bid_amount.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                            Bid Amount *
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-gray-400">$</span>
+                            </div>
+                            {{ form.bid_amount|add_class:"block w-full pl-10 pr-3 py-2 border-gray-600 rounded-md bg-gray-700 text-white placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" }}
+                        </div>
+                        {% if form.bid_amount.errors %}
+                        <p class="mt-1 text-sm text-red-400">{{ form.bid_amount.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <label for="{{ form.bid_security.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                            Bid Security Amount
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-gray-400">$</span>
+                            </div>
+                            {{ form.bid_security|add_class:"block w-full pl-10 pr-3 py-2 border-gray-600 rounded-md bg-gray-700 text-white placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="{{ form.bid_document.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                            Bid Document
+                        </label>
+                        {{ form.bid_document|add_class:"form-control" }}
+                        {% if form.instance.bid_document %}
+                        <p class="mt-1 text-sm text-gray-400">
+                            Current file: <a href="{{ form.instance.bid_document.url }}" class="text-indigo-400 hover:text-indigo-300" target="_blank">
+                                {{ form.instance.bid_document.name }}
+                            </a>
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex justify-end space-x-3 pt-6 border-t border-gray-700">
+                <a href="{% url 'inventory:tender_detail' tender.pk %}"
+                    class="inline-flex items-center px-4 py-2 border border-gray-600 shadow-sm text-sm font-medium rounded-md text-gray-300 bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <i class="fas fa-times mr-2"></i> Cancel
+                </a>
+                <button type="submit"
+                    class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <i class="fas fa-paper-plane mr-2"></i> {% if form.instance.pk %}Update{% else %}Submit{% endif %} Bid
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

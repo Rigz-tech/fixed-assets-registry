@@ -1,0 +1,246 @@
+{% extends '../../contract/layouts/base.html' %}
+{% load static pharmacy_tags %}
+
+{% block content %}
+{% block stylesheets %}
+<style>
+    /* Preserve your existing styles */
+    .content-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .crud-btns {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 21px;
+    }
+
+    .custom-alert {
+        background-image: linear-gradient(to right, limegreen, green);
+        color: white;
+        font-weight: bold;
+        border: none;
+    }
+
+    .custom-alert .btn-close {
+        color: white;
+    }
+
+    /* New additions for prescription layout */
+    .prescription-header {
+        background-color: #f8f9fa;
+        border-radius: 0.5rem;
+    }
+
+    .medication-card {
+        transition: all 0.3s ease;
+    }
+
+    .medication-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .status-badge {
+        font-size: 0.85rem;
+    }
+
+    section .container,
+    section.container { 
+        background: linear-gradient(to bottom, lightblue, white);
+        /* background: url("{% static 'assets/img/bg/doc_appoint_bg_002.png' %}") center / cover no-repeat; */
+        /* optional extras */
+        min-height: 400px;       /* or whatever fits */
+        border-radius: .75rem;   /* subtle card look */
+    }
+
+    section .container {
+        width: 794px;
+        box-shadow: 10px 10px 15px 0px rgba(0, 0, 0, 0.3);
+        ;
+        padding: 1rem;
+        border-radius: 0.5rem;
+    }
+
+    section .container i {
+        margin-right: 0.5rem;
+        color: slategray;
+    }
+
+    .row .col-md-6 {
+        display: flex;
+        gap: 1rem;
+    }
+
+    @media (max-width:600px) {
+        .home-card {
+            margin-top: 49px;
+        }
+
+        .prescription-actions {
+            flex-direction: column;
+            gap: 10px;
+        }
+    }
+</style>
+{% endblock stylesheets %}
+
+<section class="section bg-soft pb-5 overflow-hidden z-2">
+    {% include "../mega_menu.html" %}
+    <div class="container z-2">
+        <!-- Prescription Header Card -->
+        <div class="card prescription-header mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="h4 mb-1">Prescription #{{ object.id }}</h2>
+                        <p class="mb-0 text-muted">
+                            <i class="fas fa-calendar-alt me-1"></i>
+                            {{ object.date_prescribed|date:"F j, Y" }}
+                        </p>
+                    </div>
+                    <div class="status-badge badge {% if object.is_fully_dispensed %}bg-success{% else %}bg-warning{% endif %}">
+                        {% if object.is_fully_dispensed %}DISPENSED{% else %}PENDING{% endif %}
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="btn btn-sm ui-button-icon-only">
+                            <img src="{{ object.patient.user.avatar.url }}" height="77rem" 
+                            style="border-radius: 0.5rem;"
+                            >
+                        </div>
+                        <div>
+                            <h5 class="h6"><i class="fas fa-user me-2"></i>Patient</h5>
+                            <p class="mb-3">
+                                {{ object.patient.user.get_full_name }}<br>
+                                <small class="text-muted">
+                                    {{ object.patient.medical_record_number }}
+                                </small>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="btn btn-sm ui-button-icon-only">
+                            <img src="{{ object.prescriber.user.avatar.url }}" height="77rem" 
+                            style="border-radius: 0.5rem;"
+                            >
+                        </div>
+                        <div>
+                            <h5 class="h6"><i class="fas fa-user-md me-2"></i>Prescriber</h5>
+                            <p class="mb-3">
+                                Dr. {{ object.prescriber.user.get_full_name }}<br>
+                                <small class="text-muted">{{ object.prescriber.specialization|default:"General Practitioner" }}</small>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                {% if object.diagnosis %}
+                <div class="alert alert-light mt-3">
+                    <h5 class="h6"><i class="fas fa-stethoscope me-2"></i>Diagnosis</h5>
+                    <p class="mb-0">{{ object.diagnosis }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Medications List -->
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="h5 mb-0"><i class="fas fa-prescription-bottle-alt me-2"></i>Medications</h3>
+                <span class="badge bg-primary">{{ object.items.count }} items</span>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Medication</th>
+                                <th>Dosage</th>
+                                <th>Frequency</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in items %}
+                            <tr class="medication-card">
+                                <td>
+                                    <strong>{{ item.drug.name }}</strong><br>
+                                    <small class="text-muted">{{ item.drug.brand_name }}</small>
+                                </td>
+                                <td>
+                                    {% if item.dosage == 'custom' %}
+                                        {{ item.custom_dosage }}
+                                    {% else %}
+                                        {{ item.get_dosage_display }}
+                                    {% endif %}
+                                </td>
+                                <td>{{ item.get_frequency_display }}</td>
+                                <td>{{ item.duration_days }} days</td>
+                                <td>
+                                    <span class="badge {% if item.is_dispensed %}bg-success{% else %}bg-secondary{% endif %}">
+                                        {% if item.is_dispensed %}Dispensed{% else %}Pending{% endif %}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="d-flex prescription-actions justify-content-between">
+            <div>
+                <a href="{% url 'pharmacy:prescription_list' %}" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to List
+                </a>
+            </div>
+            <div class="d-flex gap-2">
+                {% if can_edit %}
+                <a href="{% url 'pharmacy:prescription_update' object.pk %}" class="btn btn-primary">
+                    <i class="fas fa-edit me-2"></i>Edit
+                </a>
+                {% endif %}
+                
+                {% if not object.is_fully_dispensed and request.user|has_pharmacist_perms %}
+                <form method="post" action="{% url 'pharmacy:prescription_dispense' object.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-check-circle me-2"></i>Dispense All
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Your existing footer elements -->
+        <div class="home-card flex-column flex-wrap flex-md-row justify-content-md-center mb-5 mt-5">
+            <div>
+                <a href="{% url 'index' %}" class="btn btn-primary">
+                    <span class="fas fa-home mr-2"></span> Home
+                </a>
+            </div>
+        </div>
+        <div>
+            <a href="{% url 'index' %}" title="Home" target="_blank"
+                class="d-flex justify-content-center flex-column">
+                <img src="{% static 'assets/img/brand/ciclogo.svg' %}" height="25" class="mb-3"
+                    alt="CIC Logo" />
+                <span class="text-muted font-small">A CIC service</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}

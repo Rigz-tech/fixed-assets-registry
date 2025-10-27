@@ -1,0 +1,229 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Inventory Management Help Guide - Inventory Management System{% endblock %}
+
+{% block page_title %}Inventory Management Help Guide{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:item_list' %}"
+            class="text-sm font-medium text-gray-500 hover:text-gray-700">Items</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-sm font-medium text-gray-500">Help Guide</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block page_actions %}
+<a href="{% url 'inventory:item_list' %}"
+    class="ml-3 inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+    <i class="fas fa-arrow-left mr-2"></i> Back to Items
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <!-- Quick Navigation -->
+    <div class="mb-8 bg-gradient-to-r from-blue-600 to-indigo-700 rounded-lg shadow-lg p-6">
+        <h2 class="text-2xl font-bold text-white mb-4">Quick Navigation</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="{% url 'inventory:depreciation_guide' %}"
+                class="bg-white rounded-lg p-4 shadow hover:shadow-lg transition-shadow duration-200">
+                <div class="flex items-center">
+                    <i class="fas fa-chart-line text-blue-600 text-xl mr-3"></i>
+                    <span class="font-semibold text-gray-800">Depreciation Guide</span>
+                </div>
+            </a>
+            <a href="{% url 'inventory:tender_guide' %}"
+                class="bg-white rounded-lg p-4 shadow hover:shadow-lg transition-shadow duration-200">
+                <div class="flex items-center">
+                    <i class="fas fa-gavel text-green-600 text-xl mr-3"></i>
+                    <span class="font-semibold text-gray-800">Tender Management</span>
+                </div>
+            </a>
+            <a href="{% url 'inventory:asset_classification_guide' %}"
+                class="bg-white rounded-lg p-4 shadow hover:shadow-lg transition-shadow duration-200">
+                <div class="flex items-center">
+                    <i class="fas fa-tags text-purple-600 text-xl mr-3"></i>
+                    <span class="font-semibold text-gray-800">Asset Classification</span>
+                </div>
+            </a>
+            <a href="#field-definitions"
+                class="bg-white rounded-lg p-4 shadow hover:shadow-lg transition-shadow duration-200">
+                <div class="flex items-center">
+                    <i class="fas fa-list-alt text-orange-600 text-xl mr-3"></i>
+                    <span class="font-semibold text-gray-800">Field Definitions</span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Getting Started -->
+    <div class="bg-white shadow rounded-lg mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">Getting Started with Inventory Management</h2>
+        </div>
+        <div class="p-6">
+            <div class="prose max-w-none">
+                <p class="text-gray-600 mb-4">
+                    Welcome to the Inventory Management System! This guide will help you understand how to effectively
+                    manage your organization's assets, from basic items to complex tender processes.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-blue-50 rounded-lg p-4">
+                        <h3 class="font-semibold text-blue-800 mb-2">📝 Basic Items</h3>
+                        <p class="text-sm text-blue-700">Everyday consumables, office supplies, and general inventory
+                        </p>
+                    </div>
+                    <div class="bg-green-50 rounded-lg p-4">
+                        <h3 class="font-semibold text-green-800 mb-2">🏢 Fixed Assets</h3>
+                        <p class="text-sm text-green-700">Long-term assets like vehicles, equipment, and property</p>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-4">
+                        <h3 class="font-semibold text-purple-800 mb-2">⚖️ Tender Assets</h3>
+                        <p class="text-sm text-purple-700">Assets eligible for public tender and disposal processes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Field Definitions -->
+    <div id="field-definitions" class="bg-white shadow rounded-lg mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">Field Definitions & Explanations</h2>
+        </div>
+        <div class="p-6">
+            <div class="space-y-6">
+                <!-- Basic Information -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">📋 Basic Information</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-gray-50 rounded p-3">
+                            <strong>SKU (Stock Keeping Unit)</strong>
+                            <p class="text-sm text-gray-600 mt-1">Automatically generated unique identifier for each
+                                item</p>
+                        </div>
+                        <div class="bg-gray-50 rounded p-3">
+                            <strong>Asset Register Number</strong>
+                            <p class="text-sm text-gray-600 mt-1">Official asset number from government/external records
+                            </p>
+                        </div>
+                        <div class="bg-gray-50 rounded p-3">
+                            <strong>Reorder Level</strong>
+                            <p class="text-sm text-gray-600 mt-1">Minimum quantity that triggers reordering (automatic
+                                alerts)</p>
+                        </div>
+                        <div class="bg-gray-50 rounded p-3">
+                            <strong>Current Condition</strong>
+                            <p class="text-sm text-gray-600 mt-1">Physical state of the asset (New, Good, Fair, Poor,
+                                etc.)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Fields -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">💰 Financial Information</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-yellow-50 rounded p-3">
+                            <strong>Cost Price</strong>
+                            <p class="text-sm text-gray-600 mt-1">Original purchase price of the item</p>
+                        </div>
+                        <div class="bg-yellow-50 rounded p-3">
+                            <strong>Selling Price</strong>
+                            <p class="text-sm text-gray-600 mt-1">Current market value (automatically calculated from
+                                depreciation)</p>
+                        </div>
+                        <div class="bg-yellow-50 rounded p-3">
+                            <strong>Salvage Value</strong>
+                            <p class="text-sm text-gray-600 mt-1">Estimated resale value at end of useful life</p>
+                        </div>
+                        <div class="bg-yellow-50 rounded p-3">
+                            <strong>Depreciation Method</strong>
+                            <p class="text-sm text-gray-600 mt-1">How asset value decreases over time (Straight Line or
+                                Declining Balance)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Organizational Fields -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">🏢 Organizational Information</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-blue-50 rounded p-3">
+                            <strong>Program</strong>
+                            <p class="text-sm text-gray-600 mt-1">Department or division responsible for the asset</p>
+                        </div>
+                        <div class="bg-blue-50 rounded p-3">
+                            <strong>Office</strong>
+                            <p class="text-sm text-gray-600 mt-1">Specific room or location where asset is stored/used
+                            </p>
+                        </div>
+                        <div class="bg-blue-50 rounded p-3">
+                            <strong>Officer</strong>
+                            <p class="text-sm text-gray-600 mt-1">Person responsible for the asset's maintenance and use
+                            </p>
+                        </div>
+                        <div class="bg-blue-50 rounded p-3">
+                            <strong>Supplier</strong>
+                            <p class="text-sm text-gray-600 mt-1">Company or vendor from whom asset was purchased</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Tips -->
+    <div class="bg-gradient-to-r from-green-500 to-emerald-600 rounded-lg shadow-lg p-6 text-white">
+        <h2 class="text-xl font-bold mb-4">💡 Quick Tips for Success</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="flex items-start">
+                <i class="fas fa-check-circle mt-1 mr-3"></i>
+                <span>Always set reorder levels for consumable items to avoid stockouts</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-check-circle mt-1 mr-3"></i>
+                <span>Use categories to group similar assets for better reporting</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-check-circle mt-1 mr-3"></i>
+                <span>Upload pictures and documents for complete asset records</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-check-circle mt-1 mr-3"></i>
+                <span>Regularly update asset conditions and maintenance records</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Contact -->
+    <div class="bg-white shadow rounded-lg mt-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">Need More Help?</h2>
+        </div>
+        <div class="p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-600">Contact your system administrator or IT support team for technical
+                        assistance.</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="mailto:support@yourorganization.gov"
+                        class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                        <i class="fas fa-envelope mr-2"></i> Email Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'pharmacy/crud_templates/base_list.html' %}
+{% load static %}
+
+{% block list_stylesheets %}
+{{ block.super }}
+<style>
+    .alert-unresolved {
+        border-left: 4px solid #dc3545;
+        background-color: rgba(220, 53, 69, 0.05);
+    }
+    .alert-resolved {
+        border-left: 4px solid #28a745;
+    }
+    .threshold-highlight {
+        font-weight: bold;
+        color: #dc3545;
+    }
+</style>
+{% endblock list_stylesheets %}
+
+{% block list_icon %}fa-exclamation-triangle{% endblock %}
+{% block list_title %}STOCK ALERTS{% endblock %}
+{% block list_url %}{% url 'pharmacy:stockalert_list' %}{% endblock %}
+{% block create_url %}{% url 'pharmacy:stockalert_list' %}{% endblock %}
+
+{% block list_filters %}
+<div class="input-group">
+    <div class="input-group-append" title="Refresh">
+        <a href="{% url 'pharmacy:stockalert_list' %}" class="btn btn-primary">
+            <i class="fas fa-redo"></i>
+        </a>
+    </div>
+    <input type="text" name="q" class="form-control" placeholder="Search alerts..." value="{{ search_query }}">
+    <select name="resolved" class="form-control">
+        <option value="all">All Statuses</option>
+        <option value="false" {% if selected_resolved == 'false' %}selected{% endif %}>Unresolved</option>
+        <option value="true" {% if selected_resolved == 'true' %}selected{% endif %}>Resolved</option>
+    </select>
+    <select name="drug" class="form-control">
+        <option value="all">All Drugs</option>
+        {% for drug in drugs %}
+        <option value="{{ drug.id }}" {% if selected_drug == drug.id|stringformat:"s" %}selected{% endif %}>
+            {{ drug.name }} ({{ drug.brand_name }})
+        </option>
+        {% endfor %}
+    </select>
+    <div class="input-group-append">
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+</div>
+<div class="row mt-4" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <input type="date" name="date_from" class="form-control" placeholder="From Date" value="{{ date_from }}">
+    </div>
+    <div>
+        <input type="date" name="date_to" class="form-control" placeholder="To Date" value="{{ date_to }}">
+    </div>
+</div>
+{% endblock list_filters %}
+
+{% block table_headers %}
+<th class="border-0" scope="col"><i class="fas fa-pills mr-2"></i>Drug</th>
+<th class="border-0" scope="col"><i class="fas fa-exclamation-circle mr-2"></i>Threshold</th>
+<th class="border-0" scope="col"><i class="fas fa-boxes mr-2"></i>Current Stock</th>
+<th class="border-0" scope="col"><i class="fas fa-calendar-alt mr-2"></i>Created</th>
+<th class="border-0" scope="col"><i class="fas fa-calendar-check mr-2"></i>Resolved</th>
+<th class="border-0" scope="col"><i class="fas fa-tasks mr-2"></i>Actions</th>
+{% endblock table_headers %}
+
+{% block table_body %}
+{% include 'pharmacy/stockalert/partials/stockalert_list_rows.html' %}
+{% endblock table_body %}

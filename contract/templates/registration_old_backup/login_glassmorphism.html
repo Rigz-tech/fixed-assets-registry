@@ -1,0 +1,118 @@
+{% extends "../contract/layouts/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="min-vh-100 d-flex align-items-center" style="background-image: url('{% static "assets/img/bg/ict_neon_coffee_bg.jpg" %}'); background-size: cover; background-position: center;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+        <!-- Glassmorphism Card -->
+        <div class="card shadow-soft border-0 p-4" style="
+          background: rgba(255, 255, 255, 0.15);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border-radius: 20px;
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        ">
+          <div class="card-header text-center pb-0 bg-transparent border-0">
+            <h2 class="h4 text-white">Sign in</h2>
+          </div>
+          <div class="card-body">
+            <form action="{% url 'login' %}" method="post" class="mt-4">
+              {% csrf_token %}
+              
+              <!-- Username Field -->
+              <div class="form-group">
+                <label for="{{ form.username.id_for_label }}" class="text-white">Username</label>
+                <div class="input-group mb-4" style="
+                  background: rgba(255, 255, 255, 0.1);
+                  border-radius: 10px;
+                  border: 1px solid rgba(255, 255, 255, 0.2);
+                ">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text bg-transparent border-0"><span class="fas fa-user text-white"></span></span>
+                  </div>
+                  <input type="text" name="{{ form.username.name }}" id="{{ form.username.id_for_label }}" 
+                         class="form-control bg-transparent border-0 text-white" 
+                         placeholder="Enter your username" 
+                         style="color: white !important;">
+                </div>
+              </div>
+              
+              <!-- Password Field -->
+              <div class="form-group">
+                <label for="{{ form.password.id_for_label }}" class="text-white">Password</label>
+                <div class="input-group mb-4" style="
+                  background: rgba(255, 255, 255, 0.1);
+                  border-radius: 10px;
+                  border: 1px solid rgba(255, 255, 255, 0.2);
+                ">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text bg-transparent border-0"><span class="fas fa-unlock-alt text-white"></span></span>
+                  </div>
+                  <input type="password" name="{{ form.password.name }}" id="{{ form.password.id_for_label }}" 
+                         class="form-control bg-transparent border-0 text-white" 
+                         placeholder="Enter your password"
+                         style="color: white !important;">
+                </div>
+              </div>
+              
+              <!-- Remember Me & Forgot Password -->
+              <div class="d-block d-sm-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="" id="rememberMe" name="remember_me">
+                  <label class="form-check-label text-white" for="rememberMe">Remember me</label>
+                </div>
+                <div><a href="#" class="small text-white text-right">Lost password?</a></div>
+              </div>
+              
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-block btn-primary" style="
+                background: rgba(0, 123, 255, 0.8);
+                border: none;
+                border-radius: 10px;
+                padding: 12px;
+                font-weight: 600;
+                letter-spacing: 1px;
+                backdrop-filter: blur(5px);
+              ">
+                Sign in
+              </button>
+              
+              <!-- Register Link -->
+              <div class="mt-3 text-center">
+                <span class="text-white">Don't have an account?</span>
+                <a href="#" class="text-white font-weight-bold">Sign up</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Additional styling for better glassmorphism effect */
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  input::placeholder {
+    color: rgba(255, 255, 255, 0.6) !important;
+  }
+  
+  input:focus {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25) !important;
+  }
+  
+  .form-control {
+    color: white !important;
+  }
+</style>
+{% endblock content %}

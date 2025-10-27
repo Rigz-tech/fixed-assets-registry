@@ -1,0 +1,126 @@
+{% load static %}
+
+<link href="{% static 'css/output.css' %}" rel="stylesheet">
+
+<style>
+    /* Auth component styles */
+    .auth {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .auth .btn-icon-only {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .auth .user img {
+        width: 24px;
+        height: 24px;
+        object-fit: cover;
+    }
+
+    .auth .small {
+        font-size: 0.75rem;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .auth .active-dot {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        font-size: 0.6rem;
+    }
+
+    .auth .navbar-toggler {
+        padding: 0.25rem;
+        border: none;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 992px) {
+        .auth {
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 10px;
+            gap: 10px;
+        }
+
+        .auth > div {
+            flex: 0 0 calc(25% - 10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .auth .small {
+            font-size: 0.65rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .auth > div {
+            flex: 0 0 calc(33% - 10px);
+        }
+
+        .auth .btn-icon-only {
+            width: 36px;
+            height: 36px;
+        }
+    }
+</style>
+
+<div class="auth">
+    {% if user.is_authenticated %}
+    <div class="user">
+        <div class="btn btn-outline-primary btn-pill btn-icon-only position-relative">
+            <div class="active-dot"><i class="fas fa-circle"></i></div>
+            {% if user.avatar %}
+            <img src="{{ user.avatar_url }}" alt="{{ user.username }}" class="img-fluid rounded-circle">
+            {% else %}
+            <img src="{% static 'assets/img/team/profile-picture-3.jpg' %}" alt="{{ user.username }}" class="img-fluid rounded-circle">
+            {% endif %}
+        </div>
+        <div class="small text-truncate" style="max-width: 80px;">{{ user.username }}</div>
+    </div>
+    <div class="logout">
+        <a href="{% url 'account_logout' %}" title="Logout" class="text-decoration-none">
+            <div class="btn btn-outline-primary btn-pill btn-icon-only">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <div class="small text-muted">Logout</div>
+        </a>
+    </div>
+    {% else %}
+    <div class="login">
+        <a href="{% url 'account_login' %}" title="Sign in" class="text-decoration-none">
+            <div class="btn btn-outline-primary btn-pill btn-icon-only">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="small text-muted">Login</div>
+        </a>
+    </div>
+    {% endif %}
+    
+    <div class="d-lg-none">
+        <button class="navbar-toggler btn btn-primary btn-pill btn-icon-only" type="button" 
+                data-toggle="collapse" data-target="#navbar_global" 
+                aria-controls="navbar_global" aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="small text-muted">Menu</div>
+    </div>
+    
+    <div class="mode">
+        <button class="btn btn-outline-primary btn-pill btn-icon-only" id="theme-toggle" title="Toggle theme">
+            <i id="theme-icon" class="fas fa-moon"></i>
+        </button>
+        <div class="small text-muted">Theme</div>
+    </div>
+</div>

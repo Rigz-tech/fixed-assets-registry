@@ -1,0 +1,100 @@
+{% load static %}
+
+{% for batch in batches %}
+<tr class="{% if batch.is_expired %}expired-batch{% elif batch.expires_soon %}expires-soon{% endif %}">
+    <!-- Batch Number Column -->
+    <td>
+        <strong>{{ batch.batch_number }}</strong>
+        {% if batch.batch_name %}
+            <br><small class="text-muted">{{ batch.batch_name }}</small>
+        {% endif %}
+    </td>
+
+    <!-- Drug Column -->
+    <td>
+        <a href="{% url 'pharmacy:drug_detail' batch.drug.pk %}" title="View Drug">
+            {{ batch.drug.brand_name }}<br>
+            <small class="text-muted">{{ batch.drug.name }}</small>
+        </a>
+    </td>
+
+    <!-- Supplier Column -->
+    <td>
+        <a href="#" title="View Supplier">
+            {{ batch.supplier.name }}
+        </a>
+    </td>
+
+    <!-- Manufacturing Date Column -->
+    <td>
+        {{ batch.manufacturing_date|date:"Y-m-d" }}
+    </td>
+
+    <!-- Expiry Date Column -->
+    <td>
+        {{ batch.expiration_date|date:"Y-m-d" }}<br>
+        <small>
+            {% if batch.is_expired %}
+                <span class="text-danger">Expired</span>
+            {% elif batch.expires_soon %}
+                <span class="text-warning">{{ batch.days_until_expiry }} days left</span>
+            {% else %}
+                <span class="text-success">Valid</span>
+            {% endif %}
+        </small>
+    </td>
+
+    <!-- Stock Column -->
+    <td class="{% if batch.remaining_quantity == 0 %}stock-out{% elif batch.is_low_stock %}stock-low{% endif %}">
+        {{ batch.remaining_quantity }}/{{ batch.initial_quantity }}
+        {% if batch.remaining_quantity == 0 %}
+            <i class="fas fa-times-circle ml-1"></i>
+        {% elif batch.is_low_stock %}
+            <i class="fas fa-exclamation-triangle ml-1"></i>
+        {% endif %}
+    </td>
+
+    <!-- Actions Column -->
+    <td>
+        <div class="crud-btns">
+            <!-- View Button -->
+            <div>
+                <a href="{% url 'pharmacy:drugbatch_detail' batch.pk %}"
+                    class="btn btn-icon-only btn-outline-info btn-sm btn-pill"
+                    title="View Details">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+
+            {% if perms.pharmacy.change_drugbatch %}
+                <!-- Edit Button -->
+                <div>
+                    <a href="{% url 'pharmacy:drugbatch_update' batch.pk %}" 
+                        class="btn btn-icon-only btn-warning btn-sm btn-pill"
+                        title="Edit">
+                        <i class="fa fa-edit"></i>
+                    </a>
+                </div>
+            {% endif %}
+
+            {% if perms.pharmacy.delete_drugbatch %}
+                <!-- Delete Button -->
+                <div>
+                    <a href="{% url 'pharmacy:drugbatch_delete' batch.pk %}"
+                        class="btn btn-icon-only btn-outline-danger btn-sm btn-pill"
+                        title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="7" class="text-center text-muted py-4">
+        No batches found matching your filters.
+        {% if request.GET %}Try adjusting your search criteria.{% endif %}
+    </td>
+</tr>
+{% endfor %}

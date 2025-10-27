@@ -1,0 +1,134 @@
+{% extends 'account/auth_base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block head_title %}{% trans "Confirm Email" %} - CEMFS{% endblock %}
+{% block page_title %}{% trans "Verify Your Email" %}{% endblock %}
+
+{% block content %}
+<div class="h-full w-full flex justify-center items-center py-10 relative z-20">
+    <div class="bg-gradient-to-r from-blue-600 via-maroon-600 to-gold-500 rounded-3xl p-1 shadow-xl relative z-20 max-w-3xl w-full">
+        <div class="bg-white dark:bg-navy-800 rounded-2xl p-8 md:p-10 shadow-inner space-y-6 relative z-20">
+            <!-- Logo -->
+            <div class="flex justify-center mb-4">
+                <img src="{% static 'assets/img/brand/ciclogo.svg' %}" alt="CIC Logo"
+                    class="w-20 h-20 rounded-full bg-white/80 p-2 shadow-md relative z-20">
+            </div>
+
+            <h1 class="text-3xl md:text-4xl font-bold text-center text-maroon-700 dark:text-gold-500 cursor-default relative z-20">
+                {% if confirmation %}Email Verification{% else %}Link Expired{% endif %}
+            </h1>
+
+            {% if confirmation %}
+            <!-- Success State -->
+            <div class="text-center space-y-6">
+                <!-- Verification Icon -->
+                <div class="mx-auto w-20 h-20 md:w-24 md:h-24 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                    <i class="fa fa-check-circle text-2xl md:text-3xl text-white"></i>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xl md:text-2xl font-semibold text-coffee-800 dark:text-gold-400">
+                        {% trans "Almost There!" %}
+                    </h3>
+
+                    <div class="space-y-3 text-center">
+                        <p class="text-coffee-600 dark:text-gold-300 text-base md:text-lg">
+                            {% blocktrans with confirmation.email_address.email as email %}
+                            Please confirm that <strong class="text-maroon-700 dark:text-gold-400">{{ email }}</strong> is your email address.
+                            {% endblocktrans %}
+                        </p>
+                        <p class="text-sm text-coffee-500 dark:text-gold-200">
+                            {% trans "Click the button below to verify your email and activate your account." %}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Confirmation Form -->
+                <form method="post" action="{% url 'account_confirm_email' confirmation.key %}" class="space-y-6">
+                    {% csrf_token %}
+
+                    <div>
+                        <button type="submit"
+                                class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-base md:text-lg font-semibold rounded-xl text-white bg-gradient-to-r from-maroon-600 via-blue-600 to-gold-500 hover:from-gold-500 hover:to-maroon-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-navy-500 transition-all duration-200 ease-in-out transform hover:-translate-y-1 hover:shadow-lg">
+                            <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                                <i class="fa fa-check-circle text-white group-hover:text-gray-200"></i>
+                            </span>
+                            {% trans 'Verify Email Address' %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            {% else %}
+            <!-- Expired/Invalid Link -->
+            <div class="text-center space-y-6">
+                <!-- Error Icon -->
+                <div class="mx-auto w-20 h-20 md:w-24 md:h-24 bg-gradient-to-r from-red-500 to-red-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                    <i class="fa fa-times-circle text-2xl md:text-3xl text-white"></i>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xl md:text-2xl font-semibold text-coffee-800 dark:text-gold-400">
+                        {% trans "Link Expired or Invalid" %}
+                    </h3>
+
+                    <div class="space-y-3">
+                        <p class="text-coffee-600 dark:text-gold-300 text-base md:text-lg">
+                            {% trans "This email confirmation link has expired or is invalid." %}
+                        </p>
+                        <p class="text-sm text-coffee-500 dark:text-gold-200">
+                            {% trans "Please request a new confirmation email to verify your account." %}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex justify-center">
+                    <a href="{% url 'account_login' %}"
+                       class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-base md:text-lg font-semibold rounded-xl text-white bg-gradient-to-r from-maroon-600 via-blue-600 to-gold-500 hover:from-gold-500 hover:to-maroon-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-navy-500 transition-all duration-200 ease-in-out transform hover:-translate-y-1 hover:shadow-lg">
+                        <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                            <i class="fa fa-sign-in text-white group-hover:text-gray-200"></i>
+                        </span>
+                        {% trans "Go to Sign In" %}
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Additional Help -->
+            <div class="text-center mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <p class="text-sm text-coffee-500 dark:text-gold-200">
+                    {% trans "Need help?" %}
+                    <a href="mailto:support@cic.org.pg" class="font-medium text-blue-600 dark:text-blue-400 hover:text-blue-500 transition-colors duration-200">
+                        <i class="fa fa-envelope mr-1"></i>
+                        {% trans "Contact Support" %}
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Add loading state to confirmation form
+    document.addEventListener('DOMContentLoaded', function() {
+        const confirmForm = document.querySelector('form');
+        if (confirmForm) {
+            confirmForm.addEventListener('submit', function(e) {
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>Verifying...';
+                submitBtn.disabled = true;
+
+                // Re-enable button after 5 seconds in case of error
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 5000);
+            });
+        }
+    });
+</script>
+{% endblock %}

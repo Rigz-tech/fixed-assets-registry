@@ -1,0 +1,109 @@
+{% load static %}
+
+{% for dispensation in dispensations %}
+<tr class="dispensation-card">
+    <!-- Date Column -->
+    <td>
+        {{ dispensation.dispensation_date|date:"Y-m-d H:i" }}
+    </td>
+
+    <!-- Patient Column -->
+    <td>
+        <a href="{% url 'pharmacy:patient_detail' dispensation.prescription_item.prescription.patient.pk %}"
+            title="View Patient">
+            {{ dispensation.prescription_item.prescription.patient.user.get_full_name }}
+        </a>
+    </td>
+
+    <!-- Prescription Column -->
+    <td>
+        <a href="{% url 'pharmacy:prescription_detail' dispensation.prescription_item.prescription.pk %}"
+            title="View Prescription">
+            RX-{{ dispensation.prescription_item.prescription.id|stringformat:"06d" }}
+        </a>
+    </td>
+
+    <!-- Drug Column -->
+    <td>
+        <a href="{% url 'pharmacy:drug_detail' dispensation.prescription_item.drug.pk %}" title="View Drug">
+            {{ dispensation.prescription_item.drug.brand_name }}
+            <small class="d-block text-muted">{{ dispensation.prescription_item.drug.name }}</small>
+        </a>
+    </td>
+
+    <!-- Batch Column -->
+    <td class="{% if dispensation.batch.is_expired %}batch-expired{% endif %}">
+        <a href="{% url 'pharmacy:drugbatch_detail' dispensation.batch.pk %}" title="View Batch">
+            {{ dispensation.batch.batch_number }}
+            <small class="d-block text-muted">
+                Exp: {{ dispensation.batch.expiration_date|date:"Y-m-d" }}
+                {% if dispensation.batch.is_expired %}
+                <span class="text-danger">(Expired)</span>
+                {% endif %}
+            </small>
+        </a>
+    </td>
+
+    <!-- Quantity Column -->
+    <td>
+        <span class="badge badge-pill badge-primary">
+            {{ dispensation.quantity }}
+        </span>
+    </td>
+
+    <!-- Dispensed By Column -->
+    <td>
+        <a href="{% url 'pharmacy:staff_detail' dispensation.dispensed_by.pk %}" title="View Staff">
+            {{ dispensation.dispensed_by.user.get_full_name }}
+            <small class="d-block text-muted">
+                {{ dispensation.dispensed_by.get_staff_type_display }}
+            </small>
+        </a>
+    </td>
+
+    <!-- Notes Column -->
+    <td class="notes-short" title="{{ dispensation.notes|default:'No notes' }}">
+        {{ dispensation.notes|default:"-"|truncatechars:30 }}
+    </td>
+
+    <!-- Actions Column -->
+    <td>
+        <div class="crud-btns">
+            <!-- View Button -->
+            <div>
+                <a href="{% url 'pharmacy:dispensation_detail' dispensation.pk %}"
+                    class="btn btn-icon-only btn-outline-info btn-sm btn-pill" title="View Details">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+
+            {% if perms.pharmacy.change_dispensation %}
+            <!-- Edit Button -->
+            <div>
+                <a href="{% url 'pharmacy:dispensation_update' dispensation.pk %}"
+                    class="btn btn-icon-only btn-warning btn-sm btn-pill" title="Edit">
+                    <i class="fa fa-edit"></i>
+                </a>
+            </div>
+            {% endif %}
+
+            {% if perms.pharmacy.delete_dispensation %}
+            <!-- Delete Button -->
+            <div>
+                <a href="{% url 'pharmacy:dispensation_delete' dispensation.pk %}"
+                    class="btn btn-icon-only btn-outline-danger btn-sm btn-pill" title="Delete">
+                    <i class="fas fa-trash"></i>
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="9" class="text-center text-muted py-4">
+        No dispensations found matching your filters.
+        {% if request.GET %}Try adjusting your search criteria.{% endif %}
+    </td>
+</tr>
+{% endfor %}

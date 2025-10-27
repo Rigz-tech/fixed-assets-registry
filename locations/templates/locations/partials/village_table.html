@@ -1,0 +1,61 @@
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Province</th>
+            <th>District</th>
+            <th>LLG Ward</th>
+            <th>Village Name</th>
+            <th>Code</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for village in villages %}
+        <tr>
+            <td>{{ village.llg_ward.district.province.name }}</td>
+            <td>{{ village.llg_ward.district.name }}</td>
+            <td>{{ village.llg_ward.name }}</td>
+            <td>{{ village.name }}</td>
+            <td>{{ village.code }}</td>
+            <td>
+                <a href="{% url 'locations:village_update' village.pk %}"
+                    class="btn btn-sm btn-outline-primary">Edit</a>
+                <a href="{% url 'locations:village_delete' village.pk %}"
+                    class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">No villages found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if is_paginated %}
+<nav aria-label="Page navigation">
+    <ul class="pagination">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+            <a class="page-link"
+                hx-get="?province={{ selected_province }}&district={{ selected_district }}&llg_ward={{ selected_llgward }}&page={{ page_obj.previous_page_number }}"
+                hx-target="#village-table" hx-trigger="click">Previous</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">Previous</span></li>
+        {% endif %}
+
+        <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+
+        {% if page_obj.has_next %}
+        <li class="page-item">
+            <a class="page-link"
+                hx-get="?province={{ selected_province }}&district={{ selected_district }}&llg_ward={{ selected_llgward }}&page={{ page_obj.next_page_number }}"
+                hx-target="#village-table" hx-trigger="click">Next</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">Next</span></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}

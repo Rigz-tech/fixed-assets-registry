@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floating Image Without Taking Space</title>
+    <style>
+        .container {
+            position: relative; /* Required for absolute positioning of the child */
+            width: 80%; /* Just for example */
+            margin: 0 auto; /* Center the container */
+        }
+
+        .floating-image {
+            position: absolute; /* Absolute positioning */
+            top: 20px; /* Position from the top of the container */
+            left: 30px; /* Position from the left of the container */
+            width: 150px; /* Set a fixed width */
+            height: auto; /* Maintain aspect ratio */
+            border: 2px solid #ccc; /* Optional: Add a border for visibility */
+        }
+
+        .content {
+            margin-top: 40px; /* Add some space at the top of the content */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="https://via.placeholder.com/150" alt="Floating Image" class="floating-image">
+        <div class="content">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% load static %}
+<form id="major-region-form" method="post"
+      hx-post="{% url 'landing_page' %}" hx-target="#results-container">
+    <input type="hidden" name="form_type" value="major_region">
+    {% csrf_token %}
+    
+    <h4 class="mb-4 border-bottom pb-2">
+        <i class="fas fa-globe-americas me-2"></i>Major World Region
+    </h4>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label for="{{ form.major_region.id_for_label }}" class="form-label">Major Region</label>
+                {{ form.major_region }}
+                <div class="form-text">Select a major world region</div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">Region Code Preview</h6>
+                    <div id="region-code-preview" class="display-4 text-center">
+                        {% if form.instance.code %}
+                            {{ form.instance.code }}
+                        {% else %}
+                            --
+                        {% endif %}
+                    </div>
+                    <p class="card-text text-muted small mt-2">Code will be auto-generated after save</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="d-flex justify-content-between mt-4">
+        <button type="button" class="btn btn-outline-secondary" onclick="resetForm('major-region-form')">
+            <i class="fas fa-undo me-1"></i> Reset
+        </button>
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save me-1"></i> Save Region
+        </button>
+    </div>
+</form>

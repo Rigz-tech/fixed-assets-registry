@@ -1,0 +1,66 @@
+{% load static %}
+{% for diagnosis in diagnoses %}
+<tr>
+    <!-- Name Column -->
+    <td class="text-left">
+        <a href="{% url 'pharmacy:diagnosis_detail' diagnosis.pk %}" title="View Details">
+            <strong>{{ diagnosis.name }}</strong>
+        </a>
+    </td>
+
+    <!-- ICD Code Column -->
+    <td>
+        <span class="diagnosis-code">
+            {{ diagnosis.get_code_display }}
+        </span>
+    </td>
+
+    <!-- Description Column -->
+    <td class="description-cell" title="{{ diagnosis.description }}">
+        {{ diagnosis.description|default:"-"|truncatechars:50 }}
+    </td>
+
+    <!-- Actions Column -->
+    <td>
+        <div class="crud-btns">
+            <!-- View Button -->
+            <div>
+                <a href="{% url 'pharmacy:diagnosis_detail' diagnosis.pk %}"
+                    class="btn btn-icon-only btn-outline-info btn-sm btn-pill"
+                    title="View Details">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+
+            {% if perms.pharmacy.change_diagnosis %}
+                <!-- Edit Button -->
+                <div>
+                    <a href="{% url 'pharmacy:diagnosis_update' diagnosis.pk %}" 
+                        class="btn btn-icon-only btn-warning btn-sm btn-pill"
+                        title="Edit">
+                        <i class="fa fa-edit"></i>
+                    </a>
+                </div>
+            {% endif %}
+
+            {% if perms.pharmacy.delete_diagnosis %}
+                <!-- Delete Button -->
+                <div>
+                    <a href="{% url 'pharmacy:diagnosis_delete' diagnosis.pk %}"
+                        class="btn btn-icon-only btn-outline-danger btn-sm btn-pill"
+                        title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="4" class="text-center text-muted py-4">
+        No diagnoses found matching your filters.
+        {% if request.GET %}Try adjusting your search criteria.{% endif %}
+    </td>
+</tr>
+{% endfor %}

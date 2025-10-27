@@ -1,0 +1,718 @@
+{% load static %}
+
+<link href="{% static 'css/output.css' %}" rel="stylesheet">
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Qwigley&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+        /* Default font for everything */
+    }
+
+    /* Apply Qwigley only to the logo */
+    .wrapper .logo a {
+        color: goldenrod;
+        font-family: 'Qwigley', cursive;
+        /* Override with Qwigley */
+        font-size: 40px;
+        /* Adjust size (Qwigley looks best larger) */
+        font-weight: 400;
+        /* Handwriting fonts often ignore weight */
+        text-decoration: none;
+    }
+
+    nav {
+        position: fixed;
+        z-index: 100;
+        max-width: 74rem;
+        /* A4 width */
+        width: 100%;
+        background: linear-gradient(to bottom, rgba(128, 0, 0, 0.77), rgba(0, 0, 255, 0.77));
+        margin: auto;
+        display: flex;
+        align-items: center;
+        align-content: center;
+        justify-content: center;
+        border-bottom-right-radius: 2rem;
+        border-bottom-left-radius: 2rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        top: 0;
+    }
+
+    nav .wrapper {
+        position: relative;
+        width: 100%;
+        padding: 0px 30px;
+        height: 70px;
+        line-height: 70px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .wrapper .logo a {
+        color: goldenrod;
+        font-size: 30px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .wrapper .nav-links {
+        display: flex;
+        gap: 10px;
+    }
+
+    .nav-links .nav-item {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .nav-links .nav-item a {
+        color: #f2f2f2;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 500;
+        padding: 9px 15px;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+    }
+
+    .nav-links .nav-item a:hover {
+        background: linear-gradient(300deg, rgba(128, 0, 0, 0.77), rgba(0, 0, 255, 0.77));
+        text-decoration: bolder;
+        color: gold;
+    }
+
+    .nav-links .mobile-item {
+        display: none;
+    }
+
+    .nav-links .drop-menu {
+        position: absolute;
+        background: linear-gradient(to bottom, darkblue, maroon);
+        width: 180px;
+        line-height: 45px;
+        top: 85px;
+        opacity: 0;
+        visibility: hidden;
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .nav-links .nav-item:hover .drop-menu,
+    .nav-links .nav-item:hover .mega-box {
+        transition: all 0.3s ease;
+        top: 70px;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .drop-menu .nav-item a {
+        width: 100%;
+        display: block;
+        padding: 0 0 0 15px;
+        font-weight: 400;
+        border-radius: 0px;
+    }
+
+    .mega-box {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        padding: 0 30px;
+        top: 85px;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .mega-box .content {
+        background: linear-gradient(to bottom, darkblue, maroon);
+        padding: 25px 20px;
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        z-index: 1000 !important;
+    }
+
+    .mega-box .content .row {
+        width: calc(25% - 30px);
+        line-height: 45px;
+    }
+
+    .content .row img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .content .row header {
+        color: #f2f2f2;
+        font-size: 20px;
+        font-weight: 500;
+    }
+
+    .content .row .mega-links {
+        margin-left: -40px;
+        border-left: 1px solid rgba(255, 255, 255, 0.09);
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .row .mega-links .nav-item {
+        padding: 0 20px;
+    }
+
+    .row .mega-links .nav-item a {
+        padding: 0px;
+        padding: 0 20px;
+        color: #d9d9d9;
+        font-size: 17px;
+        display: block;
+    }
+
+    .row .mega-links .nav-item a:hover {
+        color: #f2f2f2;
+    }
+
+    .wrapper .btn {
+        color: #fff;
+        font-size: 20px;
+        cursor: pointer;
+        display: none;
+    }
+
+    .wrapper .btn.close-btn {
+        position: absolute;
+        right: 30px;
+        top: 10px;
+    }
+
+    /* Improved mobile responsiveness */
+    @media screen and (max-width: 970px) {
+        nav {
+            max-width: 100%;
+            border-radius: 0;
+            margin: 0 auto;
+            width: 100%;
+            position: fixed;
+            z-index: 99;
+            top: 0;
+            left: 0;
+            right: 0;
+            /* background: linear-gradient(to bottom, rgba(77, 0, 0, 0.9), rgba(0, 0, 77, 0.9)); */
+        }
+
+        .wrapper {
+            padding: 0 20px;
+        }
+
+        .wrapper .btn {
+            display: block;
+            z-index: 1000;
+        }
+
+        .wrapper .nav-links {
+            position: fixed;
+            height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            top: 0;
+            left: -100%;
+            background: linear-gradient(to bottom, rgba(77, 0, 0, 0.9), rgba(0, 0, 77, 0.9));
+            display: flex;
+            flex-direction: column;
+            padding: 80px 20px 30px;
+            line-height: normal;
+            overflow-y: auto;
+            box-shadow: none;
+            transition: all 0.4s ease;
+            gap: 15px;
+            z-index: 999;
+        }
+
+        /* custom scroll bar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #242526;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3A3B3C;
+            border-radius: 4px;
+        }
+
+        #menu-btn:checked~.nav-links {
+            left: 0;
+        }
+
+        #menu-btn:checked~.btn.menu-btn {
+            display: none;
+        }
+
+        #close-btn:checked~.btn.menu-btn {
+            display: block;
+        }
+
+        .nav-links .nav-item {
+            margin: 0;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links .nav-item a {
+            padding: 12px 15px;
+            display: block;
+            font-size: 18px;
+        }
+
+        .nav-links .drop-menu {
+            position: static;
+            opacity: 1;
+            top: auto;
+            visibility: visible;
+            padding-left: 0;
+            width: 100%;
+            max-height: 0;
+            overflow: hidden;
+            box-shadow: none;
+            transition: all 0.4s ease;
+            background: transparent;
+            margin-top: 10px;
+        }
+
+        #showDrop:checked~.drop-menu,
+        #showMega:checked~.mega-box {
+            max-height: 1000px;
+        }
+
+        .nav-links .desktop-item {
+            display: none;
+        }
+
+        .desktop-item {
+            display: none !important;
+        }
+
+        .nav-links .mobile-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #f2f2f2;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 12px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .nav-links .mobile-item:hover {
+            background: #3A3B3C;
+        }
+
+        .drop-menu .nav-item {
+            margin: 0;
+            padding: 0;
+            border-bottom: none;
+        }
+
+        .drop-menu .nav-item a {
+            border-radius: 5px;
+            font-size: 16px;
+            padding-left: 30px !important;
+            background: rgba(255, 255, 255, 0.05);
+            margin-bottom: 5px;
+        }
+
+        .mega-box {
+            position: static;
+            top: auto;
+            opacity: 1;
+            visibility: visible;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background: transparent;
+            margin-top: 10px;
+        }
+
+        .mega-box .content {
+            box-shadow: none;
+            flex-direction: column;
+            padding: 0;
+            background: transparent;
+        }
+
+        .mega-box .content .row {
+            width: 100%;
+            margin-bottom: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 15px;
+        }
+
+        .mega-box .content .row:nth-child(1),
+        .mega-box .content .row:nth-child(2) {
+            border-top: 0;
+            padding-top: 0;
+        }
+
+        .content .row .mega-links {
+            border-left: 0;
+            padding-left: 0;
+            margin-left: 0;
+        }
+
+        .row .mega-links .nav-item {
+            margin: 5px 0;
+        }
+
+        .content .row header {
+            font-size: 18px;
+            margin-bottom: 10px;
+            padding-left: 15px;
+        }
+
+        .dropdown-submenu .dropdown-menu {
+            padding-left: 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .dropdown-submenu:hover .dropdown-menu {
+            max-height: 1000px;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+    }
+
+    nav input {
+        display: none;
+    }
+
+    .body-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        text-align: center;
+        padding: 0 30px;
+    }
+
+    .body-text div {
+        font-size: 45px;
+        font-weight: 600;
+    }
+
+    .wrapper .logo:hover {
+        padding-bottom: 0.5rem;
+        letter-spacing: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    header {
+        color: rgb(0, 157, 255) !important;
+        line-height: normal;
+        font-size: medium !important;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    nav .mega-links .nav-item a {
+        font-size: small !important;
+        line-height: 3;
+    }
+
+    .mega-links .nav-item a:hover {
+        color: gold;
+    }
+
+    .mr-2 {
+        margin-right: 0.5rem;
+    }
+
+    .content>.row:nth-child(2) {
+        margin-left: 1rem;
+    }
+
+    .nav-link-inner-text {
+        color: rgb(77, 255, 255) !important;
+    }
+
+    .nav-link-arrow {
+        color: rgb(77, 255, 255) !important;
+    }
+
+    .nav-link-arrow:hover {
+        color: gold !important;
+    }
+
+    @media screen and (max-width: 970px) {
+
+        /* Restore original collapsed state */
+        .mega-box {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        /* Expanded state when checked */
+        #showMega:checked~.mega-box {
+            max-height: 60vh;
+            /* Limit height to 60% of viewport */
+            overflow-y: auto;
+            /* Enable scrolling */
+            padding-bottom: 15px;
+            /* Add some space at bottom */
+        }
+
+        /* Fix for dropdown menus inside mega box */
+        .mega-box .dropdown-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .dropdown-submenu:hover .dropdown-menu,
+        .dropdown-submenu:focus-within .dropdown-menu {
+            max-height: 40vh;
+            overflow-y: auto;
+        }
+
+        /* Scrollbar styling */
+        #showMega:checked~.mega-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #showMega:checked~.mega-box::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+
+        /* Smooth scrolling */
+        .mega-box,
+        .dropdown-menu {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+    }
+</style>
+<div class="nav-item">
+    <a href="#" class="desktop-item">CRUD <i class="fas fa-chevron-down"></i></a>
+    <input type="checkbox" id="showMega">
+    <label for="showMega" class="mobile-item">CRUD <i class="fas fa-chevron-down"></i></label>
+    <div class="mega-box">
+        <div class="content">
+            <div class="row">
+                <img src="{% static 'assets/img/bg/coffee_cup_bluish_bg.jpg' %}" alt="">
+            </div>
+            <div class="row">
+                <header><i class="fas fa-user"></i> USERS</header>
+                <div class="mega-links">
+                    <div class="nav-item dropdown-submenu">
+                        <a href="#"
+                            class="dropdown-toggle d-flex justify-content-between align-items-center"
+                            aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-user"></i> <span class="nav-link-inner-text">USERS</span>
+                            <span class="fas fa-angle-right nav-link-arrow"></span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="nav-item"><a href="{% url 'customuser_list' %}"
+                                    class="dropdown-item"><i class="fas fa-eye mr-2"></i>Users</a></div>
+                            <div class="nav-item"><a href="{% url 'customuser_create' %}"
+                                    class="dropdown-item"><i class="fas fa-user-plus mr-2"></i>Add User</a>
+                            </div>
+                            <div class="nav-item"><a href="{% url 'customuser:customuser_list' %}"
+                                    class="dropdown-item"><i class="fas fa-eye mr-2"></i> Users 2</a></div>
+                            <div class="nav-item"><a href="{% url 'customuser:customuser_create' %}"
+                                    class="dropdown-item"><i class="fas fa-user-plus mr-2"></i>Add User
+                                    2</a></div>
+                        </div>
+                    </div>
+                    <div class="nav-item dropdown-submenu">
+                        <a href="#"
+                            class="dropdown-toggle d-flex justify-content-between align-items-center"
+                            aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-user"></i> <span class="nav-link-inner-text">EXPORTERS</span>
+                            <span class="fas fa-angle-right nav-link-arrow"></span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="nav-item"><a href="{% url 'exporter_list' %}"
+                                    class="dropdown-item"><i class="fas fa-eye mr-2"></i>Exporters</a></div>
+                            <div class="nav-item"><a href="{% url 'exporter_create' %}"
+                                    class="dropdown-item"><i class="fas fa-user-plus mr-2"></i>Exporter</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <header><i class="fas fa-globe"></i> REGIONS</header>
+                <div class="mega-links">
+                    <div class="nav-item dropdown-submenu">
+                        <a href="#"
+                            class="dropdown-toggle d-flex justify-content-between align-items-center"
+                            aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-globe"></i> <span class="nav-link-inner-text">REGIONS</span>
+                            <span class="fas fa-angle-right nav-link-arrow"></span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="nav-item"><a href="{% url 'worldmajorregion_list' %}"
+                                    class="dropdown-item"><i class="fas fa-eye mr-2"></i>Regions</a></div>
+                            <div class="nav-item"><a href="{% url 'worldmajorregion_create' %}"
+                                    class="dropdown-item"><i class="fas fa-plus-circle mr-2"></i>Add
+                                    Region</a></div>
+                        </div>
+                    </div>
+                    <div class="nav-item dropdown-submenu">
+                        <a href="#"
+                            class="dropdown-toggle d-flex justify-content-between align-items-center"
+                            aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-globe-asia"></i> <span class="nav-link-inner-text">SUB
+                                REGIONS</span>
+                            <span class="fas fa-angle-right nav-link-arrow"></span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="nav-item"><a href="{% url 'worldsubregion_list' %}"
+                                    class="dropdown-item"><i class="fas fa-eye mr-2"></i>Regions</a></div>
+                            <div class="nav-item"><a href="{% url 'worldsubregion_create' %}"
+                                    class="dropdown-item"><i class="fas fa-plus-circle mr-2"></i>Add
+                                    Region</a></div>
+                        </div>
+                    </div>
+                    <div class="nav-item dropdown-submenu">
+                        <a href="#"
+                            class="dropdown-toggle d-flex justify-content-between align-items-center"
+                            aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-globe"></i> <span class="nav-link-inner-text">COUNTRY</span>
+                            <span class="fas fa-angle-right nav-link-arrow"></span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="nav-item"><a href="{% url 'country_list' %}"
+                                    class="dropdown-item"><i class="fas fa-eye mr-2"></i>Countries</a></div>
+                            <div class="nav-item"><a href="{% url 'create_country' %}"
+                                    class="dropdown-item"><i class="fas fa-plus-circle mr-2"></i>Country</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <header><i class="fas fa-file-contract"></i> CONTRACTS</header>
+                <div class="mega-links">
+                    <div class="nav-item dropdown-submenu">
+                        <a href="#"
+                            class="dropdown-toggle d-flex justify-content-between align-items-center"
+                            aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-globe"></i> <span class="nav-link-inner-text">CONTRACTS
+                                ID</span>
+                            <span class="fas fa-angle-right nav-link-arrow"></span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="nav-item"><a href="{% url 'contractid_list' %}"
+                                    class="dropdown-item"><i class="fas fa-eye mr-2"></i>Contracts</a></div>
+                            <div class="nav-item"><a href="{% url 'contractid_create' %}"
+                                    class="dropdown-item"><i class="fas fa-plus-circle mr-2"></i>Contract
+                                    ID</a></div>
+                        </div>
+                    </div>
+                    <div class="nav-item dropdown-submenu">
+                        <a href="#"
+                            class="dropdown-toggle d-flex justify-content-between align-items-center"
+                            aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-globe"></i> <span class="nav-link-inner-text">CONTRACTS</span>
+                            <span class="fas fa-angle-right nav-link-arrow"></span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="nav-item"><a href="{% url 'contract_list_view' %}"
+                                    class="dropdown-item"><i class="fas fa-eye mr-2"></i>Contracts</a></div>
+                            <div class="nav-item"><a href="{% url 'contract_create_view' %}"
+                                    class="dropdown-item"><i
+                                        class="fas fa-plus-circle mr-2"></i>Contract</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <header><i class="fas fa-coffee"></i> OPERATIONS</header>
+                <div class="mega-links">
+                    <div class="nav-item dropdown-submenu">
+                        <a href="#"
+                            class="dropdown-toggle d-flex justify-content-between align-items-center"
+                            aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-coffee"></i> <span class="nav-link-inner-text">COFFEE
+                                VARIETY</span>
+                            <span class="fas fa-angle-right nav-link-arrow"></span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="nav-item"><a href="{% url 'coffeevariety_list' %}"
+                                    class="dropdown-item"><i class="fas fa-eye mr-2"></i>Varieties</a></div>
+                            <div class="nav-item"><a href="{% url 'coffeevariety_create' %}"
+                                    class="dropdown-item"><i class="fas fa-plus-circle mr-2"></i>Variety</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nav-item dropdown-submenu">
+                        <a href="#"
+                            class="dropdown-toggle d-flex justify-content-between align-items-center"
+                            aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-coffee"></i> <span class="nav-link-inner-text">QLTY CTRL</span>
+                            <span class="fas fa-angle-right nav-link-arrow"></span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="nav-item"><a href="{% url 'qc_list' %}" class="dropdown-item"><i
+                                        class="fas fa-eye mr-2"></i>QC List</a></div>
+                            <div class="nav-item"><a href="{% url 'qc_create' %}" class="dropdown-item"><i
+                                        class="fas fa-plus-circle mr-2"></i>QC</a></div>
+                        </div>
+                    </div>
+                    <div class="nav-item dropdown-submenu">
+                        <a href="#"
+                            class="dropdown-toggle d-flex justify-content-between align-items-center"
+                            aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-ship"></i> <span class="nav-link-inner-text">SHIPMENT</span>
+                            <span class="fas fa-angle-right nav-link-arrow"></span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="nav-item"><a href="{% url 'shipment_list' %}"
+                                    class="dropdown-item"><i class="fas fa-eye mr-2"></i>Shipments</a></div>
+                            <div class="nav-item"><a href="{% url 'shipment_create' %}"
+                                    class="dropdown-item"><i
+                                        class="fas fa-plus-circle mr-2"></i>Shipment</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <header><i class="fas fa-chart-bar"></i> DASHBOARD</header>
+                <div class="mega-links">
+                    <div class="nav-item"><a href="{% url 'dashboard' %}" class="dropdown-item"><i
+                                class="fas fa-eye mr-2"></i>Dashboard</a></div>
+                    <div class="nav-item"><a href="{% url 'dashboard2' %}" class="dropdown-item"><i
+                                class="fas fa-eye mr-2"></i>Dashboard 2</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

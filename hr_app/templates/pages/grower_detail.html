@@ -1,0 +1,28 @@
+{%  load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Grower Detail</title>
+    <link rel="stylesheet" href="{% static 'css/card.css' %}">
+</head>
+<body>
+  <div class="profile-card">
+    <h1>{{ grower.name }}</h1>
+    <p><img src="{{ grower.profile_pic.url }}" height="300"></p>
+    <p>ID: {{ grower.id }}</p>
+    <p>Age: {{ grower.age }}</p>
+    <p>Trees: {{ grower.coffee_trees }}</p>
+    <p>Hactares: {{ grower.coffee_ha }}</p>
+    <p>Green Bean Bags: {{ grower.greenbean_bags_per_annum }}</p>
+    <p>Address: {{ grower.address }}</p>
+    <p>Email: {{ grower.email }}</p>
+    <p>Number: {{ grower.phone_number }}</p>
+    <p>Status: {{ grower.grower_status }}</p>
+    <p><img src="{{ grower.qr_code.url }}"</p>
+  </div>
+    <!-- Display other detailed information here -->
+    <a href="{% url 'home' %}">Back to Grower List</a>
+</body>
+</html>

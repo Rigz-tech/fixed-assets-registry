@@ -1,0 +1,6 @@
+<option value="">All LLG Wards</option>
+{% for ward in llgwards %}
+<option value="{{ ward.id }}">{{ ward.name }}</option>
+{% empty %}
+<option disabled>No LLG Wards available</option>
+{% endfor %}

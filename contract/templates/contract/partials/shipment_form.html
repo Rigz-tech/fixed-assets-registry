@@ -1,0 +1,50 @@
+<!-- Coffee Shipment Form -->
+<div class="card card-sm card-body bg-primary border-light mb-0">
+    <div class="card-header bg-primary" id="headingCoffeeShipment">
+        <h2 class="mb-0">
+            <a href="#collapseCoffeeShipment" class="accordion-panel-header" role="button" data-toggle="collapse"
+                data-target="#collapseCoffeeShipment" aria-expanded="false" aria-controls="collapseCoffeeShipment">
+                <span class="icon-title h5 mb-0 font-weight-bold">
+                    <span><i class="fas fa-ship mr-2"></i>Shipment</span>
+                    <span><i class="fas fa-plus-circle float-right"></i></span>
+                </span>
+            </a>
+        </h2>
+    </div>
+    <div id="collapseCoffeeShipment" class="collapse" aria-labelledby="headingCoffeeShipment"
+        data-parent="#accordionForms">
+        <div class="pt-3">
+            <div class="container shadow-inset border border-light rounded">
+                <h5 class="font-weight-bold mb-4 mt-4">Add Coffee Shipment</h5>
+                <form id="coffeeShipmentForm" method="post" enctype="multipart/form-data" hx-post="{% url 'index' %}"
+                    hx-target="#message" hx-swap="innerHTML">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="coffee_shipment">
+                    {{ coffee_shipment_form.non_field_errors }}
+                    {% for field in coffee_shipment_form %}
+                    <div class="form-group floating-label">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ field.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill mb-3 mr-4">
+                        <i class="fas fa-home"></i>
+                    </a>
+                    <button type="submit" class="btn btn-primary mb-3">Register Shipment</button>
+                    <a href="#collapseCoffeeShipment" class="btn btn-icon-only btn-primary btn-pill mb-3 ml-4"
+                        role="button" data-toggle="collapse" data-target="#collapseCoffeeShipment" aria-expanded="false"
+                        aria-controls="collapseCoffeeShipment">
+                        <span class="icon-title h6 mb-0 font-weight-bold">
+                            <span><i class="fa fa-times" aria-hidden="true"></i></span>
+                        </span>
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

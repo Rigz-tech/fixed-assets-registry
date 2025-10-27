@@ -1,0 +1,39 @@
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    
+    <div class="fieldWrapper">
+        {{ form.country_name.errors }}
+        <label for="{{ form.country_name.id_for_label }}">Country Name:</label>
+        {{ form.country_name }}
+    </div>
+    
+    <div class="fieldWrapper">
+        {{ form.region.errors }}
+        <label for="{{ form.region.id_for_label }}">Region:</label>
+        {{ form.region }}
+        <a href="#" onclick="addNewSubRegion('{{ world_sub_region_create_url }}'); return false;">Add New Region</a>
+    </div>
+    
+    <!-- Add other fields here -->
+    
+    <input type="submit" value="Save">
+</form>
+
+<script>
+    function addNewSubRegion(url) {
+        // Open a new window or modal with the form
+        var win = window.open(url, '_blank');
+        win.focus();
+        
+        // Listen for a message from the child window
+        window.addEventListener('message', function(event) {
+            if (event.data.type === 'new_sub_region') {
+                var select = document.getElementById('id_region');
+                var option = new Option(event.data.name, event.data.id);
+                select.add(option);
+                select.value = event.data.id;
+            }
+        }, false);
+    }
+</script>

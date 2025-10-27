@@ -1,0 +1,257 @@
+{% extends 'inventory/base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}{% if form.instance.pk %}Update{% else %}Add{% endif %} Tender - Inventory Management System{% endblock %}
+
+{% block page_title %}{% if form.instance.pk %}Update Tender{% else %}Add New Tender{% endif %}{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:tender_list' %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">Tenders</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-sm font-medium text-gray-500">{% if form.instance.pk %}Update{% else %}Add{% endif %}</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block page_actions %}
+<a href="{% url 'inventory:tender_list' %}"
+    class="ml-3 inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+    <i class="fas fa-arrow-left mr-2"></i> Back to List
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="max-w-4xl w-full mx-auto">
+        <div style="box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);"
+            class="bg-gray-800 rounded-lg shadow-xl overflow-hidden">
+            <div class="p-8">
+                <h2 class="text-center text-3xl font-extrabold text-white mb-2">
+                    {% if form.instance.pk %}Update Tender: {{ form.instance.tender_number }}{% else %}Add New Tender{% endif %}
+                </h2>
+                <p class="text-center text-gray-400 mb-6">Fill in the tender details below</p>
+
+                <form method="post" enctype="multipart/form-data" novalidate class="space-y-6">
+                    {% csrf_token %}
+
+                    <!-- Form Errors -->
+                    {% if form.errors %}
+                    <div class="rounded-md bg-red-900 p-4 mb-6">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-exclamation-circle text-red-400"></i>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-sm font-medium text-red-200">There were errors with your submission</h3>
+                                <div class="mt-2 text-sm text-red-300">
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        {% for field in form %}
+                                            {% for error in field.errors %}
+                                                <li>{{ field.label }}: {{ error }}</li>
+                                            {% endfor %}
+                                        {% endfor %}
+                                        {% for error in form.non_field_errors %}
+                                            <li>{{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Basic Information Card -->
+                    <div class="bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-lg font-medium text-white mb-4">Basic Information</h3>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Enter the basic details of the tender.</p>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label for="{{ form.tender_number.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.tender_number.label }} *</label>
+                                {% render_field form.tender_number class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter tender number" %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.title.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.title.label }} *</label>
+                                {% render_field form.title class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter tender title" %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.description.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.description.label }}</label>
+                                {% render_field form.description class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" rows="3" placeholder="Enter description" %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Information Card -->
+                    <div class="bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-lg font-medium text-white mb-4">Timeline</h3>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Dates and bid type information.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label for="{{ form.publication_date.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.publication_date.label }} *</label>
+                                {% render_field form.publication_date class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.bid_closing_date.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.bid_closing_date.label }} *</label>
+                                {% render_field form.bid_closing_date class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.bid_type.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.bid_type.label }} *</label>
+                                {% render_field form.bid_type class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm select2-style" %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Financial Information Card -->
+                    <div class="bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-lg font-medium text-white mb-4">Financial Information</h3>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Estimated values and deposits.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="{{ form.estimated_value.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.estimated_value.label }}</label>
+                                {% render_field form.estimated_value class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter estimated value" %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.security_deposit.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.security_deposit.label }}</label>
+                                {% render_field form.security_deposit class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter security deposit" %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information Card -->
+                    <div class="bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-lg font-medium text-white mb-4">Contact Information</h3>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Tender authority and contacts.</p>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label for="{{ form.tender_authority.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.tender_authority.label }} *</label>
+                                {% render_field form.tender_authority class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.contact_person.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.contact_person.label }}</label>
+                                {% render_field form.contact_person class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label for="{{ form.contact_email.id_for_label }}"
+                                        class="block text-sm font-medium text-gray-300 mb-1">{{ form.contact_email.label }}</label>
+                                    {% render_field form.contact_email class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                </div>
+                                <div>
+                                    <label for="{{ form.contact_phone.id_for_label }}"
+                                        class="block text-sm font-medium text-gray-300 mb-1">{{ form.contact_phone.label }}</label>
+                                    {% render_field form.contact_phone class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Information Card -->
+                    <div class="bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-lg font-medium text-white mb-4">Additional Information</h3>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Budget and financial year details.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="{{ form.budget_allocation.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.budget_allocation.label }}</label>
+                                {% render_field form.budget_allocation class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.financial_year.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.financial_year.label }}</label>
+                                {% render_field form.financial_year class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Document Upload Card -->
+                    <div class="bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-lg font-medium text-white mb-4">Documents</h3>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Upload tender documentation.</p>
+
+                        <div>
+                            <label for="{{ form.tender_document.id_for_label }}"
+                                class="block text-sm font-medium text-gray-300 mb-1">{{ form.tender_document.label }}</label>
+                            {% if form.instance.tender_document %}
+                            <div class="mb-2">
+                                <a href="{{ form.instance.tender_document.url }}" target="_blank" class="text-indigo-400 hover:text-indigo-300 flex items-center">
+                                    <i class="fas fa-file-alt mr-2"></i> View current file
+                                </a>
+                            </div>
+                            {% endif %}
+                            {% render_field form.tender_document class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="flex justify-between">
+                        <a href="{% if form.instance.pk %}{% url 'inventory:tender_detail' form.instance.pk %}{% else %}{% url 'inventory:tender_list' %}{% endif %}"
+                            class="inline-flex justify-center py-2 px-4 border border-gray-600 shadow-sm text-sm font-medium rounded-md text-gray-300 bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Cancel
+                        </a>
+                        <button type="submit"
+                            class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-500 hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            {% if form.instance.pk %}Update Tender{% else %}Create Tender{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Form validation
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function (e) {
+            let isValid = true;
+            const requiredFields = form.querySelectorAll('[required]');
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('border-danger');
+                } else {
+                    field.classList.remove('border-danger');
+                }
+            });
+
+            if (!isValid) {
+                e.preventDefault();
+                alert('Please fill in all required fields.');
+            }
+        });
+    });
+</script>
+{% endblock %}

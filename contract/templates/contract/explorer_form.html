@@ -1,0 +1,48 @@
+{% load static %}
+
+<link href="{% static 'css/output.css' %}" rel="stylesheet">
+
+<style>
+    .alert-success {
+        background-color: rgba(40, 167, 69, 0.2);
+        border: 1px solid rgba(40, 167, 69, 0.3);
+        color: #fff;
+        padding: 10px 15px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+    }
+</style>
+<form id="exporterForm" 
+    hx-post="{% url 'create_exporter' %}" 
+    hx-target="#exporterFormContainer"
+    hx-swap="outerHTML"
+    class="honey-form" 
+    method="post" 
+    enctype="multipart/form-data">
+    
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="{{ exporter_form.exporter_name.id_for_label }}">Exporter Name</label>
+        <div class="input-with-icon">
+            <i class="fas fa-building icon-plain"></i>
+            {{ exporter_form.exporter_name }}
+        </div>
+        {% if exporter_form.exporter_name.errors %}
+            <div class="form-error">{{ exporter_form.exporter_name.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <!-- Include all other exporter fields similarly -->
+    
+    <div class="form-footer">
+        <button type="submit" class="honey-btn primary">
+            <i class="fas fa-save"></i> Save Exporter
+        </button>
+    </div>
+    {% if success_message %}
+    <div class="alert alert-success" style="margin-bottom: 15px;">
+        {{ success_message }}
+    </div>
+    {% endif %}
+</form>

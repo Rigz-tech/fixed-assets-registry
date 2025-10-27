@@ -1,0 +1,302 @@
+<!-- Contract Form -->
+<div class="card card-sm card-body bg-primary border-light mb-0">
+    <div class="card-header bg-primary" id="headingContract">
+        <h2 class="mb-0">
+            <a href="#collapseContract" class="accordion-panel-header" role="button" data-toggle="collapse"
+                data-target="#collapseContract" aria-expanded="false" aria-controls="collapseContract">
+                <div class="icon-title h5 font-weight-bold">
+                    <div><i class="fas fa-file mr-2"></i>Register Contract</div>
+                    <div><i class="fas fa-plus-circle"></i></div>
+                </div>
+            </a>
+        </h2>
+    </div>
+    <div id="collapseContract" class="collapse" aria-labelledby="headingContract"
+        data-parent="#accordionForms">
+        <div class="pt-3">
+            <div class="container shadow-inset border border-light rounded">
+                <div class="crud mt-3 mb-3">
+                    <div class="crud-head font-weight-bold">
+                        <div><i class="fa fa-tasks mr-2"></i>Contract</div>
+                    </div>
+                    <div class="crud-btns">
+                        <div>
+                            <a href="{% url 'contract_list' %}" title="View all contracts"
+                                class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-leaf"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-coffee"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <form id="contractForm" method="post" enctype="multipart/form-data"
+                    hx-post="{% url 'index' %}" hx-target="#message" hx-swap="innerHTML">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="contract">
+                    {{ contract_form.non_field_errors }}
+                    {% for field in contract_form %}
+                    <div class="form-group floating-label">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ field.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill mb-3 mr-4">
+                        <i class="fas fa-home"></i>
+                    </a>
+                    <button type="submit" class="btn btn-primary mb-3">Register Contract</button>
+                    <a href="#collapseContract" class="btn btn-icon-only btn-primary btn-pill mb-3 ml-4"
+                        role="button" data-toggle="collapse" data-target="#collapseContract"
+                        aria-expanded="false" aria-controls="collapseContract">
+                        <span class="icon-title h6 mb-0 font-weight-bold">
+                            <span><i class="fa fa-times" aria-hidden="true"></i></span>
+                        </span>
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Quality Control Form -->
+<div class="card card-sm card-body bg-primary border-light mb-0">
+    <div class="card-header bg-primary" id="headingQualityControl">
+        <h2 class="mb-0">
+            <a href="#collapseQualityControl" class="accordion-panel-header" role="button"
+                data-toggle="collapse" data-target="#collapseQualityControl" aria-expanded="false"
+                aria-controls="collapseQualityControl">
+                <div class="icon-title h5 font-weight-bold">
+                    <div><i class="fas fa-clipboard-check mr-2"></i>QC Assessment</div>
+                    <div><i class="fas fa-plus-circle"></i></div>
+                </div>
+            </a>
+        </h2>
+    </div>
+    <div id="collapseQualityControl" class="collapse" aria-labelledby="headingQualityControl"
+        data-parent="#accordionForms">
+        <div class="pt-3">
+            <div class="container shadow-inset border border-light rounded">
+                <div class="crud mt-3 mb-3">
+                    <div class="crud-head font-weight-bold">
+                        <div><i class="fa fa-tasks mr-2"></i>Quality Control</div>
+                    </div>
+                    <div class="crud-btns">
+                        <div>
+                            <a href="{% url 'quality_control_list' %}" title="View all quality controls"
+                                class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-certificate"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-poll-h"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <form id="contractQualityControl" method="post" enctype="multipart/form-data"
+                    hx-post="{% url 'index' %}" hx-target="#message" hx-swap="innerHTML">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="quality_control">
+                    {{ quality_control_form.non_field_errors }}
+                    {% for field in quality_control_form %}
+                    <div class="form-group floating-label">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ field.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill mb-3 mr-4">
+                        <i class="fas fa-home"></i>
+                    </a>
+                    <button type="submit" class="btn btn-primary mb-3">Submit Results</button>
+                    <a href="#collapseQualityControl"
+                        class="btn btn-icon-only btn-primary btn-pill mb-3 ml-4" role="button"
+                        data-toggle="collapse" data-target="#collapseQualityControl" aria-expanded="false"
+                        aria-controls="collapseQualityControl">
+                        <span class="icon-title h6 mb-0 font-weight-bold">
+                            <span><i class="fa fa-times" aria-hidden="true"></i></span>
+                        </span>
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Coffee Variety -->
+<div class="card card-sm card-body bg-primary border-light mb-0">
+    <div class="card-header bg-primary" id="headingCoffeeVariety">
+        <h2 class="mb-0">
+            <a href="#collapseCoffeeVariety" class="accordion-panel-header" role="button"
+                data-toggle="collapse" data-target="#collapseCoffeeVariety" aria-expanded="false"
+                aria-controls="collapseCoffeeVariety">
+                <div class="icon-title h5 font-weight-bold">
+                    <div><i class="fas fa-leaf mr-2"></i>Coffee Varieties</div>
+                    <div><i class="fas fa-plus-circle"></i></div>
+                </div>
+            </a>
+        </h2>
+    </div>
+    <div id="collapseCoffeeVariety" class="collapse" aria-labelledby="headingCoffeeVariety"
+        data-parent="#accordionForms">
+        <div class="pt-3">
+            <div class="container shadow-inset border border-light rounded">
+                <div class="crud mt-3 mb-3">
+                    <div class="crud-head font-weight-bold">
+                        <div><i class="fa fa-tasks mr-2"></i>Coffee Variety</div>
+                    </div>
+                    <div class="crud-btns">
+                        <div>
+                            <a href="{% url 'coffee_variety_list' %}" title="View all coffee varieties"
+                                class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-leaf"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-coffee"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <form id="contractCoffeeVariety" method="post" enctype="multipart/form-data"
+                    hx-post="{% url 'index' %}" hx-target="#message" hx-swap="innerHTML">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="coffee_variety">
+                    {{ coffee_variety_form.non_field_errors }}
+                    {% for field in coffee_variety_form %}
+                    <div class="form-group floating-label">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ field.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill mb-3 mr-4">
+                        <i class="fas fa-home"></i>
+                    </a>
+                    <button type="submit" class="btn btn-primary mb-3">Add Coffee Variety</button>
+                    <a href="#collapseCoffeeVariety"
+                        class="btn btn-icon-only btn-primary btn-pill mb-3 ml-4" role="button"
+                        data-toggle="collapse" data-target="#collapseCoffeeVariety" aria-expanded="false"
+                        aria-controls="collapseCoffeeVariety">
+                        <span class="icon-title h6 mb-0 font-weight-bold">
+                            <span><i class="fa fa-times" aria-hidden="true"></i></span>
+                        </span>
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Coffee Shipment Form -->
+<div class="card card-sm card-body bg-primary border-light mb-0">
+    <div class="card-header bg-primary" id="headingCoffeeShipment">
+        <h2 class="mb-0">
+            <a href="#collapseCoffeeShipment" class="accordion-panel-header" role="button"
+                data-toggle="collapse" data-target="#collapseCoffeeShipment" aria-expanded="false"
+                aria-controls="collapseCoffeeShipment">
+                <span class="icon-title h5 mb-0 font-weight-bold">
+                    <span><i class="fas fa-ship mr-2"></i>Coffee Shipment</span>
+                    <span><i class="fas fa-plus-circle float-right"></i></span>
+                </span>
+            </a>
+        </h2>
+    </div>
+    <div id="collapseCoffeeShipment" class="collapse" aria-labelledby="headingCoffeeShipment"
+        data-parent="#accordionForms">
+        <div class="pt-3">
+            <div class="container shadow-inset border border-light rounded">
+                <h5 class="font-weight-bold mb-4 mt-4">Add Coffee Shipment</h5>
+                <form id="coffeeShipmentForm" method="post" enctype="multipart/form-data"
+                    hx-post="{% url 'index' %}" hx-target="#message" hx-swap="innerHTML">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="coffee_shipment">
+                    {{ coffee_shipment_form.non_field_errors }}
+                    {% for field in coffee_shipment_form %}
+                    <div class="form-group floating-label">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ field.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill mb-3 mr-4">
+                        <i class="fas fa-home"></i>
+                    </a>
+                    <button type="submit" class="btn btn-primary mb-3">Register Shipment</button>
+                    <a href="#collapseCoffeeShipment"
+                        class="btn btn-icon-only btn-primary btn-pill mb-3 ml-4" role="button"
+                        data-toggle="collapse" data-target="#collapseCoffeeShipment" aria-expanded="false"
+                        aria-controls="collapseCoffeeShipment">
+                        <span class="icon-title h6 mb-0 font-weight-bold">
+                            <span><i class="fa fa-times" aria-hidden="true"></i></span>
+                        </span>
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

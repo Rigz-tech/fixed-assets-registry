@@ -1,0 +1,1028 @@
+{% extends "dashboard/base.html" %}
+
+{% load static %}
+
+{% block styles %}
+    
+{% endblock styles %}
+
+{% block content %}
+<!-- Date Range Selector -->
+<div class="source">
+    <div class="row mb-4 no-print">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body py-2">
+                    <form id="dateRangeForm" class="row g-2 align-items-center">
+                        <div class="col-md-3 col-6">
+                            <label for="startDate" class="form-label mb-0">Start Date</label>
+                            <input type="date" class="form-control form-control-sm" id="startDate"
+                                value="{{ thirty_days_ago|date:'Y-m-d' }}">
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <label for="endDate" class="form-label mb-0">End Date</label>
+                            <input type="date" class="form-control form-control-sm" id="endDate"
+                                value="{{ today|date:'Y-m-d' }}">
+                        </div>
+                        <div class="col-md-2 col-12">
+                            <button type="submit" class="btn btn-primary btn-sm w-100">
+                                <i class="bi bi-filter"></i> Apply
+                            </button>
+                        </div>
+                        <div class="col-md-4 col-12 text-md-end">
+                            <small class="text-muted">Report generated: {{ current_date|date:"M d, Y" }}</small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Summary Cards -->
+    <div class="row g-3">
+        <!-- Prescriptions Card -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <div class="stat-value">{{ total_prescriptions }}</div>
+                    <div class="stat-label">Total Prescriptions</div>
+                    <div class="mt-2">
+                        <small class="text-success">
+                            <i class="bi bi-arrow-up"></i> {{ monthly_prescriptions }} this month
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Patients Card -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <div class="stat-value">{{ total_patients }}</div>
+                    <div class="stat-label">Total Patients</div>
+                    <div class="mt-2">
+                        <small class="text-success">
+                            <i class="bi bi-arrow-up"></i> {{ new_patients }} new
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Inventory Card -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <div class="stat-value">{{ total_drugs }}</div>
+                    <div class="stat-label">Drugs in Inventory</div>
+                    <div class="mt-2">
+                        <small class="text-danger">
+                            <i class="bi bi-exclamation-triangle"></i> {{ stock_alerts|length }} alerts
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Revenue Card -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <div class="stat-value">${{ total_revenue|floatformat:2 }}</div>
+                    <div class="stat-label">30-Day Revenue</div>
+                    <div class="mt-2">
+                        <small class="text-success">
+                            <i class="bi bi-graph-up"></i> {{ monthly_revenue|last|floatformat:2 }} this month
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts Row 1 -->
+    <div class="row mt-4 g-3">
+        <!-- Prescription Trends -->
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Prescription Trends (Last 30 Days)</span>
+                    <button class="btn btn-sm btn-outline-secondary export-btn" data-chart-id="prescriptionChart">
+                        <i class="bi bi-download"></i> Export
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="prescriptionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Revenue Trends -->
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Revenue Trends (Last 30 Days)</span>
+                    <button class="btn btn-sm btn-outline-secondary export-btn" data-chart-id="revenueChart">
+                        <i class="bi bi-download"></i> Export
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts Row 2 -->
+    <div class="row mt-4 g-3">
+        <!-- Inventory Status -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    Inventory Status
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="inventoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Patient Age Groups -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    Patient Age Groups
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="ageChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Prescription Status -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    Prescription Status
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="prescriptionStatusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Data Tables Row -->
+    <div class="row mt-4 g-3">
+        <!-- Top Prescribed Drugs -->
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Top 10 Prescribed Drugs</span>
+                    <button class="btn btn-sm btn-outline-secondary no-print"
+                        onclick="exportTableToCSV('top_drugs.csv', 'topDrugsTable')">
+                        <i class="bi bi-download"></i> Export
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="topDrugsTable">
+                            <thead>
+                                <tr>
+                                    <th>Drug</th>
+                                    <th>Form</th>
+                                    <th>Prescriptions</th>
+                                    <th>Stock</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for drug in top_drugs %}
+                                <tr>
+                                    <td>{{ drug.name }} ({{ drug.brand_name }})</td>
+                                    <td>{{ drug.get_form_display }}</td>
+                                    <td>{{ drug.prescription_count }}</td>
+                                    <td class="{% if drug.stock <= drug.low_stock_threshold %}text-danger{% endif %}">
+                                        {{ drug.stock }}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Top Prescribing Staff -->
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Top Prescribing Staff</span>
+                    <button class="btn btn-sm btn-outline-secondary no-print"
+                        onclick="exportTableToCSV('top_staff.csv', 'topStaffTable')">
+                        <i class="bi bi-download"></i> Export
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="topStaffTable">
+                            <thead>
+                                <tr>
+                                    <th>Staff</th>
+                                    <th>Role</th>
+                                    <th>Prescriptions</th>
+                                    <th>Last Activity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for staff in top_staff %}
+                                <tr>
+                                    <td>{{ staff.user.get_full_name }}</td>
+                                    <td>{{ staff.get_staff_type_display }}</td>
+                                    <td>{{ staff.prescription_count }}</td>
+                                    <td>{{ staff.last_activity|date:"M d, Y" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Alerts Row -->
+    <div class="row mt-4 g-3">
+        <!-- Stock Alerts -->
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-exclamation-triangle"></i> Stock Alerts</span>
+                    <span class="badge bg-danger">{{ stock_alerts|length }}</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        {% for alert in stock_alerts %}
+                        <div class="alert-item">
+                            <div class="d-flex justify-content-between">
+                                <strong>{{ alert.drug.name }}</strong>
+                                <small class="text-danger">
+                                    {{ alert.drug.stock }} remaining (threshold: {{ alert.threshold }})
+                                </small>
+                            </div>
+                            <small class="text-muted">Alert created: {{ alert.created_at|date:"M d, Y" }}</small>
+                        </div>
+                        {% empty %}
+                        <div class="alert-item text-muted text-center py-3">
+                            <i class="bi bi-check-circle-fill text-success"></i> No active stock alerts
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Expiry Alerts -->
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-clock"></i> Expiring Soon (Next 60 Days)</span>
+                    <span class="badge bg-warning text-dark">{{ expiry_alerts|length }}</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        {% for batch in expiry_alerts %}
+                        <div class="alert-item">
+                            <div class="d-flex justify-content-between">
+                                <strong>{{ batch.drug.name }}</strong>
+                                <small class="text-danger">
+                                    Expires: {{ batch.expiration_date|date:"M d, Y" }}
+                                    ({{ batch.days_until_expiry }} days)
+                                </small>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <small class="text-muted">Batch: {{ batch.batch_number }}</small>
+                                <small>Qty: {{ batch.remaining_quantity }}</small>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="alert-item text-muted text-center py-3">
+                            <i class="bi bi-check-circle-fill text-success"></i> No drugs expiring soon
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Inventory Value Section -->
+    <div class="row mt-4 g-3">
+        <div class="col-12">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <div class="stat-value">${{ total_inventory_value|floatformat:2 }}</div>
+                    <div class="stat-label">Total Inventory Value</div>
+                    <div class="mt-2">
+                        <small class="text-muted">Based on current stock and prices</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Total Users-->
+    <div class="row mt-4 g-3">
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <div class="stat-value">{{ total_users }}</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Location Analytics Row -->
+<div class="row mt-4 g-3">
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                Districts per Province
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="provinceChart"></canvas>
+                </div>
+                <div class="text-center mt-2">
+                    <small class="text-muted">
+                        Total: {{ total_provinces }} provinces, {{ total_districts }} districts
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                LLG Wards per District (Top 20)
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="districtChart"></canvas>
+                </div>
+                <div class="text-center mt-2">
+                    <small class="text-muted">
+                        Total: {{ total_llg_wards }} LLG Wards
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                Villages per LLG Ward (Top 20)
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="llgwardChart"></canvas>
+                </div>
+                <div class="text-center mt-2">
+                    <small class="text-muted">
+                        Total: {{ total_villages }} villages
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Location Summary Cards -->
+<div class="row mt-4 g-3">
+    <div class="col-md-3">
+        <div class="card stat-card h-100">
+            <div class="card-body text-center">
+                <div class="stat-value">{{ total_provinces }}</div>
+                <div class="stat-label">Provinces</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card h-100">
+            <div class="card-body text-center">
+                <div class="stat-value">{{ total_districts }}</div>
+                <div class="stat-label">Districts</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card h-100">
+            <div class="card-body text-center">
+                <div class="stat-value">{{ total_llgwards }}</div>
+                <div class="stat-label">LLG Wards</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card h-100">
+            <div class="card-body text-center">
+                <div class="stat-value">{{ total_villages }}</div>
+                <div class="stat-label">Villages</div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Summary Statistics-->
+<div class="row mt-4 g-3">
+    <div class="col-xl-3 col-md-6">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-value">{{ total_staffs }}</div>
+                <div class="stat-label">Staff</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-value">{{ active_patient_count }}</div>
+                <div class="stat-label">Active Patients</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-value">{{ upcoming_appointment_count }}</div>
+                <div class="stat-label">Upcoming Appointments</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-value">{{ drug_count }}</div>
+                <div class="stat-label">Drugs</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add this after the existing Summary Cards row -->
+<div class="row g-3">
+    <!-- Diagnosis Card -->
+    <div class="col-xl-3 col-md-6">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-value">{{ total_diagnoses }}</div>
+                <div class="stat-label">Diagnoses</div>
+                <div class="mt-2">
+                    <small class="text-muted">
+                        {{ diagnosis_by_type|length }} ICD categories
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Consumption Card -->
+    <div class="col-xl-3 col-md-6">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-value">{{ total_consumptions }}</div>
+                <div class="stat-label">Medical Consumptions</div>
+                <div class="mt-2">
+                    <small class="text-success">
+                        <i class="bi bi-arrow-up"></i> {{ daily_consumption|length }} this month
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Keep your existing other two cards here -->
+</div>
+
+<!-- Add this new row after the first Charts Row -->
+<div class="row mt-4 g-3">
+    <!-- Diagnosis by ICD Code -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Diagnosis by ICD Code</span>
+                <button class="btn btn-sm btn-outline-secondary export-btn" data-chart-id="diagnosisChart">
+                    <i class="bi bi-download"></i> Export
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="diagnosisChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Consumption by Type -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Medical Consumption by Unit Type</span>
+                <button class="btn btn-sm btn-outline-secondary export-btn" data-chart-id="consumptionTypeChart">
+                    <i class="bi bi-download"></i> Export
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="consumptionTypeChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add this new row after the existing Data Tables Row -->
+<div class="row mt-4 g-3">
+    <!-- Top Diagnoses -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Top 10 Diagnoses</span>
+                <button class="btn btn-sm btn-outline-secondary no-print"
+                    onclick="exportTableToCSV('top_diagnoses.csv', 'topDiagnosesTable')">
+                    <i class="bi bi-download"></i> Export
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="topDiagnosesTable">
+                        <thead>
+                            <tr>
+                                <th>Diagnosis</th>
+                                <th>ICD Code</th>
+                                <th>Consumptions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for diagnosis in top_diagnoses %}
+                            <tr>
+                                <td>{{ diagnosis.name }}</td>
+                                <td>{{ diagnosis.get_code_display }}</td>
+                                <td>{{ diagnosis.consumption_count }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Medical Consumptions -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Recent Medical Consumptions</span>
+                <button class="btn btn-sm btn-outline-secondary no-print"
+                    onclick="exportTableToCSV('recent_consumptions.csv', 'recentConsumptionsTable')">
+                    <i class="bi bi-download"></i> Export
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="recentConsumptionsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Patient</th>
+                                <th>Item</th>
+                                <th>Qty</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for consumption in daily_consumption|slice:":10" %}
+                            <tr>
+                                <td>{{ consumption.day|date:"M d" }}</td>
+                                <td>{{ consumption.patient.user.get_short_name }}</td>
+                                <td>
+                                    {% if consumption.drug %}
+                                        {{ consumption.drug.name }}
+                                    {% else %}
+                                        {{ consumption.custom_item_name }}
+                                    {% endif %}
+                                </td>
+                                <td>{{ consumption.quantity }} {{ consumption.unit_of_measure }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+    <!-- Footer -->
+    <div class="row mt-4 no-print">
+        <div class="col-12 text-center text-muted">
+            <small>Report generated on {{ current_date|date:"M d, Y H:i" }}</small>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Wait for DOM to be fully loaded
+    document.addEventListener('DOMContentLoaded', function () {
+        // Initialize all charts
+        initializeCharts();
+        
+        // Set up event listeners for export buttons
+        setupExportButtons();
+    });
+
+    // Chart initialization function
+    function initializeCharts() {
+        // Prescription Chart
+        createLineChart('prescriptionChart', {
+            labels: {{ prescription_labels|safe }},
+            data: {{ prescription_data|safe }},
+            label: 'Daily Prescriptions',
+            backgroundColor: 'rgba(54, 162, 235, 0.1)',
+            borderColor: 'rgba(54, 162, 235, 1)'
+        });
+
+        // Revenue Chart
+        createBarChart('revenueChart', {
+            labels: {{ revenue_labels|safe }},
+            data: {{ revenue_data|safe }},
+            label: 'Daily Revenue ($)',
+            backgroundColor: 'rgba(75, 192, 192, 0.7)',
+            borderColor: 'rgba(75, 192, 192, 1)'
+        });
+
+        // Inventory Chart
+        createDoughnutChart('inventoryChart', {
+            labels: {{ inventory_status_labels|safe }},
+            data: {{ inventory_status_data|safe }},
+            backgroundColors: [
+                'rgba(255, 99, 132, 0.7)',  // Low stock
+                'rgba(54, 162, 235, 0.7)',  // OK stock
+                'rgba(255, 206, 86, 0.7)'   // Out of stock
+            ]
+        });
+
+        // Age Group Chart
+        createPieChart('ageChart', {
+            labels: {{ age_group_labels|safe }},
+            data: {{ age_group_data|safe }},
+            backgroundColors: [
+                'rgba(255, 99, 132, 0.7)',
+                'rgba(54, 162, 235, 0.7)',
+                'rgba(255, 206, 86, 0.7)',
+                'rgba(75, 192, 192, 0.7)',
+                'rgba(153, 102, 255, 0.7)'
+            ]
+        });
+
+        // Prescription Status Chart
+        createPieChart('prescriptionStatusChart', {
+            labels: ['Dispensed', 'Pending'],
+            data: [{{ dispensed_prescriptions }}, {{ pending_prescriptions }}],
+            backgroundColors: [
+                'rgba(75, 192, 192, 0.7)',  // Dispensed
+                'rgba(255, 206, 86, 0.7)'   // Pending
+            ]
+        });
+
+        // NEW: Diagnosis by ICD Code Chart
+        createBarChart('diagnosisChart', {
+            labels: {{ diagnosis_labels|safe }},
+            data: {{ diagnosis_data|safe }},
+            label: 'Diagnoses by ICD Code',
+            backgroundColor: 'rgba(153, 102, 255, 0.7)',
+            borderColor: 'rgba(153, 102, 255, 1)'
+        });
+
+      // NEW: Medical Consumption by Type Chart
+        createDoughnutChart('consumptionTypeChart', {
+            labels: {{ consumption_labels|safe }},
+            data: {{ consumption_data|safe }},
+            backgroundColors: [
+                'rgba(255, 159, 64, 0.7)',   // Tablets
+                'rgba(54, 162, 235, 0.7)',   // Capsules
+                'rgba(255, 206, 86, 0.7)',   // Vials
+                'rgba(75, 192, 192, 0.7)',   // Milliliters
+                'rgba(153, 102, 255, 0.7)'   // Ampules
+            ]
+        });
+
+        // NEW: Medical Consumption Trend Chart
+        createLineChart('consumptionTrendChart', {
+            labels: {{ consumption_labels|safe }},
+            data: {{ consumption_data|safe }},
+            label: 'Daily Medical Consumptions',
+            backgroundColor: 'rgba(255, 159, 64, 0.1)',
+            borderColor: 'rgba(255, 159, 64, 1)'
+        });
+
+        // Location Charts
+        createBarChart('provinceChart', {
+            labels: {{ province_labels|safe }},
+            data: {{ province_data|safe }},
+            label: 'Districts per Province',
+            backgroundColor: 'rgba(54, 162, 235, 0.7)',
+            borderColor: 'rgba(54, 162, 235, 1)'
+        });
+
+        createBarChart('districtChart', {
+            labels: {{ district_labels|safe }},
+            data: {{ district_data|safe }},
+            label: 'LLG Wards per District',
+            backgroundColor: 'rgba(75, 192, 192, 0.7)',
+            borderColor: 'rgba(75, 192, 192, 1)'
+        });
+
+        createBarChart('llgwardChart', {
+            labels: {{ llgward_labels|safe }},
+            data: {{ llgward_data|safe }},
+            label: 'Villages per LLG Ward',
+            backgroundColor: 'rgba(153, 102, 255, 0.7)',
+            borderColor: 'rgba(153, 102, 255, 1)'
+        });
+    }
+
+    // Enhanced Chart creation helper functions
+    function createLineChart(elementId, config) {
+        const ctx = document.getElementById(elementId).getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: config.labels,
+                datasets: [{
+                    label: config.label,
+                    data: config.data,
+                    backgroundColor: config.backgroundColor,
+                    borderColor: config.borderColor,
+                    borderWidth: 2,
+                    tension: 0.3,
+                    pointBackgroundColor: config.borderColor,
+                    pointRadius: 3,
+                    pointHoverRadius: 5,
+                    fill: true
+                }]
+            },
+            options: getChartOptions(config.label)
+        });
+    }
+
+    function createBarChart(elementId, config) {
+        const ctx = document.getElementById(elementId).getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: config.labels,
+                datasets: [{
+                    label: config.label,
+                    data: config.data,
+                    backgroundColor: config.backgroundColor,
+                    borderColor: config.borderColor,
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: getEnhancedChartOptions(config.label)
+        });
+    }
+
+    function createDoughnutChart(elementId, config) {
+        const ctx = document.getElementById(elementId).getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: config.labels,
+                datasets: [{
+                    data: config.data,
+                    backgroundColor: config.backgroundColors,
+                    borderWidth: 1,
+                    cutout: '70%'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.label || '';
+                                const value = context.raw || 0;
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = Math.round((value / total) * 100);
+                                return `${label}: ${value} (${percentage}%)`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function createPieChart(elementId, config) {
+        const ctx = document.getElementById(elementId).getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: config.labels,
+                datasets: [{
+                    data: config.data,
+                    backgroundColor: config.backgroundColors,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'right'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.label || '';
+                                const value = context.raw || 0;
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = Math.round((value / total) * 100);
+                                return `${label}: ${value} (${percentage}%)`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Enhanced chart options with animations
+    function getEnhancedChartOptions(title) {
+        return {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        font: {
+                            size: 12
+                        }
+                    }
+                },
+                tooltip: {
+                    mode: 'index',
+                    intersect: false,
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.dataset.label || '';
+                            if (label) {
+                                label += ': ';
+                            }
+                            if (context.parsed.y !== null) {
+                                label += context.parsed.y;
+                            }
+                            return label;
+                        }
+                    }
+                },
+                title: {
+                    display: true,
+                    text: title,
+                    font: {
+                        size: 14,
+                        weight: 'bold'
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        drawBorder: false
+                    },
+                    ticks: {
+                        precision: 0
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            },
+            animation: {
+                duration: 1000,
+                easing: 'easeOutQuart'
+            }
+        };
+    }
+
+    // Setup export buttons for all charts and tables
+    function setupExportButtons() {
+        // Chart export buttons
+        document.querySelectorAll('.export-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const chartId = this.dataset.chartId;
+                const chart = Chart.getChart(document.getElementById(chartId));
+                if (chart) {
+                    const a = document.createElement('a');
+                    a.href = chart.toBase64Image('image/png', 1);
+                    a.download = `${chartId}_${new Date().toISOString().slice(0, 10)}.png`;
+                    a.click();
+                }
+            });
+        });
+
+        // Table export buttons
+        document.querySelectorAll('.export-table-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tableId = this.dataset.tableId;
+                const filename = this.dataset.filename || `${tableId}.csv`;
+                exportTableToCSV(filename, tableId);
+            });
+        });
+    }
+
+    // Enhanced table export function
+    function exportTableToCSV(filename, tableId) {
+        const table = document.getElementById(tableId);
+        if (!table) return;
+
+        const rows = table.querySelectorAll('tr');
+        let csv = [];
+        const headers = [];
+        
+        // Process headers
+        table.querySelectorAll('th').forEach(th => {
+            let text = th.innerText;
+            // Remove any icon classes from header text
+            text = text.replace(/<i[^>]*>.*?<\/i>/g, '').trim();
+            headers.push(`"${text}"`);
+        });
+        csv.push(headers.join(','));
+
+        // Process rows
+        rows.forEach(row => {
+            const rowData = [];
+            row.querySelectorAll('td').forEach(td => {
+                let text = td.innerText;
+                // Clean up any special characters
+                text = text.replace(/"/g, '""');
+                rowData.push(`"${text}"`);
+            });
+            if (rowData.length > 0) {
+                csv.push(rowData.join(','));
+            }
+        });
+
+        // Download CSV file
+        const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        
+        // Clean up
+        setTimeout(() => {
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }, 100);
+    }
+
+    // Add responsive behavior for charts on window resize
+    window.addEventListener('resize', function() {
+        Chart.helpers.each(Chart.instances, function(instance) {
+            instance.resize();
+        });
+    });
+</script>
+{% endblock %}

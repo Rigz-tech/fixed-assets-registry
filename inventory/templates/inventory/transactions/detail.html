@@ -1,0 +1,246 @@
+{% extends 'inventory/base.html' %}
+{% load static %}
+
+{% block title %}Transaction Details - Inventory Management System{% endblock %}
+
+{% block page_title %}Transaction Details{% endblock %}
+
+{% block page_actions %}
+<div class="flex space-x-3">
+    <a href="{% url 'inventory:transaction_update' pk=transaction.pk %}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-yellow-600 hover:bg-yellow-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
+        <i class="fas fa-edit mr-2"></i> Edit
+    </a>
+    <a href="{% url 'inventory:transaction_delete' pk=transaction.pk %}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
+       onclick="return confirm('Are you sure you want to delete this transaction?')">
+        <i class="fas fa-trash mr-2"></i> Delete
+    </a>
+    <a href="{% url 'inventory:transaction_list' %}" class="inline-flex items-center px-4 py-2 border border-gray-600 shadow-sm text-sm font-medium rounded-md text-white bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+        <i class="fas fa-arrow-left mr-2"></i> Back to List
+    </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="bg-gray-800 shadow rounded-lg overflow-hidden border border-gray-700">
+    <div class="px-6 py-5 bg-gray-700 border-b border-gray-600">
+        <div class="flex items-center">
+            <div class="flex-shrink-0">
+                <i class="fas fa-exchange-alt text-2xl text-indigo-400"></i>
+            </div>
+            <div class="ml-4">
+                <h3 class="text-lg font-semibold text-white">
+                    Transaction #{{ transaction.pk }}
+                </h3>
+                <p class="mt-1 max-w-2xl text-sm text-gray-400">
+                    View detailed information about this inventory transaction.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Main Transaction Information -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Transaction Details -->
+                <div class="bg-gray-700 rounded-lg p-6 border border-gray-600">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-info-circle text-indigo-400 mr-2"></i>
+                        <h4 class="text-lg font-semibold text-white">Transaction Details</h4>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-3">
+                            <div>
+                                <span class="text-sm text-gray-400">Transaction ID:</span>
+                                <div class="text-white font-medium">#{{ transaction.pk }}</div>
+                            </div>
+                            <div>
+                                <span class="text-sm text-gray-400">Date:</span>
+                                <div class="text-white font-medium">{{ transaction.transaction_date }}</div>
+                            </div>
+                            <div>
+                                <span class="text-sm text-gray-400">Type:</span>
+                                <div>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {% if transaction.transaction_type == 'PURCHASE' %}bg-green-100 text-green-800{% elif transaction.transaction_type == 'SALE' %}bg-blue-100 text-blue-800{% elif transaction.transaction_type == 'ADJUSTMENT' %}bg-yellow-100 text-yellow-800{% elif transaction.transaction_type == 'DISPOSAL' %}bg-red-100 text-red-800{% else %}bg-gray-100 text-gray-800{% endif %}">
+                                        {% if transaction.transaction_type == 'PURCHASE' %}<i class="fas fa-shopping-cart mr-1"></i>{% endif %}
+                                        {% if transaction.transaction_type == 'SALE' %}<i class="fas fa-cash-register mr-1"></i>{% endif %}
+                                        {% if transaction.transaction_type == 'ADJUSTMENT' %}<i class="fas fa-sliders-h mr-1"></i>{% endif %}
+                                        {% if transaction.transaction_type == 'DISPOSAL' %}<i class="fas fa-trash mr-1"></i>{% endif %}
+                                        {{ transaction.get_transaction_type_display }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <span class="text-sm text-gray-400">Created by:</span>
+                                <div class="text-white font-medium">{{ transaction.user.get_full_name|default:transaction.user.username }}</div>
+                            </div>
+                            <div>
+                                <span class="text-sm text-gray-400">Item:</span>
+                                <div class="text-white font-medium">
+                                    <a href="{% url 'inventory:item_detail' sku=transaction.item.sku %}" class="text-indigo-400 hover:text-indigo-300">
+                                        {{ transaction.item.name }}
+                                    </a>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-sm text-gray-400">SKU:</span>
+                                <div class="text-white font-medium">
+                                    <code class="bg-gray-600 px-2 py-1 rounded text-xs">{{ transaction.item.sku }}</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transaction Values -->
+                <div class="bg-gray-700 rounded-lg p-6 border border-gray-600">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-calculator text-green-400 mr-2"></i>
+                        <h4 class="text-lg font-semibold text-white">Transaction Values</h4>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="text-center p-4 bg-gray-600 rounded-lg">
+                            <div class="text-2xl font-bold {% if transaction.transaction_type in 'PURCHASE,ADJUSTMENT' %}text-green-400{% else %}text-red-400{% endif %}">
+                                {% if transaction.transaction_type in 'PURCHASE,ADJUSTMENT' %}+{% endif %}{{ transaction.quantity }}
+                            </div>
+                            <div class="text-sm text-gray-400">Quantity</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-600 rounded-lg">
+                            <div class="text-2xl font-bold text-green-400">${{ transaction.unit_cost|floatformat:2 }}</div>
+                            <div class="text-sm text-gray-400">Unit Cost</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-600 rounded-lg">
+                            <div class="text-2xl font-bold text-indigo-400">${{ transaction.unit_cost|floatformat:2 }}</div>
+                            <div class="text-sm text-gray-400">Total Value</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                {% if transaction.note %}
+                <div class="bg-gray-700 rounded-lg p-6 border border-gray-600">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-sticky-note text-yellow-400 mr-2"></i>
+                        <h4 class="text-lg font-semibold text-white">Notes</h4>
+                    </div>
+                    <div class="bg-gray-600 rounded-lg p-4 border-l-4 border-yellow-400">
+                        <div class="text-gray-300">{{ transaction.note|linebreaks }}</div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Quick Actions -->
+                <div class="bg-gray-700 rounded-lg p-6 border border-gray-600">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-bolt text-yellow-400 mr-2"></i>
+                        <h4 class="text-lg font-semibold text-white">Quick Actions</h4>
+                    </div>
+                    <div class="space-y-3">
+                        <a href="{% url 'inventory:transaction_create' %}?item={{ transaction.item.pk }}" class="w-full inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                            <i class="fas fa-plus mr-2"></i> Record Transaction
+                        </a>
+                        <a href="{% url 'inventory:transaction_create' %}" class="w-full inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            <i class="fas fa-plus mr-2"></i> New Transaction
+                        </a>
+                        <a href="{% url 'inventory:transaction_list' %}" class="w-full inline-flex items-center justify-center px-4 py-2 border border-gray-600 text-sm font-medium rounded-md text-white bg-gray-600 hover:bg-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+                            <i class="fas fa-list mr-2"></i> All Transactions
+                        </a>
+                        <a href="{% url 'inventory:item_detail' sku=transaction.item.sku %}" class="w-full inline-flex items-center justify-center px-4 py-2 border border-gray-600 text-sm font-medium rounded-md text-white bg-gray-600 hover:bg-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+                            <i class="fas fa-box mr-2"></i> View Item
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item Status -->
+                <div class="bg-gray-700 rounded-lg p-6 border border-gray-600">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-box text-blue-400 mr-2"></i>
+                        <h4 class="text-lg font-semibold text-white">Item Status</h4>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">Stock Level</span>
+                                <span class="text-white">{{ transaction.item.quantity }} / {{ transaction.item.reorder_level }} {{ transaction.item.unit.abbreviation|default:"units" }}</span>
+                            </div>
+                            <div class="w-full bg-gray-600 rounded-full h-2">
+                                {% with quantity=transaction.item.quantity reorder=transaction.item.reorder_level %}
+                                    {% if reorder > 0 %}
+                                        {% with percentage=quantity|add:0 %}
+                                            {% if percentage > reorder %}
+                                                <div class="h-2 rounded-full bg-green-500 w-full"></div>
+                                            {% elif percentage > reorder|add:0|floatformat:0 %}
+                                                <div class="h-2 rounded-full bg-yellow-500 w-24"></div>
+                                            {% else %}
+                                                <div class="h-2 rounded-full bg-red-500 w-8"></div>
+                                            {% endif %}
+                                        {% endwith %}
+                                    {% else %}
+                                        <div class="h-2 rounded-full bg-green-500 w-full"></div>
+                                    {% endif %}
+                                {% endwith %}
+                            </div>
+                        </div>
+
+                        {% if transaction.item.quantity <= transaction.item.reorder_level %}
+                        <div class="bg-red-900 border border-red-700 rounded-lg p-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-exclamation-triangle text-red-400 mr-2"></i>
+                                <span class="text-red-300 text-sm">Low stock alert!</span>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="bg-gray-700 rounded-lg p-6 border border-gray-600">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-history text-purple-400 mr-2"></i>
+                            <h4 class="text-lg font-semibold text-white">Recent Transactions</h4>
+                        </div>
+                        <a href="{% url 'inventory:transaction_list' %}?item={{ transaction.item.pk }}" class="text-indigo-400 hover:text-indigo-300 text-sm">
+                            View All
+                        </a>
+                    </div>
+                    {% with recent_transactions=transaction.item.transactions.all|slice:":5" %}
+                    {% if recent_transactions %}
+                    <div class="space-y-2">
+                        {% for recent_tx in recent_transactions %}
+                        {% if recent_tx.pk != transaction.pk %}
+                        <div class="flex items-center justify-between p-2 bg-gray-600 rounded">
+                            <div class="flex-1">
+                                <div class="text-sm text-white">{{ recent_tx.transaction_date|date:"M d" }}</div>
+                                <div class="text-xs text-gray-400">{{ recent_tx.get_transaction_type_display }}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm {% if recent_tx.transaction_type in 'PURCHASE,ADJUSTMENT' %}text-green-400{% else %}text-red-400{% endif %}">
+                                    {% if recent_tx.transaction_type in 'PURCHASE,ADJUSTMENT' %}+{% endif %}{{ recent_tx.quantity }}
+                                </div>
+                                <div class="text-xs text-gray-400">${{ recent_tx.unit_cost|floatformat:2 }}</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-gray-400 text-sm mb-3">No other transactions found.</p>
+                        <a href="{% url 'inventory:transaction_create' %}?item={{ transaction.item.pk }}" class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                            Record First Transaction
+                        </a>
+                    </div>
+                    {% endif %}
+                    {% endwith %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

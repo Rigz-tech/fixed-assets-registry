@@ -1,0 +1,63 @@
+{% load static %}
+
+{% for audit in audits %}
+<tr class="audit-action-{{ audit.action }}">
+    <!-- Timestamp Column -->
+    <td>
+        {{ audit.timestamp|date:"Y-m-d H:i" }}
+    </td>
+
+    <!-- User Column -->
+    <td>
+        <a href="{% url 'contract:customuser_detail' audit.user.pk %}" title="View User">
+            {{ audit.user.username }}
+        </a>
+    </td>
+
+    <!-- Model Column -->
+    <td>
+        {{ audit.model_name }}
+    </td>
+
+    <!-- Record ID Column -->
+    <td>
+        {{ audit.record_id }}
+    </td>
+
+    <!-- Action Column -->
+    <td>
+        <span class="badge badge-pill 
+            {% if audit.action == 'CREATE' %}badge-success
+            {% elif audit.action == 'UPDATE' %}badge-warning
+            {% else %}badge-danger{% endif %}">
+            {{ audit.get_action_display }}
+        </span>
+    </td>
+
+    <!-- Details Column -->
+    <td class="details-short" title="{{ audit.details }}">
+        {{ audit.details|truncatechars:30 }}
+    </td>
+
+    <!-- Actions Column -->
+    <td>
+        <div class="crud-btns">
+            <!-- View Button -->
+            <div>
+                <a href="{% url 'pharmacy:audittrail_detail' audit.pk %}"
+                    class="btn btn-icon-only btn-outline-info btn-sm btn-pill"
+                    title="View Details">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+        </div>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="7" class="text-center text-muted py-4">
+        No audit records found matching your filters.
+        {% if request.GET %}Try adjusting your search criteria.{% endif %}
+    </td>
+</tr>
+{% endfor %}

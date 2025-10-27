@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grower Form</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        /* Default Dark Mode Styles */
+        body {
+            background-color: #343a40;
+            color: white;
+        }
+        .form-control {
+            background-color: #495057;
+            color: white;
+            border: 1px solid #ced4da;
+        }
+        .form-control:focus {
+            background-color: #495057;
+            color: white;
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        .btn-primary:hover {
+            background-color: #0069d9;
+            border-color: #0062cc;
+        }
+
+        /* Light Mode Styles (Hidden by Default) */
+        body.light-mode {
+            background-color: #f8f9fa;
+            color: #495057;
+        }
+        .light-mode .form-control {
+            background-color: #ffffff;
+            color: #495057;
+        }
+        .light-mode .form-control:focus {
+            background-color: #ffffff;
+            color: #495057;
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+        .light-mode .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            color: white; /* Ensure text is visible */
+        }
+        .light-mode .btn-primary:hover {
+            background-color: #0069d9;
+            border-color: #0062cc;
+            color: white; /* Ensure text is visible */
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Grower Form</h1>
+
+        <!-- Theme Toggle -->
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="themeToggle">
+            <label class="form-check-label" for="themeToggle">
+                Light Mode
+            </label>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="alert alert-danger">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                    {% if field.help_text %}
+                        <small class="form-text text-muted">{{ field.help_text }}</small>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+
+        <h2>Existing Growers</h2>
+        <ul>
+            {% for grower in grower_model_objects %}
+                <li>{{ grower.name }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Function to set the theme based on local storage
+            function setTheme(theme) {
+                if (theme === 'light') {
+                    $('body').addClass('light-mode');
+                    $('#themeToggle').prop('checked', true);
+                } else {
+                    $('body').removeClass('light-mode');
+                    $('#themeToggle').prop('checked', false);
+                }
+            }
+
+            // Check local storage for the saved theme
+            const savedTheme = localStorage.getItem('theme');
+            setTheme(savedTheme);
+
+            // Toggle theme when the checkbox is clicked
+            $('#themeToggle').change(function() {
+                if (this.checked) {
+                    $('body').addClass('light-mode');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    $('body').removeClass('light-mode');
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

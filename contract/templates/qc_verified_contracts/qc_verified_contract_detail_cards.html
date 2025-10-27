@@ -1,0 +1,284 @@
+<div class="row justify-content-center text-center pt-6">
+    {% for export in contracts %}
+    <div class="col-12 col-md-5 col-lg-4 mb-4">
+        <div class="card bg-primary shadow-soft border-light p-2">
+            <div class="coffee-export-card">
+                <div class="card-header bg-primary" id="export{{ export.id }}">
+                    <a href="#collapseContract{{ export.id }}" class="accordion-panel-header" role="button"
+                        data-toggle="collapse" data-target="#collapseContract{{ export.id }}" aria-expanded="false"
+                        aria-controls="collapseContract{{ export.id }}">
+                        <div class="icon-title font-weight-bold">
+                            <div class="d-flex flex-column">
+                                <div>
+                                    <img class="rounded-circle img-thumbnail image-sm border-light shadow-inset p-1"
+                                        src="{{ export.exporter.user.avatar.url }}">
+                                </div>
+                                <div class="text-muted small mt-2" style="font-size: x-small;">ID : <span
+                                        class="badge badge-gray text-uppercase ml-1">{{ export.id }}</span></div>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <div class="cicid mb-2 text-left" style="background-color: silver; 
+                                            padding-right: 10px;
+                                            border-top-right-radius: 14px; 
+                                            border-bottom-right-radius: 14px;">
+                                    {{ export }}
+                                </div>
+                                <div class="text-muted small mt-1 text-left" style="font-size: x-small;"><i
+                                        class="fas fa-calendar-day mr-1"></i>{{ export.created }}</div>
+                                <div class="text-muted small mt-1 text-left" style="font-size: x-small;"><i
+                                        class="fas fa-users mr-1"></i><strong>{{ export.exporter }}</strong></div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div id="collapseContract{{ export.id }}" class="collapse"
+                    aria-labelledby="headingContract{{ export.id }}" data-parent="#accordionContractCards">
+                    <div class="card-body p-0">
+                        <h3>{{ export.contract_id }}</h3>
+                    <p>Exporter: {{ export.exporter.exporter_name }}</p>
+                    <p>Proforma Type: {{ export.get_proforma_type_display }}</p>
+                    <p>Status: {{ export.get_status_display }}</p>
+                    <p>Quantity: {{ export.quantity_in_bags }} bags ({{ export.get_total_quantity_kg }} kg)</p>
+                    <p>FOB Price: {{ export.fob_price_usd }} USD / {{ export.fob_price_pgk }} PGK</p>
+                    <p>Buyer: {{ export.buyer }}</p>
+                    <p>Destination: {{ export.country_of_destination }}</p>
+
+                    {% if export.proforma_type == 'A2' %}
+                    <p>Farmer: {{ export.farmer }}</p>
+                    <p>Province: {{ export.province }}</p>
+                    <p>Certificate Number: {{ export.certificate_number }}</p>
+                    {% endif %}
+                    {% comment %} {% include './coffee_export_form_portion.html' %} {% endcomment %}
+
+                    <div class="contract-form">
+                        <div class="contract-detail-container">
+                            <div class="contract-detail-col">
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-user"></i> Exporter:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.exporter.exporter_name }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-globe"></i> Country:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.member_country.country_name }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-file-contract"></i> Contract Type:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.get_proforma_type_display }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-info-circle"></i> Status:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.get_status_display }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-id-card"></i> CIC Contract #:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.exporter.id_number }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-boxes"></i> QTY (Bags):</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.quantity_in_bags }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-weight-hanging"></i> Net Kg/Bag:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.get_total_quantity_kg }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-coffee"></i> Coffee Grade:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.get_grade_display }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-ruler-combined"></i> Screen Size:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.screen_size }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-hand-holding-usd"></i> Outright Purchase:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.outright_purchase }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-balance-scale"></i> Level Fixed:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.level_fixed }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-dollar-sign"></i> Exchange Rate:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.exchange_rate }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-tags"></i> FOB Price (PGK):</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.fob_price_pgk }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-map-marker-alt"></i> Buyer Name:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.buyer }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-map-marker-alt"></i> Buyer Location:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.buyer_location }}</div>
+                                </div>
+                            </div>
+                            <div class="contract-detail-col" style="border-right: none;">
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-ship"></i> Destination Port:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.port_of_destination }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-flag"></i> Country:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.country_of_destination }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-calendar-alt"></i> Month of Export:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.month_of_export }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-users"></i> Farmer Group:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.farmer }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-map"></i> Province:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.province }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-certificate"></i> Certificate #:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.certificate_number }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-star"></i> Specialty Label:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.specialty_label }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-box"></i> Packaging Mode:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.get_packaging_mode_display }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-calendar-day"></i> Date of Contract:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.date_of_contract }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-calendar-check"></i> Date of Shipment:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.date_of_shipment }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-anchor"></i> Port of Loading:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.port_of_loading }}</div>
+                                </div>
+                                <div class="mb-3 details">
+                                    <div class="text-muted small font-weight-semibold">
+                                        <div><i class="fas fa-sign-out-alt"></i> Port of Discharge:</div>
+                                    </div>
+                                    <div class="font-weight-bold text-left badge badge-gray">{{ export.port_of_destination }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <a class="btn btn-icon-only btn-primary btn-pill mt-4 mb-3" href="#">
+                            <i class="fas fa-angle-up"></i>
+                        </a>
+                    </div>
+                    <div>
+                        <small>
+                            You are viewing the details of a contract. <br>
+                            Utilize the buttons below to perform necessary actions.
+                        </small>
+                    </div>
+
+                    </div>
+                    
+
+                    <!-- Add buttons for actions -->
+                    <div class="crud-btns mt-4 mb-2">
+                        <div>
+                            <a href="{% url 'qc_verified_contract_detail' export.id %}" title="View Contract"
+                                class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </div>
+                        {% if export.can_be_edited %}
+                        <div>
+                            <a href="{% url 'qc_verified_contract_update' export.id %}" title="Edit Contract"
+                                class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                        </div>
+                        {% endif %}
+                        <div>
+                            <a href="{% url 'approve_contract' export.id %}" title="Approve Contract"
+                                class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-stamp"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'qc_verified_contract_create' export.id %}" class="btn btn-primary btn-icon-only">
+                                <i class="fas fa-clipboard-check"></i>
+                            </a>
+
+                        </div>
+                        <div>
+                            <a href="{% url 'email_view' export.id %}"
+                                class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {% empty %}
+    <p>No coffee exports found for your account.</p>
+    {% endfor %}
+</div>

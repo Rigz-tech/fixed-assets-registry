@@ -1,0 +1,45 @@
+<!-- templates/partials/user_form.html -->
+<style>
+    .alert-success {
+        background-color: rgba(40, 167, 69, 0.2);
+        border: 1px solid rgba(40, 167, 69, 0.3);
+        color: #fff;
+        padding: 10px 15px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+    }
+</style>
+<form id="userForm" 
+    hx-post="{% url 'account_signup' %}"
+    hx-target="#userFormContainer" 
+    hx-swap="outerHTML" 
+    class="honey-form" 
+    method="post" 
+    enctype="multipart/form-data">
+    
+    {% csrf_token %}
+
+    <div class="form-group">
+        <label for="{{ user_form.username.id_for_label }}">Username</label>
+        <div class="input-with-icon">
+            <i class="fas fa-user icon-plain"></i>
+            {{ user_form.username }}
+        </div>
+        {% if user_form.username.errors %}
+        <div class="form-error">{{ user_form.username.errors }}</div>
+        {% endif %}
+    </div>
+
+    <!-- Include all other user fields similarly -->
+
+    <div class="form-footer">
+        <button type="submit" class="honey-btn primary">
+            <i class="fas fa-save"></i> Save User
+        </button>
+    </div>
+    {% if success_message %}
+    <div class="alert alert-success" style="margin-bottom: 15px;">
+        {{ success_message }}
+    </div>
+    {% endif %}
+</form>

@@ -1,0 +1,416 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Update Profile - {{ user.get_full_name|default:user.username }}
+{% endblock %}
+
+{% block page_title %}
+Update Profile - {{ user.get_full_name|default:user.username }}
+{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'index' %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">Dashboard</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-sm font-medium text-gray-400">Update Profile</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block page_actions %}
+<div class="mb-4">
+    <a href="{% url 'index' %}"
+        class="mr-3 inline-flex items-center px-4 py-2 border border-gray-600 shadow-sm text-sm font-medium rounded-md text-gray-300 bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+    </a>
+    <a href="{% url 'customuser_detail' user.pk %}"
+        class="mr-3 inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        <i class="fas fa-eye mr-2"></i> View Profile
+    </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="bg-gray-800 shadow rounded-lg overflow-hidden">
+    <!-- Form Header -->
+    <div class="px-6 py-6 border-b border-gray-700 bg-gray-700 rounded-t-lg">
+        <div class="flex items-center space-x-3">
+            <div class="flex-shrink-0">
+                {% if user.avatar %}
+                    <img src="{{ user.avatar.url }}" alt="Profile Picture" class="h-12 w-12 rounded-full object-cover">
+                {% else %}
+                    <div class="h-12 w-12 rounded-full bg-indigo-600 flex items-center justify-center">
+                        <i class="fas fa-user-edit text-xl text-white"></i>
+                    </div>
+                {% endif %}
+            </div>
+            <div>
+                <h2 class="text-2xl font-bold text-white">
+                    Update Profile - {{ user.get_full_name|default:user.username }}
+                </h2>
+                <p class="text-sm text-gray-400 mt-1">
+                    Update your personal information and profile settings
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Content -->
+    <div class="p-6">
+        <form method="post" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+
+            <!-- Messages -->
+            {% if messages %}
+            <div class="bg-green-900 border border-green-700 rounded-md p-4">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-check-circle text-green-400"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-green-400">Success!</h3>
+                        <div class="mt-2 text-sm text-green-300">
+                            {% for message in messages %}
+                                <p>{{ message }}</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Non-field errors -->
+            {% if form.non_field_errors %}
+            <div class="bg-red-900 border border-red-700 rounded-md p-4">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-exclamation-circle text-red-400"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-red-400">Please fix the following errors:</h3>
+                        <div class="mt-2 text-sm text-red-300">
+                            {{ form.non_field_errors }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Form Fields -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Left Column -->
+                <div class="space-y-6">
+                    <!-- Personal Information -->
+                    <div class="bg-gray-700 rounded-lg border border-gray-600 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-600">
+                            <h3 class="text-lg font-semibold text-white flex items-center">
+                                <i class="fas fa-user-circle mr-3 text-indigo-400"></i>
+                                Personal Information
+                            </h3>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <!-- First Name -->
+                            <div>
+                                <label for="{{ form.first_name.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.first_name.label }}
+                                    {% if form.first_name.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                <div class="relative">
+                                    {{ form.first_name }}
+                                    {% if form.first_name.errors %}
+                                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-exclamation-circle text-red-400"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                {% for error in form.first_name.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Last Name -->
+                            <div>
+                                <label for="{{ form.last_name.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.last_name.label }}
+                                    {% if form.last_name.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                <div class="relative">
+                                    {{ form.last_name }}
+                                    {% if form.last_name.errors %}
+                                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-exclamation-circle text-red-400"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                {% for error in form.last_name.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Email -->
+                            <div>
+                                <label for="{{ form.email.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.email.label }}
+                                    {% if form.email.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                <div class="relative">
+                                    {{ form.email }}
+                                    {% if form.email.errors %}
+                                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-exclamation-circle text-red-400"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                {% if form.email.help_text %}
+                                    <p class="mt-1 text-sm text-gray-400">{{ form.email.help_text }}</p>
+                                {% endif %}
+                                {% for error in form.email.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="bg-gray-700 rounded-lg border border-gray-600 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-600">
+                            <h3 class="text-lg font-semibold text-white flex items-center">
+                                <i class="fas fa-phone mr-3 text-green-400"></i>
+                                Contact Information
+                            </h3>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <!-- Phone Number -->
+                            <div>
+                                <label for="{{ form.phone_number.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.phone_number.label }}
+                                    {% if form.phone_number.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                <div class="relative">
+                                    {{ form.phone_number }}
+                                    {% if form.phone_number.errors %}
+                                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-exclamation-circle text-red-400"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                {% if form.phone_number.help_text %}
+                                    <p class="mt-1 text-sm text-gray-400">{{ form.phone_number.help_text }}</p>
+                                {% endif %}
+                                {% for error in form.phone_number.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="space-y-6">
+                    <!-- Profile Details -->
+                    <div class="bg-gray-700 rounded-lg border border-gray-600 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-600">
+                            <h3 class="text-lg font-semibold text-white flex items-center">
+                                <i class="fas fa-info-circle mr-3 text-yellow-400"></i>
+                                Profile Details
+                            </h3>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <!-- Gender -->
+                            <div>
+                                <label for="{{ form.gender.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.gender.label }}
+                                    {% if form.gender.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                <div class="relative">
+                                    {{ form.gender }}
+                                    {% if form.gender.errors %}
+                                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-exclamation-circle text-red-400"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                {% for error in form.gender.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Date of Birth -->
+                            <div>
+                                <label for="{{ form.date_of_birth.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.date_of_birth.label }}
+                                    {% if form.date_of_birth.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                <div class="relative">
+                                    {{ form.date_of_birth }}
+                                    {% if form.date_of_birth.errors %}
+                                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-exclamation-circle text-red-400"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                {% for error in form.date_of_birth.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Picture -->
+                    <div class="bg-gray-700 rounded-lg border border-gray-600 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-600">
+                            <h3 class="text-lg font-semibold text-white flex items-center">
+                                <i class="fas fa-camera mr-3 text-purple-400"></i>
+                                Profile Picture
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            {% if user.avatar %}
+                            <div class="mb-4">
+                                <p class="text-sm text-gray-400 mb-2">Current Profile Picture:</p>
+                                <div class="flex items-center space-x-4">
+                                    <img src="{{ user.avatar.url }}" alt="Current Avatar"
+                                         class="h-20 w-20 rounded-full object-cover border-2 border-gray-600">
+                                    <div class="text-sm text-gray-400">
+                                        <p>Click "Choose File" to update</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <div>
+                                <label for="{{ form.avatar.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-2">
+                                    {{ form.avatar.label }}
+                                    {% if form.avatar.field.required %}
+                                        <span class="text-red-400">*</span>
+                                    {% endif %}
+                                </label>
+                                <div class="relative">
+                                    {{ form.avatar }}
+                                    {% if form.avatar.errors %}
+                                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-exclamation-circle text-red-400"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                {% if form.avatar.help_text %}
+                                    <p class="mt-1 text-sm text-gray-400">{{ form.avatar.help_text }}</p>
+                                {% endif %}
+                                {% for error in form.avatar.errors %}
+                                    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex items-center justify-between pt-6 border-t border-gray-700">
+                <div class="flex space-x-3">
+                    <a href="{% url 'index' %}"
+                        class="inline-flex items-center px-4 py-2 border border-gray-600 shadow-sm text-sm font-medium rounded-md text-gray-300 bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <i class="fas fa-times mr-2"></i> Cancel
+                    </a>
+                </div>
+
+                <div class="flex space-x-3">
+                    <button type="submit"
+                        class="inline-flex items-center px-6 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <i class="fas fa-save mr-2"></i>
+                        Update Profile
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    /* Custom form styling */
+    .form-input {
+        @apply w-full px-3 py-2 bg-gray-600 border border-gray-500 rounded-md shadow-sm text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500;
+    }
+
+    .form-select {
+        @apply w-full px-3 py-2 bg-gray-600 border border-gray-500 rounded-md shadow-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500;
+    }
+
+    .form-input:disabled {
+        @apply bg-gray-700 cursor-not-allowed opacity-50;
+    }
+
+    .form-input-file {
+        @apply w-full px-3 py-2 bg-gray-600 border border-gray-500 rounded-md shadow-sm text-white file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-gray-700 file:text-white hover:file:bg-gray-600;
+    }
+
+    input[type="date"].form-input {
+        color-scheme: dark;
+    }
+
+    /* Error states */
+    .form-input:invalid, .form-select:invalid {
+        @apply border-red-500 focus:ring-red-500 focus:border-red-500;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add custom styling to form inputs
+        const textInputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"]');
+        textInputs.forEach(input => {
+            input.classList.add('form-input');
+        });
+
+        // Style date inputs
+        const dateInputs = document.querySelectorAll('input[type="date"]');
+        dateInputs.forEach(input => {
+            input.classList.add('form-input');
+        });
+
+        // Style select elements
+        const selects = document.querySelectorAll('select');
+        selects.forEach(select => {
+            select.classList.add('form-select');
+        });
+
+        // Style file inputs
+        const fileInputs = document.querySelectorAll('input[type="file"]');
+        fileInputs.forEach(input => {
+            input.classList.add('form-input-file');
+        });
+
+        // Add real-time validation feedback
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (!this.checkValidity()) {
+                    this.classList.add('border-red-500');
+                } else {
+                    this.classList.remove('border-red-500');
+                }
+            });
+        });
+    });
+</script>
+
+{% endblock content %}

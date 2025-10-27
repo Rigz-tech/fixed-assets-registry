@@ -1,0 +1,73 @@
+/* Global styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Friend card container */
+.friend-card {
+    background: linear-gradient(to right, #800000, #082567);
+    display: flex;
+    /* background-color: #6d0101; */
+    box-shadow: 0px 0px 7px rgb(82, 3, 3);
+    border-radius: 7px;
+    max-width: 300px;
+    padding: 7px;
+    margin: 14px;
+    color: white;
+}
+
+/* Left box for friend image */
+.left-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 7px;
+}
+
+.left-box img {
+    max-width: 100%;
+    border-radius: 49%;
+}
+
+/* Right box for friend details */
+.right-box {
+    flex: 3;
+    padding: 7px;
+}
+
+.right-box p {
+    font-size: 12px;
+    color: silver;
+}
+
+.friend-name {
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.grower-id {
+    background-color: #b40000; /* Facebook blue color */
+    color: #fff;
+    margin-right: 7px;
+    border: none;
+    padding: 3px 7px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+/* Add some space between friend cards */
+.friend-card + .friend-card {
+    margin-top: 14px;
+}
+
+.filter-container {
+    display: flex;
+}

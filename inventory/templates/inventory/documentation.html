@@ -1,0 +1,924 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inventory Management System - Documentation{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <div class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-book text-3xl text-blue-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h1 class="text-3xl font-bold text-gray-900">Inventory Management System</h1>
+                        <p class="text-lg text-gray-600">Complete Documentation & User Manual</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-sm text-gray-500">
+                        Version 2.0 | {{ "now"|date:"F Y" }}
+                    </div>
+                    <a href="{% url 'inventory:documentation_pdf' %}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 transition-colors duration-200">
+                        <i class="fas fa-download mr-2"></i>
+                        Download PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar Navigation -->
+            <div class="lg:w-80 flex-shrink-0">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 sticky top-8">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-semibold text-gray-900">Navigation</h2>
+                    </div>
+                    <nav class="px-4 py-4 space-y-2">
+                        <!-- Overview -->
+                        <div class="space-y-1">
+                            <a href="#overview" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200">
+                                <i class="fas fa-home mr-2 text-gray-400"></i>
+                                Overview
+                            </a>
+                        </div>
+
+                        <!-- Getting Started -->
+                        <div class="space-y-1">
+                            <div class="px-3 py-2">
+                                <div class="text-sm font-medium text-gray-900 uppercase tracking-wide">Getting Started</div>
+                            </div>
+                            <a href="#installation" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-download mr-2 text-gray-400"></i>
+                                Installation
+                            </a>
+                            <a href="#configuration" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-cog mr-2 text-gray-400"></i>
+                                Configuration
+                            </a>
+                            <a href="#first-steps" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-rocket mr-2 text-gray-400"></i>
+                                First Steps
+                            </a>
+                        </div>
+
+                        <!-- Core Features -->
+                        <div class="space-y-1">
+                            <div class="px-3 py-2">
+                                <div class="text-sm font-medium text-gray-900 uppercase tracking-wide">Core Features</div>
+                            </div>
+                            <a href="#inventory-management" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-boxes mr-2 text-gray-400"></i>
+                                Inventory Management
+                            </a>
+                            <a href="#tender-system" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-gavel mr-2 text-gray-400"></i>
+                                Tender System
+                            </a>
+                            <a href="#maintenance-tracking" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-wrench mr-2 text-gray-400"></i>
+                                Maintenance Tracking
+                            </a>
+                            <a href="#reporting" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-chart-bar mr-2 text-gray-400"></i>
+                                Reporting & Analytics
+                            </a>
+                        </div>
+
+                        <!-- Advanced Features -->
+                        <div class="space-y-1">
+                            <div class="px-3 py-2">
+                                <div class="text-sm font-medium text-gray-900 uppercase tracking-wide">Advanced Features</div>
+                            </div>
+                            <a href="#notifications" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-bell mr-2 text-gray-400"></i>
+                                Notifications
+                            </a>
+                            <a href="#checklists" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-clipboard-list mr-2 text-gray-400"></i>
+                                Officer Checklists
+                            </a>
+                            <a href="#history-tracking" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-history mr-2 text-gray-400"></i>
+                                History Tracking
+                            </a>
+                        </div>
+
+                        <!-- API & Integration -->
+                        <div class="space-y-1">
+                            <div class="px-3 py-2">
+                                <div class="text-sm font-medium text-gray-900 uppercase tracking-wide">API & Integration</div>
+                            </div>
+                            <a href="#api-endpoints" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-code mr-2 text-gray-400"></i>
+                                API Endpoints
+                            </a>
+                            <a href="#data-export" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-file-export mr-2 text-gray-400"></i>
+                                Data Export
+                            </a>
+                        </div>
+
+                        <!-- Troubleshooting -->
+                        <div class="space-y-1">
+                            <div class="px-3 py-2">
+                                <div class="text-sm font-medium text-gray-900 uppercase tracking-wide">Support</div>
+                            </div>
+                            <a href="#troubleshooting" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-exclamation-triangle mr-2 text-gray-400"></i>
+                                Troubleshooting
+                            </a>
+                            <a href="#faq" class="block px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200 ml-4">
+                                <i class="fas fa-question-circle mr-2 text-gray-400"></i>
+                                FAQ
+                            </a>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-1">
+                <div class="prose prose-lg max-w-none">
+                    <!-- Overview Section -->
+                    <section id="overview" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-home text-2xl text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Overview</h2>
+                                    <p class="text-lg text-gray-600">Complete Inventory Management System</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                                    The Inventory Management System is a comprehensive solution designed for organizations to efficiently manage their inventory, track assets, handle tender processes, and maintain detailed records of all activities. This system provides a user-friendly interface with powerful features for inventory control, reporting, and compliance management.
+                                </p>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div class="bg-blue-50 rounded-lg p-6">
+                                        <h3 class="text-lg font-semibold text-blue-900 mb-3">Key Features</h3>
+                                        <ul class="space-y-2 text-blue-800">
+                                            <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Real-time inventory tracking</li>
+                                            <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Automated tender management</li>
+                                            <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Vehicle maintenance scheduling</li>
+                                            <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Comprehensive reporting</li>
+                                            <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Officer accountability checklists</li>
+                                            <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i>Activity history tracking</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="bg-green-50 rounded-lg p-6">
+                                        <h3 class="text-lg font-semibold text-green-900 mb-3">Benefits</h3>
+                                        <ul class="space-y-2 text-green-800">
+                                            <li class="flex items-center"><i class="fas fa-star text-yellow-600 mr-2"></i>Improved asset visibility</li>
+                                            <li class="flex items-center"><i class="fas fa-star text-yellow-600 mr-2"></i>Streamlined tender processes</li>
+                                            <li class="flex items-center"><i class="fas fa-star text-yellow-600 mr-2"></i>Reduced operational costs</li>
+                                            <li class="flex items-center"><i class="fas fa-star text-yellow-600 mr-2"></i>Enhanced compliance</li>
+                                            <li class="flex items-center"><i class="fas fa-star text-yellow-600 mr-2"></i>Better decision making</li>
+                                            <li class="flex items-center"><i class="fas fa-star text-yellow-600 mr-2"></i>Increased productivity</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gray-50 rounded-lg p-6">
+                                    <h3 class="text-xl font-semibold text-gray-900 mb-4">System Architecture</h3>
+                                    <p class="text-gray-700 mb-4">
+                                        The system is built using Django framework with a modular architecture that includes:
+                                    </p>
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                                                <i class="fas fa-database text-blue-600"></i>
+                                            </div>
+                                            <div class="font-medium text-gray-900">Models</div>
+                                            <div class="text-sm text-gray-600">Data structures</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                                                <i class="fas fa-code text-green-600"></i>
+                                            </div>
+                                            <div class="font-medium text-gray-900">Views</div>
+                                            <div class="text-sm text-gray-600">Business logic</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                                                <i class="fas fa-palette text-yellow-600"></i>
+                                            </div>
+                                            <div class="font-medium text-gray-900">Templates</div>
+                                            <div class="text-sm text-gray-600">User interface</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Getting Started Section -->
+                    <section id="installation" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-download text-2xl text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Installation</h2>
+                                    <p class="text-lg text-gray-600">System Requirements & Setup</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">System Requirements</h3>
+                                <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900 mb-3">Server Requirements</h4>
+                                            <ul class="space-y-2 text-gray-700">
+                                                <li><strong>Python:</strong> 3.8 or higher</li>
+                                                <li><strong>Django:</strong> 4.0 or higher</li>
+                                                <li><strong>Database:</strong> PostgreSQL or SQLite</li>
+                                                <li><strong>Web Server:</strong> Apache or Nginx</li>
+                                                <li><strong>RAM:</strong> 2GB minimum, 4GB recommended</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900 mb-3">Client Requirements</h4>
+                                            <ul class="space-y-2 text-gray-700">
+                                                <li><strong>Browser:</strong> Chrome, Firefox, Safari, Edge</li>
+                                                <li><strong>JavaScript:</strong> Enabled</li>
+                                                <li><strong>Screen Resolution:</strong> 1024x768 minimum</li>
+                                                <li><strong>Internet:</strong> Stable connection</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Installation Steps</h3>
+                                <div class="space-y-4">
+                                    <div class="bg-blue-50 border-l-4 border-blue-400 p-4">
+                                        <div class="flex">
+                                            <div class="flex-shrink-0">
+                                                <span class="inline-flex items-center justify-center w-8 h-8 bg-blue-100 text-blue-800 font-semibold rounded-full text-sm">1</span>
+                                            </div>
+                                            <div class="ml-4">
+                                                <h4 class="font-semibold text-blue-900">Clone the Repository</h4>
+                                                <div class="mt-2 bg-gray-800 text-green-400 p-3 rounded font-mono text-sm">
+                                                    git clone https://github.com/your-org/inventory-system.git<br>
+                                                    cd inventory-system
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-green-50 border-l-4 border-green-400 p-4">
+                                        <div class="flex">
+                                            <div class="flex-shrink-0">
+                                                <span class="inline-flex items-center justify-center w-8 h-8 bg-green-100 text-green-800 font-semibold rounded-full text-sm">2</span>
+                                            </div>
+                                            <div class="ml-4">
+                                                <h4 class="font-semibold text-green-900">Install Dependencies</h4>
+                                                <div class="mt-2 bg-gray-800 text-green-400 p-3 rounded font-mono text-sm">
+                                                    pip install -r requirements.txt
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                                        <div class="flex">
+                                            <div class="flex-shrink-0">
+                                                <span class="inline-flex items-center justify-center w-8 h-8 bg-yellow-100 text-yellow-800 font-semibold rounded-full text-sm">3</span>
+                                            </div>
+                                            <div class="ml-4">
+                                                <h4 class="font-semibold text-yellow-900">Configure Environment</h4>
+                                                <div class="mt-2 bg-gray-800 text-green-400 p-3 rounded font-mono text-sm">
+                                                    cp .env.example .env<br>
+                                                    # Edit .env with your settings
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-purple-50 border-l-4 border-purple-400 p-4">
+                                        <div class="flex">
+                                            <div class="flex-shrink-0">
+                                                <span class="inline-flex items-center justify-center w-8 h-8 bg-purple-100 text-purple-800 font-semibold rounded-full text-sm">4</span>
+                                            </div>
+                                            <div class="ml-4">
+                                                <h4 class="font-semibold text-purple-900">Run Migrations</h4>
+                                                <div class="mt-2 bg-gray-800 text-green-400 p-3 rounded font-mono text-sm">
+                                                    python manage.py migrate
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-red-50 border-l-4 border-red-400 p-4">
+                                        <div class="flex">
+                                            <div class="flex-shrink-0">
+                                                <span class="inline-flex items-center justify-center w-8 h-8 bg-red-100 text-red-800 font-semibold rounded-full text-sm">5</span>
+                                            </div>
+                                            <div class="ml-4">
+                                                <h4 class="font-semibold text-red-900">Start the Server</h4>
+                                                <div class="mt-2 bg-gray-800 text-green-400 p-3 rounded font-mono text-sm">
+                                                    python manage.py runserver
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Continue with more sections... -->
+                    <section id="inventory-management" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-boxes text-2xl text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Inventory Management</h2>
+                                    <p class="text-lg text-gray-600">Core inventory tracking and management features</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                                    The inventory management module provides comprehensive tools for tracking, managing, and organizing your assets and inventory items.
+                                </p>
+
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Key Features</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div class="border border-gray-200 rounded-lg p-4">
+                                        <h4 class="font-semibold text-gray-900 mb-2">Item Management</h4>
+                                        <ul class="text-sm text-gray-600 space-y-1">
+                                            <li>• Add, edit, and delete inventory items</li>
+                                            <li>• Track quantities and locations</li>
+                                            <li>• Monitor stock levels and reorder points</li>
+                                            <li>• Serial number and barcode support</li>
+                                        </ul>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-4">
+                                        <h4 class="font-semibold text-gray-900 mb-2">Categorization</h4>
+                                        <ul class="text-sm text-gray-600 space-y-1">
+                                            <li>• Organize items by categories</li>
+                                            <li>• Location-based organization</li>
+                                            <li>• Supplier and vendor management</li>
+                                            <li>• Custom units of measurement</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Data Models</h3>
+                                <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                                    <div class="overflow-x-auto">
+                                        <table class="min-w-full divide-y divide-gray-200">
+                                            <thead class="bg-gray-100">
+                                                <tr>
+                                                    <th class="px-4 py-2 text-left text-sm font-semibold text-gray-900">Model</th>
+                                                    <th class="px-4 py-2 text-left text-sm font-semibold text-gray-900">Purpose</th>
+                                                    <th class="px-4 py-2 text-left text-sm font-semibold text-gray-900">Key Fields</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="bg-white divide-y divide-gray-200">
+                                                <tr>
+                                                    <td class="px-4 py-2 text-sm font-medium text-gray-900">InventoryItem</td>
+                                                    <td class="px-4 py-2 text-sm text-gray-600">Main inventory items</td>
+                                                    <td class="px-4 py-2 text-sm text-gray-600">name, sku, quantity, cost_price, selling_price</td>
+                                                </tr>
+                                                <tr class="bg-gray-50">
+                                                    <td class="px-4 py-2 text-sm font-medium text-gray-900">InventoryCategory</td>
+                                                    <td class="px-4 py-2 text-sm text-gray-600">Item categorization</td>
+                                                    <td class="px-4 py-2 text-sm text-gray-600">name, description, is_vehicle_related</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="px-4 py-2 text-sm font-medium text-gray-900">Location</td>
+                                                    <td class="px-4 py-2 text-sm text-gray-600">Storage locations</td>
+                                                    <td class="px-4 py-2 text-sm text-gray-600">name, description, address</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Add more sections for other features... -->
+                    <section id="tender-system" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-gavel text-2xl text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Tender System</h2>
+                                    <p class="text-lg text-gray-600">Asset disposal and bidding management</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                                    The tender system enables organizations to efficiently manage the disposal of assets through a structured bidding process.
+                                </p>
+
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Tender Process Workflow</h3>
+                                <div class="space-y-4 mb-8">
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                            <span class="text-sm font-semibold text-blue-600">1</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900">Create Tender</h4>
+                                            <p class="text-gray-600">Set up tender with items, reserve prices, and timeline</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                                            <span class="text-sm font-semibold text-green-600">2</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900">Bid Collection</h4>
+                                            <p class="text-gray-600">Receive and manage bids from qualified bidders</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center mr-4">
+                                            <span class="text-sm font-semibold text-yellow-600">3</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900">Evaluation</h4>
+                                            <p class="text-gray-600">Review bids and select winning submissions</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                                            <span class="text-sm font-semibold text-purple-600">4</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900">Award & Close</h4>
+                                            <p class="text-gray-600">Award tender and complete the disposal process</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Related Models</h3>
+                                <div class="bg-gray-50 rounded-lg p-6">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900 mb-3">Tender Models</h4>
+                                            <ul class="space-y-2 text-gray-700">
+                                                <li><strong>Tender:</strong> Main tender records</li>
+                                                <li><strong>TenderBid:</strong> Individual bids</li>
+                                                <li><strong>BidItem:</strong> Items within bids</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900 mb-3">Key Features</h4>
+                                            <ul class="space-y-2 text-gray-700">
+                                                <li>• Automated bid tracking</li>
+                                                <li>• Reserve price management</li>
+                                                <li>• Winner selection tools</li>
+                                                <li>• Financial reporting</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Maintenance Tracking Section -->
+                    <section id="maintenance-tracking" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-wrench text-2xl text-orange-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Maintenance Tracking</h2>
+                                    <p class="text-lg text-gray-600">Vehicle and equipment maintenance management</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                                    The maintenance tracking system helps manage vehicle and equipment maintenance schedules, costs, and service history.
+                                </p>
+
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Maintenance Types</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                                    <div class="border border-gray-200 rounded-lg p-4">
+                                        <div class="flex items-center mb-2">
+                                            <i class="fas fa-oil-can text-blue-600 mr-2"></i>
+                                            <h4 class="font-semibold text-gray-900">Oil Change</h4>
+                                        </div>
+                                        <p class="text-sm text-gray-600">Regular engine oil maintenance</p>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-4">
+                                        <div class="flex items-center mb-2">
+                                            <i class="fas fa-cog text-green-600 mr-2"></i>
+                                            <h4 class="font-semibold text-gray-900">Tire Rotation</h4>
+                                        </div>
+                                        <p class="text-sm text-gray-600">Tire maintenance and rotation</p>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-4">
+                                        <div class="flex items-center mb-2">
+                                            <i class="fas fa-car-brake text-red-600 mr-2"></i>
+                                            <h4 class="font-semibold text-gray-900">Brake Service</h4>
+                                        </div>
+                                        <p class="text-sm text-gray-600">Brake system maintenance</p>
+                                    </div>
+                                </div>
+
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Scheduling Features</h3>
+                                <div class="bg-gray-50 rounded-lg p-6">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900 mb-3">Automated Scheduling</h4>
+                                            <ul class="space-y-2 text-gray-700">
+                                                <li>• Recurring maintenance reminders</li>
+                                                <li>• Mileage-based scheduling</li>
+                                                <li>• Time-based intervals</li>
+                                                <li>• Overdue alerts</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900 mb-3">Cost Tracking</h4>
+                                            <ul class="space-y-2 text-gray-700">
+                                                <li>• Service cost recording</li>
+                                                <li>• Provider management</li>
+                                                <li>• Budget planning</li>
+                                                <li>• Expense analysis</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Add more sections for remaining features... -->
+                    <section id="reporting" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-indigo-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-chart-bar text-2xl text-indigo-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Reporting & Analytics</h2>
+                                    <p class="text-lg text-gray-600">Comprehensive reporting and data analysis tools</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                                    The reporting system provides detailed insights into inventory performance, financial metrics, and operational efficiency.
+                                </p>
+
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Available Reports</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div class="space-y-4">
+                                        <div class="border border-gray-200 rounded-lg p-4">
+                                            <h4 class="font-semibold text-gray-900 mb-2">Inventory Summary</h4>
+                                            <p class="text-sm text-gray-600 mb-3">Overview of all inventory items by category and status</p>
+                                            <div class="flex items-center text-sm text-gray-500">
+                                                <i class="fas fa-chart-pie mr-2"></i>
+                                                Category breakdown, valuations, quantities
+                                            </div>
+                                        </div>
+                                        <div class="border border-gray-200 rounded-lg p-4">
+                                            <h4 class="font-semibold text-gray-900 mb-2">Low Stock Report</h4>
+                                            <p class="text-sm text-gray-600 mb-3">Items below reorder levels requiring attention</p>
+                                            <div class="flex items-center text-sm text-gray-500">
+                                                <i class="fas fa-exclamation-triangle mr-2"></i>
+                                                Stock levels, reorder points, recommendations
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-4">
+                                        <div class="border border-gray-200 rounded-lg p-4">
+                                            <h4 class="font-semibold text-gray-900 mb-2">Valuation Report</h4>
+                                            <p class="text-sm text-gray-600 mb-3">Cost vs market value analysis and depreciation</p>
+                                            <div class="flex items-center text-sm text-gray-500">
+                                                <i class="fas fa-calculator mr-2"></i>
+                                                Asset values, depreciation, profit margins
+                                            </div>
+                                        </div>
+                                        <div class="border border-gray-200 rounded-lg p-4">
+                                            <h4 class="font-semibold text-gray-900 mb-2">Maintenance Report</h4>
+                                            <p class="text-sm text-gray-600 mb-3">Vehicle maintenance costs and schedules</p>
+                                            <div class="flex items-center text-sm text-gray-500">
+                                                <i class="fas fa-wrench mr-2"></i>
+                                                Service history, costs, upcoming maintenance
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Export Options</h3>
+                                <div class="bg-gray-50 rounded-lg p-6">
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                                                <i class="fas fa-file-csv text-green-600"></i>
+                                            </div>
+                                            <div class="font-medium text-gray-900">CSV Export</div>
+                                            <div class="text-sm text-gray-600">Spreadsheet compatible</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                                                <i class="fas fa-file-pdf text-red-600"></i>
+                                            </div>
+                                            <div class="font-medium text-gray-900">PDF Reports</div>
+                                            <div class="text-sm text-gray-600">Formatted documents</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                                                <i class="fas fa-print text-blue-600"></i>
+                                            </div>
+                                            <div class="font-medium text-gray-900">Print Ready</div>
+                                            <div class="text-sm text-gray-600">Professional formatting</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Continue with remaining sections... -->
+                    <section id="notifications" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-bell text-2xl text-yellow-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Notifications</h2>
+                                    <p class="text-lg text-gray-600">System alerts and user notifications</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                                    The notification system keeps users informed about important events, deadlines, and system activities.
+                                </p>
+
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Notification Types</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div class="space-y-4">
+                                        <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                                            <i class="fas fa-wrench text-blue-600 mr-3"></i>
+                                            <div>
+                                                <div class="font-medium text-blue-900">Maintenance Alerts</div>
+                                                <div class="text-sm text-blue-700">Upcoming and overdue maintenance</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center p-3 bg-purple-50 rounded-lg">
+                                            <i class="fas fa-gavel text-purple-600 mr-3"></i>
+                                            <div>
+                                                <div class="font-medium text-purple-900">Tender Updates</div>
+                                                <div class="text-sm text-purple-700">Bid status and deadlines</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-4">
+                                        <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                                            <i class="fas fa-box text-green-600 mr-3"></i>
+                                            <div>
+                                                <div class="font-medium text-green-900">Inventory Alerts</div>
+                                                <div class="text-sm text-green-700">Stock levels and movements</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                            <i class="fas fa-cog text-gray-600 mr-3"></i>
+                                            <div>
+                                                <div class="font-medium text-gray-900">System Notifications</div>
+                                                <div class="text-sm text-gray-700">General system updates</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Features</h3>
+                                <div class="bg-gray-50 rounded-lg p-6">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900 mb-3">Real-time Alerts</h4>
+                                            <ul class="space-y-2 text-gray-700">
+                                                <li>• Instant notifications for critical events</li>
+                                                <li>• Email and in-app notifications</li>
+                                                <li>• Customizable alert preferences</li>
+                                                <li>• Mobile-friendly notifications</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900 mb-3">Management Tools</h4>
+                                            <ul class="space-y-2 text-gray-700">
+                                                <li>• Mark as read/unread functionality</li>
+                                                <li>• Bulk actions for multiple notifications</li>
+                                                <li>• Notification history</li>
+                                                <li>• Archive and cleanup options</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Add remaining sections... -->
+                    <section id="api-endpoints" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-code text-2xl text-gray-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">API Endpoints</h2>
+                                    <p class="text-lg text-gray-600">REST API for integration and automation</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                                    The system provides REST API endpoints for integration with external systems and automation tools.
+                                </p>
+
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Available Endpoints</h3>
+                                <div class="bg-gray-900 text-green-400 p-6 rounded-lg font-mono text-sm mb-8">
+                                    <div class="space-y-2">
+                                        <div><span class="text-blue-400">GET</span> /api/inventory/items/ - List all items</div>
+                                        <div><span class="text-green-400">POST</span> /api/inventory/items/ - Create new item</div>
+                                        <div><span class="text-yellow-400">PUT</span> /api/inventory/items/{id}/ - Update item</div>
+                                        <div><span class="text-red-400">DELETE</span> /api/inventory/items/{id}/ - Delete item</div>
+                                        <div><span class="text-blue-400">GET</span> /api/tenders/ - List tenders</div>
+                                        <div><span class="text-blue-400">GET</span> /api/maintenance/ - List maintenance records</div>
+                                        <div><span class="text-blue-400">GET</span> /api/reports/summary/ - Get summary report</div>
+                                    </div>
+                                </div>
+
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Authentication</h3>
+                                <div class="bg-gray-50 rounded-lg p-6">
+                                    <p class="text-gray-700 mb-4">
+                                        All API endpoints require authentication using token-based authentication:
+                                    </p>
+                                    <div class="bg-gray-800 text-green-400 p-4 rounded font-mono text-sm">
+                                        Authorization: Token your-api-token-here
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FAQ Section -->
+                    <section id="faq" class="mb-12">
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-question-circle text-2xl text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Frequently Asked Questions</h2>
+                                    <p class="text-lg text-gray-600">Common questions and answers</p>
+                                </div>
+                            </div>
+
+                            <div class="prose prose-gray max-w-none">
+                                <div class="space-y-6">
+                                    <div class="border-b border-gray-200 pb-6">
+                                        <h3 class="text-lg font-semibold text-gray-900 mb-2">How do I add a new inventory item?</h3>
+                                        <p class="text-gray-700">Navigate to Inventory > Add Item, fill in the required details including name, SKU, category, and pricing information. The system will automatically generate tracking numbers and timestamps.</p>
+                                    </div>
+
+                                    <div class="border-b border-gray-200 pb-6">
+                                        <h3 class="text-lg font-semibold text-gray-900 mb-2">How do I create a tender?</h3>
+                                        <p class="text-gray-700">Go to Tenders > Create Tender, select items to include, set reserve prices, and configure the bidding timeline. The system will handle bid collection and winner selection automatically.</p>
+                                    </div>
+
+                                    <div class="border-b border-gray-200 pb-6">
+                                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Can I export data to Excel?</h3>
+                                        <p class="text-gray-700">Yes, all reports can be exported as CSV files which are compatible with Excel and other spreadsheet applications. Use the Export buttons on each report page.</p>
+                                    </div>
+
+                                    <div class="border-b border-gray-200 pb-6">
+                                        <h3 class="text-lg font-semibold text-gray-900 mb-2">How do I set up maintenance schedules?</h3>
+                                        <p class="text-gray-700">When adding maintenance records, check the "Scheduled" option and set the cadence (monthly, yearly, etc.) and interval. The system will automatically create recurring reminders.</p>
+                                    </div>
+
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-900 mb-2">How do I reset my password?</h3>
+                                        <p class="text-gray-700">Click on your profile in the top right corner and select "Change Password" or use the "Forgot Password" link on the login page to reset your credentials.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Smooth scrolling for navigation links
+document.addEventListener('DOMContentLoaded', function() {
+    const links = document.querySelectorAll('a[href^="#"]');
+
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Update active navigation based on scroll position
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    function updateActiveNavigation() {
+        const scrollPosition = window.scrollY + 100;
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+            const sectionId = section.getAttribute('id');
+
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                navLinks.forEach(link => {
+                    link.classList.remove('text-blue-600', 'bg-blue-50');
+                    link.classList.add('text-gray-600');
+
+                    if (link.getAttribute('href') === '#' + sectionId) {
+                        link.classList.remove('text-gray-600');
+                        link.classList.add('text-blue-600', 'bg-blue-50');
+                    }
+                });
+            }
+        });
+    }
+
+    window.addEventListener('scroll', updateActiveNavigation);
+    updateActiveNavigation(); // Initial call
+});
+</script>
+
+<style>
+.prose {
+    max-width: none;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+    margin-top: 0;
+}
+
+.prose pre {
+    background-color: #1f2937;
+    color: #10b981;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+}
+
+.prose code:not(pre code) {
+    background-color: #f3f4f6;
+    color: #374151;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-size: 0.875em;
+}
+
+.prose ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.prose li {
+    margin: 0.5rem 0;
+}
+
+.sticky {
+    position: sticky;
+    top: 2rem;
+}
+</style>
+{% endblock %}

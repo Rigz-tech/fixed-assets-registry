@@ -1,0 +1,508 @@
+{% load static %}
+{% load widget_tweaks %}
+
+<style>
+    /* Coffee theme form field styling */
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="date"],
+    input[type="file"],
+    select,
+    textarea {
+        width: 100% !important;
+        padding: 0.75rem !important;
+        border: 1px solid #d1d5db !important;
+        border-radius: 0.5rem !important;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important;
+        background: linear-gradient(135deg, #ffffff, #f8f5f0) !important;
+        color: #374151 !important;
+        font-size: 0.875rem !important;
+        line-height: 1.25rem !important;
+        transition: all 0.2s !important;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="number"]:focus,
+    input[type="date"]:focus,
+    input[type="file"]:focus,
+    select:focus,
+    textarea:focus {
+        outline: none !important;
+        border-color: #D4AF37 !important;
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1) !important;
+        background: linear-gradient(135deg, #ffffff, #fef9e7) !important;
+    }
+
+    /* Coffee theme labels */
+    label {
+        display: block !important;
+        color: #374151 !important;
+        font-size: 0.875rem !important;
+        font-weight: 500 !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    /* Coffee theme buttons */
+    button[type="submit"] {
+        background: linear-gradient(135deg, #8B0000, #1E3A8A) !important;
+        color: white !important;
+        font-weight: 500 !important;
+        padding: 0.75rem 1.5rem !important;
+        border-radius: 0.5rem !important;
+        border: none !important;
+        cursor: pointer !important;
+        transition: all 0.2s !important;
+        font-size: 0.875rem !important;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    button[type="submit"]:hover {
+        background: linear-gradient(135deg, #660000, #1a2a7a) !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 10px 15px -3px rgba(139, 69, 19, 0.3), 0 4px 6px -2px rgba(139, 69, 19, 0.05) !important;
+    }
+
+    /* Dark theme coffee styling */
+    .dark-theme input[type="text"],
+    .dark-theme input[type="email"],
+    .dark-theme input[type="number"],
+    .dark-theme input[type="date"],
+    .dark-theme input[type="file"],
+    .dark-theme select,
+    .dark-theme textarea {
+        background: linear-gradient(135deg, #3d2417, #2a1810) !important;
+        color: #f4e4bc !important;
+        border-color: #8B4513 !important;
+    }
+
+    .dark-theme input:focus,
+    .dark-theme select:focus,
+    .dark-theme textarea:focus {
+        border-color: #D4AF37 !important;
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2) !important;
+        background: linear-gradient(135deg, #4a2d1a, #3d2417) !important;
+    }
+
+    .dark-theme label {
+        color: #f4e4bc !important;
+    }
+
+    .dark-theme button[type="submit"] {
+        background: linear-gradient(135deg, #D4AF37, #B8860B) !important;
+        color: #8B0000 !important;
+    }
+
+    .dark-theme button[type="submit"]:hover {
+        background: linear-gradient(135deg, #B8860B, #9A7200) !important;
+        color: #660000 !important;
+    }
+</style>
+
+<!-- Category Form -->
+<div class="bg-white rounded-lg shadow-md border border-gray-200">
+    <div class="border-b border-gray-200 px-6 py-4" id="headingCategory">
+        <h2 class="mb-0">
+            <button class="w-full text-left flex items-center justify-between p-0 bg-transparent border-0 text-gray-900 hover:text-blue-600 focus:outline-none focus:text-blue-600 transition-colors duration-200" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCategory" aria-expanded="true" aria-controls="collapseCategory">
+                <span class="flex items-center">
+                    <i class="fas fa-tags mr-3 text-blue-500"></i>Category Management
+                </span>
+                <i class="fas fa-chevron-down transform transition-transform duration-200"></i>
+            </button>
+        </h2>
+    </div>
+
+    <div id="collapseCategory" class="collapse show" aria-labelledby="headingCategory" data-bs-parent="#accordionForms">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <form id="category_form" method="post" action="{% url 'inventory:multi_forms' %}">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="category">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="{{ category_form.name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ category_form.name.label }}</label>
+                        {{ category_form.name }}
+                    </div>
+                    <div>
+                        <label for="{{ category_form.parent.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ category_form.parent.label }}</label>
+                        {{ category_form.parent }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div>
+                        <label for="{{ category_form.asset_type.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ category_form.asset_type.label }}</label>
+                        {{ category_form.asset_type }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-4 mt-4">
+                    <div>
+                        <label for="{{ category_form.description.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ category_form.description.label }}</label>
+                        {{ category_form.description }}
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">Save Category</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Supplier Form -->
+<div class="bg-white rounded-lg shadow-md border border-gray-200">
+    <div class="border-b border-gray-200 px-6 py-4" id="headingSupplier">
+        <h2 class="mb-0">
+            <button class="w-full text-left flex items-center justify-between p-0 bg-transparent border-0 text-gray-900 hover:text-blue-600 focus:outline-none focus:text-blue-600 transition-colors duration-200" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSupplier" aria-expanded="false" aria-controls="collapseSupplier">
+                <span class="flex items-center">
+                    <i class="fas fa-truck mr-3 text-purple-500"></i>Supplier Management
+                </span>
+                <i class="fas fa-chevron-down transform transition-transform duration-200"></i>
+            </button>
+        </h2>
+    </div>
+    <div id="collapseSupplier" class="collapse" aria-labelledby="headingSupplier" data-bs-parent="#accordionForms">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <form id="supplier_form" method="post" action="{% url 'inventory:multi_forms' %}">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="supplier">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="{{ supplier_form.name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ supplier_form.name.label }}</label>
+                        {{ supplier_form.name }}
+                    </div>
+                    <div>
+                        <label for="{{ supplier_form.contact_person.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ supplier_form.contact_person.label }}</label>
+                        {{ supplier_form.contact_person }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div>
+                        <label for="{{ supplier_form.email.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ supplier_form.email.label }}</label>
+                        {{ supplier_form.email }}
+                    </div>
+                    <div>
+                        <label for="{{ supplier_form.phone.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ supplier_form.phone.label }}</label>
+                        {{ supplier_form.phone }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-4 mt-4">
+                    <div>
+                        <label for="{{ supplier_form.address.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ supplier_form.address.label }}</label>
+                        {{ supplier_form.address }}
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">Save Supplier</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Location Form -->
+<div class="bg-white rounded-lg shadow-md border border-gray-200">
+    <div class="border-b border-gray-200 px-6 py-4" id="headingLocation">
+        <h2 class="mb-0">
+            <button class="w-full text-left flex items-center justify-between p-0 bg-transparent border-0 text-gray-900 hover:text-blue-600 focus:outline-none focus:text-blue-600 transition-colors duration-200" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLocation" aria-expanded="false" aria-controls="collapseLocation">
+                <span class="flex items-center">
+                    <i class="fas fa-map-marker mr-3 text-yellow-500"></i>Location Management
+                </span>
+                <i class="fas fa-chevron-down transform transition-transform duration-200"></i>
+            </button>
+        </h2>
+    </div>
+    <div id="collapseLocation" class="collapse" aria-labelledby="headingLocation" data-bs-parent="#accordionForms">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <form id="location_form" method="post" action="{% url 'inventory:multi_forms' %}">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="location">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="{{ location_form.name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ location_form.name.label }}</label>
+                        {{ location_form.name }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-4 mt-4">
+                    <div>
+                        <label for="{{ location_form.description.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ location_form.description.label }}</label>
+                        {{ location_form.description }}
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">Save Location</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Unit Form -->
+<div class="bg-white rounded-lg shadow-md border border-gray-200">
+    <div class="border-b border-gray-200 px-6 py-4" id="headingUnit">
+        <h2 class="mb-0">
+            <button class="w-full text-left flex items-center justify-between p-0 bg-transparent border-0 text-gray-900 hover:text-blue-600 focus:outline-none focus:text-blue-600 transition-colors duration-200" type="button" data-bs-toggle="collapse" data-bs-target="#collapseUnit" aria-expanded="false" aria-controls="collapseUnit">
+                <span class="flex items-center">
+                    <i class="fas fa-balance-scale mr-3 text-orange-500"></i>Unit Management
+                </span>
+                <i class="fas fa-chevron-down transform transition-transform duration-200"></i>
+            </button>
+        </h2>
+    </div>
+    <div id="collapseUnit" class="collapse" aria-labelledby="headingUnit" data-bs-parent="#accordionForms">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <form id="unit_form" method="post" action="{% url 'inventory:multi_forms' %}">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="unit">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="{{ unit_form.name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ unit_form.name.label }}</label>
+                        {{ unit_form.name }}
+                    </div>
+                    <div>
+                        <label for="{{ unit_form.abbreviation.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ unit_form.abbreviation.label }}</label>
+                        {{ unit_form.abbreviation }}
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">Save Unit</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Office Form -->
+<div class="bg-white rounded-lg shadow-md border border-gray-200">
+    <div class="border-b border-gray-200 px-6 py-4" id="headingOffice">
+        <h2 class="mb-0">
+            <button class="w-full text-left flex items-center justify-between p-0 bg-transparent border-0 text-gray-900 hover:text-blue-600 focus:outline-none focus:text-blue-600 transition-colors duration-200" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOffice" aria-expanded="false" aria-controls="collapseOffice">
+                <span class="flex items-center">
+                    <i class="fas fa-building mr-3 text-blue-500"></i>Office Management
+                </span>
+                <i class="fas fa-chevron-down transform transition-transform duration-200"></i>
+            </button>
+        </h2>
+    </div>
+    <div id="collapseOffice" class="collapse" aria-labelledby="headingOffice" data-bs-parent="#accordionForms">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <form id="office_form" method="post" action="{% url 'inventory:multi_forms' %}">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="office">
+                <div class="grid grid-cols-1 gap-4">
+                    <div>
+                        <label for="{{ office_form.name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ office_form.name.label }}</label>
+                        {{ office_form.name }}
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">Save Office</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Program Form -->
+<div class="bg-white rounded-lg shadow-md border border-gray-200">
+    <div class="border-b border-gray-200 px-6 py-4" id="headingProgram">
+        <h2 class="mb-0">
+            <button class="w-full text-left flex items-center justify-between p-0 bg-transparent border-0 text-gray-900 hover:text-blue-600 focus:outline-none focus:text-blue-600 transition-colors duration-200" type="button" data-bs-toggle="collapse" data-bs-target="#collapseProgram" aria-expanded="false" aria-controls="collapseProgram">
+                <span class="flex items-center">
+                    <i class="fas fa-cubes mr-3 text-teal-500"></i>Program Management
+                </span>
+                <i class="fas fa-chevron-down transform transition-transform duration-200"></i>
+            </button>
+        </h2>
+    </div>
+    <div id="collapseProgram" class="collapse" aria-labelledby="headingProgram" data-bs-parent="#accordionForms">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <form id="program_form" method="post" action="{% url 'inventory:multi_forms' %}">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="program">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="{{ program_form.name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ program_form.name.label }}</label>
+                        {{ program_form.name }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-4 mt-4">
+                    <div>
+                        <label for="{{ program_form.description.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ program_form.description.label }}</label>
+                        {{ program_form.description }}
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">Save Program</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Inventory Item Form -->
+<div class="bg-white rounded-lg shadow-md border border-gray-200">
+    <div class="border-b border-gray-200 px-6 py-4" id="headingInventoryItem">
+        <h2 class="mb-0">
+            <button class="w-full text-left flex items-center justify-between p-0 bg-transparent border-0 text-gray-900 hover:text-blue-600 focus:outline-none focus:text-blue-600 transition-colors duration-200" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInventoryItem" aria-expanded="false" aria-controls="collapseInventoryItem">
+                <span class="flex items-center">
+                    <i class="fas fa-box mr-3 text-indigo-500"></i>Inventory Item Management
+                </span>
+                <i class="fas fa-chevron-down transform transition-transform duration-200"></i>
+            </button>
+        </h2>
+    </div>
+    <div id="collapseInventoryItem" class="collapse" aria-labelledby="headingInventoryItem" data-bs-parent="#accordionForms">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <form id="inventory_item_form" method="post" action="{% url 'inventory:multi_forms' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="inventory_item">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="{{ inventory_item_form.name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.name.label }}</label>
+                        {{ inventory_item_form.name }}
+                    </div>
+                    <div>
+                        <label for="{{ inventory_item_form.sku.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.sku.label }}</label>
+                        {{ inventory_item_form.sku }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div>
+                        <label for="{{ inventory_item_form.category.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.category.label }}</label>
+                        {{ inventory_item_form.category }}
+                    </div>
+                    <div>
+                        <label for="{{ inventory_item_form.supplier.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.supplier.label }}</label>
+                        {{ inventory_item_form.supplier }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div>
+                        <label for="{{ inventory_item_form.quantity.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.quantity.label }}</label>
+                        {{ inventory_item_form.quantity }}
+                    </div>
+                    <div>
+                        <label for="{{ inventory_item_form.unit.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.unit.label }}</label>
+                        {{ inventory_item_form.unit }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div>
+                        <label for="{{ inventory_item_form.cost_price.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.cost_price.label }}</label>
+                        {{ inventory_item_form.cost_price }}
+                    </div>
+                    <div>
+                        <label for="{{ inventory_item_form.selling_price.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.selling_price.label }}</label>
+                        {{ inventory_item_form.selling_price }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div>
+                        <label for="{{ inventory_item_form.location.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.location.label }}</label>
+                        {{ inventory_item_form.location }}
+                    </div>
+                    <div>
+                        <label for="{{ inventory_item_form.program.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.program.label }}</label>
+                        {{ inventory_item_form.program }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div>
+                        <label for="{{ inventory_item_form.office.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.office.label }}</label>
+                        {{ inventory_item_form.office }}
+                    </div>
+                    <div>
+                        <label for="{{ inventory_item_form.officer.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.officer.label }}</label>
+                        {{ inventory_item_form.officer }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-4 mt-4">
+                    <div>
+                        <label for="{{ inventory_item_form.description.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.description.label }}</label>
+                        {{ inventory_item_form.description }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div>
+                        <label for="{{ inventory_item_form.reorder_level.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.reorder_level.label }}</label>
+                        {{ inventory_item_form.reorder_level }}
+                    </div>
+                    <div>
+                        <label for="{{ inventory_item_form.expiry_date.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.expiry_date.label }}</label>
+                        {{ inventory_item_form.expiry_date }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div>
+                        <label for="{{ inventory_item_form.vehicle_registration.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.vehicle_registration.label }}</label>
+                        {{ inventory_item_form.vehicle_registration }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-4 mt-4">
+                    <div>
+                        <label for="{{ inventory_item_form.picture.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ inventory_item_form.picture.label }}</label>
+                        {{ inventory_item_form.picture }}
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">Save Inventory Item</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Tender Form -->
+<div class="bg-white rounded-lg shadow-md border border-gray-200">
+    <div class="border-b border-gray-200 px-6 py-4" id="headingTender">
+        <h2 class="mb-0">
+            <button class="w-full text-left flex items-center justify-between p-0 bg-transparent border-0 text-gray-900 hover:text-blue-600 focus:outline-none focus:text-blue-600 transition-colors duration-200" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTender" aria-expanded="false" aria-controls="collapseTender">
+                <span class="flex items-center">
+                    <i class="fas fa-gavel mr-3 text-red-500"></i>Tender Management
+                </span>
+                <i class="fas fa-chevron-down transform transition-transform duration-200"></i>
+            </button>
+        </h2>
+    </div>
+    <div id="collapseTender" class="collapse" aria-labelledby="headingTender" data-bs-parent="#accordionForms">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <form id="tender_form" method="post" action="{% url 'inventory:multi_forms' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="tender">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="{{ tender_form.tender_number.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ tender_form.tender_number.label }}</label>
+                        {{ tender_form.tender_number }}
+                    </div>
+                    <div>
+                        <label for="{{ tender_form.title.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ tender_form.title.label }}</label>
+                        {{ tender_form.title }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-4 mt-4">
+                    <div>
+                        <label for="{{ tender_form.description.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ tender_form.description.label }}</label>
+                        {{ tender_form.description }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div>
+                        <label for="{{ tender_form.publication_date.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ tender_form.publication_date.label }}</label>
+                        {{ tender_form.publication_date }}
+                    </div>
+                    <div>
+                        <label for="{{ tender_form.bid_closing_date.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ tender_form.bid_closing_date.label }}</label>
+                        {{ tender_form.bid_closing_date }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div>
+                        <label for="{{ tender_form.status.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ tender_form.status.label }}</label>
+                        {{ tender_form.status }}
+                    </div>
+                    <div>
+                        <label for="{{ tender_form.bid_type.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ tender_form.bid_type.label }}</label>
+                        {{ tender_form.bid_type }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div>
+                        <label for="{{ tender_form.estimated_value.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ tender_form.estimated_value.label }}</label>
+                        {{ tender_form.estimated_value }}
+                    </div>
+                    <div>
+                        <label for="{{ tender_form.contact_email.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ tender_form.contact_email.label }}</label>
+                        {{ tender_form.contact_email }}
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">Save Tender</button>
+            </form>
+        </div>
+    </div>
+</div>

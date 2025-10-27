@@ -1,0 +1,179 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block page_title %}Delete Maintenance Record{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:maintenance_list' %}" class="text-blue-600 hover:text-blue-800">Vehicle Maintenance</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-gray-500">Delete Maintenance</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <!-- Header -->
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">Delete Maintenance Record</h2>
+            <p class="text-gray-600 mt-1">Are you sure you want to delete this maintenance record?</p>
+        </div>
+
+        <!-- Warning Alert -->
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+            <div class="flex">
+                <i class="fas fa-exclamation-triangle text-red-400 mt-0.5 mr-3"></i>
+                <div class="flex-1">
+                    <h3 class="text-sm font-medium text-red-800">This action cannot be undone</h3>
+                    <p class="mt-1 text-sm text-red-700">
+                        Deleting this maintenance record will permanently remove it from the system.
+                        This includes all associated schedule information and cannot be recovered.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Maintenance Details -->
+        <div class="bg-gray-50 rounded-lg p-6 mb-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Maintenance Record Details</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Vehicle</label>
+                    <div class="mt-1 text-sm text-gray-900 font-medium">
+                        {{ maintenance.item.name }}
+                    </div>
+                    <div class="text-xs text-gray-500">{{ maintenance.item.sku }}</div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Maintenance Type</label>
+                    <div class="mt-1">
+                        <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full
+                            {% if maintenance.maintenance_type == 'OIL_CHANGE' %}bg-blue-100 text-blue-800
+                            {% elif maintenance.maintenance_type == 'TIRE_ROTATION' %}bg-green-100 text-green-800
+                            {% elif maintenance.maintenance_type == 'BRAKE_SERVICE' %}bg-red-100 text-red-800
+                            {% elif maintenance.maintenance_type == 'ENGINE_SERVICE' %}bg-yellow-100 text-yellow-800
+                            {% elif maintenance.maintenance_type == 'TRANSMISSION' %}bg-purple-100 text-purple-800
+                            {% elif maintenance.maintenance_type == 'BATTERY' %}bg-indigo-100 text-indigo-800
+                            {% elif maintenance.maintenance_type == 'INSPECTION' %}bg-gray-100 text-gray-800
+                            {% else %}bg-gray-100 text-gray-800{% endif %}">
+                            {{ maintenance.get_maintenance_type_display }}
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Service Date</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {{ maintenance.service_date|date:"F d, Y" }}
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Cost</label>
+                    <div class="mt-1 text-sm text-gray-900 font-medium">
+                        ${{ maintenance.cost|floatformat:2 }}
+                    </div>
+                </div>
+
+                {% if maintenance.service_provider %}
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-500">Service Provider</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {{ maintenance.service_provider }}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if maintenance.description %}
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-500">Description</label>
+                    <div class="mt-1 text-sm text-gray-900 bg-white rounded p-3 border">
+                        {{ maintenance.description|truncatechars:200 }}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if maintenance.is_scheduled %}
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-500">Schedule Information</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {% if maintenance.next_service_date %}
+                            Next service scheduled for {{ maintenance.next_service_date|date:"F d, Y" }}
+                            {% if maintenance.next_service_date < today %}
+                                <span class="ml-2 text-red-600 font-medium">
+                                    ({{ maintenance.next_service_date|timesince }} overdue)
+                                </span>
+                            {% elif maintenance.next_service_date <= today|add_days:30 %}
+                                <span class="ml-2 text-yellow-600 font-medium">
+                                    (in {{ maintenance.next_service_date|timeuntil }})
+                                </span>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Impact Information -->
+        {% if maintenance.is_scheduled and maintenance.next_service_date %}
+        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+            <div class="flex">
+                <i class="fas fa-info-circle text-yellow-400 mt-0.5 mr-3"></i>
+                <div class="flex-1">
+                    <h3 class="text-sm font-medium text-yellow-800">Schedule Impact</h3>
+                    <p class="mt-1 text-sm text-yellow-700">
+                        This maintenance record has future scheduled services. Deleting this record will also remove
+                        the recurring schedule and any upcoming maintenance reminders.
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Form -->
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+
+            <!-- Hidden confirmation field -->
+            <input type="hidden" name="confirm_delete" value="1">
+
+            <!-- Action Buttons -->
+            <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+                <a href="{% url 'inventory:maintenance_detail' maintenance.pk %}" class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-6 py-2 rounded-lg transition-colors duration-200 font-medium">
+                    <i class="fas fa-times mr-2"></i>
+                    Cancel
+                </a>
+                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition-colors duration-200 font-medium">
+                    <i class="fas fa-trash mr-2"></i>
+                    Delete Record
+                </button>
+            </div>
+        </form>
+
+        <!-- Alternative Actions -->
+        <div class="mt-6 pt-6 border-t border-gray-200">
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="{% url 'inventory:maintenance_update' maintenance.pk %}" class="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200 text-sm font-medium text-gray-700">
+                    <i class="fas fa-edit mr-2"></i>
+                    Edit Instead
+                </a>
+                <a href="{% url 'inventory:maintenance_create' %}?item_id={{ maintenance.item.id }}" class="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200 text-sm font-medium text-gray-700">
+                    <i class="fas fa-plus mr-2"></i>
+                    Create New Record
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

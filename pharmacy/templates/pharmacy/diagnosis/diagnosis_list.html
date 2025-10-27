@@ -1,0 +1,65 @@
+{% extends 'pharmacy/crud_templates/base_list.html' %}
+{% load static %}
+
+{% block list_stylesheets %}
+{{ block.super }}
+<style>
+    .diagnosis-code {
+        font-family: monospace;
+        font-size: 0.9rem;
+        background-color: #f8f9fa;
+        padding: 0.2rem 0.4rem;
+        border-radius: 0.25rem;
+    }
+    .description-cell {
+        max-width: 300px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+</style>
+{% endblock list_stylesheets %}
+
+{% block list_icon %}fa-diagnoses{% endblock %}
+{% block list_title %}DIAGNOSES{% endblock %}
+{% block list_url %}{% url 'pharmacy:diagnosis_list' %}{% endblock %}
+{% block create_url %}{% url 'pharmacy:diagnosis_create' %}{% endblock %}
+
+{% block main_title %}
+<i class="fas fa-diagnoses mr-2"></i>Diagnoses
+{% endblock main_title %}
+
+{% block list_filters %}
+<div class="input-group">
+    <div class="input-group-append" title="Refresh">
+        <a href="{% url 'pharmacy:diagnosis_list' %}" class="btn btn-primary">
+            <i class="fas fa-redo"></i>
+        </a>
+    </div>
+    <input type="text" name="search" class="form-control" placeholder="Search diagnoses..." value="{{ request.GET.search }}">
+    <select name="code" class="form-control">
+        <option value="all">All ICD Codes</option>
+        {% for code in icd_codes %}
+        <option value="{{ code.0 }}" 
+            {% if request.GET.code == code.0 %} selected {% endif %}> {{ code.1 }}
+        </option>
+        {% endfor %}
+    </select>
+    <div class="input-group-append">
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+</div>
+{% endblock list_filters %}
+
+{% block table_headers %}
+<th class="border-0" scope="col"><i class="fas fa-diagnoses mr-2"></i>Name</th>
+<th class="border-0" scope="col"><i class="fas fa-code mr-2"></i>ICD Code</th>
+<th class="border-0" scope="col"><i class="fas fa-file-alt mr-2"></i>Description</th>
+<th class="border-0" scope="col"><i class="fas fa-tasks mr-2"></i>Actions</th>
+{% endblock table_headers %}
+
+{% block table_body %}
+{% include 'pharmacy/diagnosis/partials/diagnosis_list_rows.html' %}
+{% endblock table_body %}

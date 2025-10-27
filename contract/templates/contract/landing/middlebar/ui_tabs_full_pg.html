@@ -1,0 +1,966 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Select2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-maroon: #800020;
+            --dark-maroon: #5a0018;
+            --light-maroon: #a3436a;
+            --royal-blue: #00539C;
+            --dark-blue: #003366;
+            --gold: #FFD700;
+            --light-gold: #FFECB3;
+            --dark-gray: #2d3748;
+            --medium-gray: #4a5568;
+            --light-gray: #e2e8f0;
+            --off-white: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-gray);
+            color: var(--off-white);
+        }
+
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: none;
+            margin-bottom: 25px;
+            background-color: var(--medium-gray);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-maroon), var(--dark-blue));
+            color: var(--off-white);
+            border-radius: 12px 12px 0 0 !important;
+            padding: 18px 25px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .nav-tabs {
+            border-bottom: 2px solid var(--dark-blue);
+        }
+
+        .nav-tabs .nav-link {
+            color: var(--light-gray);
+            border: none;
+            padding: 14px 22px;
+            font-weight: 500;
+            transition: all 0.3s;
+            background-color: var(--dark-gray);
+            margin-right: 5px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .nav-tabs .nav-link:hover {
+            color: var(--gold);
+            background-color: rgba(0, 83, 156, 0.2);
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--gold);
+            background-color: var(--medium-gray);
+            border-bottom: 3px solid var(--gold);
+            font-weight: 600;
+        }
+
+        .form-control, .form-select {
+            background-color: var(--dark-gray);
+            color: var(--off-white);
+            border: 1px solid var(--medium-gray);
+            padding: 12px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: var(--dark-gray);
+            color: var(--off-white);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25);
+        }
+
+        .form-control::placeholder {
+            color: var(--light-gray);
+            opacity: 0.7;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-maroon), var(--royal-blue));
+            border: none;
+            color: var(--off-white);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--dark-maroon), var(--dark-blue));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-outline-secondary {
+            border-color: var(--medium-gray);
+            color: var(--light-gray);
+            transition: all 0.3s;
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: var(--medium-gray);
+            color: var(--off-white);
+            border-color: var(--medium-gray);
+        }
+
+        .tab-content {
+            padding: 25px;
+            background-color: var(--medium-gray);
+            border-radius: 0 0 12px 12px;
+            border-left: 1px solid var(--dark-blue);
+            border-right: 1px solid var(--dark-blue);
+            border-bottom: 1px solid var(--dark-blue);
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+            padding: 20px;
+            background-color: rgba(45, 55, 72, 0.7);
+            border-radius: 10px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .form-title {
+            color: var(--gold);
+            border-bottom: 2px solid var(--primary-maroon);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-title i {
+            margin-right: 12px;
+            font-size: 1.6rem;
+        }
+
+        .required-field::after {
+            content: " *";
+            color: var(--light-maroon);
+            font-weight: bold;
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: var(--light-gray);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .error-message {
+            color: var(--light-maroon);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .success-message {
+            background: rgba(25, 135, 84, 0.2);
+            color: var(--light-gold);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #198754;
+            display: flex;
+            align-items: center;
+        }
+
+        .success-message i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Table styling */
+        .table {
+            color: var(--off-white);
+            background-color: var(--dark-gray);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table th {
+            background-color: var(--primary-maroon);
+            color: var(--off-white);
+            font-weight: 600;
+        }
+
+        .table td {
+            border-top: 1px solid var(--medium-gray);
+            vertical-align: middle;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: rgba(0, 83, 156, 0.1);
+        }
+
+        .badge {
+            font-weight: 500;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .bg-info {
+            background-color: var(--royal-blue) !important;
+        }
+
+        /* Pagination */
+        .pagination .page-item .page-link {
+            background-color: var(--dark-gray);
+            color: var(--off-white);
+            border: 1px solid var(--medium-gray);
+            margin: 0 5px;
+            border-radius: 6px !important;
+        }
+
+        .pagination .page-item.active .page-link {
+            background: linear-gradient(135deg, var(--primary-maroon), var(--royal-blue));
+            border-color: var(--gold);
+        }
+
+        .pagination .page-item.disabled .page-link {
+            background-color: var(--dark-gray);
+            color: var(--medium-gray);
+        }
+
+        /* Modal styling */
+        .modal-content {
+            background-color: var(--medium-gray);
+            color: var(--off-white);
+            border-radius: 12px;
+            border: 1px solid var(--gold);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--dark-blue);
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--dark-blue);
+        }
+
+        .accordion {
+            --bs-accordion-bg: var(--dark-gray);
+            --bs-accordion-border-color: var(--medium-gray);
+            --bs-accordion-btn-color: var(--off-white);
+            --bs-accordion-btn-bg: var(--dark-gray);
+            --bs-accordion-active-color: var(--gold);
+            --bs-accordion-active-bg: var(--primary-maroon);
+            --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25);
+        }
+
+        .accordion-button:not(.collapsed) {
+            box-shadow: inset 0 -1px 0 var(--medium-gray);
+        }
+
+        .accordion-body {
+            background-color: var(--medium-gray);
+        }
+
+        /* Select2 customization */
+        .select2-container--default .select2-selection--single {
+            background-color: var(--dark-gray);
+            border: 1px solid var(--medium-gray);
+            height: 42px;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            color: var(--off-white);
+            line-height: 26px;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 40px;
+        }
+
+        .select2-dropdown {
+            background-color: var(--dark-gray);
+            border: 1px solid var(--medium-gray);
+        }
+
+        .select2-container--default .select2-results__option--selected {
+            background-color: var(--primary-maroon);
+        }
+
+        .select2-container--default .select2-results__option--highlighted {
+            background-color: var(--royal-blue);
+            color: var(--off-white);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-maroon);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--light-maroon);
+        }
+
+        /* Floating action button */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-maroon), var(--royal-blue));
+            color: var(--off-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+            color: var(--gold);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-pane {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .nav-tabs .nav-link {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .form-title {
+                font-size: 1.2rem;
+            }
+            
+            .card-header {
+                padding: 15px 20px;
+            }
+        }
+
+        label {
+            color: rgb(158, 100, 33);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Action Button -->
+    <a href="#" class="fab" title="Quick Action">
+        <i class="fas fa-plus"></i>
+    </a>
+
+    <div class="container-fluid py-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h3 class="mb-0"><i class="fas fa-tasks me-2"></i>Forms Dashboard</h3>
+                        <div>
+                            <button class="btn btn-sm btn-outline-light" data-bs-toggle="modal"
+                                data-bs-target="#helpModal">
+                                <i class="fas fa-question-circle me-1"></i> Help
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <!-- Tab Navigation -->
+                        <ul class="nav nav-tabs" id="formsTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="user-tab" data-bs-toggle="tab"
+                                    data-bs-target="#user" type="button" role="tab">
+                                    <i class="fas fa-user me-2"></i>User
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="exporter-tab" data-bs-toggle="tab"
+                                    data-bs-target="#exporter" type="button" role="tab">
+                                    <i class="fas fa-building me-2"></i>Exporter
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="major-region-tab" data-bs-toggle="tab"
+                                    data-bs-target="#major-region" type="button" role="tab">
+                                    <i class="fas fa-globe-americas me-2"></i>Major Region
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="sub-region-tab" data-bs-toggle="tab"
+                                    data-bs-target="#sub-region" type="button" role="tab">
+                                    <i class="fas fa-map-marked-alt me-2"></i>Sub Region
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="country-tab" data-bs-toggle="tab" data-bs-target="#country"
+                                    type="button" role="tab">
+                                    <i class="fas fa-flag me-2"></i>Country
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content" id="formsTabContent">
+                            <!-- User Form Tab -->
+                            <div class="tab-pane fade show active" id="user" role="tabpanel">
+                                <div class="form-section">
+                                    <h4 class="form-title"><i class="fas fa-user-edit"></i>User Account Creation</h4>
+                                    <form method="post" enctype="multipart/form-data" id="userForm">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="form_type" value="user">
+
+                                        {% if messages %}
+                                        <div class="success-message">
+                                            {% for message in messages %}
+                                            {% if 'user' in message.tags %}
+                                            <i class="fas fa-check-circle"></i>{{ message }}
+                                            {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                        {% endif %}
+
+                                        <div class="row g-4">
+                                            {% for field in user_form %}
+                                            <div class="col-md-6">
+                                                <label for="{{ field.id_for_label }}" class="form-label{% if field.field.required %} required-field{% endif %}">
+                                                    {{ field.label }}
+                                                </label>
+                                                
+                                                {{ field }}
+                                                
+                                                {% if field.help_text %}
+                                                <div class="help-text">{{ field.help_text }}</div>
+                                                {% endif %}
+                                                
+                                                {% if field.errors %}
+                                                <div class="error-message">{{ field.errors }}</div>
+                                                {% endif %}
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+
+                                        <div class="d-flex justify-content-end mt-4">
+                                            <button type="reset" class="btn btn-outline-secondary me-3">
+                                                <i class="fas fa-undo me-2"></i>Reset
+                                            </button>
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="fas fa-save me-2"></i>Save User
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <div class="form-section">
+                                    <h4 class="form-title"><i class="fas fa-users"></i>User List</h4>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Username</th>
+                                                    <th>Name</th>
+                                                    <th>Email</th>
+                                                    <th>Type</th>
+                                                    <th>Status</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for user in users %}
+                                                <tr>
+                                                    <td>{{ user.username }}</td>
+                                                    <td>{{ user.get_full_name }}</td>
+                                                    <td>{{ user.email }}</td>
+                                                    <td><span class="badge bg-info">{{ user.get_user_type_display }}</span></td>
+                                                    <td>
+                                                        {% if user.is_active %}
+                                                        <span class="badge bg-success">Active</span>
+                                                        {% else %}
+                                                        <span class="badge bg-secondary">Inactive</span>
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-outline-primary" title="View">
+                                                            <i class="fas fa-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-secondary ms-2" title="Edit">
+                                                            <i class="fas fa-edit"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <!-- Pagination -->
+                                    <nav aria-label="User pagination">
+                                        <ul class="pagination justify-content-center mt-4">
+                                            {% if page_obj.has_previous %}
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}"
+                                                    aria-label="Previous">
+                                                    <span aria-hidden="true">&laquo;</span>
+                                                </a>
+                                            </li>
+                                            {% endif %}
+
+                                            {% for num in page_obj.paginator.page_range %}
+                                            {% if page_obj.number == num %}
+                                            <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                                            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                            <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                                            {% endif %}
+                                            {% endfor %}
+
+                                            {% if page_obj.has_next %}
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page={{ page_obj.next_page_number }}"
+                                                    aria-label="Next">
+                                                    <span aria-hidden="true">&raquo;</span>
+                                                </a>
+                                            </li>
+                                            {% endif %}
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+
+                            <!-- Exporter Form Tab -->
+                            <div class="tab-pane fade" id="exporter" role="tabpanel">
+                                <div class="form-section">
+                                    <h4 class="form-title"><i class="fas fa-building"></i>Exporter Registration</h4>
+                                    <form method="post" enctype="multipart/form-data" id="exporterForm">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="form_type" value="exporter">
+
+                                        {% if messages %}
+                                        <div class="success-message">
+                                            {% for message in messages %}
+                                            {% if 'exporter' in message.tags %}
+                                            <i class="fas fa-check-circle"></i>{{ message }}
+                                            {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                        {% endif %}
+
+                                        <div class="row g-4">
+                                            {% for field in exporter_form %}
+                                            <div class="col-md-6">
+                                                <label for="{{ field.id_for_label }}" class="form-label{% if field.field.required %} required-field{% endif %}">
+                                                    {{ field.label }}
+                                                </label>
+                                                
+                                                {{ field }}
+                                                
+                                                {% if field.help_text %}
+                                                <div class="help-text">{{ field.help_text }}</div>
+                                                {% endif %}
+                                                
+                                                {% if field.errors %}
+                                                <div class="error-message">{{ field.errors }}</div>
+                                                {% endif %}
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+
+                                        <div class="d-flex justify-content-end mt-4">
+                                            <button type="reset" class="btn btn-outline-secondary me-3">
+                                                <i class="fas fa-undo me-2"></i>Reset
+                                            </button>
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="fas fa-save me-2"></i>Save Exporter
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Major Region Form Tab -->
+                            <div class="tab-pane fade" id="major-region" role="tabpanel">
+                                <div class="form-section">
+                                    <h4 class="form-title"><i class="fas fa-globe-americas"></i>Major Region Creation</h4>
+                                    <form method="post" id="majorRegionForm">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="form_type" value="major_region">
+
+                                        {% if messages %}
+                                        <div class="success-message">
+                                            {% for message in messages %}
+                                            {% if 'major_region' in message.tags %}
+                                            <i class="fas fa-check-circle"></i>{{ message }}
+                                            {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                        {% endif %}
+
+                                        <div class="row g-4">
+                                            {% for field in major_region_form %}
+                                            <div class="col-md-6">
+                                                <label for="{{ field.id_for_label }}" class="form-label{% if field.field.required %} required-field{% endif %}">
+                                                    {{ field.label }}
+                                                </label>
+                                                
+                                                {{ field }}
+                                                
+                                                {% if field.help_text %}
+                                                <div class="help-text">{{ field.help_text }}</div>
+                                                {% endif %}
+                                                
+                                                {% if field.errors %}
+                                                <div class="error-message">{{ field.errors }}</div>
+                                                {% endif %}
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+
+                                        <div class="d-flex justify-content-end mt-4">
+                                            <button type="reset" class="btn btn-outline-secondary me-3">
+                                                <i class="fas fa-undo me-2"></i>Reset
+                                            </button>
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="fas fa-save me-2"></i>Save Major Region
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Sub Region Form Tab -->
+                            <div class="tab-pane fade" id="sub-region" role="tabpanel">
+                                <div class="form-section">
+                                    <h4 class="form-title"><i class="fas fa-map-marked-alt"></i>Sub Region Creation</h4>
+                                    <form method="post" id="subRegionForm">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="form_type" value="sub_region">
+
+                                        {% if messages %}
+                                        <div class="success-message">
+                                            {% for message in messages %}
+                                            {% if 'sub_region' in message.tags %}
+                                            <i class="fas fa-check-circle"></i>{{ message }}
+                                            {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                        {% endif %}
+
+                                        <div class="row g-4">
+                                            {% for field in sub_region_form %}
+                                            <div class="col-md-6">
+                                                <label for="{{ field.id_for_label }}" class="form-label{% if field.field.required %} required-field{% endif %}">
+                                                    {{ field.label }}
+                                                </label>
+                                                
+                                                {{ field }}
+                                                
+                                                {% if field.help_text %}
+                                                <div class="help-text">{{ field.help_text }}</div>
+                                                {% endif %}
+                                                
+                                                {% if field.errors %}
+                                                <div class="error-message">{{ field.errors }}</div>
+                                                {% endif %}
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+
+                                        <div class="d-flex justify-content-end mt-4">
+                                            <button type="reset" class="btn btn-outline-secondary me-3">
+                                                <i class="fas fa-undo me-2"></i>Reset
+                                            </button>
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="fas fa-save me-2"></i>Save Sub Region
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Country Form Tab -->
+                            <div class="tab-pane fade" id="country" role="tabpanel">
+                                <div class="form-section">
+                                    <h4 class="form-title"><i class="fas fa-flag"></i>Country Registration</h4>
+                                    <form method="post" enctype="multipart/form-data" id="countryForm">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="form_type" value="country">
+
+                                        {% if messages %}
+                                        <div class="success-message">
+                                            {% for message in messages %}
+                                            {% if 'country' in message.tags %}
+                                            <i class="fas fa-check-circle"></i>{{ message }}
+                                            {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                        {% endif %}
+
+                                        <div class="row g-4">
+                                            {% for field in country_form %}
+                                            <div class="col-md-6">
+                                                <label for="{{ field.id_for_label }}" class="form-label{% if field.field.required %} required-field{% endif %}">
+                                                    {{ field.label }}
+                                                </label>
+                                                
+                                                {{ field }}
+                                                
+                                                {% if field.help_text %}
+                                                <div class="help-text">{{ field.help_text }}</div>
+                                                {% endif %}
+                                                
+                                                {% if field.errors %}
+                                                <div class="error-message">{{ field.errors }}</div>
+                                                {% endif %}
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+
+                                        <div class="d-flex justify-content-end mt-4">
+                                            <button type="reset" class="btn btn-outline-secondary me-3">
+                                                <i class="fas fa-undo me-2"></i>Reset
+                                            </button>
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="fas fa-save me-2"></i>Save Country
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="helpModalLabel"><i class="fas fa-question-circle me-2"></i>Forms Dashboard Help</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="accordion" id="helpAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    <i class="fas fa-user me-2"></i>User Management
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#helpAccordion">
+                                <div class="accordion-body">
+                                    <p>This tab allows you to create and manage user accounts. Required fields are marked with an asterisk (*).</p>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item bg-transparent text-light border-light">
+                                            <i class="fas fa-circle-notch me-2 text-gold"></i>
+                                            <strong>Username:</strong> Must be unique and can contain letters, numbers and @/./+/-/_ characters.
+                                        </li>
+                                        <li class="list-group-item bg-transparent text-light border-light">
+                                            <i class="fas fa-circle-notch me-2 text-gold"></i>
+                                            <strong>Password:</strong> Must be at least 8 characters long.
+                                        </li>
+                                        <li class="list-group-item bg-transparent text-light border-light">
+                                            <i class="fas fa-circle-notch me-2 text-gold"></i>
+                                            <strong>User Type:</strong> Determines the permissions and access level of the user.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    <i class="fas fa-building me-2"></i>Exporter Registration
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+                                <div class="accordion-body">
+                                    <p>Register new coffee exporters with their contact information and license details.</p>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item bg-transparent text-light border-light">
+                                            <i class="fas fa-circle-notch me-2 text-gold"></i>
+                                            <strong>Exporter Name:</strong> The official name of the exporting company.
+                                        </li>
+                                        <li class="list-group-item bg-transparent text-light border-light">
+                                            <i class="fas fa-circle-notch me-2 text-gold"></i>
+                                            <strong>License Number:</strong> Must be unique for each exporter.
+                                        </li>
+                                        <li class="list-group-item bg-transparent text-light border-light">
+                                            <i class="fas fa-circle-notch me-2 text-gold"></i>
+                                            <strong>Contact Person:</strong> The primary contact for the exporter.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    <i class="fas fa-globe-americas me-2"></i>Region Management
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+                                <div class="accordion-body">
+                                    <p>Manage world regions and sub-regions for geographical classification.</p>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item bg-transparent text-light border-light">
+                                            <i class="fas fa-circle-notch me-2 text-gold"></i>
+                                            <strong>Major Regions:</strong> Continents (Africa, Americas, Asia, Europe, Oceania).
+                                        </li>
+                                        <li class="list-group-item bg-transparent text-light border-light">
+                                            <i class="fas fa-circle-notch me-2 text-gold"></i>
+                                            <strong>Sub-Regions:</strong> Smaller geographical areas within major regions.
+                                        </li>
+                                        <li class="list-group-item bg-transparent text-light border-light">
+                                            <i class="fas fa-circle-notch me-2 text-gold"></i>
+                                            <strong>Codes:</strong> Short identifiers for regions (2-5 uppercase letters).
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                    <i class="fas fa-flag me-2"></i>Country Registration
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+                                <div class="accordion-body">
+                                    <p>Add and manage countries with their regional associations.</p>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item bg-transparent text-light border-light">
+                                            <i class="fas fa-circle-notch me-2 text-gold"></i>
+                                            <strong>Country Name:</strong> Must be unique in the system.
+                                        </li>
+                                        <li class="list-group-item bg-transparent text-light border-light">
+                                            <i class="fas fa-circle-notch me-2 text-gold"></i>
+                                            <strong>ISO Code:</strong> Standard 2 or 3 letter country code.
+                                        </li>
+                                        <li class="list-group-item bg-transparent text-light border-light">
+                                            <i class="fas fa-circle-notch me-2 text-gold"></i>
+                                            <strong>Sub-Region:</strong> The sub-region the country belongs to.
+                                        </li>
+                                        <li class="list-group-item bg-transparent text-light border-light">
+                                            <i class="fas fa-circle-notch me-2 text-gold"></i>
+                                            <strong>Flag:</strong> Optional image of the country's flag.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Select2 for enhanced select elements -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        // Initialize Select2
+        $(document).ready(function () {
+            $('.select2').select2({
+                width: '100%',
+                placeholder: "Select an option",
+                allowClear: true
+            });
+
+            // Show error messages near fields
+            {% if form.errors %}
+            {% for field in form %}
+            {% if field.errors %}
+            $('#id_{{ field.name }}').addClass('is-invalid');
+            $('#id_{{ field.name }}').after('<div class="error-message">{{ field.errors|join:", " }}</div>');
+            {% endif %}
+            {% endfor %}
+            {% endif %}
+
+            // Remember active tab after page reload
+            if (localStorage.getItem('activeTab')) {
+                const tab = new bootstrap.Tab(document.querySelector(localStorage.getItem('activeTab')));
+                tab.show();
+            }
+
+            // Store active tab in localStorage
+            document.querySelectorAll('#formsTab button[data-bs-toggle="tab"]').forEach(tabEl => {
+                tabEl.addEventListener('shown.bs.tab', function (event) {
+                    localStorage.setItem('activeTab', event.target.getAttribute('data-bs-target'));
+                });
+            });
+
+            // Add animation to form sections
+            document.querySelectorAll('.form-section').forEach((section, index) => {
+                section.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            // Floating action button functionality
+            const fab = document.querySelector('.fab');
+            if (fab) {
+                fab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // Scroll to first form
+                    document.querySelector('.form-section').scrollIntoView({ 
+                        behavior: 'smooth' 
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

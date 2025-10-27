@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% include './base_head.html' %}
+    <style type="text/css">
+        html {
+            background-image: url("{% static 'assets/img/bg/space-background-free-image.jpeg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        /* Global screen styles */
+        body {
+            max-width: 74rem; /* ≈210mm equivalent for screens */
+            margin: 0 auto;    /* Centers content horizontally */
+            padding: 20px;     /* Adds breathing room */
+        }
+    
+        /* Print-specific overrides */
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+            }
+            body {
+                max-width: 100% !important; /* Full page width when printing */
+                padding: 0 !important;
+                /* background: white !important; */
+            }
+        }
+    
+        /* Component styles (unchanged) */
+        .form-check {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .form-check-input {
+            margin-right: 10px;
+        }
+        .header-global {
+            width: 100% !important;
+        }
+    </style>
+</head>
+
+<body>
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-THQTXJ7" height="0" width="0"
+            title="Googletag Manager" style="display:none;visibility:hidden">
+        </iframe>
+    </noscript>
+    <!-- Enhanced Mobile-Responsive Navigation -->
+    {% include 'contract/navigation.html' %}
+    <main>
+        {% block content %}
+        {% endblock content %}
+    </main>
+    <footer class="d-flex pb-5 pt-6 pt-md-7 border-top border-light bg-primary">
+        {% include '../includes/footer.html' %}
+    </footer>
+    {% include '../includes/scripts.html' %}
+    <script>
+        var icon = document.getElementById('icon');
+
+        icon.onclick = function () {
+            document.body.classList.toggle('dark-theme');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = "fas fa-sun"; // Change to sun icon
+            } else {
+                icon.className = "fas fa-moon"; // Change to moon icon
+            }
+        }
+    </script>
+
+    <script>
+        function goToHomeAndClickButton() {
+            // Django will render the URL as a string within the script
+            const homeUrl = "{% url 'index' %}";
+
+            // Get the current page's URL
+            const currentPage = window.location.pathname;
+
+            // Function to open the accordion
+            function openAccordion() {
+                const accordionLink = document.querySelector('#headingContract a');
+                if (accordionLink) {
+                    const collapseElementId = accordionLink.getAttribute('data-target');
+                    const collapseElement = document.querySelector(collapseElementId);
+                    if (collapseElement && !collapseElement.classList.contains('show')) {
+                        // Manually show the collapse element using Bootstrap's collapse method
+                        $(collapseElement).collapse('show');
+                    }
+                } else {
+                    console.error("Accordion with id 'headingContract' not found.");
+                }
+            }
+
+            // Check if the current page matches the homeUrl
+            if (currentPage === homeUrl) {
+                // We're already on the home page, open the accordion
+                window.addEventListener('load', openAccordion);
+            } else {
+                // We're on a different page, navigate to the home page
+                window.location.href = homeUrl;
+
+                // Once the page has loaded, open the accordion
+                window.addEventListener('load', openAccordion);
+            }
+        }
+    </script>
+
+</body>
+
+</html>

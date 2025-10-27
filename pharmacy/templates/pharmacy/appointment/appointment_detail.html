@@ -1,0 +1,425 @@
+{% extends '../../contract/layouts/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+{% block stylesheets %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Passion+One:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+    /* /static/css/styles.css */
+    @font-face {
+        font-family: 'Caprasimo';
+        src: url('/static/assets/fonts/Caprasimo-Regular.woff2') format('woff2'),
+            url('/static/assets/fonts/Caprasimo-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    .btn-outline-secondary:hover {
+        background: linear-gradient(to right, teal, purple);
+        border: white;
+    }
+
+    .head-title {
+        background: linear-gradient(to right, rgba(128, 0, 128, 0.5), rgba(0, 128, 128, 0.5));
+        width: 50%;
+        text-align: center;
+        border-bottom-right-radius: 3rem;
+        border-bottom-left-radius: 3rem;
+        position: relative;
+        top: -1rem;
+        font-family: 'Caprasimo', cursive;
+
+        display: flex;
+        /* needed for align-content */
+        align-content: center;
+        justify-content: center;
+    }
+
+    .content-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .crud-btns {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 21px;
+    }
+
+    .custom-alert {
+        background-image: linear-gradient(to right, limegreen, green);
+        /* Lime-green background */
+        color: white;
+        /* White text */
+        font-weight: bold;
+        /* Optional: Bold text for better readability */
+        border: none;
+        /* Remove the border for a cleaner look */
+    }
+
+    .custom-alert .btn-close {
+        color: white;
+    }
+
+    /* applies to <section class="container"> or <div class="container" inside a section> */
+
+    section .container,
+    section.container { 
+        background: linear-gradient(to bottom, lightblue, white);
+        /* background: url("{% static 'assets/img/bg/doc_appoint_bg_002.png' %}") center / cover no-repeat; */
+        /* optional extras */
+        min-height: 400px;       /* or whatever fits */
+        border-radius: .75rem;   /* subtle card look */
+    }
+
+    section .container {
+        width: 794px;
+        box-shadow: 10px 10px 15px 0px rgba(0, 0, 0, 0.3);
+        ;
+        padding: 1rem;
+        border-radius: 0.5rem;
+    }
+
+    section .container i {
+        margin-right: 0.5rem;
+        color: slategray;
+    }
+
+    .card-header h5 {
+        font-size: small;
+        text-transform: uppercase;
+        letter-spacing: 0.1rem;
+        color: slategray;
+        font-weight: bold;
+    }
+
+    .card-header-img {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-between;
+        align-content: center;
+        align-items: center;
+        margin: 0; 
+        padding: 0;
+        height: 5rem;
+        background: linear-gradient(to bottom, hotpink, pink);
+        border-top-left-radius: 0.5rem;
+        border-top-right-radius: 0.5rem;
+    }
+
+    .card-header-img .left img {
+        border-top-left-radius: 0.5rem;
+    }
+    .card-header-img .right img {
+        border-top-right-radius: 0.5rem;
+    }
+
+    .card-header-img .middle {
+        display: flex;
+        width: 60%;
+        justify-content: space-between;
+    }
+
+    .middle-content {
+        display: flex;
+        flex-direction: column;
+        align-content: center;
+    }
+
+    .data-label {
+        font-size: smaller;
+    }
+
+    .data-detail {
+        font-weight: bold;
+    }
+
+    .row {
+        width: 100%;
+    }
+
+    section .container .head-title i {
+        color: purple;
+    }
+
+    .card-header-img .left i {
+        color: purple;
+    }
+    .card-header-img .right i {
+        color: teal;
+    }
+
+    .middle-content .data-label i {
+        color: purple;
+    }
+
+    .data-label-pair {
+        display: flex;
+        align-items: center;
+        align-content: center;
+        justify-content: space-between;
+    }
+
+    .data-label-pair .data-label {
+        color: teal;
+    }
+
+    .data-label-pair .data-detail {
+        color: purple;
+    }
+
+    .other-details {
+        font-size: x-small;
+        letter-spacing: 0.1rex;
+    }
+
+    .middle-content .other-details i {
+        margin: 0;
+        padding: 0;
+        color: teal;
+    }
+
+    @media (max-width:600px) {
+        .home-card {
+            margin-top: 49px;
+        }
+    }
+</style>
+{% endblock stylesheets %}
+
+<section class="section section bg-soft pb-5">
+    {% include "../mega_menu.html" %}
+    <div class="container z-2">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <a href="{% url 'pharmacy:appointment_list' %}" 
+                class="btn btn-outline-secondary btn-sm rounded-pill d-flex align-items-center"
+                data-bs-toggle="tooltip" title="Go back to appointment list">
+                    <i class="fas fa-arrow-left"></i> Back to List
+                </a>
+            </div>
+            <div class="head-title px-4 py-2 shadow-sm rounded-bottom-4 text-white">
+                <h4 class="m-0">
+                    <i class="fas fa-calendar-check me-2"></i>Appointment Details
+                </h4>
+            </div>
+            <div>
+                {% if can_modify %}
+                <a href="{% url 'pharmacy:appointment_update' appointment.pk %}" 
+                class="btn btn-outline-secondary btn-sm rounded-pill d-flex align-items-center"
+                data-bs-toggle="tooltip" title="Edit this appointment">
+                    <i class="fas fa-edit"></i> UPDATE
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    
+        <div class="row g-4">
+            <!-- LEFT COLUMN -->
+            <div class="col-md-8">
+                <div class="card shadow-sm rounded-4 mb-4">
+                    <div class="card-header bg-light rounded-top-4">
+                        <div class="card-header bg-light rounded-top-4">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-info-circle me-2"></i>Appointment Information
+                            </h5>
+                            <div class="data-label-pair mt-3">
+                                <div class="data-label">
+                                    <i class="fas fa-calendar-alt me-1"></i>
+                                    Date & Time
+                                </div>
+                                <div class="data-detail">
+                                    {{ appointment.appointment_date|date:"DATETIME_FORMAT" }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-title mb-0">
+                            <div class="card-header-img">
+                                <a href="{{ appointment.patient.get_absolute_url }}">
+                                    <div class="left">
+                                        <img src="{{ appointment.patient.user.avatar.url }}" height="80rem">
+                                    </div>
+                                    <div class="middle mr-1 ml-1">
+                                        <div class="middle-content">
+                                            <div class="data-label"><i class="fas fa-user mr-2"></i>Patient</div>
+                                            <div class="data-detail">
+                                                <div>
+                                                    * {{ appointment.patient.user.get_full_name }}
+                                                </div>
+                                            </div>
+                                            <div class="other-details">
+                                                <i class="fas fa-phone-alt"></i>
+                                                {{ appointment.patient.user.phone_number }}
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <a href="{{ appointment.doctor.get_absolute_url }}">
+                                        <div class="middle-content">
+                                            <div class="data-label"><i class="fas fa-user-md mr-2"></i>Doctor</div>
+                                            <div class="data-detail">
+                                                * Dr. {{ appointment.doctor.user.get_full_name }}
+                                            </div>
+                                            <div class="other-details">
+                                                <i class="fas fa-phone-alt"></i>
+                                                {{ appointment.doctor.user.phone_number }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="right">
+                                        <img src="{{ appointment.doctor.user.avatar.url }}" height="80rem">
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <dl class="row">
+                            <!--
+                            <dt class="col-sm-3">Patient</dt>
+                            <dd class="col-sm-9">
+                                <i class="fas fa-user me-1"></i>{{ appointment.patient.user.get_full_name }}
+                            </dd>
+    
+                            <dt class="col-sm-3">Doctor</dt>
+                            <dd class="col-sm-9">
+                                <i class="fas fa-user-md me-1"></i>Dr. {{ appointment.doctor.user.get_full_name }}
+                            </dd>
+                            
+                            <dt class="col-sm-3">Date & Time</dt>
+                            <dd class="col-sm-9">
+                                <i class="fas fa-calendar-alt me-1"></i>{{ appointment.appointment_date|date:"DATETIME_FORMAT" }}
+                            </dd>
+                            -->
+                            <dt class="col-sm-3">Duration</dt>
+                            <dd class="col-sm-9">
+                                <i class="fas fa-clock me-1"></i>{{ appointment.duration }} minutes
+                            </dd>
+    
+                            <dt class="col-sm-3">Status</dt>
+                            <dd class="col-sm-9" style="color: white;">
+                                <span class="badge bg-{% if appointment.status == 'COMPLETED' %}success{% elif appointment.status == 'CANCELED' %}danger{% else %}info{% endif %}">
+                                    <i class="fas fa-circle me-1" style="color: cyan;"></i>{{ appointment.get_status_display }}
+                                </span>
+                            </dd>
+    
+                            <dt class="col-sm-3">Priority</dt>
+                            <dd class="col-sm-9">{{ appointment.get_priority_display }}</dd>
+    
+                            <dt class="col-sm-3">Type</dt>
+                            <dd class="col-sm-9">{{ appointment.get_appointment_type_display }}</dd>
+    
+                            <dt class="col-sm-3">Reason</dt>
+                            <dd class="col-sm-9">{{ appointment.reason|default:"-" }}</dd>
+    
+                            <dt class="col-sm-3">Notes</dt>
+                            <dd class="col-sm-9">{{ appointment.notes|default:"-" }}</dd>
+                        </dl>
+                    </div>
+                </div>
+    
+                <div class="card shadow-sm rounded-4 mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center bg-light rounded-top-4">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-prescription-bottle-alt me-2"></i>Prescriptions
+                        </h5>
+                        {% if appointment.status == 'COMPLETED' or appointment.status == 'IN_PROGRESS' %}
+                        <a href="{% url 'pharmacy:prescription_create_for_appointment' appointment.pk %}" 
+                        class="btn btn-sm btn-outline-primary rounded-pill d-flex align-items-center"
+                        data-bs-toggle="tooltip" title="Add a new prescription">
+                            <i class="fas fa-plus me-1"></i> Add Prescription
+                        </a>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        {% if prescriptions %}
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th><i class="fas fa-calendar-day me-1"></i>Date</th>
+                                        <th><i class="fas fa-notes-medical me-1"></i>Diagnosis</th>
+                                        <th><i class="fas fa-user-md me-1"></i>Prescriber</th>
+                                        <th class="text-end"><i class="fas fa-cog me-1"></i>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for prescription in prescriptions %}
+                                    <tr>
+                                        <td>{{ prescription.date_prescribed|date:"DATETIME_FORMAT" }}</td>
+                                        <td>{{ prescription.diagnosis|truncatechars:50 }}</td>
+                                        <td>Dr. {{ prescription.prescriber.user.get_full_name }}</td>
+                                        <td class="text-end">
+                                            <a href="{% url 'pharmacy:prescription_detail' prescription.pk %}" 
+                                            class="btn btn-sm btn-outline-primary"
+                                            data-bs-toggle="tooltip" title="View prescription">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <p class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>No prescriptions found for this appointment.
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+    
+            <!-- RIGHT COLUMN -->
+            <div class="col-md-4">
+                <div class="card shadow-sm rounded-4">
+                    <div class="card-header bg-light rounded-top-4">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-sync-alt me-2"></i>Update Status
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" action="{% url 'pharmacy:appointment_update_status' appointment.pk %}">
+                            {% csrf_token %}
+                            {{ status_form }}
+                            <button type="submit" class="mt-4 btn btn-primary btn-sm w-100 rounded-pill d-flex align-items-center justify-content-center"
+                                    data-bs-toggle="tooltip" title="Save appointment status">
+                                <i class="fas fa-save me-2"></i> Update Status
+                            </button>
+                        </form>
+                    </div>
+                </div>
+    
+                <div class="card mt-4 shadow-sm rounded-4">
+                    <div class="card-header bg-light rounded-top-4">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-history me-2"></i>Audit Trail
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <small class="text-muted d-block mb-2">
+                            <i class="fas fa-user-edit me-1"></i>Created by {{ appointment.created_by.get_full_name }} on {{ appointment.created_at|date:"DATETIME_FORMAT" }}
+                        </small>
+                        <small class="text-muted d-block">
+                            <i class="fas fa-user-clock me-1"></i>Last updated by {{ appointment.updated_by.get_full_name|default:"System" }} on {{ appointment.updated_at|date:"DATETIME_FORMAT" }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</section>
+
+{% endblock content %}

@@ -1,0 +1,66 @@
+<!-- contract/htmx_fetch/user_fetch_form.html -->
+<form hx-post="{% url 'landing_page' %}" hx-target="#message" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="hidden" name="form_type" value="user">
+    
+    <h3 class="form-title"><i class="fas fa-user-plus"></i> User Registration</h3>
+    
+    <!-- Username and Email -->
+    <div class="form-group">
+        <label for="{{ form.username.id_for_label }}">Username</label>
+        <div class="input-with-icon">
+            <i class="fas fa-user icon-plain"></i>
+            <input type="text" name="username" class="glass-input" required>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="{{ form.email.id_for_label }}">Email</label>
+        <div class="input-with-icon">
+            <i class="fas fa-envelope icon-plain"></i>
+            <input type="email" name="email" class="glass-input" required>
+        </div>
+    </div>
+
+    <!-- Password Fields -->
+    <div class="form-group">
+        <label>Password</label>
+        <div class="input-with-icon">
+            <i class="fas fa-lock icon-plain"></i>
+            <input type="password" name="password1" class="glass-input password-field" required>
+            <button type="button" class="password-toggle" onclick="togglePasswordVisibility(this)">
+                <i class="fas fa-eye"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Confirm Password</label>
+        <div class="input-with-icon">
+            <i class="fas fa-lock icon-plain"></i>
+            <input type="password" name="password2" class="glass-input password-field" required>
+            <button type="button" class="password-toggle" onclick="togglePasswordVisibility(this)">
+                <i class="fas fa-eye"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Profile Picture -->
+    <div class="form-group">
+        <label>Profile Picture</label>
+        <div class="file-upload-wrapper">
+            <i class="fas fa-camera icon-plain file-upload-icon"></i>
+            <input type="file" name="avatar" class="file-upload-input" accept="image/*">
+            <label class="file-upload-label">
+                <span class="file-upload-text">Choose file</span>
+                <span class="file-name-display" id="avatarFileName">No file chosen</span>
+            </label>
+        </div>
+    </div>
+
+    <div class="form-footer">
+        <button type="submit" class="honey-btn primary">
+            <i class="fas fa-save"></i> Register User
+        </button>
+    </div>
+</form>

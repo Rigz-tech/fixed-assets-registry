@@ -1,0 +1,297 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block page_title %}Maintenance Report{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:report_dashboard' %}" class="text-blue-600 hover:text-blue-800">Reports</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-gray-500">Maintenance Report</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900">Maintenance Report</h2>
+                <p class="text-gray-600 mt-1">Vehicle maintenance history, schedules, and cost analysis</p>
+                <p class="text-sm text-gray-500 mt-1">Generated on {{ report_date|date:"F d, Y" }}</p>
+            </div>
+            <div class="flex space-x-3">
+                <a href="{% url 'inventory:export_report_csv' 'maintenance' %}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center">
+                    <i class="fas fa-download mr-2"></i>
+                    Export CSV
+                </a>
+                <a href="{% url 'inventory:report_dashboard' %}" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to Reports
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-wrench text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Total Services</h3>
+                    <p class="text-2xl font-bold text-blue-600">{{ maintenance_data.total_services|default:0 }}</p>
+                    <p class="text-sm text-gray-500">Maintenance records</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-dollar-sign text-green-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Total Cost</h3>
+                    <p class="text-2xl font-bold text-green-600">${{ maintenance_data.total_cost|default:0|floatformat:2 }}</p>
+                    <p class="text-sm text-gray-500">Maintenance expenses</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-calendar-alt text-yellow-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Scheduled</h3>
+                    <p class="text-2xl font-bold text-yellow-600">{{ maintenance_data.scheduled_services|default:0 }}</p>
+                    <p class="text-sm text-gray-500">Recurring services</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Overdue</h3>
+                    <p class="text-2xl font-bold text-red-600">{{ maintenance_data.overdue_services|default:0 }}</p>
+                    <p class="text-sm text-gray-500">Past due date</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Maintenance by Type -->
+    {% if maintenance_data.by_type %}
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-6">Maintenance by Type</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {% for type_data in maintenance_data.by_type %}
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-medium text-gray-900">{{ type_data.type|default:"Other" }}</h4>
+                    <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-cog text-blue-600 text-sm"></i>
+                    </div>
+                </div>
+                <div class="text-xl font-bold text-gray-900">{{ type_data.count }}</div>
+                <div class="text-sm text-gray-500">Services</div>
+                {% if type_data.total_cost %}
+                <div class="text-sm text-gray-600 mt-1">${{ type_data.total_cost|floatformat:2 }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Maintenance by Vehicle -->
+    {% if maintenance_data.by_vehicle %}
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-6">Maintenance by Vehicle</h3>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vehicle</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Services</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total Cost</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Service</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Next Due</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for vehicle_data in maintenance_data.by_vehicle %}
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm font-medium text-gray-900">
+                                <a href="{% url 'inventory:item_detail' vehicle_data.vehicle_sku %}" class="text-blue-600 hover:text-blue-800">
+                                    {{ vehicle_data.vehicle_name }}
+                                </a>
+                            </div>
+                            <div class="text-sm text-gray-500">{{ vehicle_data.vehicle_sku }}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            {{ vehicle_data.service_count }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            ${{ vehicle_data.total_cost|default:0|floatformat:2 }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            {% if vehicle_data.last_service %}
+                                {{ vehicle_data.last_service|date:"M d, Y" }}
+                            {% else %}
+                                <span class="text-gray-400">None</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            {% if vehicle_data.next_due %}
+                                {{ vehicle_data.next_due|date:"M d, Y" }}
+                                {% if vehicle_data.next_due < today %}
+                                    <span class="ml-2 text-red-600 font-medium">Overdue</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="text-gray-400">Not scheduled</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Cost Analysis -->
+    {% if maintenance_data.cost_analysis %}
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-6">Cost Analysis</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-gray-900">${{ maintenance_data.cost_analysis.avg_per_service|default:0|floatformat:2 }}</div>
+                    <div class="text-sm text-gray-500">Average per service</div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-gray-900">${{ maintenance_data.cost_analysis.total_this_year|default:0|floatformat:2 }}</div>
+                    <div class="text-sm text-gray-500">This year</div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-gray-900">${{ maintenance_data.cost_analysis.projected_annual|default:0|floatformat:2 }}</div>
+                    <div class="text-sm text-gray-500">Projected annual</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Upcoming Maintenance -->
+    {% if maintenance_data.upcoming %}
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-6">Upcoming Maintenance (Next 30 Days)</h3>
+
+        {% if maintenance_data.upcoming %}
+        <div class="space-y-4">
+            {% for upcoming in maintenance_data.upcoming %}
+            <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors duration-200">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-calendar-alt text-yellow-600"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-900">
+                                <a href="{% url 'inventory:item_detail' upcoming.vehicle_sku %}" class="text-blue-600 hover:text-blue-800">
+                                    {{ upcoming.vehicle_name }}
+                                </a>
+                            </h4>
+                            <p class="text-sm text-gray-500">{{ upcoming.maintenance_type }}</p>
+                            <p class="text-xs text-gray-400">Due: {{ upcoming.due_date|date:"F d, Y" }}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm font-medium text-gray-900">
+                            {{ upcoming.due_date|date:"M d, Y" }}
+                        </div>
+                        <div class="text-xs text-gray-500">
+                            in {{ upcoming.due_date|timeuntil }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-8">
+            <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-check text-green-600 text-3xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">All Maintenance Up to Date!</h3>
+            <p class="text-gray-600">No maintenance services are due in the next 30 days.</p>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Quick Actions -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="{% url 'inventory:report_dashboard' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-chart-bar text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">All Reports</span>
+            </a>
+
+            <a href="{% url 'inventory:maintenance_list' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-wrench text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">View Maintenance</span>
+            </a>
+
+            <a href="{% url 'inventory:upcoming_maintenance' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-calendar-alt text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Upcoming</span>
+            </a>
+
+            <a href="{% url 'inventory:dashboard' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-tachometer-alt text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Dashboard</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

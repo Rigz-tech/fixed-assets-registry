@@ -1,0 +1,119 @@
+{% extends '../../contract/layouts/base.html' %}
+
+{% load static %}
+
+{% block stylesheets %}
+<style>
+    .content-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .crud-btns {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 21px;
+    }
+
+    .custom-alert {
+        background-image: linear-gradient(to right, limegreen, green);
+        color: white;
+        font-weight: bold;
+        border: none;
+    }
+
+    .custom-alert .btn-close {
+        color: white;
+    }
+
+    .table-responsive-sm {
+        margin: auto;
+        width: fit-content;
+    }
+
+    .full-name {
+        text-transform: uppercase;
+        font-weight: bolder;
+    }
+
+    .h2 {
+        font-size: 2rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .htmx-indicator {
+        opacity: 0;
+        transition: opacity 200ms ease-in;
+    }
+
+    .htmx-request .htmx-indicator {
+        opacity: 1;
+    }
+
+    @media (max-width:600px) {
+        .home-card {
+            margin-top: 49px;
+        }
+    }
+</style>
+{% endblock stylesheets %}
+
+{% block content %}
+
+<section class="section bg-soft pb-5 z-2">
+    {% include "../mega_menu.html" %}
+    <div class="z-2">
+        <div class="row justify-content-center text-center pt-4">
+            <div class="col-lg-8 col-xl-8">
+                {% block model_content %}
+                {% endblock model_content %}
+                <div class="home-card flex-column flex-wrap flex-md-row justify-content-md-center mb-5 mt-50">
+                    <div>
+                        <a href="{% url 'index' %}" class="btn btn-primary">
+                            <span class="fas fa-home mr-2"></span> Home
+                        </a>
+                    </div>
+                </div>
+                <a href="{% url 'index' %}" title="Home" target="_blank"
+                    class="d-flex justify-content-center flex-column">
+                    <img src="{% static 'assets/img/brand/ciclogo.svg' %}" height="25" class="mb-3" alt="CIC Logo" />
+                    <span class="text-muted font-small">A CIC service</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="https://unpkg.com/htmx.org@1.9.10"></script>
+<script>
+    // HTMX: ensure all filter params are sent
+    document.body.addEventListener('htmx:configRequest', (event) => {
+        event.detail.parameters['q'] = document.querySelector('input[name="q"]').value;
+        event.detail.parameters['id'] = document.querySelector('input[name="id"]').value;
+        event.detail.parameters['phone'] = document.querySelector('input[name="phone"]').value;
+    });
+
+    // Automatically hide messages after 2 seconds
+    setTimeout(function () {
+        var alertElement = document.querySelector('.custom-alert');
+        if (alertElement) {
+            alertElement.classList.remove('show');
+            alertElement.classList.add('fade');
+            alertElement.addEventListener('transitionend', function () {
+                alertElement.remove();
+            });
+        }
+    }, 2000);
+</script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+{% endblock content %}
+
+{% block extra_js %}
+<!--Extra JS Scripts goes here-->
+{% endblock extra_js %}

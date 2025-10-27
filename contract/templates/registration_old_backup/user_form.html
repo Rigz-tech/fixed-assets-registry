@@ -1,0 +1,49 @@
+{% extends "../contract/layouts/base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+{% block stylesheet %}
+<style>
+    .form-btn {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        align-content: center;
+    }
+</style>
+{% endblock stylesheet %}
+
+<section class="section section bg-soft pb-5 overflow-hidden z-2 mt-4">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6 justify-content-center">
+          <div class="card bg-primary shadow-soft border-light p-4">
+            <div class="card-header text-center pb-0">
+              <h2 class="h4"><i class="fas fa-user mr-2"></i>{% if form.instance.pk %}Edit User{% else %}Create User{% endif %}</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="form-btn mt-4">
+                        <div>
+                            <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save mr-2"></i>{% if form.instance.pk %}Update{% else %}Create{% endif %}
+                        </button>
+                    </div>
+                        <div>
+                            <a href="{% url 'user_list' %}" class="btn btn-secondary">
+                                <i class="fas fa-times mr-2"></i>Cancel
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock content %}

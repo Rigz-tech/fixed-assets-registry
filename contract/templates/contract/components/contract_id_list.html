@@ -1,0 +1,122 @@
+{% extends "../layouts/base.html" %}
+
+{% load static %}
+
+{% block title %} CEMFS - Contract ID List {% endblock %}
+
+<!-- Specific Page CSS goes HERE  -->
+
+{% block content %}
+{% block stylesheets %}
+<style>
+    .icon-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        font-size: large;
+    }
+    .crud-btns {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+</style>
+{% endblock stylesheets %}
+<section class="section section bg-soft pb-5 overflow-hidden z-2">
+    <div class="container z-2" id="accordionContractCards">
+        <div class="row justify-content-center text-center pt-6">
+            {% for contract in contracts %}
+            <div class="col-12 col-md-5 col-lg-4 mb-4">
+                <div class="card bg-primary shadow-soft border-light p-4">
+                    <div class="card-header bg-primary" id="{{ contract }}">
+                        <a href="#{{ contract }}" class="accordion-panel-header" role="button"
+                            data-toggle="collapse" data-target="#collapse{{contract}}" aria-expanded="false"
+                            aria-controls="collapse{{contract}}">
+                            <div class="icon-title font-weight-bold">
+                                <div><i class="fas fa-file"></i></div>
+                                <div>{{ contract }}</div>
+                                <div><i class="fas fa-eye"></i></div>
+                            </div>
+                        </a>
+                    </div>
+                    <div id="collapse{{contract}}" class="collapse" aria-labelledby="heading{{contract}}"
+                        data-parent="#accordionContractCards">
+                        <div class="crud mt-3 mb-3">
+                        </div>
+                        <div class="row mb-4">
+                            <div class="col-4"><a href="#"><img src="{{ contract.exporter.logo.url }}"
+                                        alt="black watch"></a></div>
+                            <div class="col">
+                                <div class="d-flex mb-2 font-weight-bold"><a class="h6" href="#">Apple Watch Series
+                                        3</a></div>
+                                <ul class="pl-3">
+                                    <li class="small">Transport: Free transport</li>
+                                    <li class="small">Moneyback: 1 month</li>
+                                    <li class="small">Warranty: 24 months</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="row mb-4">
+                            <div class="col-4"><a href="#"><img src="{{ contract.exporter.background_image.url }}"
+                                        alt="black speakers"></a>
+                            </div>
+                            <div class="col">
+                                <div class="d-flex mb-2 font-weight-bold"><a class="h6" href="#">Black Beats
+                                        Pill</a></div>
+                                <ul class="pl-3">
+                                    <li class="small">Transport: Free transport</li>
+                                    <li class="small">Moneyback: 1 month</li>
+                                    <li class="small">Warranty: 24 months</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <ul class="list-group list-group-sm mt-3">
+                                <li class="list-group-item d-flex"><span>Subtotal</span> <span
+                                        class="ml-auto">$398.00</span></li>
+                                <li class="list-group-item d-flex"><span>Tax</span> <span class="ml-auto">$18.00</span>
+                                </li>
+                                <li class="list-group-item d-flex font-weight-bold rounded-bottom h5">
+                                    <span>Total</span> <span class="ml-auto">$416.00</span>
+                                </li>
+                            </ul><a class="btn btn-block btn-primary mt-4 mb-3" href="#">Place Order</a> <small>By
+                                placing the order you are confirming that you are over 16 years of age and you agree
+                                with our <a href="#">Terms and Conditions</a>.</small>
+                        </div>
+                        <div class="crud-btns mt-4">
+                            <div>
+                                <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                            </div>
+                            <div>
+                                <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            </div>
+                            <div>
+                                <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                    <i class="fas fa-leaf"></i>
+                                </a>
+                            </div>
+                            <div>
+                                <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                    <i class="fas fa-coffee"></i>
+                                </a>
+                            </div>
+                            <div>
+                                <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock content %}

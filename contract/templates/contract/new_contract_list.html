@@ -1,0 +1,21 @@
+{% extends "./layouts/base.html" %}
+
+{% load static %}
+
+{% block title %} CEMFS {% endblock %}
+
+
+
+{% block content %}
+
+{% block stylesheets %}
+
+<!-- Specific Page CSS goes HERE  -->
+
+{% endblock stylesheets %}
+
+{% for contract in contracts %}
+    {% include './components/contract_mini_cart.html' %}
+{% endfor %}
+
+{% endblock content %}

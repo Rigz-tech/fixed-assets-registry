@@ -1,0 +1,51 @@
+{% extends "locations/base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}{% if object %}Edit{% else %}Add{% endif %} LLG Ward{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">{% if object %}Edit{% else %}Add{% endif %} LLG Ward</h5>
+    </div>
+    <div class="card-body">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                {{ form.district.label_tag }}
+                {{ form.district|add_class:"form-select" }}
+                {% if form.district.errors %}
+                <div class="invalid-feedback d-block">
+                    {{ form.district.errors|join:", " }}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.name.label_tag }}
+                {{ form.name|add_class:"form-control" }}
+                {% if form.name.errors %}
+                <div class="invalid-feedback d-block">
+                    {{ form.name.errors|join:", " }}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.code.label_tag }}
+                {{ form.code|add_class:"form-control" }}
+                <small class="form-text text-muted">6-character uppercase alphanumeric code</small>
+                {% if form.code.errors %}
+                <div class="invalid-feedback d-block">
+                    {{ form.code.errors|join:", " }}
+                </div>
+                {% endif %}
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="{% url 'locations:llgward_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

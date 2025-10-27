@@ -1,0 +1,23 @@
+{% load static %}
+
+{% for grower in growers %}
+<div class="mini-friend-card">
+    <div class="mini-profile-image">
+        <img src="{{ grower.profile_pic.url }}" alt="Id Photo">
+    </div>
+    <div class="mini-friend-details">
+        <h4><span class="kopis-id">{{ grower.id }}</span> {{ grower.name }}</h4>
+        <div class="kopis-crud-buttons" style="position: relative; padding: 0;">
+            <div><button class="kopis-crud-button"><a href="{% url 'admin:index' %}"
+                        style="text-decoration: none; color: inherit;">C</a></button></div>
+            <div><a href="{% url 'grower_detail' grower.pk %}"><button class="kopis-crud-button">R</button></a>
+            </div>
+            <div><button class="kopis-crud-button">U</button></div>
+            <div><a href="{% url 'print' grower.pk %}"><button class="kopis-crud-button">D</button></a></div>
+            <div><a href="{% url 'grower_detail_id_card' grower.pk %}"><button class="kopis-crud-button">I</button></a>
+            </div>
+            <div><button class="kopis-crud-button">V</button></div>
+        </div>
+    </div>
+</div>
+{% endfor %}

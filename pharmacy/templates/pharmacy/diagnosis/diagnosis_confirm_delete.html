@@ -1,0 +1,92 @@
+{% extends '../../contract/layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .delete-card {
+        border-radius: 1rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+    .delete-header {
+        background: linear-gradient(to right, #dc3545, #a71d2a);
+        color: white;
+        border-top-left-radius: 1rem;
+        border-top-right-radius: 1rem;
+        padding: 1.5rem;
+    }
+    .delete-body {
+        padding: 2rem;
+    }
+    .delete-title {
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+    .delete-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+    .warning-icon {
+        font-size: 5rem;
+        color: #dc3545;
+        margin-bottom: 1rem;
+    }
+</style>
+
+<section class="section bg-soft overflow-hidden z-2 mb-4">
+    {% include "../mega_menu.html" %}
+    <div class="container z-2">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8 col-xl-8">
+                <div class="container mt-4">
+                    <div class="delete-card">
+                        <div class="delete-header text-center">
+                            <h2 class="delete-title mb-0">
+                                <i class="fas fa-exclamation-triangle mr-2"></i>
+                                Confirm Diagnosis Deletion
+                            </h2>
+                        </div>
+                        <div class="delete-body text-center">
+                            <div class="warning-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            
+                            <h4>Are you sure you want to delete this diagnosis?</h4>
+                            
+                            <div class="alert alert-danger mt-4">
+                                <strong>Warning:</strong> This action cannot be undone. All related records will lose this diagnosis reference.
+                            </div>
+                            
+                            <div class="card mt-4 mb-4">
+                                <div class="card-body text-left">
+                                    <h5 class="card-title">{{ object.name }}</h5>
+                                    <p class="card-text">
+                                        <strong>ICD Code:</strong> {{ object.get_code_display }}<br>
+                                        {% if object.description %}
+                                            <strong>Description:</strong> {{ object.description|truncatewords:20 }}
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <form method="post" class="mt-4">
+                                {% csrf_token %}
+                                <div class="delete-buttons">
+                                    <a href="{% url 'pharmacy:diagnosis_detail' object.pk %}" class="btn btn-secondary">
+                                        <i class="fas fa-times mr-2"></i> Cancel
+                                    </a>
+                                    <button type="submit" class="btn btn-danger">
+                                        <i class="fas fa-trash mr-2"></i> Confirm Delete
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}

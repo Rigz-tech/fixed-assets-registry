@@ -1,0 +1,37 @@
+.form-floating {
+    position: relative;
+    margin-bottom: 1rem;
+    }
+
+    .form-floating input {
+        width: 100%;
+        padding: 0.75rem 0.75rem;
+        font-size: 1rem;
+        line-height: 1.25;
+        border: 1px solid #ced4da;
+        border-radius: 0.25rem;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+
+    .form-floating label {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 0.75rem 0.75rem;
+        pointer-events: none;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .form-floating input:focus,
+    .form-floating input:not(:placeholder-shown) {
+        border-color: #80bdff;
+        outline: 0;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+    .form-floating input:focus + label,
+    .form-floating input:not(:placeholder-shown) + label {
+        transform: translateY(-1.5rem);
+        font-size: 0.75rem;
+        color: #495057;
+    }

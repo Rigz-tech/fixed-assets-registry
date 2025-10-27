@@ -1,0 +1,200 @@
+{% load static %}
+<div id="ls-content-src" class="mt-2">
+    <!-- Title -->
+    <div class="list-title">
+        <div class="h4 mb-3"><i class="fas fa-users mr-2"></i>System USERS</div>
+
+        <!-- Search & Filter - Improved Flex Layout -->
+        <div class="search-filter-container">
+            <form hx-get="{% url 'customuser_list_filter' %}" 
+                hx-target="#user-list-content"
+                hx-trigger="submit, keyup delay:500ms from:input[name='q'], change delay:500ms from:input[name='id']"
+                autocomplete="off">
+                
+                <div class="search-filter-grid">
+                    <!-- Refresh Button -->
+                    <div class="filter-item refresh-btn">
+                        <button type="button" class="btn btn-primary" 
+                                hx-get="{% url 'customuser_list_filter' %}"
+                                hx-target="#user-list-content"
+                                title="Refresh">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                    <br>
+                    <!-- Search Input -->
+                    <div class="filter-item search-input">
+                        <input type="text" 
+                            name="q" 
+                            class="form-control" 
+                            placeholder="Search users..." 
+                            value="{{ search_query }}">
+                    </div>
+                    <br>
+                    <!-- ID Filter -->
+                    <div class="filter-item id-filter">
+                        <input type="number" 
+                            name="id" 
+                            class="form-control" 
+                            placeholder="Filter by ID" 
+                            value="{{ filter_id }}">
+                    </div>
+                    <br>                    
+                    <!-- User Type Filter -->
+                    <div class="filter-item user-type-filter">
+                        <select name="user_type" class="form-select">
+                            <option value="">All User Types</option>
+                            {% for value, label in CustomUser.UserType.choices %}
+                                <option value="{{ value }}" {% if user_type == value %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <br>                    
+                    <!-- Submit Button (hidden since we're using automatic triggers) -->
+                    <button type="submit" style="display: none;"></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Container -->
+    <div id="user-list-content">
+        {% include 'contract/landing/partials/user_list_content.html' %}
+    </div>
+
+    <!-- User Mini Pill Cards -->
+    {% comment %}
+    <div id="user-card-body" class="user-pill-container d-flex flex-column gap-2">
+        {% for user in users %}
+        <div class="user-pill-card d-flex shadow-sm rounded-pill overflow-hidden">
+            <!-- Left Section -->
+            <div class="pill-left d-flex align-items-center justify-content-center h-100">
+                {% if user.avatar %}
+                    <div class="avatar-img" style="background-image: url('{{ user.avatar.url }}');"></div>
+                {% else %}
+                    <i class="fas fa-user-circle fa-2x text-white"></i>
+                {% endif %}
+            </div>
+        
+            <!-- Middle Section -->
+            <div class="pill-middle d-flex align-items-center justify-content-start ps-3 h-100">
+                <strong class="username-text text-white">{{ user.first_name }} {{ user.last_name }}</strong>
+            </div>
+        
+            <!-- Right Section -->
+            <div class="pill-right d-flex align-items-center justify-content-center h-100">
+                <span class="badge bg-light text-dark">{{ user.id }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endcomment %}
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <nav aria-label="User pagination">
+        <ul class="pagination justify-content-center mt-3">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.id %}&id={{ request.GET.id }}{% endif %}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            {% else %}
+            <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+            {% endif %}
+
+            {% for num in paginator.page_range %}
+                {% if page_obj.number == num %}
+                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <li class="page-item"><a class="page-link" href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.id %}&id={{ request.GET.id }}{% endif %}">{{ num }}</a></li>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.id %}&id={{ request.GET.id }}{% endif %}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            {% else %}
+            <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+
+<style>
+    /* Base Styles */
+    .search-filter-container {
+        width: 100%;
+        margin-bottom: 1.5rem;
+    }
+    
+    .search-filter-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        justify-content: space-between;
+        align-content: center;
+        margin-bottom: 1rem;
+        padding: 0.5rem;
+    }
+    
+    .filter-item {
+        flex: 1 1 auto;
+    }
+    
+    .refresh-btn {
+        flex: 0 0 auto;
+    }
+    
+    .submit-btn .btn {
+        width: 100%;
+    }
+    
+    .form-control {
+        width: 100%;
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .search-filter-grid {
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .filter-item {
+            width: 100%;
+        }
+        
+        .btn-text {
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+    }
+    
+    @media (min-width: 769px) {
+        .search-input {
+            flex: 2 1 200px;
+        }
+        
+        .id-filter {
+            flex: 1 1 120px;
+        }
+        
+        .submit-btn {
+            flex: 0 1 100px;
+        }
+        
+        .btn-text {
+            display: none;
+        }
+    }
+</style>
+
+

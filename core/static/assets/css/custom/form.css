@@ -1,0 +1,16 @@
+label {
+    font-weight: bold;
+}
+
+form button {
+    margin: auto;
+}
+
+.helptext, form li {
+    font-size: smaller;
+    color: gray !important;
+}
+
+.form-check-input {
+    margin-left: 2px !important;
+}

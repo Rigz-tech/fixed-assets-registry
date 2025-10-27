@@ -1,0 +1,360 @@
+/* Define CSS variables for coffee-themed colors */
+:root {
+    --coffee-brown: #2b1d12;
+    --milk-cream: #f2e8dd;
+    --espresso-shot: #4b3d33;
+    --caramel-syrup: #c29a6d;
+    --cic: linear-gradient(to bottom, #800000, #000080);
+    --cic-reverse: linear-gradient(to bottom, #000080, #800000);
+}
+
+/* Reset default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: var(--coffee-brown);
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.card {
+    width: 53.98mm;
+    height: 85.60mm;
+    /* Swap width and height for portrait orientation */
+    background: var(--cic-reverse);
+    color: var(--milk-cream);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.card-front-1 {
+    width: 53.98mm;
+    height: 85.60mm;
+    /* Swap width and height for portrait orientation */
+    background: var(--cic-reverse);
+    color: var(--milk-cream);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+.card-back-1 {
+    width: 53.98mm;
+    height: 85.60mm;
+    /* Swap width and height for portrait orientation */
+    background: var(--cic-reverse);
+    color: var(--milk-cream);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    align-content: space-between;
+    gap: 7px;
+    background: var(--cic);
+    padding: 1px;
+    border-top-right-radius: 10px;
+    border-top-left-radius: 10px;
+}
+
+.card-header-back {
+    display: flex;
+    align-items: center;
+    align-content: space-between;
+    gap: 7px;
+    background: var(--cic);
+    padding: 0 1px 0 0;
+    border-top-right-radius: 10px;
+    border-top-left-radius: 10px;
+}
+
+.card-header-back img {
+    height: 49px;
+    border-top-left-radius: 10px; 
+}
+
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    align-content: center;
+    gap: 3px;
+    border-bottom-left-radius: 21%;
+    border-top-right-radius: 7%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: #f0f0f0;
+    color: #201201;
+    font-size: smaller;
+    height: 200px;
+    margin: 0px;
+    background-position: center;
+    position: relative;
+}
+
+.card-body-back {
+    display: flex;
+    align-items: center;
+    align-content: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: #f0f0f0;
+    color: #c29a6d;
+    height: 200px;
+    margin: 0px;
+    background-position: center;
+    position: relative;
+}
+
+.card-body-content {
+    background-color: rgba(0, 0, 83, 0.777);
+    height: 70px;
+    width: 77px;
+    border-bottom-right-radius: 77%;
+    /* border-top-right-radius: 25%; */
+}
+
+.card-body ul {
+    font-size: x-small;
+    color: white;
+    padding: 3px;
+    list-style-type: none;
+}
+
+.card-body img {
+    width: 77px;
+    height: 77px;
+    border-radius: 0%;
+    margin: 0;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.kopis-logo {
+    width: 77px;
+    height: 77px;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    margin: 0;
+    align-items: left;
+    /*background-color: #800000;*/
+    background-size: cover;
+    background-position: left;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.kopis-logo img {
+    width: 77px;
+    height: 77px;
+    border-radius: 0%;
+    margin: 0;
+    align-items: right;
+    background-size: cover;
+    background-position: right;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+.card-photo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: 2px;
+    padding: 2px;
+}
+
+.card-photo img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: 0px;
+}
+
+.card-info {
+    h2 {
+        font-size: 14px;
+        margin: 0;
+    }
+
+    p {
+        font-size: 12px;
+        margin: 0;
+    }
+}
+
+.card-info-back {
+    display: flex;
+    gap: 7px;
+    h2 {
+        font-size: 14px;
+        margin: 0;
+    }
+
+    p {
+        font-size: 12px;
+        margin: 0;
+    }
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 3px;
+    padding: 2px;
+}
+
+.card-footer-back {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 3px 1px 1px;
+    color: rgb(255, 255, 255);
+    background-color: #000080;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.add-friend,
+.message {
+    background-color: var(--caramel-syrup);
+    color: var(--coffee-brown);
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.3s;
+}
+
+.add-friend:hover,
+.message:hover {
+    background-color: var(--coffee-brown);
+    color: var(--milk-cream);
+}
+
+.id {
+    /* background-color: #008006; */
+    margin: 0 1px 0 1px;
+    padding: 1px;
+    border-radius: 7px;
+    color: goldenrod;
+}
+
+.card-footer-details {
+    display: flex;
+    margin: 1px;
+    padding: 1px;
+    flex-wrap: wrap;
+    font-size: xx-small;
+}
+
+.bags {
+    background-color: green;
+    color: white;
+    border: none;
+    border-top-right-radius: 7px;
+    border-bottom-left-radius: 7px;
+    padding: 1px 4px 1px 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.3s;
+}
+
+.profile-card {
+    /*width: 200px;
+    height: 300px;*/
+    perspective: 1000px;
+}
+
+.profile-card:hover .card {
+transform: rotateY(180deg);
+}
+
+.back {
+background-color: #f0f0f0;
+color: black;
+border-radius: 10px;
+}
+
+.front, .back {
+width: 53.98mm;
+height: 85.60mm;
+position: absolute;
+backface-visibility: hidden;
+/*
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+background-color: #3498db;*/
+color: #fff;
+overflow: hidden;
+}
+
+.front {
+transform: rotateY(0deg);
+}
+
+.back {
+transform: rotateY(180deg);
+/*background-color: #e74c3c;*/
+}
+
+.contact-details-label {
+/* background-color: rgba(49, 1, 2, 0.507); */
+color: black;
+border-radius: 50%;
+margin: 0 2px 0 0;
+padding: 0 2px 0 0;
+font-size:smaller;
+}
+.contact-details {
+font-size:small;
+margin: 3px;
+padding: 1px;
+}
+
+.label-id {
+font-size: xx-small;
+color: gray;
+font-style: italic;
+}
+
+.holder-type {
+font-size: smaller;
+}

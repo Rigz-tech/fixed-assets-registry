@@ -1,0 +1,92 @@
+{% load static %}
+
+{% for prescription in prescriptions %}
+<tr class="{% if prescription.is_fully_dispensed %}prescription-dispensed{% else %}prescription-pending{% endif %}">
+    <!-- Prescription ID Column -->
+    <td>
+        <strong>RX-{{ prescription.id|stringformat:"06d" }}</strong>
+    </td>
+
+    <!-- Patient Column -->
+    <td>
+        <a href="{% url 'pharmacy:patient_detail' prescription.patient.pk %}" title="View Patient">
+            {{ prescription.patient.user.get_full_name }}
+        </a>
+    </td>
+
+    <!-- Prescriber Column -->
+    <td>
+        <a href="{% url 'pharmacy:staff_detail' prescription.prescriber.pk %}" title="View Prescriber">
+            {{ prescription.prescriber.user.get_full_name }}
+            <small class="text-muted d-block">{{ prescription.prescriber.get_staff_type_display }}</small>
+        </a>
+    </td>
+
+    <!-- Date Column -->
+    <td>
+        {{ prescription.date_prescribed|date:"Y-m-d" }}
+    </td>
+
+    <!-- Diagnosis Column -->
+    <td class="diagnosis-short" title="{{ prescription.diagnosis }}">
+        {{ prescription.diagnosis|truncatechars:50 }}
+    </td>
+
+    <!-- Items Column -->
+    <td>
+        <span class="badge badge-pill {% if prescription.is_fully_dispensed %}badge-success{% else %}badge-warning{% endif %}">
+            {{ prescription.items.count }} item(s)
+        </span>
+        <small class="d-block">
+            {% if prescription.is_fully_dispensed %}
+                Fully dispensed
+            {% else %}
+                {{ prescription.pending_items.count }} pending
+            {% endif %}
+        </small>
+    </td>
+
+    <!-- Actions Column -->
+    <td>
+        <div class="crud-btns">
+            <!-- View Button -->
+            <div>
+                <a href="{% url 'pharmacy:prescription_detail' prescription.pk %}"
+                    class="btn btn-icon-only btn-outline-info btn-sm btn-pill"
+                    title="View Details">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+
+            {% if perms.pharmacy.change_prescription %}
+                <!-- Edit Button -->
+                <div>
+                    <a href="{% url 'pharmacy:prescription_update' prescription.pk %}" 
+                        class="btn btn-icon-only btn-warning btn-sm btn-pill"
+                        title="Edit">
+                        <i class="fa fa-edit"></i>
+                    </a>
+                </div>
+            {% endif %}
+
+            {% if perms.pharmacy.dispense_prescription and not prescription.is_fully_dispensed %}
+                <!-- Dispense Button -->
+                <div>
+                    <a href="{% url 'pharmacy:prescription_dispense' prescription.pk %}" 
+                        class="btn btn-icon-only btn-success btn-sm btn-pill"
+                        title="Dispense">
+                        <i class="fas fa-pills"></i>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="7" class="text-center text-muted py-4">
+        No prescriptions found matching your filters.
+        {% if request.GET %}Try adjusting your search criteria.{% endif %}
+    </td>
+</tr>
+{% endfor %}

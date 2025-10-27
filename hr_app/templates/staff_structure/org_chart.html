@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew Crew - Organizational Chart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --maroon: #800020;
+            --blue: #1E3A8A;
+            --light-gold: #F5E8C8;
+            --light-maroon: #A05252;
+            --light-blue: #3B82F6;
+            --cream: #FDF5E6;
+            --dark-brown: #5D4037;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--dark-brown);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: none;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--maroon), var(--blue));
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--gold);
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--light-blue);
+        }
+
+        .btn-secondary {
+            background-color: var(--gold);
+            color: var(--dark-brown);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light-gold);
+        }
+
+        .org-chart {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            position: relative;
+            min-height: 600px;
+            overflow: auto;
+            padding: 20px;
+        }
+
+        /* Tree structure styling */
+        .tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tree ul {
+            padding-top: 40px;
+            position: relative;
+            transition: all 0.5s;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Create branching structure for Professional Assistant */
+        .tree > ul > ul:first-child {
+            position: absolute;
+            left: -250px;
+            top: 40px;
+            width: 210px;
+            justify-content: center;
+        }
+
+        /* Style for the connecting branch line */
+        .tree > ul > ul:first-child::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -100px;
+            width: 200px;
+            height: 2px;
+            background-color: var(--gold);
+            z-index: 5;
+        }
+
+        .tree li {
+            float: left;
+            text-align: center;
+            list-style-type: none;
+            position: relative;
+            padding: 25px 8px 0 8px;
+            transition: all 0.5s;
+        }
+
+        .tree li::before, .tree li::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: 50%;
+            border-top: 2px solid var(--gold);
+            width: 50%;
+            height: 20px;
+        }
+
+        .tree li::after {
+            right: auto;
+            left: 50%;
+            border-left: 2px solid var(--gold);
+        }
+
+        .tree li:only-child::after, .tree li:only-child::before {
+            display: none;
+        }
+
+        .tree li:only-child {
+            padding-top: 0;
+        }
+
+        .tree li:first-child::before, .tree li:last-child::after {
+            border: 0 none;
+        }
+
+        .tree li:last-child::before {
+            border-right: 2px solid var(--gold);
+            border-radius: 0 5px 0 0;
+        }
+
+        .tree li:first-child::after {
+            border-radius: 5px 0 0 0;
+        }
+
+        .tree ul ul::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            border-left: 2px solid var(--gold);
+            width: 0;
+            height: 20px;
+        }
+
+        .tree li a {
+            border: 2px solid var(--gold);
+            padding: 35px 16px 12px 16px;
+            text-decoration: none;
+            color: var(--dark-brown);
+            background-color: white;
+            font-size: 0.85rem;
+            display: inline-block;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            width: 210px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .tree li a:hover {
+            background: var(--light-gold);
+            border: 2px solid var(--maroon);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tree li a:hover + ul li a {
+            background: #f1f1f1;
+        }
+
+        .node-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Profile picture positioning - centered at top with half overhanging */
+        .profile-pic {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .node-info {
+            text-align: left;
+            flex: 1;
+        }
+
+        .node-title {
+            font-weight: 600;
+            color: var(--maroon);
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .node-name {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .node-department {
+            font-size: 0.8rem;
+            color: var(--blue);
+            font-style: italic;
+        }
+
+        /* CEO node styling */
+        .ceo-node {
+            background: linear-gradient(135deg, var(--gold), var(--light-gold)) !important;
+            border: 2px solid var(--maroon) !important;
+            transform: scale(1.05);
+        }
+
+        .ceo-node .node-title {
+            color: var(--maroon) !important;
+            font-size: 1.1rem !important;
+        }
+
+        /* Department specific styling */
+        .operations-node {
+            border-left: 4px solid var(--blue) !important;
+        }
+
+        .marketing-node {
+            border-left: 4px solid var(--maroon) !important;
+        }
+
+        .finance-node {
+            border-left: 4px solid var(--gold) !important;
+        }
+
+        /* Profile Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: modalFade 0.3s;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            background: linear-gradient(to right, var(--maroon), var(--blue));
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .modal-profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+        }
+
+        .modal-header-info h2 {
+            margin-bottom: 5px;
+        }
+
+        .modal-header-info p {
+            opacity: 0.9;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: var(--dark-brown);
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-weight: 500;
+        }
+
+        .profile-bio {
+            margin-top: 15px;
+            font-style: italic;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .close-btn {
+            background-color: var(--maroon);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .close-btn:hover {
+            background-color: var(--light-maroon);
+        }
+
+        /* Zoom controls */
+        .zoom-controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .zoom-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--blue);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .zoom-btn:hover {
+            background-color: var(--light-blue);
+            transform: scale(1.1);
+        }
+
+        /* Search box */
+        .search-container {
+            margin: 20px auto;
+            max-width: 500px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid var(--gold);
+            border-radius: 30px;
+            font-size: 1rem;
+            background-color: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--maroon);
+        }
+
+        /* Coffee elements */
+        .coffee-bean {
+            position: absolute;
+            width: 30px;
+            height: 15px;
+            background-color: var(--dark-brown);
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .tree li a {
+                width: 220px;
+                padding: 10px 15px;
+            }
+
+            .tree ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tree li {
+                padding: 20px 0 0 0;
+            }
+
+            .tree li::before, .tree li::after {
+                display: none;
+            }
+
+            .tree ul ul::before {
+                display: none;
+            }
+
+            .profile-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-coffee"></i>
+                <h1>CIC RCP Organizational Chart</h1>
+            </div>
+            <p>Our RCP team structure</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="Search for employees...">
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary">
+                <i class="fas fa-download"></i> Export Chart
+            </button>
+            <button class="btn btn-secondary">
+                <i class="fas fa-print"></i> Print Chart
+            </button>
+            <button class="btn btn-primary">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+        </div>
+
+        <div class="org-chart">
+            <div class="tree">
+                <ul>
+                    <li>
+                        <a href="#" class="ceo-node" data-id="1">
+                            <div class="node-content">
+                                <img src="./img/pm_jp.png" alt="Mr Johnem Pusa" class="profile-pic">
+                                <div class="node-info">
+                                    <div class="node-title">Program Manager</div>
+                                    <div class="node-name">Mr Johnem Pusa</div>
+                                    <div class="node-department">Executive Office</div>
+                                </div>
+                            </div>
+                        </a>
+                        <ul>
+                            <li>
+                                <a href="#" data-id="12">
+                                    <div class="node-content">
+                                        <img src="./img/getz.jpg" alt="Gertrude Wayaneko" class="profile-pic">
+                                        <div class="node-info">
+                                            <div class="node-title">Professional Assistant</div>
+                                            <div class="node-name">Gertrude Wayaneko</div>
+                                            <div class="node-department">Executive Office</div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                        <ul>
+                            <li>
+                                <a href="#" class="operations-node" data-id="2">
+                                    <div class="node-content">
+                                        <img src="img/female_cupper-001.jpg" alt="Marcus Java" class="profile-pic">
+                                        <div class="node-info">
+                                            <div class="node-title">Senior Documentation Officer</div>
+                                            <div class="node-name">Marie Kiliawi</div>
+                                            <div class="node-department">Operations</div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <ul>
+                                    <li>
+                                        <a href="#" data-id="3">
+                                            <div class="node-content">
+                                                <img src="img/female_cupper-002.jpg" alt="Rose Romalus" class="profile-pic">
+                                                <div class="node-info">
+                                                    <div class="node-title">Senior Quality Control Officer</div>
+                                                    <div class="node-name">Rose Romalus</div>
+                                                    <div class="node-department">Coffee Operations</div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#" data-id="4">
+                                            <div class="node-content">
+                                                <img src="img/profile_4.png" alt="Enos Enos" class="profile-pic">
+                                                <div class="node-info">
+                                                    <div class="node-title">Supply Manager</div>
+                                                    <div class="node-name">Enos Enos</div>
+                                                    <div class="node-department">Procurement</div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#" data-id="5">
+                                            <div class="node-content">
+                                                <img src="img/profile_7.png" alt="Olivia Grind" class="profile-pic">
+                                                <div class="node-info">
+                                                    <div class="node-title">Facilities Manager</div>
+                                                    <div class="node-name">Warap Era</div>
+                                                    <div class="node-department">Maintenance</div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#" class="marketing-node" data-id="6">
+                                    <div class="node-content">
+                                        <img src="img/profile_12.jpg" alt="Isabella Blend" class="profile-pic">
+                                        <div class="node-info">
+                                            <div class="node-title">Assistant Documentation Officer</div>
+                                            <div class="node-name">Maxilyne Auru</div>
+                                            <div class="node-department">Marketing</div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <ul>
+                                    <li>
+                                        <a href="#" data-id="7">
+                                            <div class="node-content">
+                                                <img src="./img/somare.jpg" alt="Liam Aroma" class="profile-pic">
+                                                <div class="node-info">
+                                                    <div class="node-title">Brand Manager</div>
+                                                    <div class="node-name">Richard</div>
+                                                    <div class="node-department">Brand Strategy</div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#" data-id="8">
+                                            <div class="node-content">
+                                                <img src="https://i.pravatar.cc/100?img=15" alt="Ava Brew" class="profile-pic">
+                                                <div class="node-info">
+                                                    <div class="node-title">Digital Marketer</div>
+                                                    <div class="node-name">Ava Brew</div>
+                                                    <div class="node-department">Online Presence</div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#" class="finance-node" data-id="9">
+                                    <div class="node-content">
+                                        <img src="https://i.pravatar.cc/100?img=7" alt="William Roast" class="profile-pic">
+                                        <div class="node-info">
+                                            <div class="node-title">CFO</div>
+                                            <div class="node-name">William Roast</div>
+                                            <div class="node-department">Finance</div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <ul>
+                                    <li>
+                                        <a href="#" data-id="10">
+                                            <div class="node-content">
+                                                <img src="https://i.pravatar.cc/100?img=16" alt="Mia Grinder" class="profile-pic">
+                                                <div class="node-info">
+                                                    <div class="node-title">Accountant</div>
+                                                    <div class="node-name">Mia Grinder</div>
+                                                    <div class="node-department">Financial Reporting</div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#" data-id="11">
+                                            <div class="node-content">
+                                                <img src="https://i.pravatar.cc/100?img=17" alt="Noah Filter" class="profile-pic">
+                                                <div class="node-info">
+                                                    <div class="node-title">Budget Analyst</div>
+                                                    <div class="node-name">Noah Filter</div>
+                                                    <div class="node-department">Budget Planning</div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Profile Modal -->
+        <div class="modal" id="profileModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <img src="" alt="Profile Picture" class="modal-profile-pic" id="modalPic">
+                    <div class="modal-header-info">
+                        <h2 id="modalName"></h2>
+                        <p id="modalTitle"></p>
+                        <p id="modalDept"></p>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Email</span>
+                            <span class="detail-value" id="modalEmail"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Phone</span>
+                            <span class="detail-value" id="modalPhone"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Location</span>
+                            <span class="detail-value" id="modalLocation"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Start Date</span>
+                            <span class="detail-value" id="modalStartDate"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Reports To</span>
+                            <span class="detail-value" id="modalReportsTo"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Team Size</span>
+                            <span class="detail-value" id="modalTeamSize"></span>
+                        </div>
+                    </div>
+                    <div class="profile-bio" id="modalBio"></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="close-btn" id="closeModal">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="zoom-controls">
+            <button class="zoom-btn" id="zoomIn">+</button>
+            <button class="zoom-btn" id="zoomOut">-</button>
+            <button class="zoom-btn" id="resetZoom"><i class="fas fa-sync-alt"></i></button>
+        </div>
+
+
+    </div>
+
+    <script>
+        // Staff data
+        const staffData = {
+            1: {
+                name: "Mr Johnem Pusa",
+                title: "Program Manager",
+                department: "Executive Office",
+                email: "johnem.pusa@brewcrew.com",
+                phone: "(555) 123-4567",
+                location: "Headquarters",
+                startDate: "15 years",
+                reportsTo: "Board of Directors",
+                teamSize: "45 employees",
+                bio: "Experienced Program Manager with Masters in Business Administration and Bachelor in Tropical Agriculture. 15 years of working experience in program management and leadership."
+            },
+            12: {
+                name: "Gertrude Wayaneko",
+                title: "Professional Assistant",
+                department: "Executive Office",
+                email: "gertrude.wayaneko@brewcrew.com",
+                phone: "(555) 123-4578",
+                location: "Headquarters",
+                startDate: "15 years",
+                reportsTo: "Mr Johnem Pusa",
+                teamSize: "1 employee",
+                bio: "Professional Assistant with Masters in Business Administration and Bachelor in Tropical Agriculture. 15 years of working experience providing executive support and administrative excellence."
+            },
+            2: {
+                name: "Marie Kiliawi",
+                title: "COO",
+                department: "Operations",
+                email: "marcus@brewcrew.com",
+                phone: "(555) 123-4568",
+                location: "Headquarters",
+                startDate: "Mar 2016",
+                reportsTo: "Eleanor Brewster",
+                teamSize: "22 employees",
+                bio: "Marcus ensures our operations run smoothly from bean to cup. His attention to detail guarantees consistency in every Brew Crew location."
+            },
+            3: {
+                name: "Rose Romalus",
+                title: "Head Barista",
+                department: "Coffee Operations",
+                email: "sophia@brewcrew.com",
+                phone: "(555) 123-4569",
+                location: "Downtown Branch",
+                startDate: "Jun 2017",
+                reportsTo: "Marcus Java",
+                teamSize: "12 baristas",
+                bio: "Sophia is our coffee quality expert, training all baristas to perfection. She's won three regional barista competitions."
+            },
+            4: {
+                name: "Enos Enos",
+                title: "Supply Manager",
+                department: "Procurement",
+                email: "carlos@brewcrew.com",
+                phone: "(555) 123-4570",
+                location: "Headquarters",
+                startDate: "Aug 2018",
+                reportsTo: "Marcus Java",
+                teamSize: "5 employees",
+                bio: "Carlos sources the finest coffee beans from sustainable farms worldwide. His relationships with growers ensure our premium quality."
+            },
+            5: {
+                name: "Olivia Grind",
+                title: "Facilities Manager",
+                department: "Maintenance",
+                email: "olivia@brewcrew.com",
+                phone: "(555) 123-4571",
+                location: "Headquarters",
+                startDate: "Nov 2017",
+                reportsTo: "Marcus Java",
+                teamSize: "8 employees",
+                bio: "Olivia keeps all our locations in perfect condition. Her proactive maintenance approach prevents downtime."
+            },
+            6: {
+                name: "Isabella Blend",
+                title: "CMO",
+                department: "Marketing",
+                email: "isabella@brewcrew.com",
+                phone: "(555) 123-4572",
+                location: "Headquarters",
+                startDate: "Feb 2016",
+                reportsTo: "Eleanor Brewster",
+                teamSize: "10 employees",
+                bio: "Isabella crafts our brand story and connects with coffee lovers everywhere. Her campaigns have doubled our social media engagement."
+            },
+            7: {
+                name: "Liam Aroma",
+                title: "Brand Manager",
+                department: "Brand Strategy",
+                email: "liam@brewcrew.com",
+                phone: "(555) 123-4573",
+                location: "Headquarters",
+                startDate: "Apr 2019",
+                reportsTo: "Isabella Blend",
+                teamSize: "4 employees",
+                bio: "Liam ensures our brand consistency across all touchpoints. His creative direction defines the Brew Crew visual identity."
+            },
+            8: {
+                name: "Ava Brew",
+                title: "Digital Marketer",
+                department: "Online Presence",
+                email: "ava@brewcrew.com",
+                phone: "(555) 123-4574",
+                location: "Headquarters",
+                startDate: "Jul 2020",
+                reportsTo: "Isabella Blend",
+                teamSize: "3 employees",
+                bio: "Ava manages our digital footprint, from website to social media. Her data-driven approach optimizes our online engagement."
+            },
+            9: {
+                name: "William Roast",
+                title: "CFO",
+                department: "Finance",
+                email: "william@brewcrew.com",
+                phone: "(555) 123-4575",
+                location: "Headquarters",
+                startDate: "May 2016",
+                reportsTo: "Eleanor Brewster",
+                teamSize: "8 employees",
+                bio: "William keeps our finances healthy while supporting strategic growth. His fiscal management has enabled our expansion to 15 locations."
+            },
+            10: {
+                name: "Mia Grinder",
+                title: "Accountant",
+                department: "Financial Reporting",
+                email: "mia@brewcrew.com",
+                phone: "(555) 123-4576",
+                location: "Headquarters",
+                startDate: "Sep 2018",
+                reportsTo: "William Roast",
+                teamSize: "2 employees",
+                bio: "Mia ensures accurate financial reporting and compliance. Her meticulous work supports our strategic decision-making."
+            },
+            11: {
+                name: "Noah Filter",
+                title: "Budget Analyst",
+                department: "Budget Planning",
+                email: "noah@brewcrew.com",
+                phone: "(555) 123-4577",
+                location: "Headquarters",
+                startDate: "Jan 2020",
+                reportsTo: "William Roast",
+                teamSize: "2 employees",
+                bio: "Noah develops and monitors our budgets across all departments. His forecasting accuracy helps us allocate resources effectively."
+            }
+        };
+
+        // Zoom functionality
+        const orgChart = document.querySelector('.org-chart');
+        let scale = 1;
+
+        document.getElementById('zoomIn').addEventListener('click', function() {
+            if (scale < 1.5) {
+                scale += 0.1;
+                orgChart.style.transform = `scale(${scale})`;
+            }
+        });
+
+        document.getElementById('zoomOut').addEventListener('click', function() {
+            if (scale > 0.7) {
+                scale -= 0.1;
+                orgChart.style.transform = `scale(${scale})`;
+            }
+        });
+
+        document.getElementById('resetZoom').addEventListener('click', function() {
+            scale = 1;
+            orgChart.style.transform = `scale(${scale})`;
+        });
+
+        // Search functionality
+        const searchBox = document.querySelector('.search-box');
+        const nodes = document.querySelectorAll('.tree li a');
+
+        searchBox.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+
+            nodes.forEach(node => {
+                const text = node.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    node.style.backgroundColor = 'var(--light-gold)';
+                    node.style.borderColor = 'var(--maroon)';
+                    node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    node.style.backgroundColor = '';
+                    node.style.borderColor = '';
+                }
+            });
+        });
+
+        // Profile modal functionality
+        const modal = document.getElementById('profileModal');
+        const closeBtn = document.getElementById('closeModal');
+
+        nodes.forEach(node => {
+            node.addEventListener('click', function(e) {
+                e.preventDefault();
+                const staffId = this.getAttribute('data-id');
+                const staff = staffData[staffId];
+
+                if (staff) {
+                    document.getElementById('modalPic').src = this.querySelector('img').src;
+                    document.getElementById('modalName').textContent = staff.name;
+                    document.getElementById('modalTitle').textContent = staff.title;
+                    document.getElementById('modalDept').textContent = staff.department;
+                    document.getElementById('modalEmail').textContent = staff.email;
+                    document.getElementById('modalPhone').textContent = staff.phone;
+                    document.getElementById('modalLocation').textContent = staff.location;
+                    document.getElementById('modalStartDate').textContent = staff.startDate;
+                    document.getElementById('modalReportsTo').textContent = staff.reportsTo;
+                    document.getElementById('modalTeamSize').textContent = staff.teamSize;
+                    document.getElementById('modalBio').textContent = staff.bio;
+
+                    modal.style.display = 'flex';
+                }
+            });
+
+            node.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.boxShadow = '0 8px 15px rgba(0, 0, 0, 0.1)';
+            });
+
+            node.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+                this.style.boxShadow = '0 3px 8px rgba(0, 0, 0, 0.1)';
+            });
+        });
+
+        closeBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

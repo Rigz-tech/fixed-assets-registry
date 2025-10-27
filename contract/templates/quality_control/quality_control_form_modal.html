@@ -1,0 +1,16 @@
+<form method="post" action="{% url 'quality_control_create_ajax' %}" id="qualityControlForm">
+    {% csrf_token %}
+    <input type="hidden" name="contract" value="{{ contract.id }}">
+    {% for field in form %}
+        <div class="form-group">
+            {{<label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <div class="invalid-feedback">
+                    {{ field.errors|join:", " }}
+                </div>
+            {% endif %}}}
+        </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>

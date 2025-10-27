@@ -1,0 +1,80 @@
+{% extends 'pharmacy/crud_templates/base_list.html' %}
+{% load static %}
+
+{% block list_stylesheets %}
+{{ block.super }}
+<style>
+    /* Additional patient-specific styles if needed */
+    .id-label {
+        text-transform: capitalize;
+        font-size: x-small;
+        color: slategray;
+    }
+</style>
+{% endblock list_stylesheets %}
+
+{% block list_icon %}fa-procedures{% endblock %}
+{% block list_title %}PATIENTS{% endblock %}
+{% block list_url %}{% url 'pharmacy:patient_list' %}{% endblock %}
+{% block create_url %}{% url 'pharmacy:patient_create' %}{% endblock %}
+
+{% block main_title %}
+<i class="fas fa-procedures mr-2"></i>Patients
+{% endblock main_title %}
+{% block list_filters %}
+<div class="input-group">
+    <div class="input-group-append" title="Refresh">
+        <a href="{% url 'pharmacy:patient_list' %}" class="btn btn-primary">
+            <i class="fas fa-redo"></i>
+        </a>
+    </div>
+    <input type="text" name="q" class="form-control" placeholder="Search patients..." value="{{ search_query }}">
+    <input type="text" name="registration_number" class="form-control" placeholder="Reg. No." value="{{ registration_number }}">
+    <select name="blood_type" class="form-control">
+        <option value="all">All Blood Types</option>
+        {% for choice in blood_types %}
+        <option value="{{ choice.0 }}" {% if selected_blood_type == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
+        {% endfor %}
+    </select>
+    <select name="village" class="form-control">
+        <option value="all">All Villages</option>
+        {% for village in villages %}
+        <option value="{{ village.id }}" {% if selected_village == village.id|stringformat:"s" %}selected{% endif %}>{{ village.name }}</option>
+        {% endfor %}
+    </select>
+    <div class="input-group-append">
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+</div>
+<div class="row mt-4" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <select name="is_active" class="form-control">
+            <option value="all">All Statuses</option>
+            <option value="true" {% if selected_active_status == 'true' %}selected{% endif %}>Active Only</option>
+            <option value="false" {% if selected_active_status == 'false' %}selected{% endif %}>Inactive Only</option>
+        </select>
+    </div>
+    <div>
+        <input type="date" name="created_date_from" class="form-control" placeholder="From Date" value="{{ created_date_from }}">
+    </div>
+    <div>
+        <input type="date" name="created_date_to" class="form-control" placeholder="To Date" value="{{ created_date_to }}">
+    </div>
+</div>
+{% endblock list_filters %}
+
+{% block table_headers %}
+<th class="border-0" scope="col"><i class="fas fa-image mr-2"></i></th>
+<th class="border-0" scope="col"><i class="fas fa-user mr-2"></i>Full Name</th>
+<th class="border-0" scope="col"><i class="fas fa-id-card mr-2"></i>Reg. Number</th>
+<th class="border-0" scope="col"><i class="fas fa-tint mr-2"></i>Blood / Village</th>
+<th class="border-0" scope="col"><i class="fas fa-phone-alt mr-2"></i>Contact / Dist / Pro</th>
+<th class="border-0" scope="col"><i class="fas fa-tasks mr-2"></i>Actions</th>
+<th class="border-0" scope="col"><i class="fas fa-qrcode mr-2"></i>QR Code</th>
+{% endblock table_headers %}
+
+{% block table_body %}
+{% include 'pharmacy/patient/partials/patient_list_rows.html' %}
+{% endblock table_body %}

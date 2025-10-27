@@ -1,0 +1,22 @@
+[
+  {
+    "model": "pharmacy.drug",
+    "pk": 1,
+    "fields": {
+      "name": "Paracetamol",
+      "brand_name": "Panadol",
+      "expiry_date": "2025-12-31",
+      "price": "5.00",
+      "stock": 100
+    }
+  },
+  {
+    "model": "pharmacy.staffprofile",
+    "pk": 1,
+    "fields": {
+      "user": 1,
+      "staff_type": "ADMIN",
+      "hire_date": "2023-01-01"
+    }
+  }
+]

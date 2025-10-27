@@ -1,0 +1,230 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="natural">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>Coffee Industry Portal</title>
+
+    <!-- Font Preloading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Carter+One&family=Caudex:ital,wght@0,400;0,700;1,400;1,700&family=Kavoon&family=Love+Light&family=Lovers+Quarrel&family=Madimi+One&family=Passion+One:wght@400;700;900&family=Poppins:wght@200;300;400;500;600;700&family=Qwigley&family=Share+Tech+Mono&family=Great+Vibes&family=Yesteryear&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link type="text/css" href="{% static 'vendor/@fortawesome/fontawesome-free/css/all.min.css' %}" rel="stylesheet" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/landing_page.css' %}">
+    
+    <link href="{% static 'css/output.css' %}" rel="stylesheet">
+
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/3.1.0/css/font-awesome.min.css" />
+
+    {% block stylesheets %} {% endblock stylesheets %}
+</head>
+
+<body>
+
+    <!-- Enhanced Mobile-Responsive Navigation -->
+    {% include 'contract/navigation.html' %}
+
+    {% block content %}
+    
+    {% endblock content %}
+
+    {# {% include 'contract/footer_land.html' %} #}
+
+    <!-- jQuery and Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="{% static 'assets/js/landing_page.js' %}"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        /**
+         * MAIN APPLICATION SCRIPT FOR COFFEE INDUSTRY PORTAL
+         * 
+         * This script handles:
+         * - Image previews
+         * - Alert handling
+         * - Callout menu functionality
+         */
+
+        // ==================== INITIALIZATION ==================== //
+
+        /**
+         * DOM Ready Handler - Initializes the application
+         */
+        document.addEventListener('DOMContentLoaded', function () {
+            initializeAlerts();
+            initializeEventListeners();
+        });
+
+        // ==================== CORE FUNCTIONS ==================== //
+
+        /**
+         * Initialize auto-closing alerts
+         */
+        function initializeAlerts() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    alert.classList.remove('show');
+                    setTimeout(() => alert.remove(), 150);
+                }, 5000);
+            });
+        }
+
+        /**
+         * Initialize global event listeners
+         */
+        function initializeEventListeners() {
+            // Image preview handler
+            document.addEventListener('change', handleFileInputChange);
+
+            // Close menus when clicking outside
+            document.addEventListener('click', handleOutsideClick);
+        }
+
+        // ==================== EVENT HANDLERS ==================== //
+
+        /**
+         * Handle file input changes for image preview
+         * @param {Event} event - The change event
+         */
+        function handleFileInputChange(event) {
+            if (event.target.matches('input[type="file"]')) {
+                const file = event.target.files[0];
+                if (file) {
+                    const preview = event.target.closest('.form-group')?.querySelector('.preview-image');
+                    if (preview) {
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            preview.src = e.target.result;
+                            preview.style.display = 'block';
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }
+            }
+        }
+
+        /**
+         * Handle clicks outside callout menus to close them
+         * @param {Event} event - The click event
+         */
+        function handleOutsideClick(event) {
+            if (!event.target.closest('.action-toggle') && !event.target.closest('.callout-menu')) {
+                document.querySelectorAll('.callout-menu.show').forEach(menu => {
+                    menu.classList.remove('show');
+                });
+            }
+        }
+
+        // ==================== UI COMPONENTS ==================== //
+
+        /**
+         * Toggle action menu visibility
+         * @param {HTMLElement} button - The button that triggered the toggle
+         */
+        function toggleActionMenu(button) {
+            const pillCard = button.closest('.user-pill-card');
+            if (pillCard) {
+                // Close any other flipped cards first
+                document.querySelectorAll('.user-pill-card.flipped').forEach(card => {
+                    if (card !== pillCard) {
+                        card.classList.remove('flipped');
+                    }
+                });
+
+                // Toggle the clicked card
+                pillCard.classList.toggle('flipped');
+            }
+        }
+
+        /**
+         * Close all flipped cards when clicking outside
+         */
+        document.addEventListener('click', function (event) {
+            if (!event.target.closest('.user-pill-card') && !event.target.closest('.action-toggle')) {
+                document.querySelectorAll('.user-pill-card.flipped').forEach(card => {
+                    card.classList.remove('flipped');
+                });
+            }
+        });
+
+        /**
+         * Preview image before upload
+         * @param {Event} event - The file input change event
+         * @param {string} previewId - The ID of the image preview element
+         */
+        function previewImage(event, previewId) {
+            const input = event.target;
+            const preview = document.getElementById(previewId);
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        /**
+         * Simple form display function (if still needed)
+         * @param {string} formType - The type of form to show
+         */
+        function showForm(formType) {
+            console.log(`Requested form: ${formType}`);
+            // Basic implementation - can be customized as needed
+            alert(`Form type: ${formType}\nThis functionality can be implemented as needed.`);
+        }
+
+        // Initialize form components if needed
+        function initFormComponents() {
+            // Date pickers
+            if (typeof flatpickr !== 'undefined') {
+                $('[type="date"]').flatpickr({
+                    dateFormat: "Y-m-d",
+                    allowInput: true
+                });
+            }
+
+            // File upload previews
+            document.querySelectorAll('.file-upload-input').forEach(input => {
+                input.addEventListener('change', function () {
+                    const previewId = this.dataset.preview;
+                    if (previewId) {
+                        const preview = document.getElementById(previewId);
+                        if (this.files && this.files[0]) {
+                            const reader = new FileReader();
+                            reader.onload = function (e) {
+                                preview.src = e.target.result;
+                                preview.style.display = 'block';
+                            }
+                            reader.readAsDataURL(this.files[0]);
+                        }
+                    }
+                });
+            });
+        }
+
+        // Initialize when document is ready
+        $(document).ready(function() {
+            initFormComponents();
+        });
+    </script>
+
+    {% block scripts %} {% endblock scripts %}
+</body>
+
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Sliders Demo</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<style>
+body {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    background: #eaeaea;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+section {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+}
+
+section h1 {
+    margin: 15px 0 0 0;
+    text-align: center;
+}
+
+section h3 {
+    margin: 0 0 25px 0;
+    text-align: center;
+}
+
+@media (max-width: 992px) {
+    section {
+        padding: 0 20px;
+    }
+}
+
+.slide-option {
+    margin: 0 0 50px 0;
+    width: 100%;
+}
+
+.slide-option .no-marg {
+    margin: 0;
+}
+
+.highway-slider {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 150px;
+}
+
+.highway-barrier {
+    overflow: hidden;
+    position: relative;
+}
+
+.highway-lane {
+    display: flex;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.highway-car {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease, background 0.3s ease;
+    cursor: pointer;
+}
+
+/* Hover effects */
+.highway-car:hover {
+    transform: scale(1.2);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    background: #fff;
+    z-index: 20;
+}
+.highway-car:hover {
+    animation-play-state: paused !important;
+}
+.highway-lane:hover .highway-car {
+    animation-play-state: paused;
+}
+
+/* Icon style */
+.highway-car span.fab {
+    font-size: 65px;
+    color: #999;
+    transition: color 0.3s ease;
+}
+
+/* Hover colors */
+.highway-car:nth-child(6n+1):hover span.fab { color: #cb5454; }
+.highway-car:nth-child(6n+2):hover span.fab { color: #cb8054; }
+.highway-car:nth-child(6n+3):hover span.fab { color: #cbba54; }
+.highway-car:nth-child(6n+4):hover span.fab { color: #69b46e; }
+.highway-car:nth-child(6n+5):hover span.fab { color: #6091b0; }
+.highway-car:nth-child(6n+6):hover span.fab { color: #9d69b4; }
+
+/* First slider (Right to Left) */
+#infinite .highway-barrier {
+    background: #fff;
+    box-shadow: 0 3px 10px -3px rgba(0, 0, 0, 0.3);
+}
+#infinite .highway-barrier::before,
+#infinite .highway-barrier::after {
+    content: " ";
+    position: absolute;
+    z-index: 9;
+    width: 180px;
+    height: 100%;
+    top: 0;
+}
+#infinite .highway-barrier::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+}
+#infinite .highway-barrier::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+}
+#infinite .highway-lane {
+    width: calc(180px * 24);
+}
+#infinite .highway-car {
+    width: 180px;
+    animation: translateinfinite 25s linear infinite;
+}
+@keyframes translateinfinite {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-180px * 12)); }
+}
+
+/* Second slider (Left to Right) */
+#infinite-reverse .highway-barrier {
+    background: #fff;
+    box-shadow: 0 3px 10px -3px rgba(0, 0, 0, 0.3);
+    margin-top: 30px;
+}
+#infinite-reverse .highway-barrier::before,
+#infinite-reverse .highway-barrier::after {
+    content: " ";
+    position: absolute;
+    z-index: 9;
+    width: 180px;
+    height: 100%;
+    top: 0;
+}
+#infinite-reverse .highway-barrier::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+}
+#infinite-reverse .highway-barrier::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+}
+#infinite-reverse .highway-lane {
+    width: calc(180px * 24);
+}
+#infinite-reverse .highway-car {
+    width: 180px;
+    animation: translateinfinite-reverse 25s linear infinite;
+}
+@keyframes translateinfinite-reverse {
+    0% { transform: translateX(calc(-180px * 12)); }
+    100% { transform: translateX(0); }
+}
+
+/* ===================== */
+/* Enhanced Honeycomb Gallery */
+/* ===================== */
+.honeycomb-wrapper {
+    width: 100%;
+    overflow: hidden;
+    margin: 40px 0;
+    position: relative;
+}
+.honeycomb-barrier {
+    background: #fff;
+    box-shadow: 0 3px 10px -3px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    position: relative;
+}
+.honeycomb-barrier::before,
+.honeycomb-barrier::after {
+    content: " ";
+    position: absolute;
+    z-index: 9;
+    width: 120px;
+    height: 100%;
+    top: 0;
+}
+.honeycomb-barrier::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+}
+.honeycomb-barrier::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+}
+.honey-lane {
+    display: flex;
+    flex-wrap: wrap;
+    width: calc(120px * 44); /* double for seamless scroll */
+    animation: slideHoneycomb 35s linear infinite;
+    padding: 10px 0;
+}
+.honey-cell {
+    width: 120px;
+    height: 138px;
+    margin: 4px;
+    clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+    cursor: pointer;
+    transition: transform 0.3s ease, z-index 0.3s ease;
+    position: relative;
+}
+.honey-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: inherit;
+}
+.honey-cell.middle {
+    margin-top: -34px; /* stagger middle row */
+}
+.honey-cell:hover {
+    transform: scale(1.2);
+    z-index: 10;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+@keyframes slideHoneycomb {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .honey-cell {
+        width: 100px;
+        height: 115px;
+    }
+    .honey-cell.middle {
+        margin-top: -28px;
+    }
+    .honey-lane {
+        width: calc(100px * 44);
+    }
+    .honeycomb-barrier::before,
+    .honeycomb-barrier::after {
+        width: 100px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section>
+    <div class="container">
+        <h1>Three Sliders Demo</h1>
+        <h3>Icons, Honeycomb Photos, Icons</h3>
+    </div>
+</section>
+
+<!-- First Slider -->
+<section class="slide-option">
+    <div class="container">
+        <h3 class="no-marg">Closed infinite loop (Right to Left)</h3>
+    </div>
+    <div id="infinite" class="highway-slider">
+        <div class="highway-barrier">
+            <ul class="highway-lane">
+                <li class="highway-car"><span class="fab fa-angular"></span></li>
+                <li class="highway-car"><span class="fab fa-js"></span></li>
+                <li class="highway-car"><span class="fab fa-node"></span></li>
+                <li class="highway-car"><span class="fab fa-html5"></span></li>
+                <li class="highway-car"><span class="fab fa-less"></span></li>
+                <li class="highway-car"><span class="fab fa-gulp"></span></li>
+                <li class="highway-car"><span class="fab fa-stack-overflow"></span></li>
+                <li class="highway-car"><span class="fab fa-codepen"></span></li>
+                <li class="highway-car"><span class="fab fa-aws"></span></li>
+                <li class="highway-car"><span class="fab fa-gitlab"></span></li>
+                <li class="highway-car"><span class="fab fa-chrome"></span></li>
+                <li class="highway-car"><span class="fab fa-google"></span></li>
+                <!-- repeat -->
+                <li class="highway-car"><span class="fab fa-angular"></span></li>
+                <li class="highway-car"><span class="fab fa-js"></span></li>
+                <li class="highway-car"><span class="fab fa-node"></span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Enhanced Honeycomb Gallery -->
+<section class="slide-option">
+    <div class="container">
+        <h3 class="no-marg">Closed infinite loop (Right to Left)</h3>
+    </div>
+    <div id="infinite" class="highway-slider">
+        <div class="highway-barrier">
+            <ul class="highway-lane">
+                <li class="highway-car"><span class="fab fa-angular"></span></li>
+                <li class="highway-car"><span class="fab fa-js"></span></li>
+                <li class="highway-car"><span class="fab fa-node"></span></li>
+                <li class="highway-car"><span class="fab fa-html5"></span></li>
+                <li class="highway-car"><span class="fab fa-less"></span></li>
+                <li class="highway-car"><span class="fab fa-gulp"></span></li>
+                <li class="highway-car"><span class="fab fa-stack-overflow"></span></li>
+                <li class="highway-car"><span class="fab fa-codepen"></span></li>
+                <li class="highway-car"><span class="fab fa-aws"></span></li>
+                <li class="highway-car"><span class="fab fa-gitlab"></span></li>
+                <li class="highway-car"><span class="fab fa-chrome"></span></li>
+                <li class="highway-car"><span class="fab fa-google"></span></li>
+                <!-- repeat -->
+                <li class="highway-car"><span class="fab fa-angular"></span></li>
+                <li class="highway-car"><span class="fab fa-js"></span></li>
+                <li class="highway-car"><span class="fab fa-node"></span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+<div class="honeycomb-wrapper">
+    <div class="honeycomb-barrier">
+        <ul class="honey-lane">
+            <!-- Row 1 (8 items) -->
+            <li class="honey-cell"><img src="https://picsum.photos/200?1"></li>
+            <li class="honey-cell"><img src="https://picsum.photos/200?2"></li>
+            <li class="honey-cell"><img src="https://picsum.photos/200?3"></li>
+            <li class="honey-cell"><img src="https://picsum.photos/200?4"></li>
+            <li class="honey-cell"><img src="https://picsum.photos/200?5"></li>
+            <li class="honey-cell"><img src="https://picsum.photos/200?6"></li>
+            <li class="honey-cell"><img src="https://picsum.photos/200?7"></li>
+            <li class="honey-cell"><img src="https://picsum.photos/200?8"></li>
+
+            <!-- Row 2 (9 items, staggered) -->
+            <li class="honey-cell middle"><img src="https://picsum.photos/200?9"></li>
+            <li class="honey-cell middle"><img src="https://picsum.photos/200?10"></li>
+            <li class="honey-cell middle"><img src="https://picsum.photos/200?11"></li>
+            <li class="honey-cell middle"><img src="https://picsum.photos/200?12"></li>
+            <li class="honey-cell middle"><img src="https://picsum.photos/200?13"></li>
+            <li class="honey-cell middle"><img src="https://picsum.photos/200?14"></li>
+            <li class="honey-cell middle"><img src="https://picsum.photos/200?15"></li>
+            <li class="honey-cell middle"><img src="https://picsum.photos/200?16"></li>
+            <li class="honey-cell middle"><img src="https://picsum.photos/200?17"></li>
+
+            <!-- Row 3 (8 items) -->
+            <li class="honey-cell"><img src="https://picsum.photos/200?18"></li>
+            <li class="honey-cell"><img src="https://picsum.photos/200?19"></li>
+            <li class="honey-cell"><img src="https://picsum.photos/200?20"></li>
+            <li class="honey-cell"><img src="https://picsum.photos/200?21"></li>
+            <li class="honey-cell"><img src="https://picsum.photos/200?22"></li>
+            <li class="honey-cell"><img src="https://picsum.photos/200?23"></li>
+            <li class="honey-cell"><img src="https://picsum.photos/200?24"></li>
+            <li class="honey-cell"><img src="https://picsum.photos/200?25"></li>
+        </ul>
+    </div>
+</div>
+
+<!-- Second Slider -->
+<section class="slide-option">
+    <div class="container" style="margin-top: 30px;">
+        <h3 class="no-marg">Closed infinite loop (Left to Right)</h3>
+    </div>
+    <div id="infinite-reverse" class="highway-slider">
+        <div class="highway-barrier">
+            <ul class="highway-lane">
+                <li class="highway-car"><span class="fab fa-angular"></span></li>
+                <li class="highway-car"><span class="fab fa-js"></span></li>
+                <li class="highway-car"><span class="fab fa-node"></span></li>
+                <li class="highway-car"><span class="fab fa-html5"></span></li>
+                <li class="highway-car"><span class="fab fa-less"></span></li>
+                <li class="highway-car"><span class="fab fa-gulp"></span></li>
+                <li class="highway-car"><span class="fab fa-stack-overflow"></span></li>
+                <li class="highway-car"><span class="fab fa-codepen"></span></li>
+                <li class="highway-car"><span class="fab fa-aws"></span></li>
+                <li class="highway-car"><span class="fab fa-gitlab"></span></li>
+                <li class="highway-car"><span class="fab fa-chrome"></span></li>
+                <li class="highway-car"><span class="fab fa-google"></span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

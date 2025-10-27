@@ -1,0 +1,152 @@
+{% load static %}
+
+<style type="text/css">
+    .form-check {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.form-check-input {
+    margin-right: 10px;
+}
+
+#id_major_region {
+    margin-left: 7px;
+}
+</style>
+
+<div class="row">
+    <div class="col text-center">
+        <div class="my-5">
+            <span class="h4 text-center"><i class="fa fa-tasks mr-3"></i>TASKS - PROCESSES</span>
+            <div id="message" class="mt-3">
+                {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- Your form here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center text-left">
+    <div class="col-12 col-md-10 col-lg-8">
+        <div class="accordion shadow-soft rounded" id="accordionForms">
+            
+            {% if user.user_type == 'Admin' %}
+            <!-- Include all forms if the User is Admin-->
+            {% include './all_forms.html' %}
+
+            <!-- Include all forms if the User is Head of Department -->
+            {% elif user.user_type == 'HOD' %}
+            {% include './all_forms.html' %}
+
+            <!-- Include doc_forms if the User is Doc Officer -->
+            {% elif user.user_type == 'Officer-Doc' %}
+            {% include './doc_officer_forms.html' %}
+
+            <!-- Include qc_forms if the User is QC Officer -->
+            {% elif user.user_type == 'Officer-QC' %}
+            {% include './qc_officer_forms.html' %}
+
+            <!-- include only Contract Registration form for Exporter-->
+            {% elif user.user_type == 'Exporter' %}
+            {% include './contract_form.html' %}
+            <!-- Contract Form -->
+            {% else %}
+            {% include './all_forms.html' %}
+            <div class="alert alert-warning" style="font-size: larger; font-weight: bold; color: maroon;">No form data found.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+    $('#coffee_exportForm').on('submit', function(e) {
+    e.preventDefault();
+    $.ajax({
+        url: $(this).attr('action'),
+        type: 'POST',
+        data: $(this).serialize(),
+        dataType: 'json',
+        success: function(response) {
+            if (response.success) {
+                window.location.href = response.redirect_url;  // Redirect to list view
+            } else {
+                // Display error messages
+                $('#message-container').html(response.message);
+            }
+        },
+        error: function(xhr, status, error) {
+            // Handle error
+        }
+    });
+});
+</script>
+
+<script>
+    document.body.addEventListener('htmx:afterSwap', function (event) {
+        if (event.detail.target.id === 'message') {
+            const response = JSON.parse(event.detail.xhr.response);
+            const messageDiv = document.getElementById('message');
+
+            if (response.success) {
+                messageDiv.innerHTML = `<div class="alert alert-success" style="font-size: larger; font-weight: bold;">${response.message}</div>`;
+                document.querySelector('form').reset();
+            } else if (response.errors) {
+                const errorMessages = Object.values(response.errors).flat().join('<br>');
+                messageDiv.innerHTML = `<div class="alert alert-danger" style="font-size: larger; font-weight: bold;">${errorMessages}</div>`;
+            } else {
+                messageDiv.innerHTML = `<div class="alert alert-danger" style="font-size: larger; font-weight: bold;">${response.message}</div>`;
+            }
+        }
+    });
+</script>
+<script>
+    $(document).ready(function() {
+    $('#coffee_exportForm').on('submit', function(e) {
+        e.preventDefault();
+        $.ajax({
+            url: $(this).attr('action'),
+            type: 'POST',
+            data: $(this).serialize(),
+            dataType: 'json',
+            success: function(response) {
+                // Clear previous messages
+                $('#message').empty();
+                $('.invalid-feedback').remove();
+                $('.is-invalid').removeClass('is-invalid');
+
+                if (response.success) {
+                    // Display success message
+                    $('#message').html('<div class="alert alert-success">' + response.message + '</div>');
+                    // Reset the form
+                    $('#coffee_exportForm')[0].reset();
+                } else {
+                    // Display error messages
+                    if (response.errors) {
+                        $.each(response.errors, function(field, errors) {
+                            var inputField = $('#id_' + field);
+                            inputField.addClass('is-invalid');
+                            inputField.after('<div class="invalid-feedback">' + errors.join(', ') + '</div>');
+                        });
+                    } else if (response.message) {
+                        $('#message').html('<div class="alert alert-danger">' + response.message + '</div>');
+                    }
+                }
+            },
+            error: function(xhr, status, error) {
+                $('#message').html('<div class="alert alert-danger">An error occurred. Please try again.</div>');
+            }
+        });
+    });
+});
+</script>

@@ -1,0 +1,1310 @@
+{% load static %}
+<style>
+    /* ===== FONT IMPORTS ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Qwigley&display=swap');
+
+    /* ===== CSS RESET & BASE STYLES ===== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* ===== MOBILE-SPECIFIC BASE ENHANCEMENTS ===== */
+    html {
+        -webkit-text-size-adjust: 100%;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* ===== HYBRID NAVIGATION BAR ===== */
+    .hybrid-nav {
+        position: fixed;
+        z-index: 100;
+        width: 100vw;
+        left: 0;
+        right: 0;
+        background: linear-gradient(135deg, rgba(128, 0, 0, 0.95), rgba(0, 0, 128, 0.95));
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        top: 0;
+        top: env(safe-area-inset-top);
+        transition: all 0.4s ease;
+    }
+
+    .nav-container {
+        width: 100%;
+        max-width: none;
+        padding: 0 2rem;
+        margin: 0;
+    }
+
+    .nav-wrapper {
+        display: flex;
+        align-items: center;
+        height: 75px;
+        position: relative;
+    }
+
+    /* ===== LOGO STYLES ===== */
+    .nav-logo a {
+        color: goldenrod;
+        font-family: 'Qwigley', cursive;
+        font-size: 42px;
+        font-weight: 400;
+        text-decoration: none;
+        transition: all 0.4s ease;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .nav-logo a:hover {
+        color: #ffd700;
+        text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.6);
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+    }
+
+    /* CIC Logo Styling */
+    .cic-logo {
+        height: 45px;
+        width: auto;
+        transition: all 0.4s ease;
+        opacity: 1;
+    }
+
+    .nav-logo a:hover .cic-logo {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.4));
+    }
+
+    /* Mobile CIC Logo Styling */
+    .cic-logo-mobile {
+        height: 35px;
+        width: auto;
+        opacity: 1;
+    }
+
+    /* ===== CENTERED ALL LINKS NAVIGATION ===== */
+    .center-nav {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+    }
+
+    /* ===== RIGHT-ALIGNED USER NAVIGATION ===== */
+    .right-nav {
+        position: absolute;
+        right: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+    }
+
+    .nav-item {
+        position: relative;
+        list-style: none;
+    }
+
+    .nav-link {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        padding: 12px 16px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        white-space: nowrap;
+    }
+
+    .nav-link:hover {
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(128, 0, 128, 0.15));
+        color: gold;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(255, 215, 0, 0.25);
+        border-color: rgba(255, 215, 0, 0.3);
+    }
+
+    /* ===== USER SECTION ===== */
+    .user-section {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .auth-buttons {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .auth-btn {
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+
+    .auth-btn.login {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .auth-btn.login:hover {
+        background: rgba(255, 215, 0, 0.2);
+        color: gold;
+    }
+
+    .auth-btn.signup {
+        color: #ffffff;
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(0, 0, 128, 0.3));
+        border-color: rgba(255, 215, 0, 0.4);
+    }
+
+    .auth-btn.signup:hover {
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.4), rgba(0, 0, 128, 0.4));
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+    }
+
+    .user-profile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .user-avatar img {
+        width: 2.8rem;
+        height: 2.8rem;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 215, 0, 0.4);
+        object-fit: cover;
+        transition: all 0.4s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .user-avatar img:hover {
+        border-color: gold;
+        transform: scale(1.15);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    }
+
+    .user-name {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 8px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(0, 0, 255, 0.35), rgba(0, 0, 128, 0.35));
+        color: cyan;
+        border: 1px solid rgba(0, 255, 255, 0.4);
+        max-width: 80px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* ===== MOBILE MENU BUTTON ===== */
+    .mobile-menu-btn {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 180, 0, 0.3));
+        border: 2px solid rgba(255, 215, 0, 0.4);
+        border-radius: 15px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: absolute;
+        right: 1rem;
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+    }
+
+    .mobile-menu-btn:hover {
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.4), rgba(255, 180, 0, 0.5));
+        border-color: gold;
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+    }
+
+    .mobile-menu-btn:active {
+        transform: scale(0.95);
+    }
+
+    .mobile-menu-btn span {
+        display: block;
+        width: 22px;
+        height: 3px;
+        background: #ffffff;
+        margin: 3px 0;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border-radius: 2px;
+    }
+
+    .mobile-menu-btn.active span:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .mobile-menu-btn.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-menu-btn.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        background: linear-gradient(135deg, rgba(128, 0, 0, 0.98), rgba(0, 0, 128, 0.98));
+        backdrop-filter: blur(15px);
+        z-index: 1000;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        padding: 80px 2rem 2rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .mobile-menu.active {
+        left: 0;
+    }
+
+    .mobile-menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .mobile-menu-close {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-menu-close:hover {
+        background: rgba(255, 215, 0, 0.2);
+        color: gold;
+    }
+
+    .mobile-nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .mobile-nav-item {
+        list-style: none;
+    }
+
+    .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-nav-link:hover {
+        background: rgba(255, 215, 0, 0.15);
+        color: gold;
+        border-color: rgba(255, 215, 0, 0.3);
+    }
+
+    .mobile-dropdown {
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        margin-top: 0.5rem;
+    }
+
+    .mobile-dropdown.active {
+        max-height: 1000px;
+    }
+
+    .mobile-dropdown-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        color: #e8e8e8;
+        text-decoration: none;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        border-left: 3px solid transparent;
+    }
+
+    .mobile-dropdown-link:hover {
+        background: rgba(255, 215, 0, 0.12);
+        color: gold;
+        border-left-color: gold;
+        padding-left: 1.25rem;
+    }
+
+    /* Mobile Mega Section Styling */
+    .mobile-mega-section {
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(255, 215, 0, 0.1);
+    }
+
+    .mobile-mega-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .mobile-section-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        background: rgba(255, 215, 0, 0.05);
+        border-radius: 8px 8px 0 0;
+    }
+
+    .mobile-section-header i {
+        color: gold;
+        font-size: 14px;
+    }
+
+    .mobile-section-header span {
+        color: gold;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .mobile-section-links {
+        padding: 0.5rem 0;
+    }
+
+    /* ===== MEGA MENU STYLES WITH GAP FIX ===== */
+    .mega-menu {
+        position: absolute;
+        top: calc(100% + 15px); /* Added gap between nav and mega menu */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 95vw;
+        max-width: 1200px;
+        background: linear-gradient(135deg, rgba(0, 0, 128, 0.95), rgba(128, 0, 0, 0.95));
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 1000;
+        padding: 0;
+    }
+
+    /* Gap element to prevent mega menu from hiding */
+    .mega-menu-gap {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: 20px; /* Gap space */
+        background: transparent;
+        pointer-events: none;
+    }
+
+    .mega-menu.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .mega-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        padding: 2rem;
+    }
+
+    .mega-section {
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 10px;
+        padding: 1.5rem;
+        border: 1px solid rgba(255, 215, 0, 0.15);
+        transition: all 0.3s ease;
+    }
+
+    .mega-section:hover {
+        background: rgba(255, 215, 0, 0.08);
+        transform: translateY(-2px);
+        border-color: gold;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+    }
+
+    .section-header i {
+        color: gold;
+        font-size: 16px;
+    }
+
+    .section-header h4 {
+        color: gold;
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .section-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .section-links li {
+        margin-bottom: 0.5rem;
+    }
+
+    .section-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border-left: 2px solid transparent;
+    }
+
+    .section-link:hover {
+        background: rgba(255, 215, 0, 0.12);
+        transform: translateX(4px);
+        border-left-color: gold;
+    }
+
+    .section-link i {
+        color: #ccc;
+        font-size: 14px;
+        width: 16px;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    .section-link:hover i {
+        color: gold;
+    }
+
+    .link-content {
+        flex: 1;
+    }
+
+    .link-title {
+        display: block;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.3;
+    }
+
+    .link-desc {
+        display: block;
+        color: #aaa;
+        font-size: 11px;
+        margin-top: 2px;
+    }
+
+    /* ===== MINI DROPDOWN STYLES ===== */
+    .account-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: linear-gradient(135deg, rgba(0, 0, 128, 0.95), rgba(128, 0, 0, 0.95));
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        border-radius: 8px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 1000;
+        min-width: 180px;
+        padding: 0.5rem 0;
+        margin-top: 8px;
+    }
+
+    .account-dropdown-container {
+        position: relative;
+    }
+
+    .account-dropdown-container:hover .account-dropdown,
+    .account-dropdown.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border-left: 3px solid transparent;
+    }
+
+    .dropdown-item:hover {
+        background: rgba(255, 215, 0, 0.12);
+        color: gold;
+        border-left-color: gold;
+        padding-left: 1.25rem;
+    }
+
+    .dropdown-item i {
+        color: #ccc;
+        font-size: 14px;
+        width: 16px;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    .dropdown-item:hover i {
+        color: gold;
+    }
+
+    /* ===== USER PROFILE DROPDOWN STYLES ===== */
+    .user-dropdown-container {
+        position: relative;
+    }
+
+    .user-profile-trigger {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .user-profile-trigger:hover {
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(128, 0, 128, 0.15));
+        border-color: rgba(255, 215, 0, 0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.25);
+    }
+
+    .user-profile-trigger .user-avatar img {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .user-profile-trigger .user-name {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 8px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(0, 0, 255, 0.35), rgba(0, 0, 128, 0.35));
+        color: cyan;
+        border: 1px solid rgba(0, 255, 255, 0.4);
+        max-width: 80px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .user-profile-trigger .fa-chevron-down {
+        color: #ffffff;
+        font-size: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .user-profile-trigger:hover .fa-chevron-down {
+        color: gold;
+        transform: rotate(180deg);
+    }
+
+    .user-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: linear-gradient(135deg, rgba(0, 0, 128, 0.95), rgba(128, 0, 0, 0.95));
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        border-radius: 8px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 1000;
+        min-width: 180px;
+        padding: 0.5rem 0;
+        margin-top: 8px;
+    }
+
+    .user-dropdown-container:hover .user-dropdown,
+    .user-dropdown.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media screen and (max-width: 1024px) {
+        .nav-wrapper {
+            height: 70px;
+        }
+
+        .nav-logo a {
+            font-size: 38px;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            padding: 10px 14px;
+        }
+
+        .mega-grid {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+
+        .center-nav {
+            position: static;
+            transform: none;
+            margin: 0 auto;
+        }
+
+        .right-nav {
+            position: static;
+            margin-left: auto;
+        }
+    }
+
+    @media screen and (max-width: 968px) {
+        .center-nav {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .right-nav {
+            position: absolute;
+            right: 1rem;
+        }
+
+        .nav-links {
+            gap: 1rem;
+        }
+
+        .nav-link {
+            font-size: 13px;
+            padding: 8px 12px;
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        .center-nav,
+        .right-nav {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: flex;
+        }
+
+        .nav-wrapper {
+            height: 65px;
+        }
+
+        .nav-logo a {
+            font-size: 34px;
+        }
+
+        .user-section {
+            display: none;
+        }
+    }
+
+    @media screen and (max-width: 640px) {
+        .hybrid-nav {
+            border-radius: 0;
+            border: none;
+        }
+        
+        .nav-wrapper {
+            height: 60px;
+        }
+        
+        .nav-logo a {
+            font-size: 30px;
+        }
+        
+        .mobile-menu {
+            padding: 70px 1rem 1rem;
+        }
+        
+        .mega-menu {
+            position: static;
+            transform: none;
+            width: 100%;
+            max-width: none;
+            margin: 1rem 0;
+            border-radius: 10px;
+            top: auto;
+        }
+        
+        .mega-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            padding: 1rem;
+        }
+        
+        .mega-section {
+            padding: 1rem;
+        }
+        
+        .section-link {
+            padding: 1rem;
+            min-height: 50px;
+        }
+    }
+
+    @media screen and (max-width: 480px) {
+        .nav-wrapper {
+            height: 58px;
+        }
+        
+        .nav-logo a {
+            font-size: 28px;
+        }
+        
+        .mobile-nav-link {
+            font-size: 15px;
+            padding: 0.875rem;
+        }
+        
+        .mobile-dropdown-link {
+            font-size: 13px;
+            padding: 0.675rem 0.875rem;
+        }
+    }
+
+    /* ===== ACCESSIBILITY ===== */
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+
+    .nav-link:focus,
+    .mobile-nav-link:focus,
+    .auth-btn:focus {
+        outline: 2px solid gold;
+        outline-offset: 3px;
+    }
+</style>
+
+<nav class="hybrid-nav">
+    <div class="nav-container">
+        <div class="nav-wrapper">
+            <!-- Logo -->
+            <div class="nav-logo">
+                <a href="{% url 'index' %}" title="Home">
+                    <img src="{% static 'assets/img/brand/ciclogo.svg' %}" alt="CIC Logo" class="cic-logo">
+                </a>
+            </div>
+
+            <!-- Centered All Links Menu -->
+            <div class="center-nav">
+                <!-- Mega Menu Dropdown -->
+                <div class="mega-menu-container">
+                    <a href="#" class="nav-link mega-menu-trigger">
+                        <i class="fas fa-th-large"></i>
+                        <span>All Links</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <!-- Gap element to prevent hiding -->
+                    <div class="mega-menu-gap"></div>
+                    {% include 'contract/mega_menu_dropdown.html' %}
+                </div>
+            </div>
+
+            <!-- Right-aligned User Section -->
+            <div class="right-nav">
+                {% if not user.is_authenticated %}
+                <!-- Auth Buttons for non-authenticated users -->
+                <div class="auth-buttons">
+                    <a href="{% url 'account_login' %}" class="auth-btn login">Login</a>
+                    <a href="{% url 'account_signup' %}" class="auth-btn signup">Sign Up</a>
+                </div>
+                {% else %}
+                <!-- User Profile with Dropdown for authenticated users -->
+                <div class="user-dropdown-container">
+                    <div class="user-profile-trigger">
+                        <div class="user-avatar">
+                            <img src="{{ user.avatar.url }}" alt="{{ user.username }} Avatar" loading="lazy">
+                        </div>
+                        <div class="user-name" title="{{ user.username }}">
+                            {{ user.username|truncatechars:10 }}
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-dropdown">
+                        <a href="{% url 'account_logout' %}" class="dropdown-item">
+                            <i class="fas fa-door-closed"></i>
+                            <span>Logout</span>
+                        </a>
+                        <a href="{% url 'account_change_password' %}" class="dropdown-item">
+                            <i class="fas fa-key"></i>
+                            <span>Password</span>
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="{% url 'profile_update' %}" class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                            <i class="fas fa-edit"></i>
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu">
+    <div class="mobile-menu-header">
+        <div class="nav-logo">
+            <a href="{% url 'index' %}" title="Home">
+                <img src="{% static 'assets/img/brand/ciclogo.svg' %}" alt="CIC Logo" class="cic-logo-mobile">
+            </a>
+        </div>
+        <button class="mobile-menu-close" aria-label="Close menu">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <ul class="mobile-nav-links">
+        <li class="mobile-nav-item">
+            <a href="{% url 'index' %}" class="mobile-nav-link">
+                <span>
+                    <i class="fas fa-home mr-2"></i>
+                    Home
+                </span>
+            </a>
+        </li>
+
+        <li class="mobile-nav-item">
+            <a href="#" class="mobile-nav-link mobile-mega-trigger">
+                <span>
+                    <i class="fas fa-th-large mr-2"></i>
+                    All Links
+                </span>
+                <i class="fas fa-chevron-down"></i>
+            </a>
+            <div class="mobile-dropdown">
+                <!-- User Management Section -->
+                <div class="mobile-mega-section">
+                    <div class="mobile-section-header">
+                        <i class="fas fa-user-circle"></i>
+                        <span>User Management</span>
+                    </div>
+                    <div class="mobile-section-links">
+                        <a href="{% url 'customuser_list' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-users"></i>
+                            <span>All Users</span>
+                        </a>
+                        <a href="{% url 'customuser_create' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Create User</span>
+                        </a>
+                        <a href="{% url 'customuser:customuser_list' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-user-cog"></i>
+                            <span>User Settings</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Geographical Section -->
+                <div class="mobile-mega-section">
+                    <div class="mobile-section-header">
+                        <i class="fas fa-globe-americas"></i>
+                        <span>Geographical Data</span>
+                    </div>
+                    <div class="mobile-section-links">
+                        <a href="{% url 'worldmajorregion_list' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-globe"></i>
+                            <span>World Regions</span>
+                        </a>
+                        <a href="{% url 'worldsubregion_list' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>Sub Regions</span>
+                        </a>
+                        <a href="{% url 'country_list' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-flag-usa"></i>
+                            <span>Countries</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contracts Section -->
+                <div class="mobile-mega-section">
+                    <div class="mobile-section-header">
+                        <i class="fas fa-file-signature"></i>
+                        <span>Contract Management</span>
+                    </div>
+                    <div class="mobile-section-links">
+                        <a href="{% url 'contractid_list' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-hashtag"></i>
+                            <span>Contract IDs</span>
+                        </a>
+                        <a href="{% url 'contract_list_view' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-file-contract"></i>
+                            <span>All Contracts</span>
+                        </a>
+                        <a href="{% url 'contract_create_view' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-plus-square"></i>
+                            <span>New Contract</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Operations Section -->
+                <div class="mobile-mega-section">
+                    <div class="mobile-section-header">
+                        <i class="fas fa-industry"></i>
+                        <span>Operations</span>
+                    </div>
+                    <div class="mobile-section-links">
+                        <a href="{% url 'coffeevariety_list' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-seedling"></i>
+                            <span>Coffee Varieties</span>
+                        </a>
+                        <a href="{% url 'qc_list' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span>Quality Control</span>
+                        </a>
+                        <a href="{% url 'shipment_list' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-shipping-fast"></i>
+                            <span>Shipments</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Inventory Section -->
+                <div class="mobile-mega-section">
+                    <div class="mobile-section-header">
+                        <i class="fas fa-boxes"></i>
+                        <span>Inventory</span>
+                    </div>
+                    <div class="mobile-section-links">
+                        <a href="{% url 'inventory:item_list' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-boxes"></i>
+                            <span>All Items</span>
+                        </a>
+                        <a href="{% url 'inventory:item_create' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Add Item</span>
+                        </a>
+                        <a href="{% url 'inventory:inventory_category_list' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-tags"></i>
+                            <span>Categories</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dashboard Section -->
+                <div class="mobile-mega-section">
+                    <div class="mobile-section-header">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Analytics</span>
+                    </div>
+                    <div class="mobile-section-links">
+                        <a href="{% url 'dashboard' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Main Dashboard</span>
+                        </a>
+                        <a href="{% url 'dashboard2' %}" class="mobile-dropdown-link">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        <li class="mobile-nav-item">
+            <a href="#" class="mobile-nav-link mobile-account-trigger">
+                <span>
+                    <i class="fas fa-user-cog mr-2"></i>
+                    Account
+                </span>
+                <i class="fas fa-chevron-down"></i>
+            </a>
+            <div class="mobile-dropdown">
+                {% if user.is_authenticated %}
+                <a href="{% url 'account_logout' %}" class="mobile-dropdown-link">
+                    <i class="fas fa-door-closed"></i>
+                    Logout
+                </a>
+                <a href="{% url 'account_change_password' %}" class="mobile-dropdown-link">
+                    <i class="fas fa-key"></i>
+                    Change Password
+                </a>
+                {% else %}
+                <a href="{% url 'account_login' %}" class="mobile-dropdown-link">
+                    <i class="fas fa-door-open"></i>
+                    Login
+                </a>
+                <a href="{% url 'account_signup' %}" class="mobile-dropdown-link">
+                    <i class="fas fa-user-plus"></i>
+                    Create Account
+                </a>
+                {% endif %}
+            </div>
+        </li>
+
+        {% if not user.is_authenticated %}
+        <li class="mobile-nav-item">
+            <a href="{% url 'account_signup' %}" class="mobile-nav-link" style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(0, 0, 128, 0.2)); border-color: rgba(255, 215, 0, 0.4);">
+                <span>
+                    <i class="fas fa-user-plus mr-2"></i>
+                    Sign Up Free
+                </span>
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+</div>
+
+<script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const mobileMenuClose = document.querySelector('.mobile-menu-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+
+    mobileMenuClose.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+
+    // Mobile Dropdown Toggle
+    const mobileTriggers = document.querySelectorAll('.mobile-mega-trigger, .mobile-account-trigger');
+    
+    mobileTriggers.forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            const dropdown = trigger.nextElementSibling;
+            const isActive = dropdown.classList.contains('active');
+            
+            // Close all other dropdowns
+            document.querySelectorAll('.mobile-dropdown.active').forEach(d => {
+                if (d !== dropdown) d.classList.remove('active');
+            });
+            
+            // Toggle current dropdown
+            dropdown.classList.toggle('active', !isActive);
+            
+            // Rotate chevron
+            const chevron = trigger.querySelector('.fa-chevron-down');
+            chevron.style.transform = !isActive ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+    });
+
+    // Mega Menu Hover with Gap Fix (for All Links)
+    const megaMenuContainers = document.querySelectorAll('.mega-menu-container');
+
+    megaMenuContainers.forEach(container => {
+        const trigger = container.querySelector('.mega-menu-trigger');
+        const megaMenu = container.querySelector('.mega-menu');
+        const gap = container.querySelector('.mega-menu-gap');
+
+        // Show mega menu on hover
+        container.addEventListener('mouseenter', () => {
+            megaMenu.classList.add('active');
+        });
+
+        // Hide mega menu when leaving container (including gap area)
+        container.addEventListener('mouseleave', (e) => {
+            // Check if we're moving to a related target outside the container
+            if (!container.contains(e.relatedTarget)) {
+                megaMenu.classList.remove('active');
+            }
+        });
+
+        // Additional protection: keep menu open when hovering over gap
+        gap.addEventListener('mouseenter', () => {
+            megaMenu.classList.add('active');
+        });
+
+        // Keep menu open when hovering over mega menu itself
+        megaMenu.addEventListener('mouseenter', () => {
+            megaMenu.classList.add('active');
+        });
+
+        megaMenu.addEventListener('mouseleave', (e) => {
+            if (!container.contains(e.relatedTarget)) {
+                megaMenu.classList.remove('active');
+            }
+        });
+    });
+
+    // User Profile Dropdown Hover
+    const userDropdownContainers = document.querySelectorAll('.user-dropdown-container');
+
+    userDropdownContainers.forEach(container => {
+        const trigger = container.querySelector('.user-profile-trigger');
+        const dropdown = container.querySelector('.user-dropdown');
+
+        // Show user dropdown on hover
+        container.addEventListener('mouseenter', () => {
+            dropdown.classList.add('active');
+        });
+
+        // Hide user dropdown when leaving container
+        container.addEventListener('mouseleave', (e) => {
+            if (!container.contains(e.relatedTarget)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // Keep dropdown open when hovering over it
+        dropdown.addEventListener('mouseenter', () => {
+            dropdown.classList.add('active');
+        });
+
+        dropdown.addEventListener('mouseleave', (e) => {
+            if (!container.contains(e.relatedTarget)) {
+                dropdown.classList.remove('active');
+            }
+        });
+    });
+
+    // Close mega menus and user dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+        // Close mega menus
+        if (!e.target.closest('.mega-menu-container')) {
+            document.querySelectorAll('.mega-menu.active').forEach(menu => {
+                menu.classList.remove('active');
+            });
+        }
+
+        // Close user dropdown
+        if (!e.target.closest('.user-dropdown-container')) {
+            document.querySelectorAll('.user-dropdown.active').forEach(dropdown => {
+                dropdown.classList.remove('active');
+            });
+        }
+    });
+
+    // Touch device support
+    let isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+    if (isTouchDevice) {
+        // Add touch-specific enhancements
+        document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
+            link.style.cursor = 'pointer';
+        });
+    }
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+        // Close all mega menus on resize
+        document.querySelectorAll('.mega-menu.active').forEach(menu => {
+            menu.classList.remove('active');
+        });
+
+        // Close all user dropdowns on resize
+        document.querySelectorAll('.user-dropdown.active').forEach(dropdown => {
+            dropdown.classList.remove('active');
+        });
+
+        // Close mobile menu on resize to desktop
+        if (window.innerWidth > 768) {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+</script>

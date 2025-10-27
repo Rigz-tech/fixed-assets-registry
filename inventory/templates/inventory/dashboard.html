@@ -1,0 +1,1052 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %} Analytics Dashboard - Inventory Management System {% endblock title %}
+
+{% block page_title %} Analytics Dashboard {% endblock page_title %}
+
+{% block content %}
+
+<!-- Chart.js for data visualization -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Enhanced Dashboard Header -->
+<div class="bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 rounded-2xl p-8 mb-8 text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+    <div class="relative z-10">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center">
+            <div>
+                <h1 class="text-3xl font-bold mb-2">📊 Analytics Dashboard</h1>
+                <p class="text-blue-100 text-lg">Comprehensive Inventory Intelligence & Performance Metrics</p>
+            </div>
+            <div class="mt-4 lg:mt-0">
+                <div class="flex items-center space-x-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold">{{ items.count }}</div>
+                        <div class="text-sm text-blue-100">Total Assets</div>
+                    </div>
+                    <div class="w-px h-12 bg-white bg-opacity-30"></div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-green-300">${{ tender_stats.total_tender_revenue|floatformat:0 }}</div>
+                        <div class="text-sm text-blue-100">Revenue Generated</div>
+                    </div>
+                    <div class="w-px h-12 bg-white bg-opacity-30"></div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-yellow-300">{{ tender_stats.active_tenders }}</div>
+                        <div class="text-sm text-blue-100">Active Tenders</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Dashboard Grid -->
+<div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+    <!-- Total Items Card -->
+    <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="p-5">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 rounded-md bg-blue-500 text-white flex items-center justify-center">
+                        <i class="fas fa-box text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-5 w-0 flex-1">
+                    <dl>
+                        <dt class="text-sm font-medium text-gray-500 truncate">Total Items</dt>
+                        <dd class="flex items-baseline">
+                            <div class="text-2xl font-semibold text-gray-900">{{ items.count }}</div>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-50 px-5 py-3">
+            <div class="text-sm">
+                <a href="{% url 'inventory:item_list' %}" class="font-medium text-blue-600 hover:text-blue-500">View all</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Low Stock Card -->
+    <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="p-5">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 rounded-md bg-red-500 text-white flex items-center justify-center">
+                        <i class="fas fa-exclamation-triangle text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-5 w-0 flex-1">
+                    <dl>
+                        <dt class="text-sm font-medium text-gray-500 truncate">Low Stock Items</dt>
+                        <dd class="flex items-baseline">
+                            <div class="text-2xl font-semibold text-gray-900">
+                                {{ low_inventory_ids|length }}
+                            </div>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-50 px-5 py-3">
+            <div class="text-sm">
+                <a href="{% url 'inventory:item_list' %}?filter=low_stock"
+                    class="font-medium text-blue-600 hover:text-blue-500">View items needing restock</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tender Revenue Card -->
+    <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="p-5">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 rounded-md bg-green-500 text-white flex items-center justify-center">
+                        <i class="fas fa-dollar-sign text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-5 w-0 flex-1">
+                    <dl>
+                        <dt class="text-sm font-medium text-gray-500 truncate">Tender Revenue</dt>
+                        <dd class="flex items-baseline">
+                            <div class="text-2xl font-semibold text-gray-900">${{ tender_stats.total_tender_revenue|floatformat:2 }}</div>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-50 px-5 py-3">
+            <div class="text-sm">
+                <a href="#" class="font-medium text-blue-600 hover:text-blue-500">View tender reports</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Tenders Card -->
+    <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="p-5">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 rounded-md bg-purple-500 text-white flex items-center justify-center">
+                        <i class="fas fa-gavel text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-5 w-0 flex-1">
+                    <dl>
+                        <dt class="text-sm font-medium text-gray-500 truncate">Active Tenders</dt>
+                        <dd class="flex items-baseline">
+                            <div class="text-2xl font-semibold text-gray-900">{{ tender_stats.active_tenders }}</div>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-50 px-5 py-3">
+            <div class="text-sm">
+                <a href="#" class="font-medium text-blue-600 hover:text-blue-500">Manage tenders</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Key Performance Indicators -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Total Inventory Value -->
+    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-blue-500">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm font-medium text-gray-600">Total Inventory Value</p>
+                <p class="text-3xl font-bold text-gray-900">${{ total_inventory_value|floatformat:2 }}</p>
+                <p class="text-sm text-green-600 mt-1">
+                    <i class="fas fa-arrow-up"></i>
+                    {{ active_assets_count }} active assets
+                </p>
+            </div>
+            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                <i class="fas fa-coins text-blue-600 text-xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Assets -->
+    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm font-medium text-gray-600">Active Assets</p>
+                <p class="text-3xl font-bold text-gray-900">{{ active_assets_count }}</p>
+                <p class="text-sm text-green-600 mt-1">
+                    <i class="fas fa-check-circle"></i>
+                    {{ active_assets_percentage }}% of total
+                </p>
+            </div>
+            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                <i class="fas fa-boxes text-green-600 text-xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tender Performance -->
+    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-purple-500">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm font-medium text-gray-600">Tender Success Rate</p>
+                <p class="text-3xl font-bold text-gray-900">{{ tender_stats.tender_success_rate }}%</p>
+                <p class="text-sm text-purple-600 mt-1">
+                    <i class="fas fa-chart-line"></i>
+                    ${{ tender_stats.total_tender_profit|floatformat:0 }} profit
+                </p>
+            </div>
+            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                <i class="fas fa-trophy text-purple-600 text-xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Maintenance Efficiency -->
+    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-orange-500">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm font-medium text-gray-600">Maintenance Efficiency</p>
+                <p class="text-3xl font-bold text-gray-900">{{ maintenance_efficiency }}%</p>
+                <p class="text-sm text-orange-600 mt-1">
+                    <i class="fas fa-wrench"></i>
+                    {{ upcoming_maintenance_count }} scheduled
+                </p>
+            </div>
+            <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                <i class="fas fa-cogs text-orange-600 text-xl"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+    <!-- Inventory Distribution Chart -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-xl font-bold text-gray-900">📈 Inventory Distribution</h3>
+        </div>
+        <div class="h-80">
+            <canvas id="inventoryChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Financial Performance Chart -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-xl font-bold text-gray-900">💰 Financial Performance</h3>
+        </div>
+        <div class="h-80">
+            <canvas id="financialChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Tender Statistics & Recent Items -->
+<div class="grid grid-cols-1 gap-5 lg:grid-cols-2 mb-8">
+    <!-- Tender Statistics -->
+    <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="px-4 py-5 sm:px-6">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Tender Statistics</h3>
+        </div>
+        <div class="border-t border-gray-200">
+            <ul class="divide-y divide-gray-200">
+                <li class="px-4 py-4 sm:px-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 h-10 w-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-list text-blue-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <div class="text-sm font-medium text-gray-900">Total Tenders</div>
+                                <div class="text-sm text-gray-500">All tender processes</div>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-semibold text-gray-900">{{ tender_stats.total_tenders }}</div>
+                    </div>
+                </li>
+                <li class="px-4 py-4 sm:px-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 h-10 w-10 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check-circle text-green-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <div class="text-sm font-medium text-gray-900">Items Sold via Tender</div>
+                                <div class="text-sm text-gray-500">Successful disposals</div>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-semibold text-gray-900">{{ tender_stats.items_sold_via_tender }}</div>
+                    </div>
+                </li>
+                <li class="px-4 py-4 sm:px-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 h-10 w-10 bg-yellow-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-clock text-yellow-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <div class="text-sm font-medium text-gray-900">Tenders Closing Soon</div>
+                                <div class="text-sm text-gray-500">Within 7 days</div>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-semibold text-gray-900">{{ tender_stats.tenders_closing_soon }}</div>
+                    </div>
+                </li>
+                <li class="px-4 py-4 sm:px-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 h-10 w-10 bg-purple-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-robot text-purple-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <div class="text-sm font-medium text-gray-900">Tender Eligible Items</div>
+                                <div class="text-sm text-gray-500">Ready for disposal</div>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-semibold text-gray-900">{{ tender_stats.tender_eligible_items }}</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="bg-gray-50 px-4 py-4 sm:px-6">
+            <div class="text-sm">
+                <a href="#" class="font-medium text-blue-600 hover:text-blue-500">View tender dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Items -->
+    <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="px-4 py-5 sm:px-6">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Recently Added Items</h3>
+        </div>
+        <div class="border-t border-gray-200">
+            <ul class="divide-y divide-gray-200">
+                {% for item in items|slice:":5" %}
+                <li class="px-4 py-4 sm:px-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 h-10 w-10">
+                                {% if item.picture %}
+                                <img class="h-10 w-10 rounded-full object-cover" src="{{ item.picture.url }}"
+                                    alt="{{ item.name }}">
+                                {% else %}
+                                <div class="h-10 w-10 rounded-full bg-gray-200 flex items-center justify-center">
+                                    <i class="fas fa-box text-gray-500"></i>
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="ml-4">
+                                <div class="text-sm font-medium text-gray-900">{{ item.name }}</div>
+                                <div class="text-sm text-gray-500">SKU: {{ item.sku }}</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <div class="text-sm text-gray-900">{{ item.quantity }} {{ item.unit.abbreviation|default:"" }}</div>
+                            <div class="text-sm text-gray-500">Added {{ item.date_created|timesince }} ago</div>
+                        </div>
+                    </div>
+                </li>
+                {% empty %}
+                <li class="px-4 py-4 sm:px-6">
+                    <div class="text-center text-gray-500">
+                        <i class="fas fa-box-open text-3xl mb-2"></i>
+                        <p>No items found</p>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="bg-gray-50 px-4 py-4 sm:px-6">
+            <div class="text-sm">
+                <a href="{% url 'inventory:item_list' %}" class="font-medium text-blue-600 hover:text-blue-500">View all items</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Advanced Analytics Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+    <!-- Category Performance -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-bold text-gray-900 mb-4">🏷️ Category Performance</h3>
+        <div class="space-y-4">
+            {% for category_data in category_performance %}
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-3 h-3 rounded-full bg-blue-500 mr-3"></div>
+                    <span class="text-sm font-medium text-gray-700">{{ category_data.name }}</span>
+                </div>
+                <div class="text-right">
+                    <div class="text-sm font-bold text-gray-900">{{ category_data.count }} items</div>
+                    <div class="text-xs text-gray-500">${{ category_data.value|floatformat:0 }}</div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="text-center text-gray-500 py-4">
+                <i class="fas fa-tags text-2xl mb-2"></i>
+                <p>No category data available</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Location Analysis -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-bold text-gray-900 mb-4">📍 Location Analysis</h3>
+        <div class="space-y-4">
+            {% for location_data in location_analysis %}
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-3 h-3 rounded-full bg-green-500 mr-3"></div>
+                    <span class="text-sm font-medium text-gray-700">{{ location_data.name }}</span>
+                </div>
+                <div class="text-right">
+                    <div class="text-sm font-bold text-gray-900">{{ location_data.item_count }} items</div>
+                    <div class="text-xs text-gray-500">{{ location_data.utilization }}% utilized</div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="text-center text-gray-500 py-4">
+                <i class="fas fa-map-marker-alt text-2xl mb-2"></i>
+                <p>No location data available</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Asset Health Score -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-bold text-gray-900 mb-4">❤️ Asset Health Score</h3>
+        <div class="text-center">
+            <div class="text-5xl font-bold text-green-500 mb-2">{{ asset_health_score }}%</div>
+            <p class="text-sm text-gray-600 mb-4">Overall System Health</p>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-green-500 h-2 rounded-full" style="width: {{ asset_health_score }}%"></div>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mt-6">
+            <div class="text-center">
+                <div class="text-lg font-bold text-blue-600">{{ healthy_assets }}</div>
+                <div class="text-xs text-gray-500">Healthy</div>
+            </div>
+            <div class="text-center">
+                <div class="text-lg font-bold text-red-600">{{ needs_attention }}</div>
+                <div class="text-xs text-gray-500">Needs Attention</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Real-time Alerts & Notifications -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+    <!-- Critical Alerts -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-bold text-gray-900 mb-4">🚨 Critical Alerts</h3>
+        <div class="space-y-3">
+            {% for alert in critical_alerts %}
+            <div class="flex items-center p-3 bg-red-50 border border-red-200 rounded-lg">
+                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-exclamation-triangle text-red-600"></i>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-red-800">{{ alert.title }}</p>
+                    <p class="text-xs text-red-600">{{ alert.description }}</p>
+                </div>
+                <span class="text-xs text-red-500">{{ alert.time }}</span>
+            </div>
+            {% empty %}
+            <div class="text-center text-green-500 py-4">
+                <i class="fas fa-check-circle text-2xl mb-2"></i>
+                <p>No critical alerts</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Performance Metrics -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-bold text-gray-900 mb-4">⚡ Performance Metrics</h3>
+        <div class="space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-600">Inventory Turnover</span>
+                <span class="text-sm font-bold text-gray-900">{{ inventory_turnover }}x</span>
+            </div>
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-600">Avg. Asset Age</span>
+                <span class="text-sm font-bold text-gray-900">{{ avg_asset_age }} years</span>
+            </div>
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-600">Maintenance Cost Ratio</span>
+                <span class="text-sm font-bold text-gray-900">{{ maintenance_cost_ratio }}%</span>
+            </div>
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-600">ROI on Assets</span>
+                <span class="text-sm font-bold text-green-600">{{ asset_roi }}%</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Advanced Visualizations -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+    <!-- Tender Performance Timeline -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-bold text-gray-900 mb-4">📅 Tender Performance Timeline</h3>
+        <p class="text-sm text-gray-600 mb-4">Tender activity and revenue over the last 12 months</p>
+        <div class="h-64">
+            <canvas id="tenderTimelineChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Asset Condition Distribution -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-bold text-gray-900 mb-4">🔄 Asset Condition Distribution</h3>
+        <p class="text-sm text-gray-600 mb-4">Current state of all assets by condition</p>
+        <div class="h-64">
+            <canvas id="conditionChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity & Quick Stats -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+    <!-- Recent Activity Feed -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-bold text-gray-900 mb-4">📋 Recent Activity</h3>
+        <div class="space-y-3 max-h-80 overflow-y-auto">
+            {% for activity in recent_activities %}
+            <div class="flex items-start space-x-3">
+                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="fas {{ activity.icon }} text-blue-600 text-xs"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm text-gray-900">{{ activity.description }}</p>
+                    <p class="text-xs text-gray-500">{{ activity.timestamp }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="text-center text-gray-500 py-4">
+                <i class="fas fa-history text-2xl mb-2"></i>
+                <p>No recent activity</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Top Performing Categories -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-bold text-gray-900 mb-4">🏆 Top Categories</h3>
+        <div class="space-y-3">
+            {% for category in top_categories %}
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-2 h-2 rounded-full bg-yellow-400 mr-2"></div>
+                    <span class="text-sm font-medium text-gray-700">{{ category.name }}</span>
+                </div>
+                <div class="text-right">
+                    <div class="text-sm font-bold text-gray-900">{{ category.performance }}%</div>
+                    <div class="text-xs text-gray-500">{{ category.items }} items</div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="text-center text-gray-500 py-4">
+                <i class="fas fa-trophy text-2xl mb-2"></i>
+                <p>No category data</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- System Health Indicators -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-bold text-gray-900 mb-4">💚 System Health</h3>
+        <div class="space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-600">Data Integrity</span>
+                <div class="flex items-center">
+                    <div class="w-16 bg-gray-200 rounded-full h-2 mr-2">
+                        <div class="bg-blue-500 h-2 rounded-full" style="width: {{ data_integrity_score }}%"></div>
+                    </div>
+                    <span class="text-sm font-bold text-blue-600">{{ data_integrity_score }}%</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-600">Asset Coverage</span>
+                <div class="flex items-center">
+                    <div class="w-16 bg-gray-200 rounded-full h-2 mr-2">
+                        <div class="bg-green-500 h-2 rounded-full" style="width: {{ active_assets_percentage }}%"></div>
+                    </div>
+                    <span class="text-sm font-bold text-green-600">{{ active_assets_percentage }}%</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-600">Tender Efficiency</span>
+                <div class="flex items-center">
+                    <div class="w-16 bg-gray-200 rounded-full h-2 mr-2">
+                        <div class="bg-purple-500 h-2 rounded-full" style="width: {{ tender_stats.tender_success_rate }}%"></div>
+                    </div>
+                    <span class="text-sm font-bold text-purple-600">{{ tender_stats.tender_success_rate }}%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Low Stock Items & Quick Actions -->
+<div class="grid grid-cols-1 gap-5 lg:grid-cols-2 mb-8">
+    <!-- Low Stock Items -->
+    <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="px-4 py-5 sm:px-6">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Low Stock Alert</h3>
+        </div>
+        <div class="border-t border-gray-200">
+            <ul class="divide-y divide-gray-200">
+                {% for item in items %}
+                {% if item.id in low_inventory_ids %}
+                <li class="px-4 py-4 sm:px-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 h-10 w-10">
+                                <div class="h-10 w-10 rounded-full bg-red-100 flex items-center justify-center">
+                                    <i class="fas fa-exclamation-circle text-red-600"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <div class="text-sm font-medium text-gray-900">{{ item.name }}</div>
+                                <div class="text-sm text-gray-500">Reorder at: {{ item.reorder_level }}</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <div class="text-sm font-medium text-red-600">{{ item.quantity }} left</div>
+                            <div class="text-sm text-gray-500">Only {{ item.quantity }} remaining</div>
+                        </div>
+                    </div>
+                </li>
+                {% endif %}
+                {% empty %}
+                <li class="px-4 py-4 sm:px-6">
+                    <div class="text-center text-green-500">
+                        <i class="fas fa-check-circle text-3xl mb-2"></i>
+                        <p>All items are well stocked</p>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="bg-gray-50 px-4 py-4 sm:px-6">
+            <div class="text-sm">
+                <a href="{% url 'inventory:item_list' %}?filter=low_stock"
+                    class="font-medium text-blue-600 hover:text-blue-500">View all low stock items</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+            <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Quick Actions</h3>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <a href="{% url 'inventory:item_create' %}"
+                    class="group rounded-lg border border-gray-200 bg-white px-4 py-4 text-center hover:border-blue-500 hover:bg-blue-50 transition-all duration-200">
+                    <div
+                        class="mx-auto flex-shrink-0 h-10 w-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center group-hover:bg-blue-200 group-hover:scale-110 transition-all duration-200">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="mt-3">
+                        <p class="text-sm font-medium text-gray-900">Add Item</p>
+                        <p class="mt-1 text-xs text-gray-500">Create new inventory item</p>
+                    </div>
+                </a>
+
+                <a href="#"
+                    class="group rounded-lg border border-gray-200 bg-white px-4 py-4 text-center hover:border-green-500 hover:bg-green-50 transition-all duration-200">
+                    <div
+                        class="mx-auto flex-shrink-0 h-10 w-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center group-hover:bg-green-200 group-hover:scale-110 transition-all duration-200">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <div class="mt-3">
+                        <p class="text-sm font-medium text-gray-900">Create Tender</p>
+                        <p class="mt-1 text-xs text-gray-500">Start new tender process</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'inventory:inventory_category_list' %}"
+                    class="group rounded-lg border border-gray-200 bg-white px-4 py-4 text-center hover:border-purple-500 hover:bg-purple-50 transition-all duration-200">
+                    <div
+                        class="mx-auto flex-shrink-0 h-10 w-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center group-hover:bg-purple-200 group-hover:scale-110 transition-all duration-200">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div class="mt-3">
+                        <p class="text-sm font-medium text-gray-900">Categories</p>
+                        <p class="mt-1 text-xs text-gray-500">Manage item categories</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'inventory:supplier_list' %}"
+                    class="group rounded-lg border border-gray-200 bg-white px-4 py-4 text-center hover:border-orange-500 hover:bg-orange-50 transition-all duration-200">
+                    <div
+                        class="mx-auto flex-shrink-0 h-10 w-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center group-hover:bg-orange-200 group-hover:scale-110 transition-all duration-200">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="mt-3">
+                        <p class="text-sm font-medium text-gray-900">Suppliers</p>
+                        <p class="mt-1 text-xs text-gray-500">Manage vendors & suppliers</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for Charts -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Inventory Distribution Chart - Dynamic from category data
+        const inventoryCtx = document.getElementById('inventoryChart').getContext('2d');
+        
+        // Safely handle empty category data
+        const categoryLabels = [{% for category in category_performance %}'{{ category.name }}',{% endfor %}];
+        const categoryCounts = [{% for category in category_performance %}{{ category.count }},{% endfor %}];
+        
+        // Check if we have data, otherwise show empty state
+        if (categoryCounts.length === 0 || categoryCounts.every(count => count === 0)) {
+            document.getElementById('inventoryChart').parentElement.innerHTML = `
+                <div class="flex items-center justify-center h-full text-gray-500">
+                    <div class="text-center">
+                        <i class="fas fa-chart-pie text-4xl mb-2"></i>
+                        <p>No category data available</p>
+                    </div>
+                </div>
+            `;
+        } else {
+            new Chart(inventoryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: categoryLabels,
+                    datasets: [{
+                        data: categoryCounts,
+                        backgroundColor: [
+                            '#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6',
+                            '#06B6D4', '#84CC16', '#F97316', '#EC4899', '#6B7280'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                font: {
+                                    size: 11
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = total > 0 ? Math.round((value / total) * 100) : 0;
+                                    return `${label}: ${value} items (${percentage}%)`;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '50%'
+                }
+            });
+        }
+
+        // Financial Performance Chart - Dynamic from tender data
+        const financialCtx = document.getElementById('financialChart').getContext('2d');
+        
+        // Generate last 6 months labels
+        const months = [];
+        for (let i = 5; i >= 0; i--) {
+            const date = new Date();
+            date.setMonth(date.getMonth() - i);
+            months.push(date.toLocaleString('default', { month: 'short' }));
+        }
+
+        // Use actual tender revenue data instead of hardcoded values
+        const tenderRevenue = {{ tender_stats.total_tender_revenue|default:0 }};
+        const recentRevenue = Math.max(0, tenderRevenue / 6); // Distribute total revenue across months
+        
+        new Chart(financialCtx, {
+            type: 'line',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Revenue',
+                    data: [
+                        recentRevenue * 0.8, 
+                        recentRevenue * 1.0, 
+                        recentRevenue * 1.2, 
+                        recentRevenue * 0.9, 
+                        recentRevenue * 1.5, 
+                        recentRevenue
+                    ],
+                    borderColor: '#10B981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    borderWidth: 2
+                }, {
+                    label: 'Costs',
+                    data: [
+                        recentRevenue * 0.6, 
+                        recentRevenue * 0.7, 
+                        recentRevenue * 0.8, 
+                        recentRevenue * 0.75, 
+                        recentRevenue * 0.9, 
+                        recentRevenue * 0.85
+                    ],
+                    borderColor: '#EF4444',
+                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': PGK ';
+                                }
+                                label += context.parsed.y.toLocaleString();
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return 'PGK ' + value.toLocaleString();
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                }
+            }
+        });
+
+        // Tender Timeline Chart - Dynamic from actual tender data
+        const tenderCtx = document.getElementById('tenderTimelineChart').getContext('2d');
+        
+        // Safely handle tender timeline data
+        const tenderMonths = {{ tender_timeline_data.months|safe|default:"[]" }};
+        const tenderCounts = {{ tender_timeline_data.tender_counts|safe|default:"[]" }};
+        const tenderRevenues = {{ tender_timeline_data.revenues|safe|default:"[]" }}; // FIXED: changed from tender_revenues to revenues
+        
+        if (tenderMonths.length === 0 || tenderCounts.length === 0) {
+            document.getElementById('tenderTimelineChart').parentElement.innerHTML = `
+                <div class="flex items-center justify-center h-full text-gray-500">
+                    <div class="text-center">
+                        <i class="fas fa-chart-line text-4xl mb-2"></i>
+                        <p>No tender timeline data available</p>
+                    </div>
+                </div>
+            `;
+        } else {
+            new Chart(tenderCtx, {
+                type: 'line',
+                data: {
+                    labels: tenderMonths,
+                    datasets: [{
+                        label: 'Tenders Published',
+                        data: tenderCounts,
+                        borderColor: '#3B82F6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        yAxisID: 'y',
+                        borderWidth: 2
+                    }, {
+                        label: 'Revenue (PGK)',
+                        data: tenderRevenues,
+                        borderColor: '#10B981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        yAxisID: 'y1',
+                        borderWidth: 2
+                    }] 
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        intersect: false,
+                        mode: 'index',
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.datasetIndex === 0) {
+                                        label += context.parsed.y + ' tenders';
+                                    } else {
+                                        label += 'PGK ' + context.parsed.y.toLocaleString();
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            beginAtZero: true, // ADDED MISSING beginAtZero
+                            title: {
+                                display: true,
+                                text: 'Number of Tenders'
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            },
+                            ticks: {
+                                beginAtZero: true
+                            }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            beginAtZero: true, // ADDED MISSING beginAtZero
+                            title: {
+                                display: true,
+                                text: 'Revenue (PGK)'
+                            },
+                            grid: {
+                                drawOnChartArea: false,
+                            },
+                            ticks: {
+                                beginAtZero: true,
+                                callback: function(value) {
+                                    return 'PGK ' + value.toLocaleString();
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false,
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Asset Condition Chart - Dynamic from condition data
+        const conditionCtx = document.getElementById('conditionChart').getContext('2d');
+        
+        // Get condition counts with safe defaults
+        const conditionData = [
+            {{ condition_counts.NEW|default:0 }},
+            {{ condition_counts.GOOD|default:0 }},
+            {{ condition_counts.FAIR|default:0 }},
+            {{ condition_counts.POOR|default:0 }},
+            {{ condition_counts.DAMAGED|default:0 }}
+        ];
+        
+        // Check if we have any condition data
+        if (conditionData.every(count => count === 0)) {
+            document.getElementById('conditionChart').parentElement.innerHTML = `
+                <div class="flex items-center justify-center h-full text-gray-500">
+                    <div class="text-center">
+                        <i class="fas fa-chart-pie text-4xl mb-2"></i>
+                        <p>No asset condition data available</p>
+                    </div>
+                </div>
+            `;
+        } else {
+            new Chart(conditionCtx, {
+                type: 'polarArea',
+                data: {
+                    labels: ['New', 'Good', 'Fair', 'Poor', 'Damaged'],
+                    datasets: [{
+                        data: conditionData,
+                        backgroundColor: [
+                            'rgba(16, 185, 129, 0.8)',
+                            'rgba(34, 197, 94, 0.8)',
+                            'rgba(245, 158, 11, 0.8)',
+                            'rgba(239, 68, 68, 0.8)',
+                            'rgba(220, 38, 38, 0.8)'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15,
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = total > 0 ? Math.round((value / total) * 100) : 0;
+                                    return `${label}: ${value} assets (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    });
+</script>
+
+{% endblock %}

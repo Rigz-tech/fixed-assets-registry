@@ -1,0 +1,390 @@
+{% extends "../contract/layouts/base.html" %}
+
+{% block title %} CEMFS - Contract List {% endblock title%}
+
+{% block content %}
+
+{% block stylesheets %}
+<style>
+    .icon-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        font-size: large;
+    }
+
+    .crud-btns {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .id-search {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+    .search-form {
+        display: flex;
+        flex-wrap: wrap;
+        background: linear-gradient(to bottom, rgba(192, 192, 192, 0.746), rgba(255, 255, 255, 0.752));
+        padding-bottom: 21px;
+        border-radius: 7px;
+        box-shadow: inset;
+    }
+    
+    .form-group-1, .form-group-2 {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        width: 100%;
+    }
+    
+    #searchStatus, #searchExporter, #searchCountry, #searchFarmerGroup {
+    width: 160px;
+    }
+
+    #searchYear, #searchMonth {
+    width: 77px;
+    }
+
+    .info {
+        color: lightslategray;
+    }
+
+</style>
+{% endblock stylesheets %}
+
+<section class="section section bg-soft pb-5 overflow-hidden z-2 mt-4">
+    <div class="container z-2" id="accordionContractCards">
+        <hr>
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="id-search">
+                        <div class="mb-3 font-weight-bold h3"><i class="fas fa-file-contract mr-3"></i>Coffee Exports List</div>
+                        <div>
+                            <!-- ID Search -->
+                            <form method="get" class="form-inline mb-2">
+                                <div class="form-group mr-4">
+                                    <label for="searchId" class="sr-only">ID</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="searchId" name="id" placeholder="Search by ID"
+                                            value="{{ request.GET.id }}">
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary" type="submit">
+                                                <i class="fas fa-search"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="text-muted mb-2 mt-2 small">
+                        <span class="info">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Make your Search & Filter here
+                        </span>
+                    </div>
+                    <form method="get" class="form-inline mb-4 justify-content-center search-form">
+                        <!-- Search fields for filtering -->
+                        <div class="form-group-1">
+                            <div class="form-group mt-4 status" id="status">
+                                <label for="searchId" class="sr-only">Status</label>
+                                    <select class="form-control" id="searchStatus" name="status" placeholder="Contract Status">
+                                        <option value="">Contract Status</option>
+                                        <option value="DRAFT">Draft</option>
+                                        <option value="SUBMITTED">Submitted</option>
+                                        <option value="APPROVED">Approved</option>
+                                        <option value="REJECTED">Rejected</option>
+                                        <option value="CANCELLED">Cancelled</option>
+                                    </select>
+                            </div>
+                            <div class="form-group mt-4 exporter" id="exporter">
+                                <label for="searchExporter" class="sr-only">Exporter</label>
+                                <input type="text" class="form-control" id="searchExporter" name="exporter"
+                                    placeholder="Exporter" value="{{ request.GET.exporter }}">
+                            </div>
+                            <div class="form-group mt-4 country" id="country">
+                                <label for="searchCountry" class="sr-only">Country</label>
+                                <input type="text" class="form-control" id="searchCountry" name="country"
+                                    placeholder="Country" value="{{ request.GET.country }}">
+                            </div>
+                            <div class="form-group mt-4 farmer" id="farmer">
+                                <label for="searchFarmerGroup" class="sr-only">Farmer</label>
+                                <input type="text" class="form-control" id="searchFarmerGroup" name="farmer"
+                                    placeholder="Farmer" value="{{ request.GET.farmer_group }}">
+                            </div>   
+                        </div>
+                        <div class="form-group-2">
+                            <div class="form-group mr-4 mt-4 year" id="year">
+                                <label for="searchYear" class="sr-only">Year</label>
+                                <input type="text" class="form-control" id="searchYear" name="year" placeholder="Year"
+                                    value="{{ request.GET.year }}">
+                            </div>
+                            <div class="form-group mr-4 mt-4 month" id="month">
+                                <label for="searchMonth" class="sr-only">Month</label>
+                                <input type="text" class="form-control" id="searchMonth" name="month"
+                                    placeholder="Month" value="{{ request.GET.month }}">
+                            </div>
+                            <div class="form-group mt-4">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Search
+                                </button>
+                            </div>
+                            <div class="form-group mt-4">
+                                <a href="{% url 'coffee_export_list' %}" class="btn btn-primary ml-4">
+                                    <i class="fas fa-times"></i> Clear Filters
+                                </a>
+                            </div>    
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center text-center pt-3 pb-3 text-muted small">
+            <span class="info">
+                <i class="fas fa-info-circle mr-1"></i>
+                Click each CARD below to EXPAND and VIEW Details
+            </span>
+        </div>
+        <!-- Contract Cards -->
+        <div class="row justify-content-center text-center pt-4">
+            {% for export in coffee_exports %}
+            <div class="col-12 col-md-5 col-lg-4 mb-4">
+                <div class="card bg-primary shadow-soft border-light p-2">
+                    <div class="card-header bg-primary" id="export{{ export.id }}">
+                        <a href="#collapseContract{{ export.id }}" class="accordion-panel-header" role="button"
+                            data-toggle="collapse" data-target="#collapseContract{{ export.id }}"
+                            aria-expanded="false" aria-controls="collapseContract{{ export.id }}">
+                            <div class="icon-title font-weight-bold">
+                                <div class="d-flex flex-column">
+                                    <div>
+                                        <img class="rounded-circle img-thumbnail image-sm border-light shadow-inset p-1"
+                                            src="{{ export.exporter.user.avatar.url }}">
+                                    </div>
+                                    <div class="text-muted small mt-2" style="font-size: x-small;">ID : 
+                                        <span class="badge badge-gray text-uppercase ml-1">{{ export.id }}</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column">
+                                    <div class="cicid mb-2 text-left" style="background-color: silver; 
+                                                    padding-right: 10px;
+                                                    border-top-right-radius: 14px; 
+                                                    border-bottom-right-radius: 14px;">
+                                        {{ export }}
+                                    </div>
+                                    <div class="text-muted small mt-1 text-left" style="font-size: x-small;"><i
+                                            class="fas fa-calendar-day mr-1"></i>{{ export.created }}</div>
+                                    <div class="text-muted small mt-1 text-left" style="font-size: x-small;"><i
+                                            class="fas fa-users mr-1"></i><strong>{{ export.exporter }}</strong></div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div id="collapseContract{{ export.id }}" class="collapse"
+                        aria-labelledby="headingContract{{ export.id }}" data-parent="#accordionContractCards">
+                        <div class="card-body p-0">
+                            <div class="p-0">
+                                {% include './contract_form_portion.html' %}
+                            </div>
+                            <div>
+                                <a class="btn btn-icon-only btn-primary btn-pill mt-4 mb-3" href="#">
+                                    <i class="fas fa-angle-up"></i>
+                                </a>
+                            </div>
+                            <div>
+                                <small>
+                                    You are viewing the details of a contract. <br>
+                                    Utilize the buttons below to perform necessary actions.
+                                </small>
+                            </div>
+                        </div>
+                        <!-- Add buttons for actions -->
+                    <div class="crud-btns mt-4 mb-2">
+                        <div>
+                            <a href="{% url 'coffee_export_detail' export.id %}" title="View Contract"
+                                class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </div>
+                        {% if export.can_be_edited %}
+                        <div>
+                            <a href="{% url 'coffee_export_update' export.id %}" title="Edit Contract"
+                                class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                        </div>
+                        {% endif %}
+                        <div>
+                            <a href="{% url 'approve_contract' export.id %}" title="Approve Contract"
+                                class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-stamp"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'quality_control_create' export.id %}" class="btn btn-primary btn-icon-only">
+                                <i class="fas fa-clipboard-check"></i>
+                            </a>
+
+                        </div>
+                        <div>
+                            <a href="{% url 'email_view' export.id %}"
+                                class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No contracts found for your account.</p>
+            {% endfor %}
+        </div>
+        {% comment %}
+        <!-- Modal Structure -->
+        <!--
+        <div id="modal" style="display:none;">
+            <div id="modal-content"></div>
+        </div> 
+        -->
+        {% endcomment %}
+    </div>
+
+    <!-- Pagination -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col">
+                <nav aria-label="Contracts Pagination">
+                    <ul class="pagination justify-content-center">
+                        {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                                <span class="sr-only">Previous</span>
+                            </a>
+                        </li>
+                        {% endif %}
+                        {% for num in page_obj.paginator.page_range %}
+                        <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                        </li>
+                        {% endfor %}
+                        {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                                <span class="sr-only">Next</span>
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add this at the bottom of your template -->
+    <div class="modal fade" id="qualityControlModal" tabindex="-1" role="dialog"
+        aria-labelledby="qualityControlModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="qualityControlModalLabel">Add Quality Control</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <!-- Form will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+{% block extra_js %}
+
+<script>
+    $(document).ready(function() {
+    $('.add-quality-control').click(function(e) {
+        e.preventDefault();
+        var url = $(this).attr('href');
+        $.get(url, function(data) {
+            $('#qualityControlModal .modal-body').html($(data).find('form').html());
+            $('#qualityControlModal').modal('show');
+        });
+    });
+
+    // Handle form submission within the modal
+    $('#qualityControlModal').on('submit', 'form', function(e) {
+        e.preventDefault();
+        var form = $(this);
+        $.ajax({
+            url: form.attr('action'),
+            method: 'POST',
+            data: form.serialize(),
+            success: function(response) {
+                // Handle success (e.g., close modal, show message)
+                $('#qualityControlModal').modal('hide');
+                location.reload(); // Reload the page to show updated data
+            },
+            error: function(xhr) {
+                // Handle errors (e.g., display error messages)
+                $('#qualityControlModal .modal-body').html(xhr.responseText);
+            }
+        });
+    });
+});
+</script>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const successMessage = document.getElementById('successMessage');
+        if (successMessage) {
+            setTimeout(() => {
+                successMessage.style.transition = 'opacity 1s ease-in-out';
+                successMessage.style.opacity = '0';
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 1000);
+            }, 2000);
+        }
+    });
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const elements = document.querySelectorAll('.cicid');
+
+        elements.forEach(div => {
+            const text = div.textContent.trim(); // Get the text content and trim extra whitespace
+
+            // Split the text at the first hyphen
+            const parts = text.split('-');
+            if (parts.length > 1) {
+                // Build the different pieces
+                const highlighted = `<span class="highlight">${parts[0]}</span>`;
+                const hyphen = '-'; // The hyphen character
+                const remaining = parts.slice(1).join('-'); // The rest of the text
+
+                // Concatenate the pieces
+                const newContent = highlighted + hyphen + remaining;
+
+                // Set the new content to the div
+                div.innerHTML = newContent;
+            }
+        });
+    });
+</script>
+
+{% endblock extra_js %}
+
+{% endblock content %}

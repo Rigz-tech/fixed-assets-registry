@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Sub Region</title>
+</head>
+<body>
+    <h2>Add New Sub Region</h2>
+    <form method="post" id="subRegionForm">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="Save">
+    </form>
+
+    <script>
+        document.getElementById('subRegionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var form = this;
+            var formData = new FormData(form);
+
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                window.opener.postMessage({
+                    type: 'new_sub_region',
+                    id: data.id,
+                    name: data.name
+                }, '*');
+                window.close();
+            });
+        });
+    </script>
+</body>
+</html>

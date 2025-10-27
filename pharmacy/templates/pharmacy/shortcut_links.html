@@ -1,0 +1,787 @@
+<style>
+    :root {
+        --primary-color: #8a2be2;
+        /* blueviolet */
+        --primary-dark: #4b0082;
+        /* indigo */
+        --secondary-color: #00b8b8;
+        /* teal */
+        --secondary-dark: #007777;
+        --tertiary-color: #00dddd;
+        --tertiary-dark: #007777;
+        --accent-color: #00dcec;
+        --text-light: #f0f8ff;
+        --text-dark: #2c3e50;
+        --transition-speed: 0.3s;
+    }
+
+    /* Main container styles */
+    .main-container {
+        display: flex;
+        width: 100%;
+        min-height: 100vh;
+        transition: all var(--transition-speed) ease;
+        justify-content: center;
+        background: linear-gradient(135deg, #f9f5ff 0%, #f0e6ff 100%);
+    }
+
+    /* Menu content styles */
+    .menu-content {
+        width: 100%;
+        max-width: 1200px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: all var(--transition-speed) ease;
+        padding: 20px;
+        margin-top: -14rem;
+    }
+
+    /* HTMX content styles */
+    .htmx-content {
+        display: none;
+        width: 0;
+        padding: 20px;
+        opacity: 0;
+        transition: all var(--transition-speed) ease;
+        overflow-y: auto;
+        background: white;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.05);
+    }
+
+    /* When content is loaded */
+    .main-container.has-content {
+        justify-content: space-between;
+    }
+
+    .main-container.has-content .menu-content {
+        width: 40%;
+        max-width: none;
+        justify-content: flex-start;
+    }
+
+    .main-container.has-content .htmx-content {
+        display: block;
+        width: 60%;
+        opacity: 1;
+    }
+
+    /* Hexagon Grid Styles */
+    .views-shortcuts {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        width: 90%;
+        margin: 2rem auto;
+        padding: 0;
+        background: transparent;
+        border: none;
+        flex-direction: column;
+    }
+
+    .hex-row {
+        display: flex;
+        flex-direction: row;
+        margin-top: -1.7rem;
+    }
+
+    /* Hexagon Menu Item */
+    .hexagon-menu-item {
+        width: clamp(7rem, 8vw, 10rem);
+        height: clamp(7rem, 8vw, 10rem);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at center, var(--primary-color), var(--primary-dark));
+        transition: all var(--transition-speed) ease;
+        box-shadow:
+            inset 0 0 15px rgba(255, 255, 255, 0.2),
+            0 0 0 2px rgba(255, 255, 255, 0.3),
+            0 4px 8px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.1rem;
+        font-variant-caps: all-small-caps;
+        position: relative;
+        margin: -0.15rem;
+        margin-right: -0.4rem;
+    }
+
+    /* Hexagon Content */
+    .hexagon-menu-item .model-title {
+        font-weight: 600;
+        color: var(--text-light);
+        text-align: center;
+        padding: 0.5rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .hexagon-menu-item i {
+        font-size: 1.8rem;
+        color: var(--accent-color);
+        margin-top: 0.3rem;
+        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+        transition: all var(--transition-speed) ease;
+    }
+
+    /* Special Hexagon Styles */
+    .hexagon-menu-item.reports {
+        background: radial-gradient(circle at center, var(--primary-color), var(--primary-dark));
+    }
+
+    /* Dropdown Menu */
+    .hexagon-submenu {
+        display: none;
+        position: absolute;
+        top: calc(100% - 1.5rem);
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 0.75rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        padding: 0.75rem;
+        z-index: 500;
+        min-width: 12rem;
+        animation: fadeIn 0.2s ease-out;
+        background: linear-gradient(to bottom, var(--secondary-color), var(--secondary-dark));
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hexagon-submenu.reports-submenu {
+        left: calc(100% + 10px);
+        top: 0;
+        transform: none;
+        background: linear-gradient(to bottom, var(--tertiary-color), var(--primary-dark));
+    }
+
+    /* Hover Effects */
+    .hexagon-container {
+        position: relative;
+        width: 8.7rem;
+        height: 8.7rem;
+    }
+
+    .hexagon-container:hover .hexagon-submenu {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .hexagon-container:hover .hexagon-menu-item:not(.reports) {
+        background: radial-gradient(circle at center, var(--secondary-color), var(--secondary-dark));
+        transform: translateY(-5px) scale(1.05);
+        box-shadow:
+            inset 0 0 20px rgba(255, 255, 255, 0.3),
+            0 8px 25px rgba(0, 120, 120, 0.4);
+    }
+
+    .hexagon-container:hover .hexagon-menu-item.reports {
+        background: radial-gradient(circle at center, var(--primary-color), var(--primary-dark));
+        transform: translateY(-5px) scale(1.05);
+        box-shadow:
+            inset 0 0 20px rgba(255, 255, 255, 0.3),
+            0 8px 25px rgba(138, 43, 226, 0.4);
+    }
+
+    .hexagon-container:hover .hexagon-menu-item .model-title,
+    .hexagon-container:hover .hexagon-menu-item i {
+        color: var(--accent-color);
+    }
+
+    .hexagon-container:hover .hexagon-menu-item i {
+        transform: scale(1.1);
+    }
+
+    /* Menu Links */
+    .hexagon-submenu a {
+        display: flex;
+        align-items: center;
+        padding: 0.6rem 1rem;
+        border-radius: 0.5rem;
+        color: var(--text-light);
+        text-decoration: none;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        background: rgba(255, 255, 255, 0.1);
+        margin: 0.1rem 0;
+    }
+
+    .hexagon-submenu a:hover {
+        background: var(--accent-color);
+        color: var(--text-dark);
+        transform: translateX(5px);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .hexagon-submenu a i {
+        margin-right: 0.5rem;
+        color: var(--text-light);
+    }
+
+    .hexagon-submenu a:hover i {
+        color: var(--primary-dark);
+    }
+
+    /* Reports Submenu Container */
+    .reports-submenu-container {
+        position: relative;
+    }
+
+    .report-category {
+        font-weight: bold;
+        position: relative;
+    }
+
+    .report-category i {
+        transition: transform 0.2s ease;
+    }
+
+    .reports-submenu-container:hover .report-category i {
+        transform: rotate(90deg);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    /* Loading Indicator */
+    .htmx-indicator {
+        display: none;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1000;
+    }
+
+    .htmx-request .htmx-indicator {
+        display: block;
+    }
+
+    .htmx-request.htmx-content {
+        position: relative;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .main-container.has-content .menu-content {
+            width: 45%;
+        }
+
+        .main-container.has-content .htmx-content {
+            width: 55%;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .main-container {
+            flex-direction: column;
+        }
+
+        .main-container.has-content .menu-content,
+        .main-container.has-content .htmx-content {
+            width: 100%;
+        }
+
+        .views-shortcuts {
+            gap: 1rem;
+            width: 95%;
+        }
+
+        .hexagon-menu-item {
+            width: 5.5rem;
+            height: 5.5rem;
+        }
+
+        .hexagon-menu-item .model-title {
+            font-size: 0.7rem;
+        }
+
+        .hexagon-menu-item i {
+            font-size: 1.5rem;
+        }
+
+        .hexagon-submenu {
+            min-width: 10rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hex-row {
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 0;
+        }
+
+        .hexagon-container {
+            margin: 0.5rem;
+        }
+
+        .hexagon-menu-item {
+            width: 4.5rem;
+            height: 4.5rem;
+        }
+
+        .hexagon-submenu {
+            position: fixed;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            width: 80%;
+            max-width: 300px;
+            z-index: 1000;
+        }
+
+        .hexagon-submenu.reports-submenu {
+            width: 90%;
+        }
+    }
+
+    /* Close button for mobile */
+    .close-content {
+        display: none;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+        cursor: pointer;
+        z-index: 1001;
+    }
+
+    @media (max-width: 768px) {
+        .close-content {
+            display: block;
+        }
+    }
+</style>
+
+<div class="main-container" id="mainContainer">
+    <div class="menu-content">
+        <div class="views-shortcuts muted mb-2">
+            <!-- DRUGS -->
+            <div class="hex-row">
+                <div class="hexagon-container">
+                    <div class="hexagon-menu-item">
+                        <div class="model-title">DRUGS</div>
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="hexagon-submenu p-2">
+                        <a href="{% url 'pharmacy:drug_create' %}" title="Add Drug"
+                            hx-get="{% url 'pharmacy:drug_create' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-plus-circle"></i> Add Drug
+                        </a>
+                        <a href="{% url 'pharmacy:drug_list' %}" title="Drug List"
+                            hx-get="{% url 'pharmacy:drug_list' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-list"></i> Drug List
+                        </a>
+                        <a href="{% url 'pharmacy:drug_list' %}" title="Categories"
+                            hx-get="{% url 'pharmacy:drug_list' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-tags"></i> Categories
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hex-row">
+                <!-- PRESCRIPTIONS -->
+                <div class="hexagon-container">
+                    <div class="hexagon-menu-item">
+                        <div class="model-title">PRESCRIPTIONS</div>
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                    </div>
+                    <div class="hexagon-submenu p-2">
+                        <a href="{% url 'pharmacy:prescription_create' %}" title="Add Prescription"
+                            hx-get="{% url 'pharmacy:prescription_create' %}" hx-target="#htmx-content"
+                            hx-select="#htmx-src" hx-swap="innerHTML" hx-trigger="click"
+                            hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-plus-circle"></i> Add Prescription
+                        </a>
+                        <a href="{% url 'pharmacy:prescription_list' %}" title="Prescription List"
+                            hx-get="{% url 'pharmacy:prescription_list' %}" hx-target="#htmx-content"
+                            hx-select="#htmx-src" hx-swap="innerHTML" hx-trigger="click"
+                            hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-list"></i> Prescription List
+                        </a>
+                    </div>
+                </div>
+
+                <!-- INVENTORY -->
+                <div class="hexagon-container">
+                    <div class="hexagon-menu-item">
+                        <div class="model-title">INVENTORY</div>
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="hexagon-submenu p-2">
+                        <a href="{% url 'pharmacy:expired_drugs' %}" title="Expired Drugs"
+                            hx-get="{% url 'pharmacy:expired_drugs' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-calendar-times"></i> Expired Drugs
+                        </a>
+                        <a href="{% url 'pharmacy:stockalert_list' %}" title="Alerts"
+                            hx-get="{% url 'pharmacy:stockalert_list' %}" hx-target="#htmx-content"
+                            hx-select="#htmx-src" hx-swap="innerHTML" hx-trigger="click"
+                            hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-exclamation-triangle"></i> Stock Alerts
+                        </a>
+                        <a href="{% url 'pharmacy:home' %}" title="Inventory Audit" hx-get="{% url 'pharmacy:home' %}"
+                            hx-target="#htmx-content" hx-select="#htmx-src" hx-swap="innerHTML" hx-trigger="click"
+                            hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-clipboard-check"></i> Inventory Audit
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="hex-row">
+                <!-- PATIENTS -->
+                <div class="hexagon-container">
+                    <div class="hexagon-menu-item">
+                        <div class="model-title">PATIENTS</div>
+                        <i class="fas fa-procedures"></i>
+                    </div>
+                    <div class="hexagon-submenu p-2">
+                        <a href="{% url 'pharmacy:patient_create' %}" title="Add Patient"
+                            hx-get="{% url 'pharmacy:patient_create' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-plus-circle"></i> Add Patient
+                        </a>
+                        <a href="{% url 'pharmacy:patient_list' %}" title="Patient List"
+                            hx-get="{% url 'pharmacy:patient_list' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-list"></i> Patient List
+                        </a>
+                        <a href="{% url 'pharmacy:patient_list' %}" title="Search Patients"
+                            hx-get="{% url 'pharmacy:patient_list' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-search"></i> Search Patients
+                        </a>
+                    </div>
+                </div>
+
+                <!-- REPORTS (with submenu) -->
+                <div class="hexagon-container">
+                    <div class="hexagon-menu-item reports">
+                        <div class="model-title">REPORTS</div>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="hexagon-submenu p-2">
+                        <div class="reports-submenu-container">
+                            <a href="#" class="report-category">
+                                <i class="fas fa-chevron-right"></i> Inventory Reports
+                            </a>
+                            <div class="hexagon-submenu reports-submenu">
+                                <a href="{% url 'pharmacy:inventory_report_create' %}"
+                                    hx-get="{% url 'pharmacy:inventory_report_create' %}" hx-target="#htmx-content"
+                                    hx-select="#htmx-src" hx-swap="innerHTML" hx-trigger="click"
+                                    hx-indicator="#loading-indicator"
+                                    hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                                    <i class="fas fa-plus-circle"></i> Create Report
+                                </a>
+                                <a href="{% url 'pharmacy:inventory_report_list' %}"
+                                    hx-get="{% url 'pharmacy:inventory_report_list' %}" hx-target="#htmx-content"
+                                    hx-select="#htmx-src" hx-swap="innerHTML" hx-trigger="click"
+                                    hx-indicator="#loading-indicator"
+                                    hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                                    <i class="fas fa-list"></i> View Reports
+                                </a>
+                            </div>
+                        </div>
+                        <div class="reports-submenu-container">
+                            <a href="#" class="report-category">
+                                <i class="fas fa-chevron-right"></i> Prescription Reports
+                            </a>
+                            <div class="hexagon-submenu reports-submenu">
+                                <a href="{% url 'pharmacy:prescription_report_create' %}"
+                                    hx-get="{% url 'pharmacy:prescription_report_create' %}" hx-target="#htmx-content"
+                                    hx-select="#htmx-src" hx-swap="innerHTML" hx-trigger="click"
+                                    hx-indicator="#loading-indicator"
+                                    hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                                    <i class="fas fa-plus-circle"></i> Create Report
+                                </a>
+                                <a href="{% url 'pharmacy:prescription_report_list' %}"
+                                    hx-get="{% url 'pharmacy:prescription_report_list' %}" hx-target="#htmx-content"
+                                    hx-select="#htmx-src" hx-swap="innerHTML" hx-trigger="click"
+                                    hx-indicator="#loading-indicator"
+                                    hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                                    <i class="fas fa-list"></i> View Reports
+                                </a>
+                            </div>
+                        </div>
+                        <div class="reports-submenu-container">
+                            <a href="#" class="report-category">
+                                <i class="fas fa-chevron-right"></i> Dispensation Reports
+                            </a>
+                            <div class="hexagon-submenu reports-submenu">
+                                <a href="{% url 'pharmacy:dispensation_report_create' %}"
+                                    hx-get="{% url 'pharmacy:dispensation_report_create' %}" hx-target="#htmx-content"
+                                    hx-select="#htmx-src" hx-swap="innerHTML" hx-trigger="click"
+                                    hx-indicator="#loading-indicator"
+                                    hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                                    <i class="fas fa-plus-circle"></i> Create Report
+                                </a>
+                                <a href="{% url 'pharmacy:dispensation_report_list' %}"
+                                    hx-get="{% url 'pharmacy:dispensation_report_list' %}" hx-target="#htmx-content"
+                                    hx-select="#htmx-src" hx-swap="innerHTML" hx-trigger="click"
+                                    hx-indicator="#loading-indicator"
+                                    hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                                    <i class="fas fa-list"></i> View Reports
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAFF -->
+                <div class="hexagon-container">
+                    <div class="hexagon-menu-item">
+                        <div class="model-title">STAFF</div>
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="hexagon-submenu p-2">
+                        <a href="{% url 'pharmacy:staff_create' %}" title="Add Staff"
+                            hx-get="{% url 'pharmacy:staff_create' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-plus-circle"></i> Add Staff
+                        </a>
+                        <a href="{% url 'pharmacy:staff_list' %}" title="Staff List"
+                            hx-get="{% url 'pharmacy:staff_list' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-list"></i> Staff List
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="hex-row">
+                <!-- DOCTORS -->
+                <div class="hexagon-container">
+                    <div class="hexagon-menu-item">
+                        <div class="model-title">DOCTORS</div>
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="hexagon-submenu p-2">
+                        <a href="{% url 'pharmacy:staff_create' %}" title="Add Doctor"
+                            hx-get="{% url 'pharmacy:staff_create' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-plus-circle"></i> Add Doctor
+                        </a>
+                        <a href="{% url 'pharmacy:staff_list' %}" title="Doctor List"
+                            hx-get="{% url 'pharmacy:staff_list' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-list"></i> Doctor List
+                        </a>
+                    </div>
+                </div>
+
+                <!-- DASHBOARD -->
+                <div class="hexagon-container">
+                    <div class="hexagon-menu-item">
+                        <div class="model-title">DASHBOARD</div>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="hexagon-submenu p-2">
+                        <a href="{% url 'dashboard_pharmacy:pharmacy_dashboard' %}" title="Fetch Dashboard"
+                            hx-get="{% url 'dashboard_pharmacy:pharmacy_dashboard' %}" 
+                            hx-trigger="click" hx-target="#htmx-content" hx-select=".source"
+                            hx-swap="innerHTML" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-list"></i> Fetch Dashboard
+                        </a>
+                        <a href="{% url 'dashboard_pharmacy:pharmacy_dashboard' %}" title="Pharmacy Dashboard">
+                            <i class="fas fa-list"></i> Pharmacy Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="hex-row">
+                <!-- ADDRESSES -->
+                <div class="hexagon-container">
+                    <div class="hexagon-menu-item">
+                        <div class="model-title">ADDRESSES</div>
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="hexagon-submenu p-2">
+                        <a href="{% url 'locations:province_list' %}" title="Provinces"
+                            hx-get="{% url 'locations:province_list' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-globe"></i> Provinces
+                        </a>
+                        <a href="{% url 'locations:district_list' %}" title="Districts"
+                            hx-get="{% url 'locations:district_list' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-map"></i> Districts
+                        </a>
+                        <a href="{% url 'locations:llgward_list' %}" title="LLG Wards"
+                            hx-get="{% url 'locations:llgward_list' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-map-marked"></i> LLG Wards
+                        </a>
+                        <a href="{% url 'locations:village_list' %}" title="Villages"
+                            hx-get="{% url 'locations:village_list' %}" hx-target="#htmx-content" hx-select="#htmx-src"
+                            hx-swap="innerHTML" hx-trigger="click" hx-indicator="#loading-indicator"
+                            hx-on:click="document.getElementById('mainContainer').classList.add('has-content');">
+                            <i class="fas fa-home"></i> Villages
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="htmx-content" id="htmx-content">
+        <button class="close-content" id="closeContent" aria-label="Close content">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="htmx-indicator" id="loading-indicator">
+            <div style="font-size: 2rem; color: var(--primary-color);">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
+        </div>
+        <p>Select an option from the menu to display content here...</p>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Close button functionality
+        const closeButton = document.getElementById('closeContent');
+        if (closeButton) {
+            closeButton.addEventListener('click', function () {
+                document.getElementById('mainContainer').classList.remove('has-content');
+            });
+        }
+
+        // Improved hover functionality for report submenus
+        document.querySelectorAll('.reports-submenu-container').forEach(container => {
+            container.addEventListener('mouseenter', () => {
+                // Hide all other submenus first
+                document.querySelectorAll('.hexagon-submenu.reports-submenu').forEach(menu => {
+                    if (menu !== container.querySelector('.hexagon-submenu.reports-submenu')) {
+                        menu.style.display = 'none';
+                    }
+                });
+
+                // Show current submenu
+                const submenu = container.querySelector('.hexagon-submenu.reports-submenu');
+                if (submenu) submenu.style.display = 'flex';
+            });
+
+            // Keep submenu open when hovering over it
+            const submenu = container.querySelector('.hexagon-submenu.reports-submenu');
+            if (submenu) {
+                submenu.addEventListener('mouseleave', () => {
+                    submenu.style.display = 'none';
+                });
+            }
+        });
+
+        // Handle HTMX events
+        document.body.addEventListener('htmx:afterSwap', function (evt) {
+            if (evt.detail.target.id === 'htmx-content') {
+                document.getElementById('mainContainer').classList.add('has-content');
+                // Scroll to top of content on mobile
+                if (window.innerWidth <= 768) {
+                    document.querySelector('.htmx-content').scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+
+        // Handle HTMX errors
+        document.body.addEventListener('htmx:responseError', function (evt) {
+            console.error('HTMX Error:', evt.detail);
+            const target = document.getElementById('htmx-content');
+            if (target) {
+                target.innerHTML = '<div class="error-message"><i class="fas fa-exclamation-triangle"></i> Error loading content. Please try again.</div>';
+                target.classList.add('loaded');
+            }
+        });
+
+        // Add animation class on hexagon click
+        document.querySelectorAll('.hexagon-menu-item').forEach(hexagon => {
+            hexagon.addEventListener('click', function () {
+                this.classList.add('hexagon-clicked');
+                setTimeout(() => {
+                    this.classList.remove('hexagon-clicked');
+                }, 500);
+            });
+        });
+
+        // Close content when clicking outside on mobile
+        if (window.innerWidth <= 768) {
+            document.addEventListener('click', function (e) {
+                const htmxContent = document.getElementById('htmx-content');
+                const mainContainer = document.getElementById('mainContainer');
+
+                if (mainContainer.classList.contains('has-content') &&
+                    !htmxContent.contains(e.target) &&
+                    !e.target.closest('.hexagon-menu-item')) {
+                    mainContainer.classList.remove('has-content');
+                }
+            });
+        }
+    });
+
+    // Handle window resize
+    window.addEventListener('resize', function () {
+        // Adjust layout if needed
+        if (window.innerWidth > 768) {
+            document.getElementById('mainContainer').classList.add('has-content');
+        }
+    });
+</script>

@@ -1,0 +1,147 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Delete Tender - Inventory Management System{% endblock %}
+
+{% block page_title %}Delete Tender{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:tender_list' %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">Tenders</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:tender_detail' object.pk %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">{{ object.tender_number }}</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-sm font-medium text-gray-300">Delete</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="bg-gray-800 shadow rounded-lg overflow-hidden">
+        <div class="px-6 py-6 border-b border-gray-700 bg-red-900 bg-opacity-20 rounded-t-lg">
+            <div class="flex items-center">
+                <i class="fas fa-exclamation-triangle text-red-400 text-2xl mr-3"></i>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Delete Tender</h2>
+                    <p class="text-sm text-red-200 mt-1">This action cannot be undone</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6">
+            <!-- Tender Summary -->
+            <div class="bg-gray-700 rounded-lg p-4 mb-6">
+                <h3 class="text-lg font-medium text-white mb-3">Tender Details</h3>
+                <div class="space-y-2">
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Tender Number:</span>
+                        <span class="text-white font-medium">{{ object.tender_number }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Title:</span>
+                        <span class="text-white">{{ object.title }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Status:</span>
+                        <span class="text-white">{{ object.get_status_display }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Items:</span>
+                        <span class="text-white">{{ object.tender_items.count }} items</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Bids:</span>
+                        <span class="text-white">{{ object.bids.count }} bids</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warning Messages -->
+            <div class="space-y-4 mb-6">
+                <div class="bg-red-900 bg-opacity-20 border border-red-700 rounded-lg p-4">
+                    <div class="flex items-start">
+                        <i class="fas fa-times-circle text-red-400 mt-1 mr-3"></i>
+                        <div>
+                            <h4 class="text-red-300 font-medium mb-2">Warning: This will permanently delete</h4>
+                            <ul class="text-red-200 text-sm space-y-1">
+                                <li>• The tender record and all its details</li>
+                                <li>• All associated bid information</li>
+                                <li>• Tender assignment history</li>
+                                {% if object.tender_items.count > 0 %}
+                                <li class="font-medium">• Items will be removed from this tender but not deleted</li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                {% if object.tender_items.count > 0 %}
+                <div class="bg-amber-900 bg-opacity-20 border border-amber-700 rounded-lg p-4">
+                    <div class="flex items-start">
+                        <i class="fas fa-info-circle text-amber-400 mt-1 mr-3"></i>
+                        <div>
+                            <h4 class="text-amber-300 font-medium mb-2">Note about assigned items</h4>
+                            <p class="text-amber-200 text-sm">
+                                {{ object.tender_items.count }} items are currently assigned to this tender. 
+                                These items will be removed from the tender but will remain in your inventory.
+                                Their tender status will be reset.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Confirmation Form -->
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="bg-gray-700 rounded-lg p-4 mb-6">
+                    <label for="confirmation" class="flex items-start">
+                        <input type="checkbox" name="confirmation" id="confirmation" 
+                               class="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500 mt-1 mr-3" required>
+                        <span class="text-white text-sm">
+                            I understand that this action cannot be undone and I confirm that I want to permanently 
+                            delete the tender "<strong>{{ object.tender_number }}</strong>" and all associated data.
+                        </span>
+                    </label>
+                </div>
+
+                <div class="flex justify-end space-x-3">
+                    <a href="{% url 'inventory:tender_detail' object.pk %}"
+                        class="inline-flex items-center px-4 py-2 border border-gray-600 shadow-sm text-sm font-medium rounded-md text-gray-300 bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <i class="fas fa-arrow-left mr-2"></i> Cancel
+                    </a>
+                    <button type="submit" 
+                            id="delete-btn"
+                            disabled
+                            class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fas fa-trash mr-2"></i> Delete Tender
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const confirmationCheckbox = document.getElementById('confirmation');
+    const deleteButton = document.getElementById('delete-btn');
+    
+    confirmationCheckbox.addEventListener('change', function() {
+        deleteButton.disabled = !this.checked;
+    });
+});
+</script>
+{% endblock %}

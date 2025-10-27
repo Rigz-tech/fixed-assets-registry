@@ -1,0 +1,176 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block page_title %}
+    {% if is_update %}Update Checklist{% else %}Create Checklist{% endif %}
+{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:checklist_list' %}" class="text-blue-600 hover:text-blue-800">Officer Checklists</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-gray-500">
+            {% if is_update %}Update{% else %}Create{% endif %} Checklist
+        </span>
+    </div>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <!-- Header -->
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">
+                {% if is_update %}Update Checklist{% else %}Create New Checklist{% endif %}
+            </h2>
+            <p class="text-gray-600 mt-1">
+                {% if is_update %}Modify the checklist details below{% else %}Create a checklist for officer asset accountability{% endif %}
+            </p>
+        </div>
+
+        <!-- Form -->
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            <!-- Error Messages -->
+            {% if form.errors %}
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                    <div class="flex">
+                        <i class="fas fa-exclamation-circle text-red-400 mt-0.5 mr-3"></i>
+                        <div class="flex-1">
+                            <h3 class="text-sm font-medium text-red-800">Please correct the following errors:</h3>
+                            <ul class="mt-2 text-sm text-red-700">
+                                {% for field, errors in form.errors.items %}
+                                    {% for error in errors %}
+                                        <li>{{ field|title }}: {{ error }}</li>
+                                    {% endfor %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Officer Selection -->
+                <div class="md:col-span-2">
+                    <label for="{{ form.officer.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.officer.label }}
+                        {% if form.officer.field.required %}
+                            <span class="text-red-500">*</span>
+                        {% endif %}
+                    </label>
+                    <select name="{{ form.officer.name }}" id="{{ form.officer.id_for_label }}"
+                            class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 {% if form.officer.errors %}border-red-300{% endif %}"
+                            {% if form.officer.field.required %}required{% endif %}>
+                        <option value="">Select an officer...</option>
+                        {% for user in form.fields.officer.queryset %}
+                            <option value="{{ user.id }}" {% if form.officer.value == user.id %}selected{% endif %}>
+                                {{ user.get_full_name }} ({{ user.email }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                    {% if form.officer.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.officer.errors.0 }}</p>
+                    {% endif %}
+                    {% if form.officer.help_text %}
+                        <p class="mt-1 text-sm text-gray-500">{{ form.officer.help_text }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Reason -->
+                <div>
+                    <label for="{{ form.reason.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.reason.label }}
+                        {% if form.reason.field.required %}
+                            <span class="text-red-500">*</span>
+                        {% endif %}
+                    </label>
+                    <select name="{{ form.reason.name }}" id="{{ form.reason.id_for_label }}"
+                            class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 {% if form.reason.errors %}border-red-300{% endif %}"
+                            {% if form.reason.field.required %}required{% endif %}>
+                        <option value="">Select reason...</option>
+                        {% for value, label in form.fields.reason.choices %}
+                            <option value="{{ value }}" {% if form.reason.value == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    {% if form.reason.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.reason.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Status (for updates only) -->
+                {% if is_update %}
+                <div>
+                    <label for="{{ form.status.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.status.label }}
+                    </label>
+                    <select name="{{ form.status.name }}" id="{{ form.status.id_for_label }}"
+                            class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 {% if form.status.errors %}border-red-300{% endif %}">
+                        {% for value, label in form.fields.status.choices %}
+                            <option value="{{ value }}" {% if form.status.value == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    {% if form.status.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.status.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Notes -->
+            <div>
+                <label for="{{ form.notes.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    {{ form.notes.label }}
+                </label>
+                <textarea name="{{ form.notes.name }}" id="{{ form.notes.id_for_label }}"
+                          rows="4"
+                          class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 {% if form.notes.errors %}border-red-300{% endif %}"
+                          placeholder="Additional notes or comments about this checklist...">{{ form.notes.value|default:'' }}</textarea>
+                {% if form.notes.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ form.notes.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Preview Information -->
+            <div class="bg-blue-50 rounded-lg p-4">
+                <div class="flex items-center mb-3">
+                    <i class="fas fa-info-circle text-blue-400 mr-2"></i>
+                    <h3 class="font-medium text-blue-900">What happens next?</h3>
+                </div>
+                <div class="text-sm text-blue-700 space-y-2">
+                    <p>• The officer will receive a notification about this checklist</p>
+                    <p>• They will need to verify and confirm all assigned assets</p>
+                    <p>• Once submitted, you can review and approve the checklist</p>
+                    {% if not is_update %}
+                    <p>• The system will automatically generate a list of assets assigned to this officer</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+                <a href="{% url 'inventory:checklist_list' %}" class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-6 py-2 rounded-lg transition-colors duration-200 font-medium">
+                    <i class="fas fa-times mr-2"></i>
+                    Cancel
+                </a>
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors duration-200 font-medium">
+                    <i class="fas fa-save mr-2"></i>
+                    {% if is_update %}Update{% else %}Create{% endif %} Checklist
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

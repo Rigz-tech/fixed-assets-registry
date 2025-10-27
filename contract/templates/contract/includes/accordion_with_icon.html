@@ -1,0 +1,282 @@
+<div class="row">
+    <div class="col text-center">
+        <div class="my-5"><span class="h5 text-center">EXPORTER NAME</span>
+            <div id="message"></div>
+        </div>
+    </div>
+</div>
+<div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8">
+        <div class="accordion shadow-soft rounded">
+
+            <!--Add Exporter-->
+            <div class="card card-sm card-body bg-primary border-light mb-0">
+                <a href="#panel-1"
+                    data-target="#panel-1" 
+                    class="accordion-panel-header" 
+                    data-toggle="collapse"
+                    role="button" 
+                    aria-expanded="false" 
+                    aria-controls="panel-1"
+                    title="Register Exporter" 
+                    hx-get="{% url 'fetch_exporter_form' %}" 
+                    hx-target="#exporter-form"
+                    hx-swap="outerHTML">
+                    <span class="icon-title h6 mb-0 font-weight-bold">
+                        <span class="fas fa-donate"></span>
+                        Register An Exporter
+                    </span> 
+                    <span class="icon">
+                        <span class="fas fa-plus-circle"></span>
+                    </span>
+                </a>
+                <div class="collapse" id="panel-1">
+                    <div class="pt-3">
+                        <div class="container">
+                            <h3 style="font-weight: bold;">Add EXPORTER</h3>
+                            <br>
+                            <form method="post" 
+                                    enctype="multipart/form-data" 
+                                    hx-post="{% url 'index' %}" 
+                                    hx-target="#message" 
+                                    hx-swap="innerHTML">
+                                {% csrf_token %}
+                                <div id="exporter-form">
+                                    <!--content to be replaced by htmx-->
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                            </form>
+                          </div>
+                    </div>
+                </div>
+            </div>
+            <!--New Contract Registration-->
+            <div class="card card-sm card-body bg-primary border-light mb-0">
+                <a href="#panel-2"
+                    data-target="#panel-2" 
+                    class="accordion-panel-header" 
+                    data-toggle="collapse"
+                    role="button" 
+                    aria-expanded="false" 
+                    aria-controls="panel-1"
+                    title="New Contract" 
+                    hx-get="{% url 'fetch_new_contract_reg_form' %}" 
+                    hx-target="#form-content"
+                    hx-swap="outerHTML">
+                    <span class="icon-title h6 mb-0 font-weight-bold">
+                        <span class="fab fa-leanpub"></span>
+                        Register a NEW Contract
+                    </span>
+                    <span class="icon">
+                        <span class="fas fa-plus-circle"></span>
+                    </span>
+                </a>
+                <div class="collapse" id="panel-2">
+                    <div class="pt-3">
+                        <div class="container">
+                            <h3 style="font-weight: bold;">NEW Contract Registration</h3>
+                            <br>
+                            <form method="post" 
+                                    enctype="multipart/form-data" 
+                                    hx-post="{% url 'index' %}" 
+                                    hx-target="#message" 
+                                    hx-swap="innerHTML">
+                                {% csrf_token %}
+                                <input type="hidden" name="form_type" value="contract">
+                                <div id="form-content">
+                                    {{ form.non_field_errors }}
+                                    {% for field in form %}
+                                    <div class="form-group floating-label"">
+                                            {{ field }}
+                                            {{ field.label_tag }}
+                                        {% if field.errors %}
+                                            <div class="form-error">{{ field.errors }}</div>
+                                        {% endif %}
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                </div>
+
+            <!--Add Region-->
+            <div class="card card-sm card-body bg-primary border-light mb-0">
+                <a href="#panel-3"
+                    data-target="#panel-3" 
+                    class="accordion-panel-header" 
+                    data-toggle="collapse"
+                    role="button" 
+                    aria-expanded="false" 
+                    aria-controls="panel-1"
+                    title="Add Region" 
+                    hx-get="{% url 'fetch_region_form' %}" 
+                    hx-target="#region-form"
+                    hx-swap="outerHTML">
+                    <span class="icon-title h6 mb-0 font-weight-bold">
+                        <span class="fab fa-leanpub"></span>
+                        Add Region
+                    </span>
+                    <span class="icon">
+                        <span class="fas fa-plus-circle"></span>
+                    </span>
+                </a>
+                <div class="collapse" id="panel-3">
+                    <div class="pt-3">
+                        <div class="container">
+                            <h3 style="font-weight: bold;">Add Region</h3>
+                            <br>
+                            <form method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <div id="region-form">
+                                    <!--content to be replaced by htmx-->
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                            </form>
+                          </div>
+                    </div>
+                </div>
+                </div>
+
+            <!--Add Sub Region-->
+            <div class="card card-sm card-body bg-primary border-light mb-0">
+                <a href="#panel-4"
+                    data-target="#panel-4" 
+                    class="accordion-panel-header" 
+                    data-toggle="collapse"
+                    role="button" 
+                    aria-expanded="false" 
+                    aria-controls="panel-1"
+                    title="Add Sub Region" 
+                    hx-get="{% url 'fetch_subregion_form' %}" 
+                    hx-target="#subregion-form"
+                    hx-swap="outerHTML">
+                    <span class="icon-title h6 mb-0 font-weight-bold">
+                        <span class="fab fa-leanpub"></span>
+                        Add Sub Region
+                    </span>
+                    <span class="icon">
+                        <span class="fas fa-plus-circle"></span>
+                    </span>
+                </a>
+                <div class="collapse" id="panel-4">
+                    <div class="pt-3">
+                        <div class="container">
+                            <h3 style="font-weight: bold;">Add Sub Region</h3>
+                            <br>
+                            <form method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <div id="subregion-form">
+                                    <!--content to be replaced by htmx-->
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                            </form>
+                          </div>
+                    </div>
+                </div>
+                </div>
+
+                <div class="card card-sm card-body bg-primary border-light mb-0">
+                    <a href="#panel-5"
+                        data-target="#panel-5" 
+                        class="accordion-panel-header" 
+                        data-toggle="collapse"
+                        role="button" 
+                        aria-expanded="false" 
+                        aria-controls="panel-1"
+                        title="New Contract" 
+                        hx-get="{% url 'fetch_new_contract_reg_form' %}" 
+                        hx-target="#form-content"
+                        hx-swap="outerHTML">
+                        <span class="icon-title h6 mb-0 font-weight-bold">
+                            <span class="fab fa-leanpub"></span>
+                            Panel 5
+                        </span>
+                        <span class="icon">
+                            <span class="fas fa-plus-circle"></span>
+                        </span>
+                    </a>
+                    <div class="collapse" id="panel-5">
+                        <div class="pt-3">
+                            {% include '../new_contract_reg_form.html' %}
+                        </div>
+                    </div>
+                    </div>
+
+                    <div class="card card-sm card-body bg-primary border-light mb-0">
+                        <a href="#panel-6"
+                            data-target="#panel-6" 
+                            class="accordion-panel-header" 
+                            data-toggle="collapse"
+                            role="button" 
+                            aria-expanded="false" 
+                            aria-controls="panel-1"
+                            title="New Contract" 
+                            hx-get="{% url 'fetch_new_contract_reg_form' %}" 
+                            hx-target="#form-content"
+                            hx-swap="outerHTML">
+                            <span class="icon-title h6 mb-0 font-weight-bold">
+                                <span class="fab fa-leanpub"></span>
+                                Panel 6
+                            </span>
+                            <span class="icon">
+                                <span class="fas fa-plus-circle"></span>
+                            </span>
+                        </a>
+                        <div class="collapse" id="panel-6">
+                            <div class="pt-3">
+                                {% include '../new_contract_reg_form.html' %}
+                            </div>
+                        </div>
+                        </div>
+
+                        <div class="card card-sm card-body bg-primary border-light mb-0">
+                            <a href="#panel-7"
+                                data-target="#panel-7" 
+                                class="accordion-panel-header" 
+                                data-toggle="collapse"
+                                role="button" 
+                                aria-expanded="false" 
+                                aria-controls="panel-1"
+                                title="New Contract" 
+                                hx-get="{% url 'fetch_new_contract_reg_form' %}" 
+                                hx-target="#form-content"
+                                hx-swap="outerHTML">
+                                <span class="icon-title h6 mb-0 font-weight-bold">
+                                    <span class="fab fa-leanpub"></span>
+                                    Panel 7
+                                </span>
+                                <span class="icon">
+                                    <span class="fas fa-plus-circle"></span>
+                                </span>
+                            </a>
+                            <div class="collapse" id="panel-7">
+                                <div class="pt-3">
+                                    {% include '../new_contract_reg_form.html' %}
+                                </div>
+                            </div>
+                            </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.body.addEventListener('htmx:afterSwap', function(event) {
+            if (event.detail.xhr.response) {
+                const response = JSON.parse(event.detail.xhr.response);
+                const messageDiv = document.getElementById('message');
+
+                if (response.success) {
+                    messageDiv.innerHTML = `<h4 style="color: green;">${response.message}</h4>`;
+                    event.detail.elt.reset();  // Reset the form that was just submitted
+                } else if (response.errors) {
+                    const errorMessages = Object.values(response.errors).flat().join('<br>');
+                    messageDiv.innerHTML = `<h4 style="color: red;">${errorMessages}</h4>`;
+                } else {
+                    messageDiv.innerHTML = `<h4 style="color: red;">${response.message}</h4>`;
+                }
+            }
+        });
+    </script>

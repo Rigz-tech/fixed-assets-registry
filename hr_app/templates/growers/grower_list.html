@@ -1,0 +1,140 @@
+{% extends '../core/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="kopis-container">
+    <div class="col-12 grid-margin stretch-card" style="background-image: url('{% static "kopis/img/coffee-5447420_1920.jpg" %}'); height: 100%;">
+        <div class="card corona-gradient-card" style="background: none;">
+            <div class="card-body py-0 px-0 px-sm-3">
+                <div class="kopis-container">
+                    {% for grower in growers %}
+                    <div class="kopis-profile-card">
+                        <div class="kopis-card">
+                            <div class="kopis-front">
+                                <div class="kopis-card-header">
+                                    <div class="kopis-card-photo" style="background-image: url('{% static "
+                                        kopis/img/ciclogobyrigzx-02.svg" %}');"></div>
+                                    <div div class="kopis-card-info">
+                                        <div>
+                                            <h2 style="font-size: small; text-align: center;">
+                                                <span
+                                                    style="color: goldenrod; font-size: smaller; font-style: italic;">
+                                                    KoPIS ID:
+                                                </span>
+                                                {{ grower.id }}
+                                            </h2>
+                                        </div>
+                                        <div style="font-size: smaller;">{{ grower.grower_status }} <span
+                                                class="kopis-bags">
+                                                {{ grower.greenbean_bags_per_annum }} / {{ grower.coffee_trees }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="kopis-card-body"
+                                    style="background-image: url('{{ grower.profile_pic.url }}');">
+                                    <div class="kopis-card-body-content">
+                                        <ul>
+                                            <li><span class="kopis-label-id">Type:</span> {{ grower.coffee_type }}</li>
+                                            <li><span class="kopis-label-id">Trees:</span> {{ grower.coffee_trees }}
+                                            </li>
+                                            <li><span class="kopis-label-id">Parch:</span> {{ grower.parchment_yield_per_annum }} kg
+                                            </li>
+                                            <li><span class="kopis-label-id">Bags: </span>{{ grower.greenbean_bags_per_annum }}</li>
+                                            <li><span class="kopis-label-id">Ha:</span> {{ grower.coffee_ha }}</li>
+                                        </ul>
+                                        <div class="kopis-logo"><img src="{% static 'kopis/img/kopis_logo-02.svg' %}"
+                                                alt="KoPIS Logo">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="kopis-card-footer">
+                                    <div
+                                        style="text-align:center; align-items: center; align-content: center; width: 100%;">
+                                        {% if grower.gender == 'Female' %}
+                                        <div class="kopis-id-name" style="font-size: small; background: linear-gradient(to right, blueviolet, purple);
+                                    border-radius: 50px; padding: 2px; font-weight: bolder; text-align: center;">
+                                            <div>{{ grower.name }}</div>
+                                        </div>
+                                        {% else %}
+                                        <div class="kopis-id-name" style="font-size: small; background: linear-gradient(to right, darkblue, blue);
+                                    border-radius: 50px; padding: 2px; font-weight: bolder;">
+                                            <div>{{ grower.name }}</div>
+                                        </div>
+                                        {% endif %}
+                                        <!--<ul style="list-style: none;">-->
+                                        <p style="font-size: x-small; color: silver; text-align: center;">{{ grower.address }}</p>
+                                        <!--<li class="kopis-holder-type"><span class="kopis-label-id">Block: </span>{ { grower.coffee_block_type }}</li>-->
+                                        <!--</ul>-->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kopis-back">
+                                <div class="kopis-card-header-back" ;>
+                                    <!--<div class="card-photo"></div>-->
+                                    <div class="kopis-card-info-back">
+                                        <div><img src="{{ grower.profile_pic.url }}" alt="Id Photo"></div>
+                                        <div class="kopis-contact-list">
+                                            <!--<ul style="list-style-type: none; margin-top:4px;">-->
+                                            <div>
+                                                <h2 style="font-size: 12px; color: gold;">{{ grower.name }}</h2>
+                                            </div>
+                                            <div class="kopis-phone-contact">
+                                                <div><img src="{% static 'kopis/svg/whatsapp.svg' %}"></div>
+                                                <div>{{ grower.phone_number }}</div>
+                                            </div>
+                                            <!--
+                                        <div class="kopis-email-contact">
+                                            <div><img src="{% static 'kopis/svg/gmail.svg' %}"></div>
+                                            <div>{{ grower.email }}</div>
+                                        </div>
+                                        -->
+                                            <!--</ul>-->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="kopis-card-body-back"
+                                    style="background-image: url('{{ grower.qr_code.url }}');"></div>
+                                <p class="kopis-holder-type" style="color: black; text-align: center;"><span
+                                        class="kopis-label-id">Block: </span>{{ grower.coffee_block_type }}<br>
+                                    <img src="{% static 'kopis/svg/gmail.svg' %}" height="10px" style="margin: 5px;">{{ grower.email }}
+                                </p>
+                                <!-- 
+                                    { % include './address_details.html' %}
+                                -->
+
+                                <!-- Glass flex container for CRUD buttons -->
+                                <div class="kopis-crud-buttons">
+                                    <div><button class="kopis-crud-button"><a href="{% url 'admin:index' %}"
+                                                style="text-decoration: none; color: inherit;">C</a></button></div>
+                                    <div><a href="{% url 'grower_detail' grower.pk %}"><button
+                                                class="kopis-crud-button">R</button></a>
+                                    </div>
+                                    <div><button class="kopis-crud-button">U</button></div>
+                                    <div><a href="{% url 'print' grower.pk %}"><button
+                                                class="kopis-crud-button">D</button></a></div>
+                                    <div><a href="{% url 'grower_detail_id_card' grower.pk %}"><button
+                                                class="kopis-crud-button">I</button></a></div>
+                                    <div><button class="kopis-crud-button">V</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<footer class="footer">
+    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+        <span class="text-muted d-block text-center text-sm-left d-sm-inline-block">Copyright © rigobauge@gmail.com
+            2024</span>
+        <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center"> Rigolo Bauge <a
+                href="https://www.bootstrapdash.com/bootstrap-admin-template/" target="_blank">Developer</a>
+            KoPIS</span>
+    </div>
+</footer>
+
+{% endblock content %}

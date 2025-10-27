@@ -1,0 +1,252 @@
+{% load static %}
+
+<style type="text/css">
+    .form-check {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .form-check-input {
+        margin-right: 10px;
+    }
+
+    #id_major_region {
+        margin-left: 7px;
+    }
+
+    /* Custom accordion styles for Tailwind */
+    .collapse:not(.show) {
+        display: none !important;
+    }
+
+    .collapse.show {
+        display: block !important;
+    }
+
+    .collapsing {
+        height: 0;
+        overflow: hidden;
+        transition: height 0.35s ease;
+    }
+
+    /* Ensure forms are visible when they have the show class */
+    .collapse.show {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    /* Coffee theme form field styling */
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="date"],
+    input[type="file"],
+    select,
+    textarea {
+        @apply w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:border-yellow-500;
+        background: linear-gradient(135deg, #ffffff, #f8f5f0) !important;
+        color: #374151 !important;
+        border-color: #d1d5db !important;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="number"]:focus,
+    input[type="date"]:focus,
+    input[type="file"]:focus,
+    select:focus,
+    textarea:focus {
+        border-color: #D4AF37 !important;
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1) !important;
+    }
+
+    /* Coffee theme labels */
+    label {
+        color: #374151 !important;
+        font-weight: 500 !important;
+    }
+
+    /* Coffee theme buttons */
+    button[type="submit"] {
+        background: linear-gradient(135deg, #8B0000, #1E3A8A) !important;
+        color: white !important;
+        font-weight: 500 !important;
+        padding: 0.5rem 1rem !important;
+        border-radius: 0.5rem !important;
+        border: none !important;
+        cursor: pointer !important;
+        transition: all 0.2s !important;
+    }
+
+    button[type="submit"]:hover {
+        background: linear-gradient(135deg, #660000, #1a2a7a) !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3) !important;
+    }
+
+    /* Dark theme coffee styling */
+    .dark-theme input[type="text"],
+    .dark-theme input[type="email"],
+    .dark-theme input[type="number"],
+    .dark-theme input[type="date"],
+    .dark-theme input[type="file"],
+    .dark-theme select,
+    .dark-theme textarea {
+        background: linear-gradient(135deg, #3d2417, #2a1810) !important;
+        color: #f4e4bc !important;
+        border-color: #8B4513 !important;
+    }
+
+    .dark-theme input:focus,
+    .dark-theme select:focus,
+    .dark-theme textarea:focus {
+        border-color: #D4AF37 !important;
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2) !important;
+    }
+
+    .dark-theme label {
+        color: #f4e4bc !important;
+    }
+
+    .dark-theme button[type="submit"] {
+        background: linear-gradient(135deg, #D4AF37, #B8860B) !important;
+        color: #8B0000 !important;
+    }
+
+    .dark-theme button[type="submit"]:hover {
+        background: linear-gradient(135deg, #B8860B, #9A7200) !important;
+        color: #660000 !important;
+    }
+</style>
+
+<div class="flex justify-center">
+    <div class="w-full text-center">
+        <div class="my-8">
+            <span class="text-2xl font-bold text-center flex items-center justify-center">
+                <i class="fas fa-tasks mr-3"></i>INVENTORY MANAGEMENT FORMS
+            </span>
+            <div id="message" class="mt-4">
+                {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                    <div class="rounded-lg p-4 mb-3 {% if message.tags == 'error' %}bg-red-50 border-l-4 border-red-500 text-red-700{% elif message.tags == 'success' %}bg-green-50 border-l-4 border-green-500 text-green-700{% else %}bg-blue-50 border-l-4 border-blue-500 text-blue-700{% endif %}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- Your form here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="flex justify-center">
+    <div class="w-full md:w-5/6 lg:w-2/3">
+        <div class="space-y-4" id="accordionForms">
+
+            {% if user.is_authenticated %}
+            <!-- Include all forms if the User is authenticated-->
+            {% include './all_forms.html' %}
+
+            {% else %}
+            <div class="bg-yellow-50 border-l-4 border-yellow-500 text-yellow-700 rounded-lg p-4" style="font-size: larger; font-weight: bold; color: maroon;">Please log in to access inventory forms.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    $(document).ready(function() {
+        // Handle all inventory form submissions
+        $('[id$="_form"]').on('submit', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            var form = $(this);
+            var submitBtn = form.find('button[type="submit"]');
+            var originalText = submitBtn.text();
+
+            // Add loading state
+            submitBtn.prop('disabled', true).text('Saving...');
+
+            $.ajax({
+                url: form.attr('action'),
+                type: 'POST',
+                data: form.serialize(),
+                dataType: 'json',
+                success: function(response) {
+                    // Clear previous messages and errors
+                    $('#message').empty();
+                    $('.text-red-600').remove();
+                    $('.border-red-500').removeClass('border-red-500');
+
+                    if (response.success) {
+                        $('#message').html('<div class="bg-green-50 border-l-4 border-green-500 text-green-700 rounded-lg p-4 mb-3">' + response.message + '</div>');
+                        // Only reset form on successful creation
+                        if (response.message && response.message.toLowerCase().includes('created')) {
+                            form[0].reset();
+                            form.find('input[type="file"]').val('');
+                        }
+                    } else {
+                        if (response.errors) {
+                            $.each(response.errors, function(field, errors) {
+                                var inputField = form.find('[name="' + field + '"]');
+                                if (inputField.length === 0) {
+                                    inputField = $('#id_' + field);
+                                }
+                                inputField.addClass('border-red-500');
+                                inputField.after('<div class="text-red-600 text-sm mt-1">' + errors.join(', ') + '</div>');
+                            });
+                        } else if (response.message) {
+                            $('#message').html('<div class="bg-red-50 border-l-4 border-red-500 text-red-700 rounded-lg p-4 mb-3">' + response.message + '</div>');
+                        }
+                    }
+                },
+                error: function(xhr, status, error) {
+                    $('#message').html('<div class="bg-red-50 border-l-4 border-red-500 text-red-700 rounded-lg p-4 mb-3">An error occurred. Please try again.</div>');
+                },
+                complete: function() {
+                    submitBtn.prop('disabled', false).text(originalText);
+                }
+            });
+        });
+
+        // Custom accordion functionality for Tailwind
+        $('[data-bs-toggle="collapse"]').on('click', function(e) {
+            e.preventDefault();
+            var targetId = $(this).attr('data-bs-target');
+            var $target = $(targetId);
+
+            if (!$target.length) {
+                console.error('Target element not found:', targetId);
+                return;
+            }
+
+            // Toggle the collapse state
+            if ($target.hasClass('show')) {
+                $target.removeClass('show');
+                $(this).attr('aria-expanded', 'false');
+                $(this).find('.fa-chevron-down').css('transform', 'rotate(0deg)');
+            } else {
+                // Close all other collapses in the same parent
+                $('#accordionForms .collapse.show').removeClass('show');
+                $('#accordionForms [data-bs-toggle="collapse"]').attr('aria-expanded', 'false').find('.fa-chevron-down').css('transform', 'rotate(0deg)');
+
+                $target.addClass('show');
+                $(this).attr('aria-expanded', 'true');
+                $(this).find('.fa-chevron-down').css('transform', 'rotate(180deg)');
+            }
+        });
+
+        // Initialize the first accordion to be open by default
+        // Make sure the Category form is visible by default
+        $('#collapseCategory').addClass('show');
+        $('#headingCategory [data-bs-toggle="collapse"]').attr('aria-expanded', 'true');
+        $('#headingCategory .fa-chevron-down').css('transform', 'rotate(180deg)');
+    });
+</script>

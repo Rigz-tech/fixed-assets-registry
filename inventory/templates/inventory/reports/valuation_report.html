@@ -1,0 +1,300 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block page_title %}Valuation Report{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:report_dashboard' %}" class="text-blue-600 hover:text-blue-800">Reports</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-gray-500">Valuation Report</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900">Inventory Valuation Report</h2>
+                <p class="text-gray-600 mt-1">Cost vs market value analysis and depreciation tracking</p>
+                <p class="text-sm text-gray-500 mt-1">Generated on {{ report_date|date:"F d, Y" }}</p>
+            </div>
+            <div class="flex space-x-3">
+                <a href="{% url 'inventory:export_report_csv' 'valuation' %}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center">
+                    <i class="fas fa-download mr-2"></i>
+                    Export CSV
+                </a>
+                <a href="{% url 'inventory:report_dashboard' %}" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to Reports
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-dollar-sign text-red-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Total Cost</h3>
+                    <p class="text-2xl font-bold text-red-600">${{ report.total_cost_value|default:0|floatformat:2 }}</p>
+                    <p class="text-sm text-gray-500">Original investment</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-chart-line text-yellow-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Market Value</h3>
+                    <p class="text-2xl font-bold text-yellow-600">${{ report.total_selling_value|default:0|floatformat:2 }}</p>
+                    <p class="text-sm text-gray-500">Current worth</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-plus text-green-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Potential Gain</h3>
+                    <p class="text-2xl font-bold text-green-600">
+                        {% if report.total_selling_value and report.total_cost_value %}
+                            ${{ report.total_selling_value|add:0|floatformat:2 }}
+                        {% else %}0.00{% endif %}
+                    </p>
+                    <p class="text-sm text-gray-500">Market vs cost</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-percentage text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Avg. Margin</h3>
+                    <p class="text-2xl font-bold text-blue-600">
+                        {% if report.total_cost_value > 0 %}
+                            {% with selling=report.total_selling_value cost=report.total_cost_value %}
+                                {% if selling > cost %}
+                                    {% with ratio=selling|add:0 %}
+                                        +{{ ratio|floatformat:1 }}%
+                                    {% endwith %}
+                                {% else %}
+                                    0.0%
+                                {% endif %}
+                            {% endwith %}
+                        {% else %}0.0%{% endif %}
+                    </p>
+                    <p class="text-sm text-gray-500">Profit margin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Valuation Breakdown -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-6">Detailed Valuation by Category</h3>
+
+        {% if report.by_category %}
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Items</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cost Value</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Market Value</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Gain/Loss</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Margin</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for category in report.by_category %}
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm font-medium text-gray-900">
+                                {{ category.category__name|default:"Uncategorized" }}
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            {{ category.item_count }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            ${{ category.total_cost|default:0|floatformat:2 }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            ${{ category.total_selling|default:0|floatformat:2 }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            {% if category.total_cost > 0 %}
+                                {% with selling=category.total_selling cost=category.total_cost %}
+                                {% if selling > cost %}
+                                    <span class="text-sm font-medium text-green-600">
+                                        +${{ selling|add:0 }}
+                                    </span>
+                                {% else %}
+                                    <span class="text-sm font-medium text-red-600">
+                                        ${{ selling|add:0 }}
+                                    </span>
+                                {% endif %}
+                                {% endwith %}
+                            {% else %}
+                                <span class="text-gray-400 text-sm">N/A</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            {% if category.total_cost > 0 %}
+                                {% with selling=category.total_selling cost=category.total_cost %}
+                                {% if selling > cost %}
+                                    <span class="text-sm font-medium text-green-600">
+                                        +100%
+                                    </span>
+                                {% else %}
+                                    <span class="text-sm font-medium text-red-600">
+                                        0%
+                                    </span>
+                                {% endif %}
+                                {% endwith %}
+                            {% else %}
+                                <span class="text-gray-400 text-sm">N/A</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-8">
+            <i class="fas fa-calculator text-4xl text-gray-300 mb-4"></i>
+            <p class="text-gray-500">No valuation data available</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Depreciation Analysis -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-6">Depreciation Analysis</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-medium text-gray-900">Fully Depreciated</h4>
+                    <i class="fas fa-minus-circle text-red-600"></i>
+                </div>
+                <div class="text-2xl font-bold text-gray-900">{{ report.depreciation.fully_depreciated|default:0 }}</div>
+                <div class="text-sm text-gray-500">Items at 0 value</div>
+            </div>
+
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-medium text-gray-900">Partially Depreciated</h4>
+                    <i class="fas fa-clock text-yellow-600"></i>
+                </div>
+                <div class="text-2xl font-bold text-gray-900">{{ report.depreciation.partially_depreciated|default:0 }}</div>
+                <div class="text-sm text-gray-500">Items with remaining value</div>
+            </div>
+
+            <div class="bg-gray-50 rounded-lg p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-medium text-gray-900">Not Depreciating</h4>
+                    <i class="fas fa-pause text-blue-600"></i>
+                </div>
+                <div class="text-2xl font-bold text-gray-900">{{ report.depreciation.not_depreciating|default:0 }}</div>
+                <div class="text-sm text-gray-500">Items without depreciation</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Valued Items -->
+    {% if report.top_valued_items %}
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-6">Highest Value Items</h3>
+
+        <div class="space-y-4">
+            {% for item in report.top_valued_items %}
+            <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors duration-200">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-gem text-green-600"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-900">
+                                <a href="{% url 'inventory:item_detail' item.sku %}" class="text-blue-600 hover:text-blue-800">
+                                    {{ item.name }}
+                                </a>
+                            </h4>
+                            <p class="text-sm text-gray-500">{{ item.sku }} • {{ item.category.name }}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-lg font-bold text-gray-900">${{ item.selling_price|floatformat:2 }}</div>
+                        <div class="text-sm text-gray-500">Market Value</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Quick Actions -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="{% url 'inventory:report_dashboard' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-chart-bar text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">All Reports</span>
+            </a>
+
+            <a href="{% url 'inventory:report_inventory_summary' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-boxes text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Summary</span>
+            </a>
+
+            <a href="{% url 'inventory:report_low_stock' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-exclamation-triangle text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Low Stock</span>
+            </a>
+
+            <a href="{% url 'inventory:dashboard' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-tachometer-alt text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Dashboard</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% comment %}
+<form
+  method="post"
+  hx-post="{% if form.instance.pk %}{% url 'region_update' form.instance.pk %}{% else %}{% url 'region_create' %}{% endif %}"
+  hx-target="#content"
+  hx-swap="innerHTML"
+>
+  {% csrf_token %} {{ form.as_p }}
+  <br />
+  <button class="btn btn-primary" type="submit">
+    <span class="fas fa-save mr-2"></span>Add Region
+  </button>
+</form>
+<br />
+<hr />
+{% endcomment %}
+
+<div class="container">
+  <h3 style="font-weight: bold;">Add Region</h3>
+  <br>
+  <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div id="region-form">
+          <!--content to be replaced by htmx-->
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>

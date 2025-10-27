@@ -1,0 +1,159 @@
+{% extends 'inventory/base.html' %}
+{% load static %}
+
+{% block title %}{{ course.title }} - Course Details{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-graduation-cap"></i> {{ course.title }}
+                    </h3>
+                    <div class="card-tools">
+                        <a href="{% url 'course_generator' %}" class="btn btn-sm btn-primary">
+                            <i class="fas fa-plus"></i> Create New Course
+                        </a>
+                        <a href="{% url 'course_list' %}" class="btn btn-sm btn-secondary">
+                            <i class="fas fa-list"></i> All Courses
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Course Overview -->
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <h4>Course Information</h4>
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th width="200">Subject</th>
+                                    <td>{{ course.subject }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Level</th>
+                                    <td><span class="badge badge-{{ course.level|lower }}">{{ course.level|title }}</span></td>
+                                </tr>
+                                <tr>
+                                    <th>Duration</th>
+                                    <td>{{ course.duration_hours }} hours</td>
+                                </tr>
+                                <tr>
+                                    <th>Target Audience</th>
+                                    <td>{{ course.target_audience }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Created</th>
+                                    <td>{{ course.created_at|date:"M d, Y g:i A" }}</td>
+                                </tr>
+                            </table>
+
+                            <h4>Description</h4>
+                            <p class="lead">{{ course.description }}</p>
+
+                            {% if course.prerequisites %}
+                            <h4>Prerequisites</h4>
+                            <p>{{ course.prerequisites }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-primary">
+                                <div class="card-header">
+                                    <h5 class="card-title text-white mb-0">
+                                        <i class="fas fa-download"></i> Download Materials
+                                    </h5>
+                                </div>
+                                <div class="card-body text-white">
+                                    <div class="list-group list-group-flush">
+                                        {% for content in generated_content %}
+                                        <a href="{% url 'download_content' content.id %}"
+                                           class="list-group-item list-group-item-action bg-transparent text-white border-light">
+                                            <i class="fas fa-file-{{ content.content_type }} mr-2"></i>
+                                            {{ content.content_type|upper }} ({{ content.file_size|filesizeformat }})
+                                            <span class="badge badge-light float-right">{{ content.download_count }} downloads</span>
+                                        </a>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Learning Objectives -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4><i class="fas fa-bullseye"></i> Learning Objectives</h4>
+                            <div class="row">
+                                {% for objective in course.learning_objectives.split.0 %}
+                                    {% if objective %}
+                                    <div class="col-md-6 mb-2">
+                                        <div class="card border-left-primary">
+                                            <div class="card-body py-2">
+                                                <i class="fas fa-check text-primary"></i> {{ objective }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Modules -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h4><i class="fas fa-list-ol"></i> Course Modules</h4>
+                            <div class="accordion" id="modulesAccordion">
+                                {% for module in modules %}
+                                <div class="card">
+                                    <div class="card-header" id="heading{{ module.id }}">
+                                        <h5 class="mb-0">
+                                            <button class="btn btn-link" type="button" data-toggle="collapse"
+                                                    data-target="#collapse{{ module.id }}" aria-expanded="true"
+                                                    aria-controls="collapse{{ module.id }}">
+                                                <strong>{{ module.title }}</strong>
+                                                <span class="badge badge-info ml-2">{{ module.duration_minutes }} min</span>
+                                            </button>
+                                        </h5>
+                                    </div>
+                                    <div id="collapse{{ module.id }}" class="collapse"
+                                         aria-labelledby="heading{{ module.id }}" data-parent="#modulesAccordion">
+                                        <div class="card-body">
+                                            <h6>Description</h6>
+                                            <p>{{ module.description }}</p>
+
+                                            <h6>Learning Objectives</h6>
+                                            <p>{{ module.learning_objectives }}</p>
+
+                                            <h6>Key Concepts</h6>
+                                            <p>{{ module.key_concepts }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Auto-expand first module
+    $('#modulesAccordion .collapse:first').collapse('show');
+
+    // Update download counts
+    $('.list-group-item').on('click', function() {
+        var badge = $(this).find('.badge');
+        var currentCount = parseInt(badge.text());
+        badge.text((currentCount + 1) + ' downloads');
+    });
+});
+</script>
+{% endblock %}

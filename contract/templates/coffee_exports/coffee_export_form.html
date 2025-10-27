@@ -1,0 +1,233 @@
+{% extends '../contract/layouts/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{% static 'assets/css/custom/form.css' %}" type="text/css">
+<style>
+    .content-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .crud-btns {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 21px;
+    }
+
+    .custom-alert {
+        background-image: linear-gradient(to right, limegreen, green);
+        /* Lime-green background */
+        color: white;
+        /* White text */
+        font-weight: bold;
+        /* Optional: Bold text for better readability */
+        border: none;
+        /* Remove the border for a cleaner look */
+    }
+
+    .custom-alert .btn-close {
+        color: white;
+        /* Ensure the close button is white */
+    }
+
+    .form-container {
+        width: 90%;
+        margin: auto;
+        padding: 21px;
+        border-radius: 7px;
+    }
+
+    #id_is_active_helptext, #id_is_staff_helptext, #id_is_superuser_helptext{
+        margin-left: 21px !important;
+    }
+
+    #id_password1, #id_password2 {
+        width: 77%;
+    }
+
+    @media (max-width:600px) {
+        .home-card {
+            margin-top: 49px;
+        }
+    }
+</style>
+{% endblock stylesheets %}
+
+<section class="section section bg-soft pb-5 overflow-hidden z-2"></section>
+    <div class="container z-2">
+        <div class="row justify-content-center text-center pt-6">
+            <div class="col-lg-8 col-xl-8">
+                <div class="container mt-5">
+                    <div class="table-responsive-sm shadow-soft rounded mt-4 pb-4">
+                        <div class="row">
+                            <div class="col text-center">
+                                <div class="my-4">
+                                    <span class="h4 text-center">
+                                        <i class="fa fa-edit mr-2"></i>
+                                        {% if form.instance.pk %}
+                                        Edit COFFEE EXPORT CONTRACT
+                                        {% else %}
+                                        CREATE <span style="color: green;">New </span>
+                                        <span style="color: maroon; font-weight: bold;">COFFEE EXPORT CONTRACT</span>
+                                        {% endif %} 
+                                        <span style="color: maroon;">{{ object }}</span>
+                                        <i class="fa fa-file-alt ml-2"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="container rounded pt-4 pb-4">
+                        <div class="row justify-content-center shadow-inset form-container">
+                            <div class="col-12 col-md-10 col-lg-8">
+                                <form id="coffee_exportForm" method="post" enctype="multipart/form-data" hx-post="{% url 'index' %}"
+                                    hx-target="#message-container" hx-swap="innerHTML" class="text-left">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="form_type" value="coffee_export">
+                                    {{ form.non_field_errors }}
+                                    {% for field in form %}
+                                    <div class="form-group floating-label">
+                                        {{ field.label_tag }}
+                                        {{ field }}
+                                        {% if field.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ field.errors }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    {% endfor %}
+                                    <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill mb-3 mr-4">
+                                        <i class="fas fa-home"></i>
+                                    </a>
+                                    <button type="submit" class="btn btn-primary mb-3">Register Coffee Export</button>
+                                    <a href="#collapseCoffeeExport" class="btn btn-icon-only btn-primary btn-pill mb-3 ml-4" role="button"
+                                        data-toggle="collapse" data-target="#collapseCoffeeExport" aria-expanded="false"
+                                        aria-controls="collapseCoffeeExport">
+                                        <span class="icon-title h6 mb-0 font-weight-bold">
+                                            <span><i class="fa fa-times" aria-hidden="true"></i></span>
+                                        </span>
+                                    </a>
+                                    <div id="message-container" class="mt-3"></div>
+                                </form>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="home-card flex-column flex-wrap flex-md-row justify-content-md-center mb-5 mt-50">
+                    <div>
+                        <a href="{% url 'index' %}" class="btn btn-primary">
+                            <span class="fas fa-home mr-2"></span> Home
+                        </a>
+                    </div>
+                </div>
+                <a href="{% url 'index' %}" title="Home" target="_blank"
+                    class="d-flex justify-content-center flex-column">
+                    <img src="{% static 'assets/img/brand/ciclogo.svg' %}" height="25" class="mb-3" alt="CIC Logo" />
+                    <span class="text-muted font-small">A CIC service</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    $.ajax({
+    // ... other ajax settings ...
+    success: function(response) {
+        if (response.success) {
+            $('#message-container').html(response.html);
+            // Maybe reset the form or redirect here
+        } else {
+            $('#form-errors').html(response.html);
+        }
+    }
+});
+</script>
+
+<script>
+    /*
+    document.addEventListener('DOMContentLoaded', function () {
+        var proformaTypeSelect = document.getElementById('{{ form.proforma_type.id_for_label }}');
+        var proformaA2Fields = document.getElementById('proforma-a2-fields');
+
+        function toggleProformaA2Fields() {
+            if (proformaTypeSelect.value === 'A2') {
+                proformaA2Fields.style.display = 'block';
+            } else {
+                proformaA2Fields.style.display = 'none';
+            }
+        }
+
+        proformaTypeSelect.addEventListener('change', toggleProformaA2Fields);
+        toggleProformaA2Fields(); // Initial call to set correct state
+        // (if the page was reloaded and the form had a previously selected proforma type)
+    });
+    */
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var proformaTypeSelect = document.getElementById('id_proforma_type');
+        var proformaA2Fields = document.getElementById('proforma-a2-fields');
+    
+        function toggleProformaA2Fields() {
+            if (proformaTypeSelect.value === 'A2') {
+                proformaA2Fields.style.display = 'block';
+                console.log('Proforma A2 selected. A2-specific fields are now visible.');
+            } else {
+                proformaA2Fields.style.display = 'none';
+                console.log('Proforma A1 or other type selected. A2-specific fields are hidden.');
+            }
+            // Log the current selection
+            console.log('Current Proforma Type:', proformaTypeSelect.value);
+        }
+    
+        // Initial check
+        toggleProformaA2Fields();
+    
+        // Add event listener for changes
+        proformaTypeSelect.addEventListener('change', function() {
+            console.log('Proforma Type changed to:', this.value);
+            toggleProformaA2Fields();
+        });
+    
+        // Log form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent actual form submission for this example
+            console.log('Form submitted with Proforma Type:', proformaTypeSelect.value);
+            // Log values of A2-specific fields if A2 is selected
+            if (proformaTypeSelect.value === 'A2') {
+                console.log('Farmer:', document.getElementById('id_farmer').value);
+                console.log('Province:', document.getElementById('id_province').value);
+                console.log('Certificate Number:', document.getElementById('id_certificate_number').value);
+                console.log('Specialty Label:', document.getElementById('id_specialty_label').value);
+            }
+        });
+    });
+    </script>
+
+<script>
+    // Automatically hide messages after 2 seconds
+    setTimeout(function () {
+        var alertElement = document.querySelector('.custom-alert');
+        if (alertElement) {
+            alertElement.classList.remove('show');
+            alertElement.classList.add('fade');
+            alertElement.addEventListener('transitionend', function () {
+                alertElement.remove();
+            });
+        }
+    }, 2000);
+</script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+{% endblock %}

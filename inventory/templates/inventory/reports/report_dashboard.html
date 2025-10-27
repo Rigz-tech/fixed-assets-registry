@@ -1,0 +1,297 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block page_title %}Reports Dashboard{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-gray-500">Reports</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900">Reports Dashboard</h2>
+                <p class="text-gray-600 mt-1">Comprehensive inventory analytics and reporting</p>
+            </div>
+            <div class="flex space-x-3">
+                <a href="{% url 'inventory:dashboard' %}" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center">
+                    <i class="fas fa-tachometer-alt mr-2"></i>
+                    Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Total Items -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-boxes text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Total Items</h3>
+                    <p class="text-2xl font-bold text-blue-600">{{ total_items|default:0 }}</p>
+                    <p class="text-sm text-gray-500">Active inventory</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Quantity -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-cubes text-green-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Total Quantity</h3>
+                    <p class="text-2xl font-bold text-green-600">{{ total_quantity|default:0 }}</p>
+                    <p class="text-sm text-gray-500">Items in stock</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Cost Value -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-dollar-sign text-red-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Cost Value</h3>
+                    <p class="text-2xl font-bold text-red-600">${{ total_cost_value|default:0|floatformat:2 }}</p>
+                    <p class="text-sm text-gray-500">Total investment</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selling Value -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-chart-line text-yellow-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Selling Value</h3>
+                    <p class="text-2xl font-bold text-yellow-600">${{ total_selling_value|default:0|floatformat:2 }}</p>
+                    <p class="text-sm text-gray-500">Market value</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secondary Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Items on Tender -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-gavel text-purple-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">On Tender</h3>
+                    <p class="text-2xl font-bold text-purple-600">{{ items_on_tender|default:0 }}</p>
+                    <p class="text-sm text-gray-500">Items in tender process</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tender Eligible -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-check-circle text-indigo-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Tender Eligible</h3>
+                    <p class="text-2xl font-bold text-indigo-600">{{ tender_eligible_items|default:0 }}</p>
+                    <p class="text-sm text-gray-500">Ready for tender</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upcoming Maintenance -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-wrench text-orange-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Maintenance Due</h3>
+                    <p class="text-2xl font-bold text-orange-600">{{ upcoming_maintenance|default:0 }}</p>
+                    <p class="text-sm text-gray-500">Next 30 days</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Categories -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Inventory Reports -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                <i class="fas fa-box mr-2 text-blue-600"></i>
+                Inventory Reports
+            </h3>
+
+            <div class="space-y-3">
+                <a href="{% url 'inventory:report_inventory_summary' %}" class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors duration-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-chart-bar text-blue-600 mr-3"></i>
+                        <div>
+                            <div class="font-medium text-gray-900">Inventory Summary</div>
+                            <div class="text-sm text-gray-500">Overview by category and status</div>
+                        </div>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-400"></i>
+                </a>
+
+                <a href="{% url 'inventory:report_low_stock' %}" class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors duration-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-triangle text-yellow-600 mr-3"></i>
+                        <div>
+                            <div class="font-medium text-gray-900">Low Stock Report</div>
+                            <div class="text-sm text-gray-500">Items below reorder level</div>
+                        </div>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-400"></i>
+                </a>
+
+                <a href="{% url 'inventory:report_valuation' %}" class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors duration-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-calculator text-green-600 mr-3"></i>
+                        <div>
+                            <div class="font-medium text-gray-900">Valuation Report</div>
+                            <div class="text-sm text-gray-500">Cost and market value analysis</div>
+                        </div>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-400"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Tender & Maintenance Reports -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                <i class="fas fa-file-contract mr-2 text-purple-600"></i>
+                Tender & Maintenance Reports
+            </h3>
+
+            <div class="space-y-3">
+                <a href="{% url 'inventory:report_tender_status' %}" class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors duration-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-gavel text-purple-600 mr-3"></i>
+                        <div>
+                            <div class="font-medium text-gray-900">Tender Status</div>
+                            <div class="text-sm text-gray-500">Items in tender process</div>
+                        </div>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-400"></i>
+                </a>
+
+                <a href="{% url 'inventory:report_maintenance' %}" class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors duration-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-wrench text-orange-600 mr-3"></i>
+                        <div>
+                            <div class="font-medium text-gray-900">Maintenance Report</div>
+                            <div class="text-sm text-gray-500">Service history and schedules</div>
+                        </div>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-400"></i>
+                </a>
+
+                <a href="{% url 'inventory:history_list' %}" class="flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors duration-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-history text-gray-600 mr-3"></i>
+                        <div>
+                            <div class="font-medium text-gray-900">Activity History</div>
+                            <div class="text-sm text-gray-500">All system activities</div>
+                        </div>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-400"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Options -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+            <i class="fas fa-download mr-2 text-green-600"></i>
+            Export Reports
+        </h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="{% url 'inventory:export_report_csv' 'inventory_summary' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-file-csv text-green-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Summary CSV</span>
+            </a>
+
+            <a href="{% url 'inventory:export_report_csv' 'low_stock' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-file-csv text-green-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Low Stock CSV</span>
+            </a>
+
+            <a href="{% url 'inventory:export_report_csv' 'tender_status' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-file-csv text-green-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Tender CSV</span>
+            </a>
+
+            <a href="{% url 'inventory:item_export_pdf' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-file-pdf text-red-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Full PDF</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="{% url 'inventory:report_inventory_summary' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-chart-bar text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">View Summary</span>
+            </a>
+
+            <a href="{% url 'inventory:report_low_stock' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-exclamation-triangle text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Check Stock</span>
+            </a>
+
+            <a href="{% url 'inventory:report_tender_status' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-gavel text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Tender Status</span>
+            </a>
+
+            <a href="{% url 'inventory:dashboard' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-tachometer-alt text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Dashboard</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

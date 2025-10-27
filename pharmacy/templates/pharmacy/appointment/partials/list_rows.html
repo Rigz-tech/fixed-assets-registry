@@ -1,0 +1,58 @@
+{% for appointment in appointments %}
+<tr class="appointment-card">
+    <td>
+        <a href="{{ appointment.patient.get_absolute_url }}">
+            {{ appointment.patient.user.get_full_name }}
+        </a>
+    </td>
+    <td>
+        <a href="{{ appointment.doctor.get_absolute_url }}">
+            Dr. {{ appointment.doctor.user.get_full_name }}
+        </a>
+    </td>
+    <td>
+        {{ appointment.appointment_date|date:"M d, Y H:i" }}
+    </td>
+    <td>
+        {{ appointment.duration }} mins
+    </td>
+    <td>
+        <span class="badge 
+            {% if appointment.status == 'COMPLETED' %}badge-success
+            {% elif appointment.status == 'CANCELED' %}badge-secondary
+            {% elif appointment.status == 'NO_SHOW' %}badge-dark
+            {% elif appointment.status == 'IN_PROGRESS' %}badge-warning
+            {% else %}badge-primary{% endif %} status-badge">
+            {{ appointment.get_status_display }}
+        </span>
+    </td>
+    <td>
+        <span class="badge 
+            {% if appointment.priority == 'URGENT' %}badge-warning
+            {% elif appointment.priority == 'EMERGENCY' %}badge-danger
+            {% else %}badge-info{% endif %} priority-badge">
+            {{ appointment.get_priority_display }}
+        </span>
+    </td>
+    <td>
+        <div class="crud-btns">
+            <a href="{{ appointment.get_absolute_url }}" 
+            class="btn btn-sm btn-outline-primary btn-pill">
+                <i class="fas fa-eye"></i>
+            </a>
+            {% if appointment.can_be_modified_by(request.user) %}
+            <a href="{% url 'pharmacy:appointment_update' appointment.pk %}" 
+            class="btn btn-sm btn-outline-warning btn-pill">
+                <i class="fas fa-edit"></i>
+            </a>
+            {% if appointment.can_be_canceled %}
+            <a href="{% url 'pharmacy:appointment_delete' appointment.pk %}" 
+            class="btn btn-sm btn-outline-danger btn-pill">
+                <i class="fas fa-trash"></i>
+            </a>
+            {% endif %}
+            {% endif %}
+        </div>
+    </td>
+</tr>
+{% endfor %}

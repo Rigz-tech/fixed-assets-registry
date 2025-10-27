@@ -1,0 +1,754 @@
+[
+  {
+    "model": "pharmacy.specialization",
+    "pk": 1,
+    "fields": {
+      "name": "General Medicine",
+      "code": "GM"
+    }
+  },
+  {
+    "model": "pharmacy.specialization",
+    "pk": 2,
+    "fields": {
+      "name": "Pediatrics",
+      "code": "PD"
+    }
+  },
+  {
+    "model": "pharmacy.specialization",
+    "pk": 3,
+    "fields": {
+      "name": "Cardiology",
+      "code": "CD"
+    }
+  },
+  {
+    "model": "pharmacy.specialization",
+    "pk": 4,
+    "fields": {
+      "name": "Neurology",
+      "code": "NR"
+    }
+  },
+  {
+    "model": "pharmacy.specialization",
+    "pk": 5,
+    "fields": {
+      "name": "Oncology",
+      "code": "ON"
+    }
+  },
+  {
+    "model": "pharmacy.staffprofile",
+    "pk": 1,
+    "fields": {
+      "user": 1,
+      "staff_type": "ADMIN",
+      "license_number": null,
+      "hire_date": "2022-01-15",
+      "department": "ADMIN",
+      "is_active": true,
+      "bio": "System administrator with full access rights",
+      "qr_code": "",
+      "created_by": null
+    }
+  },
+  {
+    "model": "pharmacy.staffprofile",
+    "pk": 2,
+    "fields": {
+      "user": 2,
+      "staff_type": "DOCTOR",
+      "license_number": "MD12345",
+      "hire_date": "2021-05-10",
+      "department": "OPD",
+      "is_active": true,
+      "bio": "General physician with 10 years of experience",
+      "qr_code": "",
+      "created_by": 1
+    }
+  },
+  {
+    "model": "pharmacy.staffprofile",
+    "pk": 3,
+    "fields": {
+      "user": 3,
+      "staff_type": "PHARMACIST",
+      "license_number": "PHARM001",
+      "hire_date": "2022-03-20",
+      "department": "PHARMACY",
+      "is_active": true,
+      "bio": "Chief pharmacist overseeing all medication dispensing",
+      "qr_code": "",
+      "created_by": 1
+    }
+  },
+  {
+    "model": "pharmacy.staffprofile",
+    "pk": 4,
+    "fields": {
+      "user": 4,
+      "staff_type": "NURSE",
+      "license_number": null,
+      "hire_date": "2023-01-05",
+      "department": "OPD",
+      "is_active": true,
+      "bio": "Registered nurse assisting in outpatient department",
+      "qr_code": "",
+      "created_by": 1
+    }
+  },
+  {
+    "model": "pharmacy.staffprofile",
+    "pk": 5,
+    "fields": {
+      "user": 5,
+      "staff_type": "TECHNICIAN",
+      "license_number": null,
+      "hire_date": "2023-02-15",
+      "department": "PHARMACY",
+      "is_active": true,
+      "bio": "Pharmacy technician assisting with medication preparation",
+      "qr_code": "",
+      "created_by": 1
+    }
+  },
+  {
+    "model": "pharmacy.patientprofile",
+    "pk": 1,
+    "fields": {
+      "user": 6,
+      "medical_record_number": "MRN10001",
+      "registration_number": "PAT-2023-ABCDEF",
+      "emergency_contact": "+67571234567",
+      "insurance_number": "INS12345678",
+      "details": "Patient with history of hypertension",
+      "qr_code": "",
+      "address_line": "123 Main Street",
+      "village": 1,
+      "postal_address": "PO Box 123",
+      "cached_full_address": "123 Main Street, Sample Village, Sample Ward",
+      "blood_type": "A+",
+      "allergies": "Penicillin",
+      "is_active": true,
+      "created_by": 1
+    }
+  },
+  {
+    "model": "pharmacy.patientprofile",
+    "pk": 2,
+    "fields": {
+      "user": 7,
+      "medical_record_number": "MRN10002",
+      "registration_number": "PAT-2023-GHIJKL",
+      "emergency_contact": "+67572233445",
+      "insurance_number": "INS23456789",
+      "details": "Diabetic patient requiring regular checkups",
+      "qr_code": "",
+      "address_line": "456 Oak Avenue",
+      "village": 2,
+      "postal_address": "PO Box 456",
+      "cached_full_address": "456 Oak Avenue, Another Village, Another Ward",
+      "blood_type": "B-",
+      "allergies": "Sulfa drugs",
+      "is_active": true,
+      "created_by": 1
+    }
+  },
+  {
+    "model": "pharmacy.patientprofile",
+    "pk": 3,
+    "fields": {
+      "user": 8,
+      "medical_record_number": "MRN10003",
+      "registration_number": "PAT-2023-MNOPQR",
+      "emergency_contact": "+67573344556",
+      "insurance_number": null,
+      "details": "New patient with no significant medical history",
+      "qr_code": "",
+      "address_line": "789 Pine Road",
+      "village": 3,
+      "postal_address": "",
+      "cached_full_address": "789 Pine Road, Different Village, Different Ward",
+      "blood_type": "O+",
+      "allergies": "",
+      "is_active": true,
+      "created_by": 2
+    }
+  },
+  {
+    "model": "pharmacy.appointment",
+    "pk": 1,
+    "fields": {
+      "doctor": 2,
+      "patient": 1,
+      "appointment_date": "2023-07-15T09:00:00Z",
+      "duration": 30,
+      "status": "COMPLETED",
+      "priority": "ROUTINE",
+      "appointment_type": "CONSULTATION",
+      "reason": "Hypertension follow-up",
+      "notes": "Patient's blood pressure under control with current medication",
+      "created_by": 1,
+      "updated_by": 1
+    }
+  },
+  {
+    "model": "pharmacy.appointment",
+    "pk": 2,
+    "fields": {
+      "doctor": 2,
+      "patient": 2,
+      "appointment_date": "2023-07-16T10:30:00Z",
+      "duration": 45,
+      "status": "SCHEDULED",
+      "priority": "ROUTINE",
+      "appointment_type": "FOLLOW_UP",
+      "reason": "Diabetes management",
+      "notes": "Needs adjustment to insulin dosage",
+      "created_by": 1,
+      "updated_by": 1
+    }
+  },
+  {
+    "model": "pharmacy.appointment",
+    "pk": 3,
+    "fields": {
+      "doctor": 2,
+      "patient": 3,
+      "appointment_date": "2023-07-17T11:15:00Z",
+      "duration": 30,
+      "status": "SCHEDULED",
+      "priority": "ROUTINE",
+      "appointment_type": "CONSULTATION",
+      "reason": "Annual physical exam",
+      "notes": "First visit for this patient",
+      "created_by": 1,
+      "updated_by": 1
+    }
+  },
+  {
+    "model": "pharmacy.drug",
+    "pk": 1,
+    "fields": {
+      "img": "drugs_img/default_drug.png",
+      "name": "Paracetamol",
+      "brand_name": "Panadol",
+      "form": "TAB",
+      "description": "Pain reliever and fever reducer",
+      "price": "5.00",
+      "expiry_date": "2024-12-31",
+      "manufacturer": "GSK",
+      "stock": 500,
+      "low_stock_threshold": 50,
+      "atc_code": "N02BE01",
+      "created_by": 1,
+      "updated_by": 1
+    }
+  },
+  {
+    "model": "pharmacy.drug",
+    "pk": 2,
+    "fields": {
+      "img": "drugs_img/default_drug.png",
+      "name": "Ibuprofen",
+      "brand_name": "Advil",
+      "form": "TAB",
+      "description": "NSAID for pain and inflammation",
+      "price": "7.50",
+      "expiry_date": "2024-10-31",
+      "manufacturer": "Pfizer",
+      "stock": 300,
+      "low_stock_threshold": 30,
+      "atc_code": "M01AE01",
+      "created_by": 1,
+      "updated_by": 1
+    }
+  },
+  {
+    "model": "pharmacy.drug",
+    "pk": 3,
+    "fields": {
+      "img": "drugs_img/default_drug.png",
+      "name": "Amoxicillin",
+      "brand_name": "Amoxil",
+      "form": "CAP",
+      "description": "Antibiotic for bacterial infections",
+      "price": "15.00",
+      "expiry_date": "2024-06-30",
+      "manufacturer": "GSK",
+      "stock": 200,
+      "low_stock_threshold": 20,
+      "atc_code": "J01CA04",
+      "created_by": 1,
+      "updated_by": 1
+    }
+  },
+  {
+    "model": "pharmacy.drugcomponent",
+    "pk": 1,
+    "fields": {
+      "drug": 1,
+      "active_ingredient": "Paracetamol",
+      "strength": "500.000",
+      "unit": "mg"
+    }
+  },
+  {
+    "model": "pharmacy.drugcomponent",
+    "pk": 2,
+    "fields": {
+      "drug": 2,
+      "active_ingredient": "Ibuprofen",
+      "strength": "200.000",
+      "unit": "mg"
+    }
+  },
+  {
+    "model": "pharmacy.drugcomponent",
+    "pk": 3,
+    "fields": {
+      "drug": 3,
+      "active_ingredient": "Amoxicillin",
+      "strength": "500.000",
+      "unit": "mg"
+    }
+  },
+  {
+    "model": "pharmacy.supplier",
+    "pk": 1,
+    "fields": {
+      "name": "MedSupply PNG",
+      "address": "123 Medical Drive, Port Moresby",
+      "contact": "+6753211234"
+    }
+  },
+  {
+    "model": "pharmacy.supplier",
+    "pk": 2,
+    "fields": {
+      "name": "PharmaDistributors",
+      "address": "456 Health Lane, Lae",
+      "contact": "+6753215678"
+    }
+  },
+  {
+    "model": "pharmacy.supplier",
+    "pk": 3,
+    "fields": {
+      "name": "National Medical Supplies",
+      "address": "789 Hospital Road, Madang",
+      "contact": "+6753219012"
+    }
+  },
+  {
+    "model": "pharmacy.drugbatch",
+    "pk": 1,
+    "fields": {
+      "drug": 1,
+      "batch_number": "PAN20231201",
+      "batch_name": "Panadol Dec 2023 Batch",
+      "supplier": 1,
+      "manufacturing_date": "2022-12-01",
+      "expiration_date": "2024-12-01",
+      "unit_price": "3.50",
+      "initial_quantity": 500,
+      "remaining_quantity": 450,
+      "is_expired": false
+    }
+  },
+  {
+    "model": "pharmacy.drugbatch",
+    "pk": 2,
+    "fields": {
+      "drug": 2,
+      "batch_number": "ADV20231001",
+      "batch_name": "Advil Oct 2023 Batch",
+      "supplier": 2,
+      "manufacturing_date": "2022-10-01",
+      "expiration_date": "2024-10-01",
+      "unit_price": "5.00",
+      "initial_quantity": 300,
+      "remaining_quantity": 280,
+      "is_expired": false
+    }
+  },
+  {
+    "model": "pharmacy.drugbatch",
+    "pk": 3,
+    "fields": {
+      "drug": 3,
+      "batch_number": "AMX20230601",
+      "batch_name": "Amoxil Jun 2023 Batch",
+      "supplier": 3,
+      "manufacturing_date": "2022-06-01",
+      "expiration_date": "2024-06-01",
+      "unit_price": "12.00",
+      "initial_quantity": 200,
+      "remaining_quantity": 180,
+      "is_expired": false
+    }
+  },
+  {
+    "model": "pharmacy.prescription",
+    "pk": 1,
+    "fields": {
+      "patient": 1,
+      "prescriber": 2,
+      "date_prescribed": "2023-07-15T10:30:00Z",
+      "diagnosis": "Essential (primary) hypertension",
+      "notes": "Continue current medication with follow-up in 3 months",
+      "appointment": 1,
+      "medication": "Paracetamol for occasional headaches"
+    }
+  },
+  {
+    "model": "pharmacy.prescription",
+    "pk": 2,
+    "fields": {
+      "patient": 2,
+      "prescriber": 2,
+      "date_prescribed": "2023-07-16T11:15:00Z",
+      "diagnosis": "Type 2 diabetes mellitus without complications",
+      "notes": "Adjust insulin dosage based on glucose monitoring",
+      "appointment": 2,
+      "medication": "Metformin and insulin as needed"
+    }
+  },
+  {
+    "model": "pharmacy.prescription",
+    "pk": 3,
+    "fields": {
+      "patient": 3,
+      "prescriber": 2,
+      "date_prescribed": "2023-07-17T12:00:00Z",
+      "diagnosis": "General medical examination",
+      "notes": "No significant findings, patient in good health",
+      "appointment": 3,
+      "medication": "Multivitamin recommended"
+    }
+  },
+  {
+    "model": "pharmacy.prescriptionitem",
+    "pk": 1,
+    "fields": {
+      "prescription": 1,
+      "drug": 1,
+      "dosage": "1 tab",
+      "custom_dosage": "",
+      "frequency": "tds",
+      "instructions": "Take as needed for pain, not to exceed 4g daily",
+      "duration_days": 30,
+      "is_dispensed": true
+    }
+  },
+  {
+    "model": "pharmacy.prescriptionitem",
+    "pk": 2,
+    "fields": {
+      "prescription": 2,
+      "drug": 2,
+      "dosage": "1 tab",
+      "custom_dosage": "",
+      "frequency": "bd",
+      "instructions": "Take with food to avoid stomach upset",
+      "duration_days": 30,
+      "is_dispensed": true
+    }
+  },
+  {
+    "model": "pharmacy.prescriptionitem",
+    "pk": 3,
+    "fields": {
+      "prescription": 3,
+      "drug": 3,
+      "dosage": "1 tab",
+      "custom_dosage": "",
+      "frequency": "od",
+      "instructions": "Take one tablet daily with breakfast",
+      "duration_days": 7,
+      "is_dispensed": false
+    }
+  },
+  {
+    "model": "pharmacy.dispensation",
+    "pk": 1,
+    "fields": {
+      "prescription_item": 1,
+      "batch": 1,
+      "quantity": 30,
+      "dispensed_by": 3,
+      "dispensation_date": "2023-07-15T11:00:00Z",
+      "notes": "Dispensed full course as prescribed"
+    }
+  },
+  {
+    "model": "pharmacy.dispensation",
+    "pk": 2,
+    "fields": {
+      "prescription_item": 2,
+      "batch": 2,
+      "quantity": 60,
+      "dispensed_by": 3,
+      "dispensation_date": "2023-07-16T11:45:00Z",
+      "notes": "Dispensed with counseling on proper use"
+    }
+  },
+  {
+    "model": "pharmacy.stockalert",
+    "pk": 1,
+    "fields": {
+      "drug": 3,
+      "threshold": 20,
+      "created_at": "2023-07-01T09:00:00Z",
+      "resolved": false,
+      "resolved_at": null
+    }
+  },
+  {
+    "model": "pharmacy.diagnosis",
+    "pk": 1,
+    "fields": {
+      "name": "Essential (primary) hypertension",
+      "code": "I00-I99",
+      "description": "High blood pressure without identifiable cause"
+    }
+  },
+  {
+    "model": "pharmacy.diagnosis",
+    "pk": 2,
+    "fields": {
+      "name": "Type 2 diabetes mellitus without complications",
+      "code": "E00-E89",
+      "description": "Chronic condition affecting glucose metabolism"
+    }
+  },
+  {
+    "model": "pharmacy.diagnosis",
+    "pk": 3,
+    "fields": {
+      "name": "Acute upper respiratory infection",
+      "code": "J00-J99",
+      "description": "Common cold or viral URI"
+    }
+  },
+  {
+    "model": "pharmacy.medicalconsumption",
+    "pk": 1,
+    "fields": {
+      "consumption_date": "2023-07-15",
+      "patient": 1,
+      "diagnosis": 1,
+      "drug": 1,
+      "custom_item_name": "",
+      "unit_of_measure": "TAB",
+      "quantity": "2.00",
+      "prescriber_type": "MO",
+      "prescriber": 2,
+      "administered_by_type": "NO",
+      "administered_by": 4,
+      "health_facility": "Main Clinic",
+      "notes": "Patient reported headache relief after administration"
+    }
+  },
+  {
+    "model": "pharmacy.medicalconsumption",
+    "pk": 2,
+    "fields": {
+      "consumption_date": "2023-07-16",
+      "patient": 2,
+      "diagnosis": 2,
+      "drug": 2,
+      "custom_item_name": "",
+      "unit_of_measure": "TAB",
+      "quantity": "1.00",
+      "prescriber_type": "MO",
+      "prescriber": 2,
+      "administered_by_type": "NO",
+      "administered_by": 4,
+      "health_facility": "Main Clinic",
+      "notes": "Administered with meal as instructed"
+    }
+  },
+  {
+    "model": "pharmacy.medicalconsumption",
+    "pk": 3,
+    "fields": {
+      "consumption_date": "2023-07-17",
+      "patient": 3,
+      "diagnosis": 3,
+      "drug": 3,
+      "custom_item_name": "",
+      "unit_of_measure": "CAP",
+      "quantity": "1.00",
+      "prescriber_type": "MO",
+      "prescriber": 2,
+      "administered_by_type": "NO",
+      "administered_by": 4,
+      "health_facility": "Main Clinic",
+      "notes": "First dose of antibiotic for URI"
+    }
+  },
+  {
+    "model": "pharmacy.reminder",
+    "pk": 1,
+    "fields": {
+      "appointment": 2,
+      "reminder_time": "2023-07-15T10:30:00Z",
+      "message": "Reminder: You have an appointment with Dr. Smith at 2023-07-16 10:30",
+      "sent": true,
+      "sent_at": "2023-07-15T10:30:00Z"
+    }
+  },
+  {
+    "model": "pharmacy.reminder",
+    "pk": 2,
+    "fields": {
+      "appointment": 2,
+      "reminder_time": "2023-07-16T09:30:00Z",
+      "message": "Final reminder: Your appointment with Dr. Smith is in 1 hour",
+      "sent": true,
+      "sent_at": "2023-07-16T09:30:00Z"
+    }
+  },
+  {
+    "model": "pharmacy.reminder",
+    "pk": 3,
+    "fields": {
+      "appointment": 3,
+      "reminder_time": "2023-07-16T11:15:00Z",
+      "message": "Reminder: You have an appointment with Dr. Smith at 2023-07-17 11:15",
+      "sent": false,
+      "sent_at": null
+    }
+  },
+  {
+    "model": "pharmacy.appointmentslot",
+    "pk": 1,
+    "fields": {
+      "doctor": 2,
+      "day_of_week": 0,
+      "start_time": "08:00:00",
+      "end_time": "12:00:00",
+      "slot_duration": 30,
+      "is_active": true
+    }
+  },
+  {
+    "model": "pharmacy.appointmentslot",
+    "pk": 2,
+    "fields": {
+      "doctor": 2,
+      "day_of_week": 2,
+      "start_time": "13:00:00",
+      "end_time": "17:00:00",
+      "slot_duration": 30,
+      "is_active": true
+    }
+  },
+  {
+    "model": "pharmacy.appointmentslot",
+    "pk": 3,
+    "fields": {
+      "doctor": 2,
+      "day_of_week": 4,
+      "start_time": "08:00:00",
+      "end_time": "12:00:00",
+      "slot_duration": 30,
+      "is_active": true
+    }
+  },
+  {
+    "model": "pharmacy.audittrail",
+    "pk": 1,
+    "fields": {
+      "user": 1,
+      "action": "CREATE",
+      "model_name": "Prescription",
+      "record_id": "1",
+      "timestamp": "2023-07-15T10:30:00Z",
+      "details": {
+        "fields": {
+          "patient": 1,
+          "prescriber": 2,
+          "date_prescribed": "2023-07-15T10:30:00Z",
+          "diagnosis": "Essential (primary) hypertension",
+          "notes": "Continue current medication with follow-up in 3 months"
+        },
+        "metadata": {
+          "action": "create",
+          "timestamp": "2023-07-15T10:30:00Z",
+          "by_user": 1,
+          "by_user_role": "Admin"
+        }
+      },
+      "ip_address": "127.0.0.1",
+      "user_agent": "Mozilla/5.0",
+      "staff_role": "Admin"
+    }
+  },
+  {
+    "model": "pharmacy.audittrail",
+    "pk": 2,
+    "fields": {
+      "user": 3,
+      "action": "UPDATE",
+      "model_name": "PrescriptionItem",
+      "record_id": "1",
+      "timestamp": "2023-07-15T11:00:00Z",
+      "details": {
+        "fields": {
+          "prescription": 1,
+          "drug": 1,
+          "dosage": "1 tab",
+          "frequency": "tds",
+          "duration_days": 30,
+          "is_dispensed": true
+        },
+        "changed_fields": {
+          "is_dispensed": {
+            "old": false,
+            "new": true
+          }
+        },
+        "metadata": {
+          "action": "update",
+          "timestamp": "2023-07-15T11:00:00Z",
+          "by_user": 3,
+          "by_user_role": "Pharmacist"
+        }
+      },
+      "ip_address": "127.0.0.1",
+      "user_agent": "Mozilla/5.0",
+      "staff_role": "Pharmacist"
+    }
+  },
+  {
+    "model": "pharmacy.audittrail",
+    "pk": 3,
+    "fields": {
+      "user": 1,
+      "action": "DELETE",
+      "model_name": "Appointment",
+      "record_id": "4",
+      "timestamp": "2023-07-14T09:00:00Z",
+      "details": {
+        "fields": {
+          "doctor": 2,
+          "patient": 1,
+          "appointment_date": "2023-07-14T09:00:00Z",
+          "status": "CANCELED"
+        },
+        "metadata": {
+          "deleted_at": "2023-07-14T09:00:00Z",
+          "deleted_by": 1,
+          "deleted_by_role": "Admin"
+        }
+      },
+      "ip_address": "127.0.0.1",
+      "user_agent": "Mozilla/5.0",
+      "staff_role": "Admin"
+    }
+  }
+]

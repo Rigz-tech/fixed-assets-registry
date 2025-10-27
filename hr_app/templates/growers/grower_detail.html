@@ -1,0 +1,594 @@
+{% extends '../core/base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    /* Green Theme Styling */
+    .a4-container {
+        width: 210mm;
+        height: 297mm;
+        background: linear-gradient(to bottom, gold 3%, #00d007 7%, #ffffff 14%, #ffffff 21%, #ffffff 28%, #ffffff 35%, #ffffff 42%, #ffffff 49%, #ffffff 63%, #ffffff 56%, #ffffff 70%, #ffffff 77%, #ffffff 84%, #ffffff 93%, #00d007 97%, gold 100%);
+        padding: 5mm;
+        /* Reduced padding */
+        margin: auto;
+        box-shadow: 0 3px 7px rgba(0, 0, 0, 0.2);
+        font-family: "Arial", sans-serif;
+        color: #2e7d32;
+        /* Dark Green */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-radius: 7px;
+        border: gold solid 0.2rem;
+        /* Dark Green Border */
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        align-content: center;
+        flex-direction: column;
+    }
+
+    .title {
+        font-size: 40px;
+        /* Reduced font size */
+        font-weight: bold;
+        width: 100%;
+        text-align: center;
+        padding: 5px 0;
+        /* Reduced padding */
+        margin: 5px;
+        /* Reduced margin */
+        border-radius: 3px;
+        color: rgb(6, 87, 0);
+        text-transform: uppercase;
+    }
+
+    .profile-section {
+        display: flex;
+        align-items: flex-start;
+        /* Align items to the top */
+        justify-content: space-between;
+        align-content: center;
+        /* Space between profile image and info */
+        /* text-align: left; */
+        gap: 1rem;
+        /* Reduced gap */
+        margin-bottom: 0.5rem;
+        /* Reduced margin */
+        width: 100%;
+    }
+
+    .profile-image {
+        display: flex;
+        flex-direction: column;
+        /* align-items: center; */
+        /* background: linear-gradient(to right, #003b05, #018c08); */
+        /* color: white; */
+        /* border-radius: 7px; */
+        width: fit-content;
+        height: fit-content;
+        text-align: center;
+        /* margin: 0.5rem; */
+        /* Reduced margin */
+        /* border: #018c08 solid 1px; */
+        /* padding: 0.5rem; */
+        /* Reduced padding */
+    }
+
+    .profile-image img {
+        height: 12rem;
+        width: auto;
+        object-fit: cover;
+        border-radius: 1rem;
+    }
+
+    .profile-img {
+        width: 7rem;
+        /* Reduced image size */
+        height: auto;
+        object-fit: cover;
+    }
+
+    .profile-info {
+        font-size: 12px;
+        /* Reduced font size */
+        /* flex-grow: 1; */
+    }
+
+    .section {
+        width: 100%;
+        margin-top: 0.5rem;
+        /* Reduced margin */
+    }
+
+    .section-title {
+        font-size: 14px;
+        /* Reduced font size */
+        font-weight: bold;
+        color: #2e7d32;
+        border-bottom: 2px solid #a5d6a7;
+        padding-bottom: 2px;
+        /* Reduced padding */
+        margin-bottom: 3px;
+        /* Reduced margin */
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+        /* Reduced gap */
+        font-size: 12px;
+        /* Reduced font size */
+    }
+
+    .qr-section {
+        text-align: center;
+        margin-top: 10px;
+        /* Reduced margin */
+    }
+
+    .qr-container {
+        display: flex;
+        justify-content: center;
+    }
+
+    .qr-img {
+        width: 150px;
+        /* Reduced QR code size */
+        height: 150px;
+        object-fit: contain;
+    }
+
+    /* Font Awesome Icons */
+    .fa-icon {
+        color: #1b5e20;
+        margin-right: 3px;
+        /* Reduced margin */
+    }
+
+    .profile-banner {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        align-content: center;
+        width: 100%;
+        gap: 1rem;
+        /* Reduced gap */
+    }
+
+    .profile-banner img {
+        height: 7rem;
+        /* Reduced logo size */
+        width: auto;
+    }
+
+    .name {
+        font-size: 1.2rem;
+        /* Reduced font size */
+        font-weight: bold;
+        padding: 0.1rem;
+        color: black;
+    }
+
+    .name i {
+        color: green;
+    }
+
+    .profile-image-info {
+        display: flex;
+        flex-direction: column;
+        align-items: left;
+        justify-content: start;
+        text-align: left;
+        font-size: small;
+        padding: 0.5rem;
+        /* Reduced padding */
+        gap: 0.1rem;
+        /* Reduced gap */
+        width: fit-content;
+    }
+
+    .profile-image-info i {
+        color: #15ff00;
+    }
+
+    .profile-image-info :any-link {
+        color: #fff700;
+    }
+
+    .profile-id-name {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.1rem;
+        /* Reduced gap */
+        width: 100%;
+        padding: 0.1rem;
+        /* Reduced padding */
+    }
+
+    .profile-detail {
+        font-size: small;
+        font-weight: bolder;
+        color: rgb(7, 177, 7);
+    }
+
+    .sub-title {
+        color: goldenrod;
+        font-weight: bold;
+        text-shadow: black 1px 1px 1px;
+        text-align: center;
+        font-family: sans-serif;
+        font-size: 2rem;
+        background: linear-gradient(to bottom, white, white);  
+        display: block; 
+        width: 85%;
+        border-top-right-radius: 2rem;
+        border-top-left-radius: 2rem;
+        position: relative;
+        top: 7px;
+    }
+    .profile-info-sub {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.1rem;
+        /* Reduced gap */
+        width: 100%;
+        padding: 0.1rem;
+        /* Reduced padding */   
+    }
+    .info-set {
+        padding: 0.1rem;
+    }
+    .kopis-logo-container {
+        position: relative; /* Required for absolute positioning of the child */
+        width: 80%; /* Just for example */
+        margin: 0 auto; /* Center the container */
+    }
+    .logo-kopis {
+        position: absolute; /* Absolute positioning */
+        top: -77px; /* Position from the top of the container */
+        left: 544px; /* Position from the left of the container */
+        width: 150px; /* Set a fixed width */
+        height: auto; /* Maintain aspect ratio */
+        background: linear-gradient(to left, gold, lime, limegreen, green); /* Gradient background */
+        border-top-left-radius: 50%;
+        border-bottom-left-radius: 50%;
+        /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); */
+        padding: 0.5rem;
+    }
+    .cover {
+        background: linear-gradient(to bottom, white, white); 
+        height: 7rem; 
+        display: block; 
+        width: 102%;
+        position: relative;
+        top: -1.3rem;
+        border-bottom-right-radius: 2rem;
+        border-bottom-left-radius: 2rem;
+    }
+</style>
+
+<div class="container-scroller">
+    {% include '../components/nav.html' %}
+    <div class="container-fluid page-body-wrapper">
+        {% include '../components/nav2.html' %}
+        <div class="main-panel">
+            <div class="content-wrapper">
+                <div class="kopis-container">
+                    <div class="col-12 grid-margin stretch-card" style="background-image: url('{% static "kopis/img/coffee-5447420_1920.jpg" %}'); height: 100%;">
+                        <div class="card corona-gradient-card" style="background: none;">
+                            <div class="card-body py-3 px-3">
+                                <!-- Grower Profile Section -->
+                                <div class="a4-container" id="profile-content">
+                                    <div class="profile-banner">
+                                        <div class="info-set">
+                                            <img src="{% static 'kopis/img/ciclogo.png' %}" alt="KoPIS Logo">
+                                        </div>
+                                        <div class="header">
+                                            <div class="title text-center">Green Gold Card</div>
+                                            <div class="sub-title">PNG Coffee Farmers</div>
+                                        </div>
+                                        <div class="info-set">
+                                            <img src="{% static 'kopis/img/png_50_anniversary.png' %}" alt="KoPIS Logo">
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <!-- Profile Summary -->
+                                    <div class="profile-section">
+                                        <div class="profile-image">
+                                            <div class="info-set">
+                                                <img src="{{ grower.profile_pic.url }}" alt="Grower Profile Picture"
+                                                    class="profile-img">
+                                            </div>
+                                            <div class="profile-image-info">
+                                                <div class="info-set"><i class="fas fa-signature fa-icon"></i>
+                                                    <strong>Signature:</strong>
+                                                    <div class="profile-detail"
+                                                        style="color: gold;">
+                                                        {% if grower.farmer_signature %}
+                                                            {{ grower.farmer_signature }}
+                                                        {% else %}
+                                                            <img src="{% static 'assets/images/signature.svg' %}" alt="Signature"
+                                                            style="width: 7rem; height: auto;">
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                                <!--<div class="signature-placeholder"></div>-->
+                                            </div>
+                                        </div>
+                                        <div class="profile-info">
+                                            <div class="profile-info-sub">
+                                                <div class="info-set">
+                                                    <i class="fas fa-id-card fa-icon"></i>
+                                                    <strong>ID Number : </strong>
+                                                    <span class="profile-detail" id="farmer-id">
+                                                        {{ grower.id }}
+                                                    </span>
+                                                </div>
+                                                <div class="info-set">
+                                                    <i class="fas fa-check-circle fa-icon"></i>
+                                                    <strong>Status : </strong>
+                                                    <span class="profile-detail">
+                                                        {{ grower.grower_status }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="profile-id-name" 
+                                                style="background: rgba(255, 217, 0, 0.777); 
+                                                        border-radius: 100px;
+                                                        padding: 0 0 0 0.5rem;">
+                                                <div class="name">
+                                                    <i class="fas fa-user fa-icon"></i>
+                                                    <span class="profile-detail" id="farmer-name" 
+                                                        style="font-size: large; color: black;">
+                                                        {{ grower.name }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="profile-info-sub">
+                                                <div class="info-set">
+                                                    <i class="fas fa-calendar fa-icon"></i>
+                                                    <strong>Date of Birth : </strong>
+                                                    <span class="profile-detail">
+                                                        {{ grower.date_of_birth }}
+                                                    </span>
+                                                </div>
+                                                <div class="info-set">
+                                                    <i class="fas fa-birthday-cake fa-icon"></i>
+                                                    <strong>Age : </strong> 
+                                                    <span class="profile-detail">
+                                                        {{ grower.age }}
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <div class="profile-info-sub">
+                                                <div class="info-set">
+                                                    <i class="fas fa-phone fa-icon"></i><strong>Phone : </strong> 
+                                                    <span
+                                                    class="profile-detail">{{ grower.phone_number }}
+                                                </span>
+                                            </div>
+                                                <div class="info-set">
+                                                    <i class="fas fa-venus-mars fa-icon"></i>
+                                                    <strong>Gender : </strong> 
+                                                    <span class="profile-detail">
+                                                        {{ grower.gender }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="info-set">
+                                                <i class="fas fa-envelope fa-icon"></i><strong>Email : </strong> 
+                                                <span class="profile-detail">{{ grower.email }}</span>
+                                            </div>
+                                            <div class="info-set">
+                                                <i class="fas fa-map-marker-alt fa-icon"></i><strong>Address : </strong>
+                                                <span class="profile-detail">{{ grower.address }}</span>
+                                            </div>
+                                            <div class="info-set">
+                                                <i class="fas fa-map-marker fa-icon"></i><strong>Location : </strong>
+                                                <span class="profile-detail">{{ grower.location }}</span>
+                                            </div>
+                                            <div class="info-set">
+                                                <i class="fas fa-certificate fa-icon"></i><strong>Certification & Compliance : </strong> 
+                                                <span class="profile-detail">{{ grower.certification_type }}<span>
+                                            </div>
+                                        </div>
+
+                                        <!-- QR Code -->
+                                        <div class="qr-section"
+                                            style="display: flex; justify-content: center; align-items: center;">
+                                            <div class="qr-container"
+                                                style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+                                                <div class="section-title"><i class="fas fa-qrcode fa-icon"></i> Scan QR Code</div>
+                                                <div class="info-set"><img src="{{ grower.qr_code.url }}" alt="Grower QR Code" class="qr-img"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!--<div class="section">-->
+                                        <!-- Farm KopIS Logo container -->
+                                        <div class="kopis-logo-container">
+                                            <img src="{% static 'assets/images/DC9AB7FA.png' %}" alt="KopIS Logo" class="logo-kopis">
+                                        </div>
+                                    <!--</div>-->
+
+                                    <!-- Farm Details -->
+                                    <div class="section">
+                                        <h3 class="section-title"><i class="fas fa-leaf fa-icon"></i>Farm Information
+                                        </h3>
+                                        <div class="details-grid">
+                                            <div class="info-set"><i class="fas fa-user-friends fa-icon"></i><strong>Farm Group:</strong>
+                                                <span class="profile-detail">{{ grower.farmer_group }}</span></div>
+                                            <div class="info-set"><i class="fas fa-campground fa-icon"></i><strong>Farm Name:</strong>
+                                                <span class="profile-detail">{{ grower.farm_name }}</span></div>
+                                            <div class="info-set"><i class="fas fa-map-marker fa-icon"></i><strong>Location:</strong>
+                                                <span class="profile-detail">{{ grower.farm_location }}</span></div>
+                                            <div class="info-set"><i class="fas fa-location-arrow fa-icon"></i><strong>GPS
+                                                    Coordinates:</strong> <span class="profile-detail">{{ grower.gps_coordinates }}</span></div>
+                                            <div class="info-set"><i class="fas fa-city fa-icon"></i><strong>Village:</strong> <span
+                                                    class="profile-detail">{{ grower.village.name }}</span></div>
+                                            <div class="info-set"><i class="fas fa-city fa-icon"></i><strong>LLG:</strong> <span
+                                                    class="profile-detail">{{ grower.village.ward.name }}</span></div>
+                                            <div class="info-set"><i class="fas fa-city fa-icon"></i><strong>District:</strong> <span
+                                                    class="profile-detail">{{ grower.village.ward.district.name }}</span></div>
+                                            <div class="info-set"><i class="fas fa-city fa-icon"></i><strong>Province:</strong> <span
+                                                    class="profile-detail">{{ grower.village.ward.district.province.name }}</span></div>
+                                            <div class="info-set"><i class="fas fa-cube fa-icon"></i><strong>Coffee Block Type:</strong>
+                                                <span class="profile-detail">{{ grower.coffee_block_type }}</span></div>
+                                            <div class="info-set"><i class="fas fa-coffee fa-icon"></i><strong>Coffee Variety
+                                                    (A/R/L):</strong> <span class="profile-detail">{{ grower.coffee_type }}</span></div>
+                                            <div class="info-set"><i class="fas fa-tree fa-icon"></i><strong>Coffee Trees:</strong> <span
+                                                    class="profile-detail">{{ grower.coffee_trees }}</span></div>
+                                            <div class="info-set"><i
+                                                    class="fas fa-ruler-horizontal fa-icon"></i><strong>Hectares:</strong>
+                                                <span class="profile-detail">{{ grower.coffee_ha }}</span></div>
+                                            <div class="info-set"><i class="fas fa-boxes fa-icon"></i><strong>Green Bean Bags
+                                                    (Annual):</strong> <span class="profile-detail">{{grower.greenbean_bags_per_annum }}</span>
+                                            </div>
+                                            <div class="info-set"><i class="fas fa-money-check-alt fa-icon"></i><strong>Cherry Sold to
+                                                    (Licence Operator):</strong> <span class="profile-detail">{{ grower.cherry_sold_to }}</span></div>
+                                            <div class="info-set"><i class="fas fa-money-check-alt fa-icon"></i><strong>Parchement Sold
+                                                    to (Licence Operator):</strong> <span class="profile-detail">{{ grower.parchment_sold_to }}</span></div>
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <!-- Bank Details -->
+                                    <div class="section">
+                                        <h3 class="section-title"><i class="fas fa-piggy-bank fa-icon"></i>Bank
+                                            Information</h3>
+                                        <div class="details-grid">
+                                            <div class="info-set"><i class="fas fa-university fa-icon"></i><strong>Bank Name:</strong>
+                                                <span class="profile-detail">{{ grower.bank_name }}</span></div>
+                                            <div class="info-set"><i class="fas fa-hashtag fa-icon"></i><strong>Bank Account
+                                                    Number:</strong> <span class="profile-detail">{{ grower.account_number }}</span></div>
+                                            <div class="info-set"><i class="fas fa-user-circle fa-icon"></i><strong>Bank Account
+                                                    Name:</strong> <span class="profile-detail">{{ grower.account_name }}</span></div>
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <!-- Dates Details -->
+                                    <div class="section">
+                                        <h3 class="section-title"><i
+                                                class="fas fa-calendar-alt fa-icon"></i>Registration Details</h3>
+                                        <div class="details-grid">
+                                            <div class="info-set"><i class="fas fa-calendar-day fa-icon"></i><strong>Registration
+                                                    Date:</strong> <span class="profile-detail">{{ grower.registration_date }}</span></div>
+                                            <div class="info-set"><i class="fas fa-id-badge fa-icon"></i><strong>Registration
+                                                    Number:</strong> <span class="profile-detail">{{ grower.registration_number }}</span></div>
+                                            <div class="info-set"><i class="fas fa-calendar-alt fa-icon"></i><strong>Renewal
+                                                    Date:</strong> <span class="profile-detail">{{ grower.renewal_date }}</span></div>
+                                            <div class="info-set"><i class="fas fa-calendar-times fa-icon"></i><strong>Expiry
+                                                    Date:</strong> <span class="profile-detail">{{ grower.expiry_date }}</span></div>
+                                            <div class="info-set"><i class="fas fa-calendar-plus fa-icon"></i><strong>Date
+                                                    Updated:</strong> <span class="profile-detail">{{ grower.date_updated }}</span></div>
+                                            <div class="info-set"><i class="fas fa-history fa-icon"></i><strong>Year:</strong> <span
+                                                    class="profile-detail">{{ grower.year }}</span></div>
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <!-- Official Use -->
+                                    <div style="display: flex; width: 100%; justify-content: space-between; z-index: 1;">
+                                        <div class="section">
+                                            <h3 class="section-title"><i class="fas fa-user-tie fa-icon"></i>Official Use</h3>
+                                            <div class="details-grid">
+                                                <div class="info-set"><i class="fas fa-user-check fa-icon"></i><strong>Verified
+                                                        By:</strong> <span class="profile-detail">{{ grower.verified_by }}</span></div>
+                                                <div class="info-set"><i class="fas fa-briefcase fa-icon"></i><strong>Position:</strong>
+                                                    <span class="profile-detail">{{ grower.position }}</span></div>
+                                                <div class="info-set"><i class="fas fa-calendar-alt fa-icon"></i>
+                                                    <strong>Date of Verification:</strong> <span class="profile-detail">{{ grower.date_of_verification }}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="cover"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="footer mt-4">
+                    <div class="text-center mt-4">
+                        <a href="{% url 'grower_list' %}" class="btn btn-primary">Back to Grower List</a>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button class="btn btn-primary" onclick="downloadPDF()">Download PDF</button>
+                        <button class="btn btn-primary" onclick="downloadJPG()">Download JPG</button>
+                    </div>
+
+                    <!-- JavaScript for JPG and PDF Download -->
+                    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+                    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+                    <script>
+                        async function downloadPDF() {
+                            const { jsPDF } = window.jspdf;
+                            const content = document.getElementById("profile-content");
+                    
+                            // Extract FULLNAME and ID
+                            const fullName = document.getElementById("farmer-name").textContent.trim();
+                            const farmerId = document.getElementById("farmer-id").textContent.trim();
+                    
+                            // Construct the file name
+                            const fileName = `${fullName}-${farmerId}-KOPIS.pdf`;
+                    
+                            // Use html2canvas to capture the content as an image
+                            html2canvas(content, { scale: 2 }).then(canvas => {
+                                const imgData = canvas.toDataURL("image/png"); // Convert to image
+                                const pdf = new jsPDF("p", "mm", "a4"); // Create PDF document
+                    
+                                const imgWidth = 210; // A4 width in mm
+                                const pageHeight = 297; // A4 height in mm
+                                const imgHeight = (canvas.height * imgWidth) / canvas.width; // Scale proportionally
+                    
+                                // Adjust the height to fit within a single page
+                                if (imgHeight > pageHeight) {
+                                    const ratio = pageHeight / imgHeight;
+                                    const newImgHeight = imgHeight * ratio;
+                                    const newImgWidth = imgWidth * ratio;
+                    
+                                    pdf.addImage(imgData, "PNG", 0, 0, newImgWidth, newImgHeight);
+                                } else {
+                                    pdf.addImage(imgData, "PNG", 0, 0, imgWidth, imgHeight);
+                                }
+                    
+                                // Save the PDF with the constructed file name
+                                pdf.save(fileName);
+                            });
+                        }
+                    
+                        function downloadJPG() {
+                            // Extract FULLNAME and ID
+                            const fullName = document.getElementById("farmer-name").textContent.trim();
+                            const farmerId = document.getElementById("farmer-id").textContent.trim();
+                    
+                            // Construct the file name
+                            const fileName = `${fullName}-${farmerId}-KOPIS.jpg`;
+                    
+                            // Use html2canvas to capture the content as an image
+                            html2canvas(document.getElementById('profile-content')).then(canvas => {
+                                let link = document.createElement('a');
+                                link.href = canvas.toDataURL('image/jpeg');
+                                link.download = fileName; // Use the constructed file name
+                                link.click();
+                            });
+                        }
+                    </script>
+
+                </footer>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

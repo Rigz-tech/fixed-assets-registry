@@ -1,0 +1,90 @@
+{% load static %}
+{% for consumption in consumptions %}
+<tr>
+    <!-- Date Column -->
+    <td class="date-cell">
+        {{ consumption.consumption_date|date:"Y-m-d" }}
+    </td>
+
+    <!-- Patient Column -->
+    <td class="patient-name">
+        <a href="{% url 'patient_detail' consumption.patient.pk %}">
+            {{ consumption.patient.user.get_full_name }}
+        </a>
+    </td>
+
+    <!-- Item Column -->
+    <td>
+        {% if consumption.drug %}
+        <span class="consumption-drug">
+            {{ consumption.drug.name }}
+        </span>
+        {% else %}
+        <span class="consumption-custom">
+            {{ consumption.custom_item_name }}
+        </span>
+        {% endif %}
+        <br>
+        <small class="text-muted">{{ consumption.get_unit_of_measure_display }}</small>
+    </td>
+
+    <!-- Quantity Column -->
+    <td class="quantity-cell">
+        {{ consumption.quantity }}
+    </td>
+
+    <!-- Prescriber Column -->
+    <td>
+        {% if consumption.prescriber %}
+        {{ consumption.prescriber.user.get_full_name }}
+        <br>
+        <small class="text-muted">{{ consumption.get_prescriber_type_display }}</small>
+        {% else %}
+        -
+        {% endif %}
+    </td>
+
+    <!-- Actions Column -->
+    <td>
+        <div class="crud-btns">
+            <!-- View Button -->
+            <div>
+                <a href="{% url 'medical_consumption_detail' consumption.pk %}"
+                    class="btn btn-icon-only btn-outline-info btn-sm btn-pill"
+                    title="View Details">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+
+            {% if perms.pharmacy.change_medicalconsumption %}
+                <!-- Edit Button -->
+                <div>
+                    <a href="{% url 'medical_consumption_update' consumption.pk %}" 
+                        class="btn btn-icon-only btn-warning btn-sm btn-pill"
+                        title="Edit">
+                        <i class="fa fa-edit"></i>
+                    </a>
+                </div>
+            {% endif %}
+
+            {% if perms.pharmacy.delete_medicalconsumption %}
+                <!-- Delete Button -->
+                <div>
+                    <a href="{% url 'medical_consumption_delete' consumption.pk %}"
+                        class="btn btn-icon-only btn-outline-danger btn-sm btn-pill"
+                        title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="6" class="text-center text-muted py-4">
+        No consumption records found matching your filters.
+        {% if request.GET %}Try adjusting your search criteria.{% endif %}
+    </td>
+</tr>
+{% endfor %}

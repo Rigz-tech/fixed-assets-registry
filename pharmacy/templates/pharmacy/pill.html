@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pill Card Layout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .pill-card {
+            display: flex;
+            width: 80%;
+            margin: 40px auto;
+            height: 120px;
+            border-radius: 60px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+        }
+
+        .pill-left,
+        .pill-center,
+        .pill-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .pill-left {
+            width: 25%;
+            background-color: #e63946;
+            /* red tone */
+            font-size: 2rem;
+        }
+
+        .pill-center {
+            width: 50%;
+            background-color: #1d3557;
+            /* dark blue */
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .pill-right {
+            width: 25%;
+            background-color: #2a9d8f;
+            /* greenish blue */
+            font-size: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="pill-card">
+        <div class="pill-left">
+            <i class="fas fa-user"></i>
+        </div>
+        <div class="pill-center">
+            <div>
+                <strong>Main Content</strong><br>
+                Description or label can go here.
+            </div>
+        </div>
+        <div class="pill-right">
+            <i class="fas fa-cog"></i>
+        </div>
+    </div>
+
+</body>
+
+</html>

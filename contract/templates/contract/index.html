@@ -1,0 +1,209 @@
+{% extends "./layouts/base.html" %}
+
+{% load static %}
+
+{% block title %} CEMFS {% endblock %}
+
+<!-- Specific Page CSS goes HERE  -->
+
+{% block content %}
+{% block stylesheets %}
+<style>
+    :root {
+        --cemfs-primary: linear-gradient(to right, maroon, blue);
+    }
+    .greet {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .cemfs {
+        font-weight: 300;
+        font-size: 1rem;
+        background: var(--cemfs-primary);
+        padding: 7px 14px 7px 14px;
+        border-radius: 77px;
+        color: white;
+    }
+    .icon-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+    .crud {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+    .crud-head {
+        width: 20%;
+    }
+    .crud-btns {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 70%;
+    }
+
+    .lead {
+        font-size: medium;
+    }
+
+    @media (max-width:600px) {
+    .profile-header {
+        margin-top: 100px !important;
+    }
+}
+</style>
+{% endblock stylesheets %}
+
+<section class="section section bg-soft pb-5 overflow-hidden z-2">
+    <div class="container z-2">
+        <div class="row justify-content-center text-center pt-3">
+            <div class="col-lg-8 col-xl-8">
+                <!-- Your content here -->
+                {% include './includes/profile_header.html' %}
+                {% comment %}
+                <div class="carousel">
+                    
+                </div>
+                {% endcomment %}
+                <div class="greet">
+                    <div class="lead px-md-3" style="font-size: larger; font-weight: bold; color: mediumblue;">Welcome to </div>
+                    <div class="cemfs display-3 shadow-soft border border-light" style="font-size: x-large; font-weight: bold;">
+                        <i class="fas fa-leaf mr-2"></i>CIC Content Management System<i class="fas fa-coffee ml-2"></i>
+                    </div>
+                    <div class="lead px-md-3">
+                        <strong>Coffee Industry Corporation Ltd (CICL)</strong><br>
+                        Database Hub and Information Portal
+                    </div>
+                </div>
+                <hr>
+                <div class="shorts-container mt-4">
+                    {% include "./components/views_shortcut_links.html" %}
+                </div>
+                <br>
+                <hr>
+                <br>
+                <div>Click Labels below to Flip down each form.</div>
+                {% include './includes/forms/forms.html' %}
+                <hr>
+                {% comment %}
+                <!--
+                <div class="d-flex flex-column flex-wrap flex-md-row justify-content-md-center mb-5 mt-50">
+                    <div>
+                        <a href="{% url 'index' %}" class="btn btn-primary">
+                            <span class="fas fa-home mr-2"></span> HOME
+                        </a>
+                    </div>
+                </div>
+                <a href="https://themesberg.com/" target="_blank" class="d-flex justify-content-center flex-column">
+                    <img src="{% static 'assets/img/brand/ciclogo.svg' %}" height="25" class="mb-3" alt="CIC Logo">
+                    <span class="text-muted font-small">A CIC service</span>
+                </a>
+                -->  
+                {% endcomment %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% comment %}
+{% include './index_components.html' %}
+{% endcomment %}
+
+{% endblock content %}
+
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+<script>
+    document.body.addEventListener('htmx:afterSwap', function(event) {
+        if (event.detail.target.id === 'message') {
+            const response = JSON.parse(event.detail.xhr.response);
+            const messageDiv = document.getElementById('message');
+
+            if (response.success) {
+                messageDiv.innerHTML = `<div class="alert alert-success">${response.message}</div>`;
+                document.querySelector('form').reset();
+            } else if (response.errors) {
+                const errorMessages = Object.values(response.errors).flat().join('<br>');
+                messageDiv.innerHTML = `<div class="alert alert-danger">${errorMessages}</div>`;
+            } else {
+                messageDiv.innerHTML = `<div class="alert alert-danger">${response.message}</div>`;
+            }
+        }
+    });
+</script>
+
+<script>
+    function goToHomeAndClickButton() {
+    // Django will render the URL as a string within the script
+    const homeUrl = "{% url 'index' %}";
+
+    // Get the current page's URL
+    const currentPage = window.location.pathname;
+
+    // Function to open the accordion
+    function openAccordion() {
+        const accordionLink = document.querySelector('#headingContract a');
+        if (accordionLink) {
+            const collapseElementId = accordionLink.getAttribute('data-target');
+            const collapseElement = document.querySelector(collapseElementId);
+            if (collapseElement && !collapseElement.classList.contains('show')) {
+                // Manually show the collapse element using Bootstrap's collapse method
+                $(collapseElement).collapse('show');
+            }
+        } else {
+            console.error("Accordion with id 'headingContract' not found.");
+        }
+    }
+
+    // Check if the current page matches the homeUrl
+    if (currentPage === homeUrl) {
+        // We're already on the home page, open the accordion
+        window.addEventListener('load', openAccordion);
+    } else {
+        // We're on a different page, navigate to the home page
+        window.location.href = homeUrl;
+
+        // Once the page has loaded, open the accordion
+        window.addEventListener('load', openAccordion);
+    }
+}
+</script>
+<script>
+    document.getElementById('openAccordionButton').addEventListener('click', function() {
+    const accordionLink = document.querySelector('#headingContract a');
+    if (accordionLink) {
+        const collapseElementId = accordionLink.getAttribute('data-target');
+        const collapseElement = document.querySelector(collapseElementId);
+        if (collapseElement && !collapseElement.classList.contains('show')) {
+            // Manually show the collapse element using Bootstrap's collapse method
+            $(collapseElement).collapse('show');
+        }
+    } else {
+        console.error("Accordion with id 'headingContract' not found.");
+    }
+});
+
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Check if the query parameter "success" is present
+      const urlParams = new URLSearchParams(window.location.search);
+      const success = urlParams.get('success');
+      
+      // If "success" parameter is found, show the modal
+      if (success === 'true') {
+        $('#successModal').modal('show');
+      }
+    });
+  </script>
+  
+{% endblock javascripts %}

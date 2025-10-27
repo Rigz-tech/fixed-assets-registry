@@ -1,0 +1,8 @@
+<!-- contract_mini_cart.html -->
+<div class="contract-card">
+    <h4>{{ contract.cic_contract_number }}</h4>
+    <p>{{ contract.exporter.exporter_name }}</p>
+    <p>Status: {{ contract.get_contract_status_display }}</p>
+    <a href="{% url 'request_contract_approval' contract.id %}" class="btn btn-primary">Request Approval</a>
+    <a href="{% url 'approve_contract' contract.id %}" class="btn btn-success">Approve Contract</a>
+</div>

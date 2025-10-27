@@ -1,0 +1,705 @@
+{% extends 'inventory/base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}Inventory Items - Inventory Management System{% endblock %}
+
+{% block page_title %}Inventory Items{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:item_list' %}"
+            class="text-sm font-medium text-gray-500 hover:text-gray-700">Items</a>
+    </div>
+</li>
+{% endblock %}
+
+{% block page_actions %}
+<div class="flex space-x-3 my-4">
+    <a href="{% url 'inventory:item_create' %}"
+        class="ml-3 inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        <i class="fas fa-plus mr-2"></i> Add New Item
+    </a>
+    <a href="{% url 'inventory:item_export_pdf' %}?{{ request.GET.urlencode }}"
+        class="ml-3 inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        <i class="fas fa-file-pdf mr-2 text-red-600"></i> Export PDF
+    </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="bg-gray-800 shadow rounded-lg overflow-hidden">
+    <!-- Enhanced Filters and Search -->
+    <div class="px-6 py-6 border-b border-gray-700 bg-gray-700 rounded-t-lg">
+        <form method="get" class="space-y-6" id="filter-form">
+            <!-- Header Section -->
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Inventory Items</h2>
+                    <p class="text-sm text-gray-400 mt-1">Filter and search your inventory</p>
+                </div>
+
+                <!-- View Toggle and Search Row -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <!-- View Toggle -->
+                    <div class="flex bg-gray-600 rounded-lg p-1">
+                        <button type="button" id="card-view-btn"
+                            class="flex items-center px-3 py-2 rounded-md text-sm font-medium {% if request.GET.view != 'table' %}bg-indigo-500 text-white{% else %}text-gray-300 hover:text-white{% endif %}">
+                            <i class="fas fa-th-large mr-2"></i> Cards
+                        </button>
+                        <button type="button" id="table-view-btn"
+                            class="flex items-center px-3 py-2 rounded-md text-sm font-medium {% if request.GET.view == 'table' %}bg-indigo-500 text-white{% else %}text-gray-300 hover:text-white{% endif %}">
+                            <i class="fas fa-table mr-2"></i> Table
+                        </button>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="flex-1 min-w-0">
+                        <label for="search-input" class="sr-only">Search inventory</label>
+                        <div class="relative rounded-lg shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-search text-gray-400"></i>
+                            </div>
+                            <input type="text" name="q" value="{{ search_query }}"
+                                class="block w-full pl-10 pr-12 py-3 text-sm border-gray-600 rounded-lg bg-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                                placeholder="Search by name, SKU, description..." id="search-input" />
+                            <!-- Clear search button -->
+                            {% if search_query %}
+                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                <button type="button" class="text-gray-400 hover:text-gray-300" onclick="clearSearch()">
+                                    <i class="fas fa-times-circle"></i>
+                                </button>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Sort Dropdown -->
+                    <div class="w-full sm:w-auto">
+                        <label for="sort-select" class="sr-only">Sort by</label>
+                        <div class="relative">
+                            <select name="sort_by" id="sort-select"
+                                class="block w-full pl-3 pr-10 py-3 text-sm border-gray-600 rounded-lg bg-gray-600 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 appearance-none">
+                                <option value="">Sort by</option>
+                                <option value="name_asc" {% if sort_by == 'name_asc' %} selected {% endif %}>Name A-Z
+                                </option>
+                                <option value="name_desc" {% if sort_by == 'name_desc' %} selected {% endif %}>Name Z-A
+                                </option>
+                                <option value="sku_asc" {% if sort_by == 'sku_asc' %} selected {% endif %}>SKU A-Z</option>
+                                <option value="sku_desc" {% if sort_by == 'sku_desc' %} selected {% endif %}>SKU Z-A
+                                </option>
+                                <option value="quantity_asc" {% if sort_by == 'quantity_asc' %} selected {% endif %}>
+                                    Quantity Low-High</option>
+                                <option value="quantity_desc" {% if sort_by == 'quantity_desc' %} selected {% endif %}>
+                                    Quantity High-Low</option>
+                                <option value="price_asc" {% if sort_by == 'price_asc' %} selected {% endif %}>Price
+                                    Low-High</option>
+                                <option value="price_desc" {% if sort_by == 'price_desc' %} selected {% endif %}>Price
+                                    High-Low</option>
+                                <option value="date_asc" {% if sort_by == 'date_asc' %} selected {% endif %}>Date Old-New
+                                </option>
+                                <option value="date_desc" {% if sort_by == 'date_desc' %} selected {% endif %}>Date New-Old
+                                </option>
+                            </select>
+                            <div
+                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-300">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Filters - Collapsible Section -->
+            <div x-data="{ filtersOpen: false }">
+                <!-- Toggle Button -->
+                <div class="flex justify-center mt-4">
+                    <button type="button" @click="filtersOpen = !filtersOpen"
+                        class="inline-flex items-center px-4 py-2 border border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-300 bg-gray-600 hover:bg-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <i class="fas fa-filter mr-2"></i>
+                        <span x-text="filtersOpen ? 'Hide Filters' : 'Show Filters'"></span>
+                        <i class="fas ml-2" :class="filtersOpen ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                    </button>
+                </div>
+
+                <!-- Filters Content -->
+                <div x-show="filtersOpen" x-transition:enter="transition ease-out duration-200"
+                    x-transition:enter-start="opacity-0 transform scale-95"
+                    x-transition:enter-end="opacity-100 transform scale-100"
+                    class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                    <!-- Category Filter -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Category</label>
+                        <div class="relative">
+                            <select name="category" onchange="this.form.submit()"
+                                class="block w-full pl-3 pr-10 py-2 text-sm border-gray-600 rounded-md bg-gray-600 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 appearance-none">
+                                <option value="">All Categories</option>
+                                {% for category in categories %}
+                                <option value="{{ category.id }}" {% if category_filter == category.id|stringformat:"s" %} selected {% endif %}>{{ category.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <div
+                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-300">
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Supplier Filter -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Supplier</label>
+                        <div class="relative">
+                            <select name="supplier" onchange="this.form.submit()"
+                                class="block w-full pl-3 pr-10 py-2 text-sm border-gray-600 rounded-md bg-gray-600 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 appearance-none">
+                                <option value="">All Suppliers</option>
+                                {% for supplier in suppliers %}
+                                <option value="{{ supplier.id }}" {% if supplier_filter == supplier.id|stringformat:"s" %} selected {% endif %}>{{ supplier.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <div
+                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-300">
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Filter -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Location</label>
+                        <div class="relative">
+                            <select name="location" onchange="this.form.submit()"
+                                class="block w-full pl-3 pr-10 py-2 text-sm border-gray-600 rounded-md bg-gray-600 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 appearance-none">
+                                <option value="">All Locations</option>
+                                {% for location in locations %}
+                                <option value="{{ location.id }}" {% if location_filter == location.id|stringformat:"s" %} selected {% endif %}>{{ location.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <div
+                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-300">
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Program Filter -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Program</label>
+                        <div class="relative">
+                            <select name="program" onchange="this.form.submit()"
+                                class="block w-full pl-3 pr-10 py-2 text-sm border-gray-600 rounded-md bg-gray-600 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 appearance-none">
+                                <option value="">All Programs</option>
+                                {% for program in programs %}
+                                <option value="{{ program.id }}" {% if program_filter == program.id|stringformat:"s" %} selected {% endif %}>{{ program.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <div
+                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-300">
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Office Filter -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Office</label>
+                        <div class="relative">
+                            <select name="office" onchange="this.form.submit()"
+                                class="block w-full pl-3 pr-10 py-2 text-sm border-gray-600 rounded-md bg-gray-600 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 appearance-none">
+                                <option value="">All Offices</option>
+                                {% for office in offices %}
+                                <option value="{{ office.id }}" {% if office_filter == office.id|stringformat:"s" %} selected {% endif %}>{{ office.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <div
+                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-300">
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stock Status Filter -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Stock Status</label>
+                        <div class="relative">
+                            <select name="stock_status" onchange="this.form.submit()"
+                                class="block w-full pl-3 pr-10 py-2 text-sm border-gray-600 rounded-md bg-gray-600 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 appearance-none">
+                                <option value="">All Status</option>
+                                <option value="low" {% if stock_status == 'low' %} selected {% endif %}>Low Stock</option>
+                                <option value="in_stock" {% if stock_status == 'in_stock' %} selected {% endif %}>In Stock
+                                </option>
+                                <option value="out" {% if stock_status == 'out' %} selected {% endif %}>Out of Stock
+                                </option>
+                            </select>
+                            <div
+                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-300">
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price Range Filters -->
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Price Range</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <span class="text-gray-400 text-sm">$</span>
+                                </div>
+                                <input type="number" name="min_price" value="{{ min_price }}" step="0.01" min="0"
+                                    class="block w-full pl-7 pr-3 py-2 text-sm border-gray-600 rounded-md bg-gray-600 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                                    placeholder="Min" onchange="this.form.submit()">
+                            </div>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <span class="text-gray-400 text-sm">$</span>
+                                </div>
+                                <input type="number" name="max_price" value="{{ max_price }}" step="0.01" min="0"
+                                    class="block w-full pl-7 pr-3 py-2 text-sm border-gray-600 rounded-md bg-gray-600 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                                    placeholder="Max" onchange="this.form.submit()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-end space-x-3 md:col-span-2 lg:col-span-4 justify-end">
+                        <button type="submit"
+                            class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            <i class="fas fa-filter mr-2"></i> Apply Filters
+                        </button>
+                        <a href="{% url 'inventory:item_list' %}"
+                            class="inline-flex items-center px-4 py-2 border border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-300 bg-gray-600 hover:bg-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            <i class="fas fa-times mr-2"></i> Clear All
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Content Area -->
+    <div class="p-6">
+        <!-- Search Results Info -->
+        {% if search_query %}
+        <div class="mb-4 p-3 bg-indigo-900 rounded-md">
+            <p class="text-sm text-indigo-200">
+                Showing results for: <strong>"{{ search_query }}"</strong>
+                <a href="{% url 'inventory:item_list' %}" class="ml-2 text-indigo-300 hover:text-indigo-100">
+                    <i class="fas fa-times"></i> Clear search
+                </a>
+            </p>
+        </div>
+        {% endif %}
+
+        <!-- View Toggle Content -->
+        {% if request.GET.view == 'table' %}
+        <!-- Table View -->
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-700">
+                <thead class="bg-gray-700">
+                    <tr>
+                        <th scope="col"
+                            class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                            Item
+                        </th>
+                        <th scope="col"
+                            class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                            SKU
+                        </th>
+                        <th scope="col"
+                            class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                            Category
+                        </th>
+                        <th scope="col"
+                            class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                            Quantity
+                        </th>
+                        <th scope="col"
+                            class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                            Price
+                        </th>
+                        <th scope="col"
+                            class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                            Status
+                        </th>
+                        <th scope="col"
+                            class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                            Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="bg-gray-800 divide-y divide-gray-700">
+                    {% for item in items %}
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 h-10 w-10">
+                                    {% if item.picture %}
+                                    <img class="h-10 w-10 rounded-md object-cover" src="{{ item.picture.url }}"
+                                        alt="{{ item.name }}">
+                                    {% else %}
+                                    <div class="h-10 w-10 rounded-md bg-gray-600 flex items-center justify-center">
+                                        <i class="fas fa-box text-gray-400"></i>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                <div class="ml-4">
+                                    <div class="text-sm font-medium text-white">{{ item.name }}</div>
+                                    <div class="text-xs text-gray-400">{{ item.location.name|default:"No location" }}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                            {{ item.sku }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                            {{ item.category.name|default:"-" }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                            {{ item.quantity }} {{ item.unit.abbreviation|default:"" }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                            ${{ item.cost_price }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            {% if item.quantity <= item.reorder_level and item.quantity > 0 %}
+                                <span class="px-2 py-1 text-xs font-semibold bg-amber-500 text-white rounded-full">Low Stock</span>
+                                {% elif item.quantity == 0 %}
+                                <span class="px-2 py-1 text-xs font-semibold bg-red-600 text-white rounded-full">Out of Stock</span>
+                                {% else %}
+                                <span class="px-2 py-1 text-xs font-semibold bg-green-600 text-white rounded-full">In Stock</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <div class="flex space-x-2">
+                                <a href="{% url 'inventory:item_detail' item.sku %}"
+                                    class="text-indigo-400 hover:text-indigo-300">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{% url 'inventory:item_update' item.sku %}"
+                                    class="text-indigo-400 hover:text-indigo-300">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'inventory:item_delete' item.sku %}"
+                                    class="text-red-400 hover:text-red-300">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="px-6 py-4 text-center text-sm text-gray-400">
+                            No inventory items found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <!-- Card View -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {% for item in items %}
+            <!-- Ultra Compact Item Card -->
+            <div class="bg-gray-700 rounded-lg border border-gray-600 shadow-sm overflow-hidden">
+                <!-- Image as background with overlay content -->
+                <div class="relative h-40 bg-gray-600 overflow-hidden">
+                    {% if item.picture %}
+                    <img src="{{ item.picture.url }}" alt="{{ item.name }}" class="w-full h-full object-cover absolute inset-0">
+                    <div class="absolute inset-0"></div>
+                    {% else %}
+                    <div class="w-full h-full flex items-center justify-center bg-gray-600">
+                        <i class="fas fa-box text-4xl text-gray-400"></i>
+                    </div>
+                    {% endif %}
+                
+                    <!-- Enhanced Header with ID, name and SKU -->
+                    <div class="absolute top-0 left-0 right-0 p-2 bg-gradient-to-r from-red-700 to-blue-700 flex flex-col rounded-t-lg shadow-md">
+                        <div class="flex items-center justify-between w-full mb-1">
+                            <!-- ID and Name -->
+                            <div class="flex items-center space-x-2 truncate">
+                                <div class="px-2 py-1 text-xs font-bold text-gray-300">{{ item.id }}</div>
+                                <div class="text-sm font-bold text-white truncate">{{ item.name }}</div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Center area with stock status and quantity badges -->
+                    <div class="absolute top-7 inset-0 flex items-center justify-between">
+                        <!-- Stock status badge -->
+                        <div class="flex flex-col items-center justify-center w-14 h-14 bg-gray-800 opacity-75 rounded-tr-[1rem] rounded-br-[1rem]">
+                            <span class="text-xs text-gray-300 mb-1">Status</span>
+                            <span class="text-xs font-medium px-1 py-0.5 rounded 
+                                                {% if item.quantity <= item.reorder_level and item.quantity > 0 %} bg-amber-500 text-white
+                                                {% elif item.quantity == 0 %} bg-red-600 text-white
+                                                {% else %} bg-green-600 text-white {% endif %}">
+                                {% if item.quantity <= item.reorder_level and item.quantity > 0 %} Low
+                                {% elif item.quantity == 0 %} Out
+                                {% else %} In 
+                                {% endif %}
+                            </span>
+                        </div>
+                
+                        <!-- Quantity badge -->
+                        <div class="flex flex-col items-center justify-center w-14 h-14 bg-gray-800 opacity-75 rounded-tl-[1rem] rounded-bl-[1rem]">
+                            <div>
+                                <span class="text-xs text-gray-300 mb-1">Qty: </span>
+                                <span class="text-sm font-bold 
+                                                {% if item.needs_reorder %}text-red-400{% else %}text-green-400{% endif %}">
+                                    {{ item.quantity }}
+                                </span>
+                            </div>
+                            <span class="text-xxs text-gray-300 mt-0.5">{{ item.unit.abbreviation }}</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- SKU and Additional Info -->
+                <div class="flex items-center justify-between w-full  bg-gray-800">
+                    <span class="text-xs font-mono text-gray-300 px-2 py-1 rounded">#{{ item.sku }}</span>
+                </div>
+                <!-- Compact details section -->
+                <div class="p-3">
+                    <!-- First row: Prices -->
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="text-left">
+                            <span class="text-xs text-gray-400 block">Cost Price</span>
+                            <span class="text-sm font-bold text-white">${{ item.cost_price }}</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-gray-400 block">Sell Price</span>
+                            <span class="text-sm font-bold text-green-400">${{ item.selling_price }}</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Second row: Category and Location -->
+                    <div class="flex justify-between items-center text-xs mb-2">
+                        <div class="flex items-center">
+                            <i class="fas fa-tag text-gray-400 mr-1"></i>
+                            <span class="text-gray-300 uppercase">{{ item.category.name|default:"-" }}</span>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="flex justify-between items-center text-xs mb-2">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-gray-400 mr-1"></i>
+                            <span class="text-gray-300">{{ item.location.name|default:"-" }}</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Third row: Supplier and additional info -->
+                    <div class="flex justify-between items-center text-xs">
+                        <div class="flex items-center">
+                            <i class="fas fa-truck text-gray-400 mr-1"></i>
+                            <span class="text-gray-300">{{ item.supplier.name|default:"-" }}</span>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="flex justify-between items-center text-xs">
+                        <div class="flex items-center">
+                            <i class="fas fa-calendar text-gray-400 mr-1"></i>
+                            <span class="text-gray-300">{{ item.date_created|date:"M d, Y" }}</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional info on hover (optional) -->
+                    <div class="mt-2 pt-2 border-t border-gray-600 text-xs text-gray-400 hidden hover-details">
+                        <div class="grid grid-cols-2 gap-1">
+                            <div>Program: {{ item.program.name|default:"N/A" }}</div>
+                            <div>Office: {{ item.office.name|default:"N/A" }}</div>
+                            {% if item.vehicle_registration %}
+                            <div class="col-span-2">Vehicle: {{ item.vehicle_registration }}</div>
+                            {% endif %}
+                            <div class="col-span-2">Reorder: {{ item.reorder_level }} {{ item.unit.abbreviation }}</div>
+                        </div>
+                        <!-- Footer with description -->
+                        <div class="mt-2 p-3 bg-black bg-opacity-70 rounded-sm">
+                            <p class="text-xs text-gray-300 truncate">{{ item.description|default:"No description provided" }}</p>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex justify-between items-center">
+                                <!-- Left side icons -->
+                                <div>
+                                    <a href="{% url 'inventory:item_detail' sku=item.sku %}" 
+                                        class="w-6 h-6 text-gray-500 hover:text-white rounded-full p-2 flex items-center justify-center hover:bg-blue-500 transition text-xs">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                                <div>
+                                    <a href="{% url 'inventory:item_update' sku=item.sku %}" 
+                                        class="w-6 h-6 text-gray-500 hover:text-white rounded-full p-2 flex items-center justify-center hover:bg-green-500 transition text-xs">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                </div>
+                                <div>
+                                    <a href="{% url 'inventory:item_delete' sku=item.sku %}" 
+                                        class="w-6 h-6 text-gray-500 hover:text-white rounded-full p-2 flex items-center justify-center hover:bg-red-500 transition text-xs">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                                <div>
+                                    <a href="{% url 'inventory:item_create' %}" 
+                                        class="w-6 h-6 text-gray-500 hover:text-white rounded-full p-2 flex items-center justify-center hover:bg-purple-500 transition text-xs">
+                                        <i class="fas fa-plus"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12">
+                <i class="fas fa-box-open text-4xl text-gray-400 mb-4"></i>
+                <h3 class="text-lg font-medium text-white">No inventory items found</h3>
+                <p class="mt-1 text-sm text-gray-400">
+                    {% if search_query %}
+                    No items found for "{{ search_query }}". Try different search terms.
+                    {% else %}
+                    Try adjusting your search or filter criteria.
+                    {% endif %}
+                </p>
+                <div class="mt-6">
+                    <a href="{% url 'inventory:item_list' %}"
+                        class="inline-flex items-center px-4 py-2 border border-gray-600 shadow-sm text-sm font-medium rounded-md text-gray-300 bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 mr-3">
+                        <i class="fas fa-refresh mr-2"></i> Clear Filters
+                    </a>
+                    <a href="{% url 'inventory:item_create' %}"
+                        class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <i class="fas fa-plus mr-2"></i> Add New Item
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <div class="mt-8 flex items-center justify-between border-t border-gray-700 px-4 py-3 sm:px-6">
+            <div class="flex flex-1 items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-400">
+                        Showing <span class="font-medium">{{ page_obj.start_index }}</span> to <span
+                            class="font-medium">{{ page_obj.end_index }}</span> of <span class="font-medium">{{
+                            paginator.count }}</span> results
+                    </p>
+                </div>
+                <div>
+                    <nav class="isolate inline-flex -space-x-px rounded-md shadow-sm" aria-label="Pagination">
+                        {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}{{ query_string }}{% if request.GET.view %}&view={{ request.GET.view }}{% endif %}"
+                            class="relative inline-flex items-center rounded-l-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-600 hover:bg-gray-700 focus:z-20 focus:outline-offset-0">
+                            <span class="sr-only">Previous</span>
+                            <i class="fas fa-chevron-left h-5 w-5"></i>
+                        </a>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                        <a href="?page={{ num }}{{ query_string }}{% if request.GET.view %}&view={{ request.GET.view %}{% endif %}"
+                            aria-current="page"
+                            class="relative z-10 inline-flex items-center bg-indigo-600 px-4 py-2 text-sm font-semibold text-white focus:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">{{
+                            num }}</a>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %} <a
+                            href="?page={{ num }}{{ query_string }}{% if request.GET.view %}&view={{ request.GET.view }}{% endif %}"
+                            class="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-gray-300 ring-1 ring-inset ring-gray-600 hover:bg-gray-700 focus:z-20 focus:outline-offset-0">
+                            {{ num }}</a>
+                            {% endif %}
+                            {% endfor %}
+
+                            {% if page_obj.has_next %}
+                            <a href="?page={{ page_obj.next_page_number }}{{ query_string }}{% if request.GET.view %}&view={{ request.GET.view }}{% endif %}"
+                                class="relative inline-flex items-center rounded-r-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-600 hover:bg-gray-700 focus:z-20 focus:outline-offset-0">
+                                <span class="sr-only">Next</span>
+                                <i class="fas fa-chevron-right h-5 w-5"></i>
+                            </a>
+                            {% endif %}
+                    </nav>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Add Alpine.js if not already included -->
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('search-input');
+        const sortSelect = document.getElementById('sort-select');
+        const filterForm = document.getElementById('filter-form');
+        const cardViewBtn = document.getElementById('card-view-btn');
+        const tableViewBtn = document.getElementById('table-view-btn');
+        let searchTimeout;
+
+        // View toggle functionality
+        if (cardViewBtn && tableViewBtn) {
+            cardViewBtn.addEventListener('click', function () {
+                updateViewParam('card');
+            });
+
+            tableViewBtn.addEventListener('click', function () {
+                updateViewParam('table');
+            });
+        }
+
+        function updateViewParam(view) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('view', view);
+            window.location.href = url.toString();
+        }
+
+        // Submit form on search input enter key
+        if (searchInput) {
+            searchInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    filterForm.submit();
+                }
+            });
+        }
+
+        // Auto-submit sort
+        if (sortSelect) {
+            sortSelect.addEventListener('change', function () {
+                filterForm.submit();
+            });
+        }
+
+        // Auto-submit search with debounce
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    filterForm.submit();
+                }, 500);
+            });
+        }
+
+        // Clear search function
+        window.clearSearch = function () {
+            if (searchInput) {
+                searchInput.value = '';
+                filterForm.submit();
+            }
+        };
+    });
+</script>
+
+<style>
+    .hover-details {
+        display: none;
+    }
+    .bg-gray-700:hover .hover-details {
+        display: block;
+    }
+    .text-xxs {
+        font-size: 0.65rem;
+    }
+</style>
+{% endblock %}

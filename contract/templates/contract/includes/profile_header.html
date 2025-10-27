@@ -1,0 +1,82 @@
+{% load static %}
+
+<style>
+    .user_header {
+        background-color: rgba(233, 233, 233, 0.757);
+        padding: 7px;
+        width: 49%;
+        margin: auto;
+        border-radius: 77px;
+        font-variant-caps: all-small-caps;
+        font-weight: bold;
+        color: maroon;
+    }
+
+    .main-title {
+        text-align: center;
+        font-variant-caps: all-small-caps;
+        font-weight: bold;
+        color: rgb(121, 121, 121);
+    }
+
+    @media (max-width:600px) {
+        .profile-header {
+            margin-top: 100px !important;
+        }
+    }
+</style>
+<h3 class="main-title">CIC Content Management System</h3>
+<div class="card text-center mb-4 mt-4 profile-header">
+    <div class="card-header">
+        <div class="profile-cover rounded"
+            style="background-image: 
+                    url('{% if user.background_image %}{{ user.background_image.url }}{% else %}{% static 'users_backgrounds/default_background.jpg' %}{% endif %}');">
+        </div>
+        <div class="profile-image-small bg-primary rounded-circle shadow-inset p-2 border border-light mx-auto mt-n6">
+            <img src="{% if user.avatar %}{{ user.avatar.url }}{% else %}{% static 'users_img/default_avatar.svg' %}{% endif %}"
+                class="card-img-top rounded-circle" alt="{{ user }}" height="110px" width="auto">
+        </div>
+    </div>
+    <div class="card-body pt-2">
+        <div class="h4 mb-0 user_header shadow-inset border border-light">{{ user.username }}</div>
+        {% comment %}
+        <!--
+                        <div class="comment-content">
+                            <a class="btn btn-sm btn-primary my-4" href="#"><span class="fas fa-user-plus mr-1"></span>
+                                Follow
+                            </a>
+                            <p class="card-text">
+                                Some quick example text to build on the card title and make up the
+                                bulk of the card's content.
+                            </p>
+                            <ul class="list-unstyled d-flex mb-4">
+                                <li>
+                                    <a href="#" target="_blank" aria-label="facebook social link"
+                                        class="icon icon-xs icon-facebook mr-3">
+                                        <span class="fab fa-facebook-f"></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank" aria-label="twitter social link"
+                                        class="icon icon-xs icon-twitter mr-3">
+                                        <span class="fab fa-twitter"></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank" aria-label="slack social link"
+                                        class="icon icon-xs icon-slack mr-3">
+                                        <span class="fab fa-slack-hash"></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank" aria-label="dribbble social link"
+                                        class="icon icon-xs icon-dribbble mr-3">
+                                        <span class="fab fa-dribbble"></span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        -->
+        {% endcomment %}
+    </div>
+</div>

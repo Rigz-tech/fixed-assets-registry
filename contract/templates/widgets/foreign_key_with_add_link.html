@@ -1,0 +1,16 @@
+<div class="input-group">
+    {{ widget }}  <!-- Render the dropdown list -->
+    <div class="input-group-append">
+        {% if add_url_name %}
+            <!-- Add button that opens the add country form in a new tab -->
+            <a href="{% url add_url_name %}?next={{ request.get_full_path }}" class="btn btn-outline-secondary" target="_blank">
+                Add {{ rel_model_name }}
+            </a>
+        {% else %}
+            <!-- Fallback if the URL name is not provided -->
+            <span class="btn btn-outline-secondary disabled">
+                Add {{ rel_model_name }}
+            </span>
+        {% endif %}
+    </div>
+</div>

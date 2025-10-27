@@ -1,0 +1,26 @@
+<style>
+    .banner {
+        background: linear-gradient(to bottom, slateblue, slategray);
+        border-top-left-radius: 7rem;
+        border-top-right-radius: 7rem;
+        color: white;
+        width: 50%;
+        text-transform: uppercase;
+        letter-spacing: 1rem;
+        margin: auto;
+    }
+
+    .app-name {
+        color: mintcream;
+    }
+
+    .banner h3 {
+        font-weight: 700;
+    }
+
+</style>
+
+<div class="banner text-center mt-7 mb-2 pt-2 pb-1">
+    <h3 class="app-name">{{ app_name|default:"CIC PORTAL" }}</h3>
+</div>
+

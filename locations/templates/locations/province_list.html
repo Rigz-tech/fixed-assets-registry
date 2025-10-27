@@ -1,0 +1,46 @@
+{% extends 'pharmacy/crud_templates/base_list.html' %}
+{% load static %}
+
+{% block list_stylesheets %}
+{{ block.super }}
+<style>
+    .stock-low {
+        color: #dc3545;
+        font-weight: bold;
+    }
+
+    .stock-ok {
+        color: #28a745;
+    }
+
+    .expired {
+        color: #dc3545;
+        text-decoration: line-through;
+    }
+
+    .expires-soon {
+        color: #ffc107;
+        font-weight: bold;
+    }
+
+    .drug-code {
+        font-family: monospace;
+        font-size: 0.9rem;
+    }
+</style>
+{% endblock list_stylesheets %}
+
+{% block list_icon %}fa-globe{% endblock %}
+{% block list_title %}PROVINCES{% endblock %}
+{% block list_url %}{% url 'locations:province_list' %}{% endblock %}
+{% block create_url %}{% url 'locations:province_create' %}{% endblock %}
+
+{% block table_headers %}
+<th class="border-0" scope="col"><i class="fas fa-pills mr-2"></i>Name</th>
+<th class="border-0" scope="col"><i class="fas fa-barcode mr-2"></i>Code</th>
+<th class="border-0" scope="col"><i class="fas fa-tasks mr-2"></i>Actions</th>
+{% endblock table_headers %}
+
+{% block table_body %}
+{% include 'locations/partials/province_list_rows.html' %}
+{% endblock table_body %}

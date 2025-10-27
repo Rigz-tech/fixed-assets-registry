@@ -1,0 +1,13 @@
+<form method="post" 
+        hx-delete="{% url 'contract_delete' contract.id %}" 
+        hx-target="#modal-content" 
+        hx-swap="outerHTML">
+    {% csrf_token %}
+    <p>Are you sure you want to delete this contract?</p>
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <button type="button" class="btn btn-secondary" 
+            hx-get="{% url 'contract_list' %}" 
+            hx-target="#modal-content" 
+            hx-swap="outerHTML">Cancel
+    </button>
+</form>

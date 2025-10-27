@@ -1,0 +1,19 @@
+{% extends 'locations/base.html' %}
+
+{% block title %}{% if object %}Edit{% else %}Add{% endif %} Province{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h5>{% if object %}Edit{% else %}Add{% endif %} Province</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="{% url 'locations:province_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

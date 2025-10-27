@@ -1,0 +1,196 @@
+{% extends '../core/base.html' %}
+{% load static %}
+{% block content %}
+<div class="container-scroller">
+    {% include '../components/nav.html' %}
+    <div class="container-fluid page-body-wrapper">
+        {% include '../components/nav2.html' %}
+        <div class="main-panel">
+            <div class="content-wrapper">
+                <div class="kopis-container">
+                    <div class="col-md-8 grid-margin stretch-card">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title">Register Coffee Grower</h4>
+                                <p class="card-description">Fill out the grower information below</p>
+                                <form class="forms-sample" method="post" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    
+                                    <!-- Display form errors -->
+                                    {% if form.errors %}
+                                        <div class="alert alert-danger">
+                                            <ul>
+                                                {% for field in form %}
+                                                    {% for error in field.errors %}
+                                                        <li>{{ field.label }}: {{ error }}</li>
+                                                    {% endfor %}
+                                                {% endfor %}
+                                                {% for error in form.non_field_errors %}
+                                                    <li>{{ error }}</li>
+                                                {% endfor %}
+                                            </ul>
+                                        </div>
+                                    {% endif %}
+                                    
+                                    <!-- Farmer Information -->
+                                    <!-- Add Profile Picture field -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Profile Picture</label>
+                                        <div class="col-sm-9">
+                                            <input type="file" class="form-control" name="profile_pic" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Add Grower Status field (if necessary, since it has a default) -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Grower Status</label>
+                                        <div class="col-sm-9">
+                                            <select class="form-control" name="grower_status">
+                                                <option value="Genuine">Genuine</option>
+                                                <option value="Prospect">Prospect</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Add any other missing fields from the form's Meta.fields here -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Given Name</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control" name="given_name" placeholder="Given Name">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Surname</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control" name="surname" placeholder="Surname">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Middle Name</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control" name="middle_name" placeholder="Middle Name">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Gender</label>
+                                        <div class="col-sm-9">
+                                            <select class="form-control" name="gender">
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Date of Birth</label>
+                                        <div class="col-sm-9">
+                                            <input type="date" class="form-control" name="date_of_birth">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Email</label>
+                                        <div class="col-sm-9">
+                                            <input type="email" class="form-control" name="email" placeholder="Email">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Phone Number</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control" name="phone_number" placeholder="Phone Number">
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Farm Information -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Farm Name</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control" name="farm_name" placeholder="Farm Name">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Farm Location</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control" name="farm_location" placeholder="Farm Location">
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Coffee Details -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Coffee Block Type</label>
+                                        <div class="col-sm-9">
+                                            <select class="form-control" name="coffee_block_type">
+                                                <option value="Smallholder">Smallholder</option>
+                                                <option value="Plantation">Plantation</option>
+                                                <option value="Block">Block</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Coffee Type</label>
+                                        <div class="col-sm-9">
+                                            <select class="form-control" name="coffee_type">
+                                                <option value="Arabica">Arabica</option>
+                                                <option value="Robusta">Robusta</option>
+                                                <option value="Liberica">Liberica</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Number of Coffee Trees</label>
+                                        <div class="col-sm-9">
+                                            <input type="number" class="form-control" name="coffee_trees" placeholder="Number of Coffee Trees">
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Certification and Compliance -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Certification Type</label>
+                                        <div class="col-sm-9">
+                                            <select class="form-control" name="certification_type">
+                                                <option value="Organic Certification">Organic Certification</option>
+                                                <option value="Fair Trade Certification">Fair Trade Certification</option>
+                                                <option value="Other Certification">Other Certification</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary me-2">Submit</button>
+                                    <a href="{% url 'grower_list' %}" class="btn btn-dark">Cancel</a>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer -->
+                <footer class="footer mt-4">
+                    <div class="text-center mt-4">
+                        <button class="btn btn-primary" onclick="downloadPDF()">Download PDF</button>
+                        <button class="btn btn-primary" onclick="downloadJPG()">Download JPG</button>
+                    </div>
+                    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+                    <script>
+                        function downloadJPG() {
+                            html2canvas(document.body).then(canvas => {
+                                let link = document.createElement('a');
+                                link.href = canvas.toDataURL('image/jpeg');
+                                link.download = 'grower_profile.jpg';
+                                link.click();
+                            });
+                        }
+                        function downloadPDF() {
+                            html2canvas(document.body).then(canvas => {
+                                let imgData = canvas.toDataURL('image/png');
+                                let pdf = new jsPDF();
+                                pdf.addImage(imgData, 'PNG', 10, 10);
+                                pdf.save('grower_profile.pdf');
+                            });
+                        }
+                    </script>
+                </footer>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

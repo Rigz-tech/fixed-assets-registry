@@ -1,0 +1,640 @@
+<div class="mega-menu">
+    <div class="mega-grid">
+        <!-- User Management Section -->
+        <div class="mega-section">
+            <header class="section-header">
+                <i class="fas fa-user-circle"></i>
+                <h4>User Management</h4>
+            </header>
+            <div class="section-links-flex">
+                <a href="{% url 'customuser_list' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">All Users</span>
+                        <span class="link-desc">View users</span>
+                    </div>
+                </a>
+                <a href="{% url 'customuser_create' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">Create User</span>
+                        <span class="link-desc">Add users</span>
+                    </div>
+                </a>
+                <a href="{% url 'customuser:customuser_list' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-user-cog"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">Settings</span>
+                        <span class="link-desc">Permissions</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Geographical Section -->
+        <div class="mega-section">
+            <header class="section-header">
+                <i class="fas fa-globe-americas"></i>
+                <h4>Geographical Data</h4>
+            </header>
+            <div class="section-links-flex">
+                <a href="{% url 'worldmajorregion_list' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">World Regions</span>
+                        <span class="link-desc">Global regions</span>
+                    </div>
+                </a>
+                <a href="{% url 'worldsubregion_list' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">Sub Regions</span>
+                        <span class="link-desc">Subdivisions</span>
+                    </div>
+                </a>
+                <a href="{% url 'country_list' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">Countries</span>
+                        <span class="link-desc">Country info</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Contracts Section -->
+        <div class="mega-section">
+            <header class="section-header">
+                <i class="fas fa-file-signature"></i>
+                <h4>Contract Management</h4>
+            </header>
+            <div class="section-links-flex">
+                <a href="{% url 'contractid_list' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-hashtag"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">Contract IDs</span>
+                        <span class="link-desc">Identification</span>
+                    </div>
+                </a>
+                <a href="{% url 'contract_list_view' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">All Contracts</span>
+                        <span class="link-desc">View contracts</span>
+                    </div>
+                </a>
+                <a href="{% url 'contract_create_view' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-plus-square"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">New Contract</span>
+                        <span class="link-desc">Create contracts</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Operations Section -->
+        <div class="mega-section">
+            <header class="section-header">
+                <i class="fas fa-industry"></i>
+                <h4>Operations</h4>
+            </header>
+            <div class="section-links-flex">
+                <a href="{% url 'coffeevariety_list' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">Coffee Varieties</span>
+                        <span class="link-desc">Types & grades</span>
+                    </div>
+                </a>
+                <a href="{% url 'qc_list' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">Quality Control</span>
+                        <span class="link-desc">QC records</span>
+                    </div>
+                </a>
+                <a href="{% url 'shipment_list' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">Shipments</span>
+                        <span class="link-desc">Shipping</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Inventory Section -->
+        <div class="mega-section">
+            <header class="section-header">
+                <i class="fas fa-boxes"></i>
+                <h4>Inventory</h4>
+            </header>
+            <div class="section-links-flex">
+                <a href="{% url 'inventory:item_list' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">All Items</span>
+                        <span class="link-desc">View items</span>
+                    </div>
+                </a>
+                <a href="{% url 'inventory:item_create' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">Add Item</span>
+                        <span class="link-desc">New item</span>
+                    </div>
+                </a>
+                <a href="{% url 'inventory:inventory_category_list' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">Categories</span>
+                        <span class="link-desc">Item categories</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div class="mega-section">
+            <header class="section-header">
+                <i class="fas fa-chart-pie"></i>
+                <h4>Analytics</h4>
+            </header>
+            <div class="section-links-flex">
+                <a href="{% url 'dashboard' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">Dashboard</span>
+                        <span class="link-desc">Overview</span>
+                    </div>
+                </a>
+                <a href="{% url 'dashboard2' %}" class="section-link-flex">
+                    <div class="link-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="link-content">
+                        <span class="link-title">Analytics</span>
+                        <span class="link-desc">Reports</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Mobile-First Mega Menu Styles */
+    .mega-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        background: linear-gradient(135deg, rgba(0, 0, 128, 0.98), rgba(128, 0, 0, 0.98));
+        backdrop-filter: blur(20px);
+        z-index: 1000;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mega-menu.active {
+        transform: translateX(0);
+    }
+
+    .mega-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .mega-section {
+        background: rgba(255, 255, 255, 0.05);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        margin: 0;
+        border-radius: 0;
+        padding: 0;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 20px;
+        background: rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        margin: 0;
+    }
+
+    .section-header i {
+        color: gold;
+        font-size: 20px;
+        width: 24px;
+        text-align: center;
+    }
+
+    .section-header h4 {
+        color: gold;
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Mobile Flex Layout - Uses horizontal space */
+    .section-links-flex {
+        display: flex;
+        gap: 8px;
+        padding: 12px 16px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .section-links-flex::-webkit-scrollbar {
+        display: none;
+    }
+
+    .section-link-flex {
+        flex: 0 0 auto;
+        width: 140px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        padding: 16px 12px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        min-height: 100px;
+    }
+
+    .section-link-flex:hover {
+        background: rgba(255, 215, 0, 0.15);
+        border-color: rgba(255, 215, 0, 0.4);
+        transform: translateY(-2px);
+    }
+
+    .link-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+    }
+
+    .link-icon i {
+        color: gold;
+        font-size: 18px;
+    }
+
+    .link-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .link-title {
+        display: block;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.2;
+        margin-bottom: 4px;
+    }
+
+    .link-desc {
+        display: block;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 11px;
+        line-height: 1.2;
+    }
+
+    /* Mobile Header */
+    .mega-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        background: rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+    }
+
+    .mega-title {
+        color: gold;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .mega-close {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .mega-close:hover {
+        background: rgba(255, 215, 0, 0.2);
+        color: gold;
+    }
+
+    /* Desktop Styles - Keep original layout */
+    @media (min-width: 769px) {
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95vw;
+            max-width: 1200px;
+            height: auto;
+            max-height: 80vh;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mega-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(10px);
+        }
+
+        .mega-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 24px;
+        }
+
+        .mega-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            padding: 20px;
+            margin: 0;
+            border-bottom: none;
+        }
+
+        .section-header {
+            background: transparent;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 0 0 12px 0;
+            margin-bottom: 12px;
+        }
+
+        /* Desktop - Original List Layout */
+        .section-links-flex {
+            display: block;
+            padding: 0;
+            overflow-x: visible;
+        }
+
+        .section-link-flex {
+            width: 100%;
+            flex-direction: row;
+            text-align: left;
+            min-height: auto;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        .section-link-flex:last-child {
+            margin-bottom: 0;
+        }
+
+        .link-icon {
+            margin-bottom: 0;
+            margin-right: 12px;
+        }
+
+        .link-content {
+            flex: 1;
+            text-align: left;
+        }
+
+        .link-title {
+            font-size: 14px;
+        }
+
+        .link-desc {
+            font-size: 12px;
+        }
+
+        .mega-header {
+            display: none;
+        }
+    }
+
+    /* Small Mobile Devices */
+    @media (max-width: 480px) {
+        .section-header {
+            padding: 14px 16px;
+        }
+
+        .section-header i {
+            font-size: 18px;
+        }
+
+        .section-header h4 {
+            font-size: 15px;
+        }
+
+        .section-links-flex {
+            padding: 10px 14px;
+            gap: 6px;
+        }
+
+        .section-link-flex {
+            width: 130px;
+            padding: 14px 10px;
+            min-height: 90px;
+        }
+
+        .link-icon {
+            width: 36px;
+            height: 36px;
+        }
+
+        .link-icon i {
+            font-size: 16px;
+        }
+
+        .link-title {
+            font-size: 13px;
+        }
+
+        .link-desc {
+            font-size: 10px;
+        }
+
+        .mega-header {
+            padding: 14px 16px;
+        }
+
+        .mega-title {
+            font-size: 16px;
+        }
+    }
+
+    /* Very Small Mobile Devices */
+    @media (max-width: 360px) {
+        .section-header {
+            padding: 12px 14px;
+        }
+
+        .section-links-flex {
+            padding: 8px 12px;
+            gap: 5px;
+        }
+
+        .section-link-flex {
+            width: 120px;
+            padding: 12px 8px;
+            min-height: 85px;
+        }
+
+        .link-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        .link-icon i {
+            font-size: 14px;
+        }
+
+        .link-title {
+            font-size: 12px;
+        }
+
+        .link-desc {
+            font-size: 9px;
+        }
+    }
+
+    /* Hide scrollbar for all devices */
+    .section-links-flex::-webkit-scrollbar {
+        display: none;
+    }
+</style>
+
+<script>
+    // Mobile Mega Menu Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const megaMenu = document.querySelector('.mega-menu');
+        
+        // Add mobile header if it doesn't exist
+        if (!document.querySelector('.mega-header')) {
+            const megaHeader = document.createElement('div');
+            megaHeader.className = 'mega-header';
+            megaHeader.innerHTML = `
+                <div class="mega-title">Navigation Menu</div>
+                <button class="mega-close" aria-label="Close menu">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            megaMenu.insertBefore(megaHeader, megaMenu.firstChild);
+        }
+
+        // Close mega menu
+        document.querySelector('.mega-close').addEventListener('click', function() {
+            megaMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        // Close menu when clicking outside (desktop)
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.mega-menu') && !e.target.closest('.mega-menu-trigger')) {
+                megaMenu.classList.remove('active');
+            }
+        });
+
+        // Touch device enhancements
+        if ('ontouchstart' in window) {
+            document.querySelectorAll('.section-link-flex').forEach(link => {
+                link.style.cursor = 'pointer';
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && megaMenu.classList.contains('active')) {
+                megaMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    });
+
+    // Function to open mega menu (call this from your navigation)
+    function openMegaMenu() {
+        const megaMenu = document.querySelector('.mega-menu');
+        megaMenu.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Function to close mega menu
+    function closeMegaMenu() {
+        const megaMenu = document.querySelector('.mega-menu');
+        megaMenu.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+</script>

@@ -1,0 +1,233 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'kopis/css/hover_card.css' %}">
+    <title>Friend List Cards</title>
+    <style>
+        .card-photo {
+            background-image: url("{% static 'kopis/img/ciclogobyrigzx-02.svg' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            height: 50px;
+            width: 50px;
+            border-top-right-radius: 50%;
+            border-top-left-radius: 10px;
+            border-bottom-right-radius: 50%;
+        }
+
+        .card-info-back p img {
+            height: 21px;
+        }
+
+        .card-footer-back {
+            display: flex;
+            gap: 7px;
+            flex-direction: column;
+            align-content: center;
+            align-items: center;
+        }
+        .contact-details-phone {
+            display: flex;
+            gap: 7px;
+            flex-direction: row;
+            width: 21%;
+            align-content: center;
+            align-items: center;
+        }
+        .contact-details-mail {
+            display: flex;
+            gap: 7px;
+            flex-direction: row;
+            width: 21%;
+            align-content: center;
+            align-items: center;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            margin: 1px;
+            padding: 1px;
+        }
+
+        .phone-contact {
+            display: flex;
+            font-size: 12px;
+        }
+        .email-contact {
+            display: flex;
+            font-size: 11px;
+        }
+
+        .contact-list img {
+            height: 14px;
+            width: auto;
+            padding-right: 7px;
+        }
+
+        .crud-buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 7px;
+            padding: 3px;
+            background-color: #2c1302;
+            border-bottom-left-radius: 7px;
+            border-bottom-right-radius: 7px;
+            /* Adjust the margin to your preference */
+            position:absolute;
+            bottom: 0;
+            left: 0;
+            align-items: center;
+            align-content: center;
+            gap: 7px;
+            width: 100%;
+        }
+
+        .crud-button {
+            background-color: rgba(0, 0, 0, 0.7);
+            /* Glass-like background */
+            color: #8B4513;
+            /* Dark Orange text color */
+            border: none;
+            border-radius: 50%;
+            /* Make the buttons round */
+            width: 21px;
+            /* Adjust the width as needed */
+            height: 21px;
+            /* Adjust the height as needed */
+            font-size: small;
+            /* Adjust the font size as needed */
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+
+            /* Coffee theme colors on hover */
+        }
+
+        .crud-button:hover {
+            background-color: #8B4513;
+            /* Dark Orange */
+            color: #D4AF37;
+            /* Gold text color */
+        }
+
+        .address-details-box {
+            display: flex;
+            font-size: x-small;
+            background: rgb(54, 23, 2);
+            color: darkgrey;
+            flex-direction: row;
+            flex-wrap: wrap;
+            width: 100%;
+            gap: 7px;
+            padding: 1px;
+            align-content: center;
+            align-items: stretch;
+            justify-content: space-evenly;
+            text-align: center;
+        }
+
+        .address-label {
+            background-color: maroon;
+            margin: 1px 0 1px 1px;
+            padding: 3px;
+            border-bottom-left-radius: 7px;
+            border-top-left-radius: 7px;
+            font-size: xx-small;
+        }
+        .address-detail {
+            color: maroon;
+            background-color:goldenrod;
+            margin: 1px 1px 1px 0;
+            padding: 3px;
+            border-bottom-right-radius: 7px;
+            border-top-right-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        {% for grower in growers %}
+        <div class="profile-card">
+            <div class="card">
+                <div class="front">
+                    <div class="card-header">
+                        <div class="card-photo"></div>
+                        <div div class="card-info">
+                            <div>
+                                <h2 style="font-size: small;">RESGISTERED ID</h2>
+                            </div>
+                            <div style="font-size: smaller;">{{ grower.grower_status }} <span class="bags">
+                                    {{ grower.greenbean_bags_per_annum }} / {{ grower.coffee_trees }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body" style="background-image: url('{{ grower.profile_pic.url }}');">
+                        <div class="card-body-content">
+                            <ul>
+                                <li><span class="label-id">Type:</span> {{ grower.coffee_type }}</li>
+                                <li><span class="label-id">Trees:</span> {{ grower.coffee_trees }}</li>
+                                <li><span class="label-id">Parch:</span> {{ grower.parchment_yield_per_annum }} kg</li>
+                                <li><span class="label-id">Bags: </span>{{ grower.greenbean_bags_per_annum }}</li>
+                                <li><span class="label-id">Ha:</span> {{ grower.coffee_ha }}</li>
+                            </ul>
+                            <div class="kopis-logo"><img src="{% static 'kopis/img/kopis_logo-02.svg' %}" alt="KoPIS Logo"></div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div>
+                            <h4><span class="id">{{ grower.id }}</span> {{ grower.name }}</h4>
+                            <ul style="list-style: none;">
+                                <li style="font-size: x-small; color: silver;">{{ grower.address }}</li>
+                                <li class="holder-type"><span class="label-id">Block: </span>{{ grower.coffee_block_type }}</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="back">
+                    <div class="card-header-back" ;>
+                        <!--<div class="card-photo"></div>-->
+                        <div class="card-info-back">
+                            <div><img src="{{ grower.profile_pic.url }}" alt="Id Photo"></div>
+                            <div class="contact-list">
+                                <!--<ul style="list-style-type: none; margin-top:4px;">-->
+                                    <div><h2 style="font-size: small;">{{ grower.name }}</h2></div>
+                                    <div class="phone-contact">
+                                        <div><img src="{% static 'kopis/svg/whatsapp.svg' %}"></div>
+                                        <div>{{ grower.phone_number }}</div>
+                                    </div>
+                                    <div class="email-contact">
+                                        <div><img src="{% static 'kopis/svg/gmail.svg' %}"></div>
+                                        <div>{{ grower.email }}</div>
+                                    </div>
+                                <!--</ul>-->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body-back" style="background-image: url('{{ grower.qr_code.url }}');">
+                    </div>
+                    <!-- 
+                         { % include './address_details.html' %}
+                    -->
+                   
+                    <!-- Glass flex container for CRUD buttons -->
+                    <div class="crud-buttons">
+                        <div><button class="crud-button">C</button></div>
+                        <div><a href="{% url 'grower_detail' grower.pk %}"><button class="crud-button">R</button></a></div>
+                        <div><button class="crud-button">U</button></div>
+                        <div><a href="{% url 'print' grower.pk %}"><button class="crud-button">D</button></a></div>
+                        <div><a href="{% url 'grower_detail_id_card' grower.pk %}"><button class="crud-button">I</button></a></div>
+                        <div><button class="crud-button">V</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+
+</html>

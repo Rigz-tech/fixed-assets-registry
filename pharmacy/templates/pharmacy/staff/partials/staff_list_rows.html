@@ -1,0 +1,121 @@
+{% load static %}
+
+{% for staff in staffs %}
+<tr>
+    {% if staff.user.avatar %}
+    <td class="avatar-td" 
+        style="background-image: url('{{ staff.user.avatar.url }}');">
+        <a href="{% url 'pharmacy:staff_detail' staff.pk %}" title="See Staff Details">
+            <span class="text-muted badge badge-pill badge-info">{{ staff.id }}</span>
+        </a>
+    </td>
+    {% else %}
+    <td>
+        <a href="{% url 'pharmacy:staff_detail' staff.pk %}" title="See Staff Details">
+            <i class="fas fa-user-circle fa-2x text-muted"></i>
+            <span>{{ staff.id }}</span>
+        </a>
+    </td>
+    {% endif %}
+
+    <td class="text-left">
+        <div class="td-content">
+            <a href="{% url 'pharmacy:staff_detail' staff.pk %}" title="View User Details">
+                <div class="full-name">
+                    <div class="btn btn-icon-only btn-sm btn-pill"
+                        style="background-image: url('{{ user.avatar.url }}');
+                                background-size: cover;
+                                background-repeat: no-repeat;
+                                background-position: center;"
+                    >
+                    </div>
+                    <div>
+                        <span class="full-name">
+                            {{ staff.user.get_full_name }}
+                        </span>
+                    </div>
+                </div>
+            </a>
+            <div class="contact-info">
+                <div>
+                    <a href="{% url 'pharmacy:staff_delete' staff.pk %}"
+                        class="btn btn-icon-only btn-primary btn-sm btn-pill">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+                <div>
+                    <div><span class="phone"><i class="fas fa-phone-alt mr-1"></i>{{ staff.user.phone_number }}</span></div>
+                    <div><span class="email"><i class="fas fa-envelope-open-text mr-1"></i>{{ staff.user.email }}</span></div>
+                    <div><span class="user-type-label"> <i class="fas fa-cogs mr-1"></i>User Type:</span> <span class="user-type-data">{{ staff.user.user_type }}</span></div>
+                </div>
+                <div>
+                    <a href="{% url 'pharmacy:staff_update' staff.pk %}" class="btn btn-icon-only btn-primary btn-sm btn-pill">
+                        <i class="fa fa-edit" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+            <div>
+                {% if not user.is_active %}
+                <div class="badge badge-danger ml-2">Inactive</div>
+                {% endif %}
+            </div>
+        </div>
+    </td>
+    
+    <td>
+        <div>
+            <span class="badge badge-primary staff-type-badge">
+                {{ staff.get_staff_type_display }}
+            </span>
+        </div>
+        {% if staff.department %}
+        <div class="badge badge-secondary department-badge">
+            {{ staff.get_department_display }}
+        </div>
+        {% endif %}
+        <div class="text-muted small mt-1">
+            Since {{ staff.hire_date|date:"Y-m-d" }}
+        </div>
+    </td>
+    {% if staff.user.qr_code %}
+    <td class="qr-code-td" style="background-image: url('{{ staff.user.qr_code.url }}');">
+    </td>
+    {% else %}
+    <td>
+        <span class="text-muted">NONE</span>
+        {% if staff.license_number %}
+        <div class="license-number">{{ staff.license_number }}</div>
+        {% endif %}
+    </td>
+    {% endif %}
+    <!--
+    <td>
+        <div class="crud-btns">
+            <div>
+                <a href="{% url 'pharmacy:staff_detail' staff.pk %}"
+                    class="btn btn-icon-only btn-outline-info btn-sm btn-pill">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+            {% if perms.pharmacy.change_staffprofile %}
+            <div>
+                <a href="{% url 'pharmacy:staff_update' staff.pk %}" 
+                class="btn btn-icon-only btn-warning btn-sm btn-pill">
+                    <i class="fa fa-edit"></i>
+                </a>
+            </div>
+            {% endif %}
+            {% if perms.pharmacy.delete_staffprofile %}
+            <div>
+                <a href="{% url 'pharmacy:staff_delete' staff.pk %}"
+                    class="btn btn-icon-only btn-outline-danger btn-sm btn-pill">
+                    <i class="fas fa-trash"></i>
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </td>
+-->
+</tr>
+<tr><td></td></tr>
+{% endfor %}

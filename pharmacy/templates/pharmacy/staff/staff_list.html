@@ -1,0 +1,450 @@
+{% extends 'contract/layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+
+{% block stylesheets %}
+<style>
+    /* Add these styles to your existing style block */
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    tr {
+        text-align: center;
+    }
+
+    td {
+        vertical-align: middle !important;
+        text-align: left !important;
+        padding: 12px 8px;
+    }
+
+    /* Keep your existing avatar and qr-code styles but add center alignment */
+    .avatar-td,
+    .qr-code-td {
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    /* Center the content in your td-content div */
+    .td-content {
+        align-items: center;
+        text-align: left !important;
+        justify-content: center;
+    }
+
+    /* Center the badge elements */
+    .badge {
+        display: inline-block;
+        margin: 2px auto;
+    }
+
+    /* Center the action buttons */
+    .crud-btns {
+        justify-content: center;
+    }
+
+    /* For the ID badge in avatar-td */
+    .avatar-td span {
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        display: block;
+        width: fit-content;
+        position: relative;
+        top: 1rem;
+    }
+
+    .content-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .crud-btns {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 21px;
+    }
+
+    .custom-alert {
+        background-image: linear-gradient(to right, limegreen, green);
+        color: white;
+        font-weight: bold;
+        border: none;
+    }
+
+    .custom-alert .btn-close {
+        color: white;
+    }
+
+    .table-responsive-sm {
+        margin: auto;
+        width: fit-content;
+    }
+
+    .h2 {
+        font-size: 2rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .avatar-td,
+    .qr-code-td {
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        width: 8rem;
+        padding: 0.5rem;
+    }
+
+    .qr-code-td {
+        background-size: contain;
+    }
+
+    .avatar-td span {
+        position: relative;
+        left: -2.8rem;
+        top: 1.5rem;
+        background-color: rgba(240, 248, 255, 0.777);
+        font-size: x-small;
+    }
+
+    .td-content {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+        font-size: smaller;
+        font-weight: bold;
+    }
+
+    .full-name {
+        display: flex;
+        align-items: center;
+        align-content: center;
+        width: 100%;
+        gap: 0.5rem;
+        font-weight: bold;
+        color: purple;
+        text-transform: uppercase;
+        font-size: large;
+        font-family: Ubuntu;
+        letter-spacing: 0.1rem;
+    }
+
+    .contact-info {
+        font-size: smaller;
+        font-weight: bold;
+        letter-spacing: 0.1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding-top: 0.5rem;
+    }
+
+    .contact-info .btn {
+        box-shadow: none;
+        color: silver;
+        border: none;
+    }
+
+    .contact-info .btn:hover {
+        color: teal;
+    }
+
+    .main-title {
+        font-size: 2rem;
+        font-weight: bolder;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin: auto;
+        background: linear-gradient(to bottom, rgb(177, 177, 177), var(--primary));
+        color: white;
+        padding: 0.5rem;
+        border-radius: 1rem;
+        width: 80%;
+        border-bottom-left-radius: 0rem;
+        border-bottom-right-radius: 0rem;
+        letter-spacing: 0.1rem;
+    }
+
+    .h1 {
+        font-weight: bolder;
+        color: var(--primary);
+        background-color: var(--primary);
+        color: slategray;
+        padding: 0 1rem 0 1rem;
+        border-radius: 1rem;
+        font-size: 1.5rem;
+    }
+
+    .list-title {
+        background: linear-gradient(to bottom, rgb(177, 177, 177), var(--primary));
+        width: fit-content;
+        margin: auto;
+        padding: 0 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top-right-radius: 2rem;
+        border-top-left-radius: 2rem;
+    }
+
+    .staff-type-badge {
+        color: slateblue;
+    }
+
+    td.text-left {
+        background: linear-gradient(to bottom, whitesmoke, var(--primary));
+        border-top-right-radius: 1rem;
+        border-bottom-right-radius: 1rem;
+    }
+
+    .info-details {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .sys-id {
+        color: blueviolet;
+    }
+
+    .htmx-indicator {
+        opacity: 0;
+        transition: opacity 200ms ease-in;
+    }
+
+    .htmx-request .htmx-indicator {
+        opacity: 1;
+    }
+
+    @media (max-width:600px) {
+        .home-card {
+            margin-top: 49px;
+        }
+    }
+
+    .staff-badge {
+        font-family: monospace;
+    }
+
+    .staff-type-badge {
+        font-size: 0.85rem;
+    }
+
+    .department-badge {
+        font-size: 0.75rem;
+        margin-top: 2px;
+    }
+
+    .license-number {
+        font-family: monospace;
+        font-size: 0.8rem;
+    }
+
+    .content-container {
+        width: 100%;
+    }
+
+    .user-type-label {
+        letter-spacing: normal;
+        font-size: smaller;
+        color: slategray;
+    }
+
+    .user-type-data {
+        color: teal;
+    }
+
+    .phone {
+        color: teal;
+    }
+
+    .email {
+        color: darkorchid;
+    }
+
+    .phone i {
+        color: darkmagenta;
+    }
+
+    .email i {
+        color: rgb(0, 93, 93);
+    }
+</style>
+{% endblock stylesheets %}
+
+<section class="section bg-soft">
+    {% include "../mega_menu.html" %}
+    <div class="container">
+        <div class="row justify-content-center text-center pt-4">
+            <!--<div class="main-title text-center">
+                <span class="h1">{% block main_title %}<i class="fas fa-users mr-2"></i>System Users{% endblock main_title %}</span>
+            </div>-->
+            <div class="content-container">
+                <div class="mt-2">
+                    <div class="list-title">
+                        <div class="h4 mb-2"><i class="fas fa-users mr-2"></i>STAFFS</div>
+                        <div class="col-md-6">
+                            <form hx-get="{% url 'pharmacy:staff_list' %}" hx-target="#user-table-body"
+                                hx-trigger="keyup delay:500ms, change delay:500ms, search" autocomplete="off"
+                                class="mb-4">
+                                <div class="input-group">
+                                    <div class="input-group-append" title="Refresh">
+                                        <a href="{% url 'pharmacy:staff_list' %}" class="btn btn-primary">
+                                            <i class="fas fa-redo"></i>
+                                        </a>
+                                    </div>
+                                    <input type="text" name="q" class="form-control" placeholder="Search staff..."
+                                        value="{{ search_query }}">
+                                    <select name="staff_type" class="form-control">
+                                        <option value="">All Types</option>
+                                        {% for choice in view.model.STAFF_TYPE_CHOICES %}
+                                            <option value="{{ choice.0 }}" {% if request.GET.staff_type == choice.0 %}selected{% endif %}>
+                                                {{ choice.1 }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                    <select name="department" class="form-control">
+                                        <option value="">All Departments</option>
+                                        {% for choice in view.model.DEPARTMENT_CHOICES %}
+                                            <option value="{{ choice.0 }}" {% if request.GET.department == choice.0 %}selected{% endif %}>
+                                                {{ choice.1 }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div>
+                            <a href="{% url 'pharmacy:staff_create' %}" title="Add Staff"
+                                class="btn btn-primary btn-pill mb-3">
+                                <span class="fas fa-user mr-2"></span>
+                                Add User
+                                <span class="fas fa-plus-circle ml-2"></span>
+                            </a>
+                        </div>
+                    </div>
+                    {% if messages %}
+                    <div id="message-container">
+                        {% for message in messages %}
+                        <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-success{% endif %} alert-dismissible fade show custom-alert"
+                            role="alert">
+                            {{ message }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <div class="table-responsive-sm shadow-soft rounded mt-4 mb-4 text-center">
+                        <table class="table table-striped table-hover table-responsive">
+                            <thead>
+                                <tr style="width: 100%;">
+                                    <th class="border-0" scope="col"><i class="fas fa-image mr-2"></i>IMG / ID</th>
+                                    <th class="border-0" scope="col"><i class="fas fa-user mr-2"></i>Staff Details</th>
+                                    <th class="border-0" scope="col"><i class="fas fa-id-badge mr-2"></i>Position</th>
+                                    <th class="border-0" scope="col"><i class="fas fa-qrcode mr-2"></i>QR 
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                </tr>
+                            </thead>
+                            <tbody id="user-table-body">
+                                {% include 'pharmacy/staff/partials/staff_list_rows.html' %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% if is_paginated %}
+                    <nav aria-label="User pagination">
+                        <ul class="pagination justify-content-center mt-3">
+                            {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                    href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.id %}&id={{ request.GET.id }}{% endif %}"
+                                    aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled">
+                                <span class="page-link">&laquo;</span>
+                            </li>
+                            {% endif %}
+                            {% for num in paginator.page_range %}
+                            {% if page_obj.number == num %}
+                            <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %} <li
+                                class="page-item"><a class="page-link"
+                                    href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.id %}&id={{ request.GET.id }}{% endif %}">{{
+                                    num }}</a></li>
+                                {% endif %}
+                                {% endfor %}
+                                {% if page_obj.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link"
+                                        href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.id %}&id={{ request.GET.id }}{% endif %}"
+                                        aria-label="Next">
+                                        <span aria-hidden="true">&raquo;</span>
+                                    </a>
+                                </li>
+                                {% else %}
+                                <li class="page-item disabled">
+                                    <span class="page-link">&raquo;</span>
+                                </li>
+                                {% endif %}
+                        </ul>
+                    </nav>
+                    {% endif %}
+                </div>
+                <div class="home-card flex-column flex-wrap flex-md-row justify-content-md-center mb-5 mt-50">
+                    <div>
+                        <a href="{% url 'index' %}" class="btn btn-primary">
+                            <span class="fas fa-home mr-2"></span> Home
+                        </a>
+                    </div>
+                </div>
+                <a href="{% url 'index' %}" title="Home" target="_blank"
+                    class="d-flex justify-content-center flex-column">
+                    <img src="{% static 'assets/img/brand/ciclogo.svg' %}" height="25" class="mb-3" alt="CIC Logo" />
+                    <span class="text-muted font-small">A CIC service</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="https://unpkg.com/htmx.org@1.9.10"></script>
+<script>
+    // HTMX: ensure all filter params are sent
+    document.body.addEventListener('htmx:configRequest', (event) => {
+        event.detail.parameters['q'] = document.querySelector('input[name="q"]').value;
+        event.detail.parameters['id'] = document.querySelector('input[name="id"]').value;
+        event.detail.parameters['phone'] = document.querySelector('input[name="phone"]').value;
+    });
+
+    // Automatically hide messages after 2 seconds
+    setTimeout(function () {
+        var alertElement = document.querySelector('.custom-alert');
+        if (alertElement) {
+            alertElement.classList.remove('show');
+            alertElement.classList.add('fade');
+            alertElement.addEventListener('transitionend', function () {
+                alertElement.remove();
+            });
+        }
+    }, 2000);
+</script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+{% endblock content %}

@@ -1,0 +1,273 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block page_title %}History Detail{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:history_list' %}" class="text-blue-600 hover:text-blue-800">Inventory History</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-gray-500">History Detail</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6">
+    <!-- Header -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 space-y-4 sm:space-y-0">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900">History Entry Details</h2>
+                <p class="text-gray-600 mt-1">Complete information about this inventory activity</p>
+            </div>
+            <div class="flex space-x-3">
+                <a href="{% url 'inventory:history_list' %}" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded-lg transition-colors duration-200 flex items-center">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to History
+                </a>
+                {% if history_entry.item %}
+                <a href="{% url 'inventory:item_detail' history_entry.item.sku %}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center">
+                    <i class="fas fa-box mr-2"></i>
+                    View Item
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Action Badge -->
+        <div class="mb-6">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium
+                {% if history_entry.action == 'CREATED' %}bg-green-100 text-green-800
+                {% elif history_entry.action == 'UPDATED' %}bg-blue-100 text-blue-800
+                {% elif history_entry.action == 'DELETED' %}bg-red-100 text-red-800
+                {% elif history_entry.action == 'MAINTENANCE' %}bg-yellow-100 text-yellow-800
+                {% elif history_entry.action == 'TENDER' %}bg-purple-100 text-purple-800
+                {% elif history_entry.action == 'DISPOSAL' %}bg-gray-100 text-gray-800
+                {% else %}bg-gray-100 text-gray-800{% endif %}">
+                <i class="fas fa-{% if history_entry.action == 'CREATED' %}plus{% elif history_entry.action == 'UPDATED' %}edit{% elif history_entry.action == 'DELETED' %}trash{% elif history_entry.action == 'MAINTENANCE' %}wrench{% elif history_entry.action == 'TENDER' %}gavel{% elif history_entry.action == 'DISPOSAL' %}trash{% else %}info-circle{% endif %} mr-2"></i>
+                {{ history_entry.get_action_display }}
+            </span>
+        </div>
+    </div>
+
+    <!-- Main Details -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Activity Information</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Date and Time -->
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Date</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {{ history_entry.timestamp|date:"F d, Y" }}
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Time</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {{ history_entry.timestamp|date:"h:i:s A" }}
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">User</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {% if history_entry.user %}
+                            {{ history_entry.user.get_full_name }}
+                            <div class="text-xs text-gray-500">{{ history_entry.user.email }}</div>
+                        {% else %}
+                            <span class="text-gray-400">System</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Details -->
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Action Type</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {{ history_entry.get_action_display }}
+                    </div>
+                </div>
+
+                {% if history_entry.quantity_change %}
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Quantity Change</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        <span class="font-medium {% if history_entry.quantity_change > 0 %}text-green-600{% else %}text-red-600{% endif %}">
+                            {% if history_entry.quantity_change > 0 %}+{% endif %}{{ history_entry.quantity_change|floatformat:0 }}
+                        </span>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if history_entry.value_change %}
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Value Change</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        <span class="font-medium {% if history_entry.value_change > 0 %}text-green-600{% else %}text-red-600{% endif %}">
+                            {% if history_entry.value_change > 0 %}+{% endif %}${{ history_entry.value_change|floatformat:2 }}
+                        </span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Description/Details -->
+        {% if history_entry.details %}
+        <div class="mt-6 pt-6 border-t border-gray-200">
+            <label class="block text-sm font-medium text-gray-500 mb-2">Description</label>
+            <div class="mt-1 text-sm text-gray-900 bg-gray-50 rounded-lg p-4">
+                {{ history_entry.details }}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Related Objects -->
+        {% if history_entry.tender %}
+        <div class="mt-6 pt-6 border-t border-gray-200">
+            <label class="block text-sm font-medium text-gray-500 mb-2">Related Tender</label>
+            <div class="mt-1">
+                <a href="{% url 'inventory:tender_detail' history_entry.tender.pk %}" class="text-blue-600 hover:text-blue-800 font-medium">
+                    {{ history_entry.tender.tender_number }} - {{ history_entry.tender.title }}
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if history_entry.maintenance_record %}
+        <div class="mt-6 pt-6 border-t border-gray-200">
+            <label class="block text-sm font-medium text-gray-500 mb-2">Related Maintenance</label>
+            <div class="mt-1">
+                <a href="{% url 'inventory:maintenance_detail' history_entry.maintenance_record.pk %}" class="text-blue-600 hover:text-blue-800 font-medium">
+                    {{ history_entry.maintenance_record.get_maintenance_type_display }} - {{ history_entry.maintenance_record.service_date|date:"M d, Y" }}
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if history_entry.checklist %}
+        <div class="mt-6 pt-6 border-t border-gray-200">
+            <label class="block text-sm font-medium text-gray-500 mb-2">Related Checklist</label>
+            <div class="mt-1">
+                <a href="{% url 'inventory:checklist_detail' history_entry.checklist.pk %}" class="text-blue-600 hover:text-blue-800 font-medium">
+                    {{ history_entry.checklist.get_reason_display }} - {{ history_entry.checklist.officer.get_full_name }}
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Item Information (if available) -->
+    {% if history_entry.item %}
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Item Information</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Item Name</label>
+                    <div class="mt-1">
+                        <a href="{% url 'inventory:item_detail' history_entry.item.sku %}" class="text-blue-600 hover:text-blue-800 font-medium">
+                            {{ history_entry.item.name }}
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">SKU</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {{ history_entry.item.sku }}
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Category</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {{ history_entry.item.category.name }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                {% if history_entry.item.serial_number %}
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Serial Number</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {{ history_entry.item.serial_number }}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if history_entry.item.location %}
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Location</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {{ history_entry.item.location.name }}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Current Status</label>
+                    <div class="mt-1">
+                        <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full
+                            {% if history_entry.item.asset_status == 'ACTIVE' %}bg-green-100 text-green-800
+                            {% elif history_entry.item.asset_status == 'INACTIVE' %}bg-gray-100 text-gray-800
+                            {% elif history_entry.item.asset_status == 'DISPOSED' %}bg-red-100 text-red-800
+                            {% elif history_entry.item.asset_status == 'ON_TENDER' %}bg-yellow-100 text-yellow-800
+                            {% else %}bg-gray-100 text-gray-800{% endif %}">
+                            {{ history_entry.item.get_asset_status_display }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Quick Actions -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="{% url 'inventory:history_list' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-history text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">All History</span>
+            </a>
+
+            {% if history_entry.item %}
+            <a href="{% url 'inventory:item_detail' history_entry.item.sku %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-box text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">View Item</span>
+            </a>
+            {% endif %}
+
+            {% if history_entry.tender %}
+            <a href="{% url 'inventory:tender_detail' history_entry.tender.pk %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-gavel text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">View Tender</span>
+            </a>
+            {% endif %}
+
+            {% if history_entry.maintenance_record %}
+            <a href="{% url 'inventory:maintenance_detail' history_entry.maintenance_record.pk %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-wrench text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">View Maintenance</span>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

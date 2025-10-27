@@ -1,0 +1,245 @@
+<form class="honey-form mb-3" method="post" enctype="multipart/form-data" 
+    hx-post="{% if form_type == 'user' %} 
+        {% url 'customuser_create' %} 
+        {% elif form_type == 'country' %} 
+            {% url 'create_country' %}
+        {% elif form_type == 'exporter' %}
+            {% url 'exporter_create' %}
+        {% else %}
+            {% url 'landing_page' %}
+    {% endif %}" hx-target="#form-container" hx-swap="innerHTML">
+
+    {% csrf_token %}
+    <input type="hidden" name="form_type" value="{{ form_type|default:'unknown' }}">
+    
+    <div class="form-title">
+        <i class="fas fa-{{ form_icon|default:'edit' }}"></i> 
+        {{ form_title|default:"Form" }}
+    </div>
+    
+    {% if success_message %}
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="fas fa-check-circle me-2"></i>
+        {{ success_message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endif %}
+    
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            {% for error in form.non_field_errors %}
+                {{ error }}
+            {% endfor %}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endif %}
+    
+    <div class="row g-3">
+        {# Regular fields #}
+        {% for field in form %}
+            {% if field.name != 'password1' and field.name != 'password2' %}
+            <div class="col-12 col-lg-6">
+                <div class="row align-items-center">
+                    <div class="col-12 col-lg-4">
+                        <label for="{{ field.id_for_label }}" class="form-label mb-lg-0">
+                            {{ field.label }}
+                            {% if field.field.required %}<span class="text-danger">*</span>{% endif %}
+                        </label>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                        {{ field }}
+                        
+                        {% if field.help_text %}
+                        <div class="form-text text-muted">{{ field.help_text }}</div>
+                        {% endif %}
+                        
+                        {% if field.errors %}
+                        <div class="invalid-feedback d-block">
+                            <i class="fas fa-exclamation-circle me-1"></i>
+                            {{ field.errors|join:", " }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        {% endfor %}
+        
+        {# Password fields (rendered only once) #}
+        {% if 'password1' in form.fields %}
+        <div class="col-12 col-lg-6">
+            <div class="row align-items-center">
+                <div class="col-12 col-lg-4">
+                    <label for="{{ form.password1.id_for_label }}" class="form-label mb-lg-0">
+                        {{ form.password1.label }}
+                        <span class="text-danger">*</span>
+                    </label>
+                </div>
+                <div class="col-12 col-lg-8">
+                    {{ form.password1 }}
+                    {% if form.password1.help_text %}
+                    <div class="form-text text-muted">{{ form.password1.help_text }}</div>
+                    {% endif %}
+                    {% if form.password1.errors %}
+                    <div class="invalid-feedback d-block">
+                        <i class="fas fa-exclamation-circle me-1"></i>
+                        {{ form.password1.errors|join:", " }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if 'password2' in form.fields %}
+        <div class="col-12 col-lg-6">
+            <div class="row align-items-center">
+                <div class="col-12 col-lg-4">
+                    <label for="{{ form.password2.id_for_label }}" class="form-label mb-lg-0">
+                        {{ form.password2.label }}
+                        <span class="text-danger">*</span>
+                    </label>
+                </div>
+                <div class="col-12 col-lg-8">
+                    {{ form.password2 }}
+                    {% if form.password2.help_text %}
+                    <div class="form-text text-muted">{{ form.password2.help_text }}</div>
+                    {% endif %}
+                    {% if form.password2.errors %}
+                    <div class="invalid-feedback d-block">
+                        <i class="fas fa-exclamation-circle me-1"></i>
+                        {{ form.password2.errors|join:", " }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="form-footer mt-4">
+        <div style="display: flex; justify-content: space-between;">
+            <div>
+                <button type="button" class="btn btn-outline-secondary" onclick="resetForm('user-form')">
+                    <i class="fas fa-undo me-1"></i> Reset
+                </button>
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-1"></i> Save
+                </button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<style>
+    form {
+        background: #e0e5ec;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: inset 6px 6px 12px #a3b1c6,
+                    inset -6px -6px 12px #ffffff;
+        color: #333;
+    }
+    
+    /* Neumorphic form elements */
+    form input.form-control,
+    form select.form-select,
+    form textarea {
+        background: #e0e5ec;
+        border: none;
+        padding: 0.75rem 1rem;
+        border-radius: 1rem;
+        box-shadow: inset 4px 4px 8px #a3b1c6,
+                    inset -4px -4px 8px #ffffff;
+        font-size: 0.95rem;
+        color: #333;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+    
+    form input.form-control:focus,
+    form select.form-select:focus,
+    form textarea:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px #1e88e5;
+    }
+    
+    form input.is-invalid,
+    form select.is-invalid,
+    form textarea.is-invalid {
+        border: 1px solid #dc3545;
+        background-color: #fff0f0;
+    }
+    
+    /* Neumorphic submit buttons (if inside form) */
+    form button,
+    form input[type="submit"],
+    form .btn {
+        border: none;
+        border-radius: 1rem;
+        padding: 0.6rem 1.2rem;
+        background: #e0e5ec;
+        box-shadow: 6px 6px 12px #a3b1c6,
+                    -6px -6px 12px #ffffff;
+        font-weight: bold;
+        color: #333;
+        transition: all 0.3s ease;
+    }
+    
+    form button:hover,
+    form input[type="submit"]:hover,
+    form .btn:hover {
+        filter: brightness(1.1);
+        transform: translateY(-2px);
+    }
+    
+    /* Title inside the form */
+    form .form-title {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 1.5rem;
+        color: var(--text-primary);
+        text-align: center;
+    }
+    
+    /* Image preview inside form */
+    form .preview-image {
+        border-radius: 0.5rem;
+        margin-top: 0.75rem;
+        box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.15);
+        max-width: 100px;
+        max-height: 100px;
+    }
+    
+    /* Invalid feedback inside form */
+    form .invalid-feedback {
+        display: block;
+        color: #dc3545;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+    
+    /* Form loading message */
+    form .form-loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        height: 200px;
+        color: #333;
+    }
+    form .form-loading p {
+        margin-top: 1rem;
+        font-size: 1.1rem;
+    }
+
+    form label {
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    </style>
+    

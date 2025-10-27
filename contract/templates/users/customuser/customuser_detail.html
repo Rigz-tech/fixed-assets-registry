@@ -1,0 +1,26 @@
+{% extends 'users/customuser/customuser_base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="mb-0">User Profile</h2>
+                <div>
+                    {% if request.user.is_superuser or request.user == user %}
+                    <a href="{% url 'customuser:customuser_edit' user.pk %}" class="btn btn-sm btn-primary">Edit Profile</a>
+                    {% endif %}
+                    {% if not user.qr_code %}
+                    <a href="{% url 'customuser:generate_qr_code' user.pk %}" class="btn btn-sm btn-secondary">Generate QR</a>
+                    {% else %}
+                    <a href="{% url 'customuser:download_qr_code' user.pk %}" class="btn btn-sm btn-success">Download QR</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-body">
+                {% include 'users/customuser/partials/user_profile_card.html' %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

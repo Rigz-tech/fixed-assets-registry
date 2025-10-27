@@ -1,0 +1,6 @@
+<select name="llg_ward" id="id_llg_ward">
+    <option value="">Select Ward</option>
+    {% for ward in wards %}
+    <option value="{{ ward.id }}">{{ ward.name }}</option>
+    {% endfor %}
+</select>

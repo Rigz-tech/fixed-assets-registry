@@ -1,0 +1,539 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Tender Management Guide - Inventory Management System{% endblock %}
+
+{% block page_title %}Tender Management Guide{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:item_list' %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">Items</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:inventory_help' %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">Help Guide</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-sm font-medium text-gray-500">Tender Guide</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block page_actions %}
+<div class="flex space-x-3">
+    <a href="{% url 'inventory:inventory_help' %}"
+        class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+        <i class="fas fa-arrow-left mr-2"></i> Back to Help Guide
+    </a>
+    <a href="{% url 'inventory:item_list' %}"
+        class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+        <i class="fas fa-list mr-2"></i> View Items
+    </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-6 sm:px-6 lg:px-8">
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-purple-600 to-indigo-700 rounded-lg shadow-lg p-8 text-white mb-8">
+        <h1 class="text-3xl font-bold mb-4">Tender Management Guide</h1>
+        <p class="text-xl opacity-90">Learn how to manage asset disposal through public tender processes</p>
+    </div>
+
+    <!-- What is Tender Management -->
+    <div class="bg-white shadow rounded-lg mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">⚖️ What is Tender Management?</h2>
+        </div>
+        <div class="p-6">
+            <div class="prose max-w-none">
+                <p class="text-gray-600 mb-4">
+                    <strong>Tender Management</strong> is the process of selling government or organizational assets through public bidding. This ensures transparency, fair market value, and compliance with regulations.
+                </p>
+                
+                <div class="bg-purple-50 border-l-4 border-purple-400 p-4 mb-6">
+                    <p class="text-purple-700">
+                        <strong>Simple Explanation:</strong> Instead of selling assets privately, you invite multiple buyers to bid publicly. The highest bidder (meeting all conditions) wins the asset.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tender Status Flowchart -->
+    <div class="bg-white shadow rounded-lg mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">🔄 Tender Status Workflow</h2>
+        </div>
+        <div class="p-6">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-8 space-y-4 md:space-y-0">
+                <!-- Step 1 -->
+                <div class="flex flex-col items-center text-center w-full md:w-1/5">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-3 border-2 border-blue-500">
+                        <i class="fas fa-ban text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Not Eligible</h3>
+                    <p class="text-sm text-gray-600">Asset not approved for tender</p>
+                </div>
+                
+                <div class="hidden md:block">
+                    <i class="fas fa-arrow-right text-gray-400 text-xl"></i>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex flex-col items-center text-center w-full md:w-1/5">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-3 border-2 border-yellow-500">
+                        <i class="fas fa-lightbulb text-yellow-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Proposed</h3>
+                    <p class="text-sm text-gray-600">Suggested for tender process</p>
+                </div>
+                
+                <div class="hidden md:block">
+                    <i class="fas fa-arrow-right text-gray-400 text-xl"></i>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex flex-col items-center text-center w-full md:w-1/5">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-3 border-2 border-green-500">
+                        <i class="fas fa-gavel text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">On Tender</h3>
+                    <p class="text-sm text-gray-600">Active public bidding</p>
+                </div>
+                
+                <div class="hidden md:block">
+                    <i class="fas fa-arrow-right text-gray-400 text-xl"></i>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex flex-col items-center text-center w-full md:w-1/5">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-3 border-2 border-red-500">
+                        <i class="fas fa-trophy text-red-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Sold</h3>
+                    <p class="text-sm text-gray-600">Successfully sold via tender</p>
+                </div>
+            </div>
+
+            <!-- Alternative Paths -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                    <h4 class="font-semibold text-gray-800 mb-2">🔄 Return Path</h4>
+                    <p class="text-sm text-gray-600">If tender fails or is cancelled, assets return to inventory with original quantities restored.</p>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                    <h4 class="font-semibold text-gray-800 mb-2">❌ Cancellation Path</h4>
+                    <p class="text-sm text-gray-600">Tender process can be cancelled at any stage, returning asset to active status.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Concepts -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <!-- Tender Eligibility -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200 bg-green-50">
+                <h3 class="text-lg font-semibold text-gray-800">✅ Tender Eligibility</h3>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold">What Makes an Asset Eligible?</p>
+                    </div>
+                </div>
+                <ul class="text-gray-600 space-y-3">
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span>Asset has remaining useful life</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span>Not required for current operations</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span>Approved for disposal by management</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                        <span>Has market value and demand</span>
+                    </li>
+                </ul>
+                
+                <div class="mt-4 p-3 bg-yellow-50 rounded border border-yellow-200">
+                    <p class="text-sm text-yellow-800">
+                        <strong>Note:</strong> Consumable items and assets with zero value are typically not tender-eligible.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reserve Price -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200 bg-blue-50">
+                <h3 class="text-lg font-semibold text-gray-800">💰 Reserve Price</h3>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-dollar-sign text-blue-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold">Minimum Acceptable Price</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-4">
+                    The <strong>reserve price</strong> is the lowest amount you're willing to accept for the asset. Bids below this price are automatically rejected.
+                </p>
+                
+                <div class="space-y-2 text-sm text-gray-600">
+                    <p><strong>How it's set:</strong> Typically based on depreciated value</p>
+                    <p><strong>Purpose:</strong> Protects against selling below asset value</p>
+                    <p><strong>Visibility:</strong> Can be public or confidential</p>
+                </div>
+                
+                <div class="mt-4 p-3 bg-blue-50 rounded border border-blue-200">
+                    <p class="text-sm text-blue-800">
+                        <strong>Example:</strong> A vehicle with depreciated value of $15,000 might have a reserve price of $14,000.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tender Conditions -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200 bg-purple-50">
+                <h3 class="text-lg font-semibold text-gray-800">📋 Tender Conditions</h3>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-file-contract text-purple-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold">Rules and Requirements</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-4">
+                    Specific terms that bidders must agree to when purchasing the asset.
+                </p>
+                
+                <div class="space-y-3">
+                    <div class="flex items-start">
+                        <i class="fas fa-truck mt-1 mr-3 text-gray-500"></i>
+                        <div>
+                            <strong class="text-gray-700">Collection/Delivery</strong>
+                            <p class="text-sm text-gray-600">Who handles transportation</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-calendar-alt mt-1 mr-3 text-gray-500"></i>
+                        <div>
+                            <strong class="text-gray-700">Payment Terms</strong>
+                            <p class="text-sm text-gray-600">When payment is due</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-clipboard-check mt-1 mr-3 text-gray-500"></i>
+                        <div>
+                            <strong class="text-gray-700">Inspection</strong>
+                            <p class="text-sm text-gray-600">Viewing arrangements</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buyer Information -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200 bg-orange-50">
+                <h3 class="text-lg font-semibold text-gray-800">👥 Buyer Information</h3>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-users text-orange-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold">Successful Bidder Details</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-4">
+                    Record keeping for audit trails and future reference.
+                </p>
+                
+                <ul class="text-gray-600 space-y-2">
+                    <li>• Company/Individual name</li>
+                    <li>• Contact information</li>
+                    <li>• Business registration details</li>
+                    <li>• Payment confirmation</li>
+                </ul>
+                
+                <div class="mt-4 p-3 bg-orange-50 rounded border border-orange-200">
+                    <p class="text-sm text-orange-800">
+                        <strong>Important:</strong> This information is crucial for financial reporting and audit compliance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step-by-Step Tender Process -->
+    <div class="bg-white shadow rounded-lg mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">🎯 Step-by-Step Tender Process</h2>
+        </div>
+        <div class="p-6">
+            <div class="space-y-6">
+                <!-- Step 1 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4 mt-1">
+                        1
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Identify Eligible Assets</h3>
+                        <p class="text-gray-600">Review assets that are no longer needed but still have market value. Check condition, depreciation status, and operational requirements.</p>
+                        <div class="mt-2 p-3 bg-blue-50 rounded border border-blue-200">
+                            <p class="text-sm text-blue-800">
+                                <strong>Look for:</strong> Surplus vehicles, replaced equipment, underutilized assets
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-white font-bold mr-4 mt-1">
+                        2
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Set Tender Eligibility</h3>
+                        <p class="text-gray-600">Change asset status to "Tender Eligible" and set appropriate reserve price based on current market value and depreciation.</p>
+                        <div class="mt-2 p-3 bg-green-50 rounded border border-green-200">
+                            <p class="text-sm text-green-800">
+                                <strong>System Action:</strong> Asset is marked as available for tender processes
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold mr-4 mt-1">
+                        3
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Create Tender Proposal</h3>
+                        <p class="text-gray-600">Propose asset for specific tender, set conditions, and prepare documentation. System automatically backs up current location and quantity.</p>
+                        <div class="mt-2 p-3 bg-purple-50 rounded border border-purple-200">
+                            <p class="text-sm text-purple-800">
+                                <strong>Documentation:</strong> Photos, specifications, condition reports, reserve price
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-8 h-8 bg-yellow-600 rounded-full flex items-center justify-center text-white font-bold mr-4 mt-1">
+                        4
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Run Public Tender</h3>
+                        <p class="text-gray-600">Asset goes live on tender. Quantity shows as zero in main inventory (reserved for tender). Monitor bids and buyer inquiries.</p>
+                        <div class="mt-2 p-3 bg-yellow-50 rounded border border-yellow-200">
+                            <p class="text-sm text-yellow-800">
+                                <strong>Duration:</strong> Typical tender periods range from 2-6 weeks
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-8 h-8 bg-red-600 rounded-full flex items-center justify-center text-white font-bold mr-4 mt-1">
+                        5
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Award and Complete Sale</h3>
+                        <p class="text-gray-600">Accept successful bid, record sale price and buyer details. System updates financial records and marks asset as disposed.</p>
+                        <div class="mt-2 p-3 bg-red-50 rounded border border-red-200">
+                            <p class="text-sm text-red-800">
+                                <strong>Final Step:</strong> Asset is permanently removed from active inventory
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Common Scenarios -->
+    <div class="bg-white shadow rounded-lg mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">🔄 Common Tender Scenarios</h2>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Successful Tender -->
+                <div class="border border-green-200 rounded-lg p-6 bg-green-50">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-trophy text-green-600 text-xl mr-3"></i>
+                        <h3 class="text-lg font-semibold text-green-800">Successful Tender</h3>
+                    </div>
+                    <ul class="text-green-700 space-y-2 text-sm">
+                        <li>• Bid meets or exceeds reserve price</li>
+                        <li>• Buyer completes payment</li>
+                        <li>• Asset collection arranged</li>
+                        <li>• Financial records updated</li>
+                        <li>• Asset status: DISPOSED</li>
+                    </ul>
+                    <div class="mt-4 p-2 bg-green-100 rounded">
+                        <p class="text-xs text-green-800 font-semibold">Outcome: Asset successfully sold</p>
+                    </div>
+                </div>
+
+                <!-- Failed Tender -->
+                <div class="border border-red-200 rounded-lg p-6 bg-red-50">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-times-circle text-red-600 text-xl mr-3"></i>
+                        <h3 class="text-lg font-semibold text-red-800">Failed Tender</h3>
+                    </div>
+                    <ul class="text-red-700 space-y-2 text-sm">
+                        <li>• No bids meet reserve price</li>
+                        <li>• Insufficient buyer interest</li>
+                        <li>• Tender period expires</li>
+                        <li>• Asset returned to inventory</li>
+                        <li>• Original quantity restored</li>
+                    </ul>
+                    <div class="mt-4 p-2 bg-red-100 rounded">
+                        <p class="text-xs text-red-800 font-semibold">Outcome: Asset remains in inventory</p>
+                    </div>
+                </div>
+
+                <!-- Cancelled Tender -->
+                <div class="border border-yellow-200 rounded-lg p-6 bg-yellow-50">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-ban text-yellow-600 text-xl mr-3"></i>
+                        <h3 class="text-lg font-semibold text-yellow-800">Cancelled Tender</h3>
+                    </div>
+                    <ul class="text-yellow-700 space-y-2 text-sm">
+                        <li>• Asset needed for operations</li>
+                        <li>• Administrative decision</li>
+                        <li>• Legal or compliance issues</li>
+                        <li>• Asset returned to inventory</li>
+                        <li>• Status: ACTIVE</li>
+                    </ul>
+                    <div class="mt-4 p-2 bg-yellow-100 rounded">
+                        <p class="text-xs text-yellow-800 font-semibold">Outcome: Tender process stopped</p>
+                    </div>
+                </div>
+
+                <!-- Partial Sale -->
+                <div class="border border-blue-200 rounded-lg p-6 bg-blue-50">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-exchange-alt text-blue-600 text-xl mr-3"></i>
+                        <h3 class="text-lg font-semibold text-blue-800">Partial Quantity Sale</h3>
+                    </div>
+                    <ul class="text-blue-700 space-y-2 text-sm">
+                        <li>• Multiple quantities available</li>
+                        <li>• Some units sold via tender</li>
+                        <li>• Remaining units stay in inventory</li>
+                        <li>• Quantity adjusted accordingly</li>
+                        <li>• Mixed status possible</li>
+                    </ul>
+                    <div class="mt-4 p-2 bg-blue-100 rounded">
+                        <p class="text-xs text-blue-800 font-semibold">Outcome: Partial disposal completed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Best Practices -->
+    <div class="bg-gradient-to-r from-purple-500 to-indigo-600 rounded-lg shadow-lg p-6 text-white">
+        <h2 class="text-xl font-bold mb-4">💡 Tender Management Best Practices</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="flex items-start">
+                <i class="fas fa-search mt-1 mr-3"></i>
+                <span>Research market values before setting reserve prices</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-camera mt-1 mr-3"></i>
+                <span>Include clear, high-quality photos in tender documentation</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-file-alt mt-1 mr-3"></i>
+                <span>Maintain complete audit trails for all tender activities</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-balance-scale mt-1 mr-3"></i>
+                <span>Ensure compliance with organizational tender policies</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-clock mt-1 mr-3"></i>
+                <span>Set realistic tender periods (typically 2-6 weeks)</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-user-check mt-1 mr-3"></i>
+                <span>Verify buyer credentials before awarding tenders</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-chart-line mt-1 mr-3"></i>
+                <span>Track tender success rates and adjust strategies</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-sync-alt mt-1 mr-3"></i>
+                <span>Regularly review tender-eligible asset inventory</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal & Compliance -->
+    <div class="bg-white shadow rounded-lg mt-8">
+        <div class="px-6 py-4 border-b border-gray-200 bg-red-50">
+            <h2 class="text-xl font-semibold text-gray-800">⚖️ Legal & Compliance Considerations</h2>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-semibold text-gray-800 mb-3">📜 Regulatory Requirements</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>• Public tender advertisement requirements</li>
+                        <li>• Minimum bidding periods</li>
+                        <li>• Reserve price disclosure rules</li>
+                        <li>• Buyer eligibility criteria</li>
+                        <li>• Financial reporting standards</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-gray-800 mb-3">🔍 Audit Trail Essentials</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>• Complete bid documentation</li>
+                        <li>• Buyer verification records</li>
+                        <li>• Payment and transfer evidence</li>
+                        <li>• Decision-making documentation</li>
+                        <li>• Compliance check records</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-6 p-4 bg-yellow-50 rounded border border-yellow-200">
+                <p class="text-sm text-yellow-800">
+                    <strong>Important:</strong> Always consult your organization's legal and compliance teams before initiating tender processes. Requirements may vary by jurisdiction and asset type.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

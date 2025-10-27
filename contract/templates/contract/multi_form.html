@@ -1,0 +1,46 @@
+<!-- templates/multi_form_page.html -->
+{% load static %}
+<div id="myModalMiddle" class="modal middle-content">
+    <h5 class="neon-text">MULTI-FORM MANAGEMENT</h5>
+    
+    <div class="honeycomb-container">
+        <!-- User Form Section -->
+        <div class="right-bar-forms">
+            <div class="glass-form-container">
+                <h3 class="form-title"><i class="fas fa-user"></i> User Registration</h3>
+                <div id="userFormContainer">
+                    {% include 'partials/user_form.html' %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Exporter Form Section -->
+        <div class="right-bar-forms">
+            <div class="glass-form-container">
+                <h3 class="form-title"><i class="fas fa-building"></i> Exporter Registration</h3>
+                <div id="exporterFormContainer">
+                    {% include 'partials/exporter_form.html' %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Additional forms can be added in similar containers -->
+    </div>
+</div>
+
+<!-- HTMX Integration -->
+<script src="https://unpkg.com/htmx.org@1.9.6"></script>
+<script>
+    // Initialize any custom JS here
+    document.body.addEventListener('htmx:afterSwap', function(evt) {
+        // Reinitialize any JS for swapped content
+        if (evt.detail.target.id === 'userFormContainer' || 
+            evt.detail.target.id === 'exporterFormContainer') {
+            initFormControls();
+        }
+    });
+    
+    function initFormControls() {
+        // Initialize password toggles, file uploads, etc.
+    }
+</script>

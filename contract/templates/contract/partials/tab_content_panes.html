@@ -1,0 +1,478 @@
+{% load static %}
+<!-- Tab content panes -->
+<h3>Tab Content Panes</h3>
+<div class="tab-content" id="formTabsContent">
+    <!-- ===================== USER FORM TAB ===================== -->
+    <div class="tab-pane fade show active" id="user-form" role="tabpanel">
+        <!--<div class="form-container">-->
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="user">
+                
+                <div class="row">
+                    <!-- Left column -->
+                    <div class="col-md-6">
+                        <!-- Username field -->
+                        <div class="form-group mb-3">
+                            <label for="id_username" class="form-label">Username*</label>
+                            <input type="text" name="username" class="form-control" id="id_username" required
+                                value="{{ forms.user.username.value|default_if_none:'' }}">
+                            {% if forms.user.username.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.user.username.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Email field -->
+                        <div class="form-group mb-3">
+                            <label for="id_email" class="form-label">Email*</label>
+                            <input type="email" name="email" class="form-control" id="id_email" required
+                                value="{{ forms.user.email.value|default_if_none:'' }}">
+                            {% if forms.user.email.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.user.email.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- First Name field -->
+                        <div class="form-group mb-3">
+                            <label for="id_first_name" class="form-label">First Name</label>
+                            <input type="text" name="first_name" class="form-control" id="id_first_name"
+                                value="{{ forms.user.first_name.value|default_if_none:'' }}">
+                            {% if forms.user.first_name.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.user.first_name.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Last Name field -->
+                        <div class="form-group mb-3">
+                            <label for="id_last_name" class="form-label">Last Name</label>
+                            <input type="text" name="last_name" class="form-control" id="id_last_name"
+                                value="{{ forms.user.last_name.value|default_if_none:'' }}">
+                            {% if forms.user.last_name.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.user.last_name.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Right column -->
+                    <div class="col-md-6">
+                        <!-- User Type field -->
+                        <div class="form-group mb-3">
+                            <label for="id_user_type" class="form-label">User Type*</label>
+                            <select name="user_type" class="form-control" id="id_user_type" required>
+                                <option value="">---------</option>
+                                {% for value, label in forms.user.fields.user_type.choices %}
+                                    <option value="{{ value }}" 
+                                        {% if forms.user.user_type.value == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            {% if forms.user.user_type.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.user.user_type.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Avatar/Profile Picture field -->
+                        <div class="form-group mb-3">
+                            <label for="id_avatar" class="form-label">Profile Picture</label>
+                            <input type="file" name="avatar" class="form-control" id="id_avatar" 
+                                onchange="previewImage(event, 'avatarPreview')">
+                            <img id="avatarPreview" class="preview-image"
+                                {% if forms.user.avatar.value %}src="{{ forms.user.avatar.value.url }}" style="display:block;"{% endif %}>
+                            {% if forms.user.avatar.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.user.avatar.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Password field -->
+                        <div class="form-group mb-3">
+                            <label for="id_password1" class="form-label">Password*</label>
+                            <input type="password" name="password1" class="form-control" id="id_password1" required>
+                            {% if forms.user.password1.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.user.password1.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Confirm Password field -->
+                        <div class="form-group mb-3">
+                            <label for="id_password2" class="form-label">Confirm Password*</label>
+                            <input type="password" name="password2" class="form-control" id="id_password2" required>
+                            {% if forms.user.password2.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.user.password2.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit button -->
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save mr-2"></i>Register User
+                    </button>
+                </div>
+            </form>
+        <!--</div>-->
+    </div>
+    
+    <!-- ===================== MAJOR REGION FORM TAB ===================== -->
+    <div class="tab-pane fade" id="major-region-form" role="tabpanel">
+        <div class="form-container">
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="major_region">
+
+                <!-- Major Region selection -->
+                <div class="form-group mb-3">
+                    <label for="id_major_region" class="form-label">Major Region*</label>
+                    <select name="major_region" class="form-control" id="id_major_region" required>
+                        <option value="">---------</option>
+                        {% for value, label in forms.major_region.fields.major_region.choices %}
+                            <option value="{{ value }}" 
+                                {% if forms.major_region.major_region.value == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <small class="form-text text-muted">Select a major world region. Code will be auto-generated.</small>
+                    {% if forms.major_region.major_region.errors %}
+                    <div class="invalid-feedback d-block">
+                        {{ forms.major_region.major_region.errors|join:", " }}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Display code if instance exists -->
+                {% if forms.major_region.instance.pk %}
+                <div class="alert alert-info mt-3">
+                    <strong>Code:</strong> {{ forms.major_region.instance.code }}
+                </div>
+                {% endif %}
+
+                <!-- Submit button -->
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save mr-2"></i>Save Major Region
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- ===================== SUB REGION FORM TAB ===================== -->
+    <div class="tab-pane fade" id="sub-region-form" role="tabpanel">
+        <div class="form-container">
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="sub_region">
+
+                <div class="row">
+                    <!-- Left column -->
+                    <div class="col-md-6">
+                        <!-- Region Name field -->
+                        <div class="form-group mb-3">
+                            <label for="id_region_name" class="form-label">Sub-Region*</label>
+                            <select name="region_name" class="form-control" id="id_region_name" required>
+                                <option value="">---------</option>
+                                {% for value, label in forms.sub_region.fields.region_name.choices %}
+                                    <option value="{{ value }}" 
+                                        {% if forms.sub_region.region_name.value == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <small class="form-text text-muted">Standardized sub-region classification</small>
+                            {% if forms.sub_region.region_name.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.sub_region.region_name.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+    
+                        <!-- Code field -->
+                        <div class="form-group mb-3">
+                            <label for="id_code" class="form-label">Code*</label>
+                            <input type="text" name="code" class="form-control" id="id_code" required
+                                value="{{ forms.sub_region.code.value|default_if_none:'' }}"
+                                oninput="this.value = this.value.toUpperCase()"
+                                placeholder="e.g., CAF">
+                            <small class="form-text text-muted">2-5 character uppercase code</small>
+                            {% if forms.sub_region.code.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.sub_region.code.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Right column -->
+                    <div class="col-md-6">
+                        <!-- Major Region field -->
+                        <div class="form-group mb-3">
+                            <label for="id_major_region" class="form-label">Major Region*</label>
+                            <select name="major_region" class="form-control" id="id_major_region" required>
+                                <option value="">---------</option>
+                                {% for region in forms.sub_region.fields.major_region.queryset %}
+                                    <option value="{{ region.pk }}" 
+                                        {% if forms.sub_region.major_region.value == region.pk %}selected{% endif %}>
+                                        {{ region.get_major_region_display }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            {% if forms.sub_region.major_region.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.sub_region.major_region.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit button -->
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save mr-2"></i>Save Sub Region
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- ===================== COUNTRY FORM TAB ===================== -->
+    <div class="tab-pane fade" id="country-form" role="tabpanel">
+        <div class="form-container">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="country">
+                
+                <div class="row">
+                    <!-- Left column -->
+                    <div class="col-md-6">
+                        <!-- Country Name field -->
+                        <div class="form-group mb-3">
+                            <label for="id_country_name" class="form-label">Country Name*</label>
+                            <input type="text" name="country_name" class="form-control" id="id_country_name" required
+                                value="{{ forms.country.country_name.value|default_if_none:'' }}">
+                            {% if forms.country.country_name.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.country.country_name.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- ISO Code field -->
+                        <div class="form-group mb-3">
+                            <label for="id_iso_code" class="form-label">ISO Code</label>
+                            <input type="text" name="iso_code" class="form-control" id="id_iso_code"
+                                value="{{ forms.country.iso_code.value|default_if_none:'' }}"
+                                oninput="this.value = this.value.toUpperCase()">
+                            {% if forms.country.iso_code.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.country.iso_code.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Membership Status field -->
+                        <div class="form-group mb-3">
+                            <label for="id_member_status" class="form-label">Membership Status*</label>
+                            <select name="member_status" class="form-control" id="id_member_status" required>
+                                <option value="">---------</option>
+                                {% for value, label in forms.country.fields.member_status.choices %}
+                                    <option value="{{ value }}" 
+                                        {% if forms.country.member_status.value == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            {% if forms.country.member_status.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.country.member_status.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Right column -->
+                    <div class="col-md-6">
+                        <!-- Sub-Region field -->
+                        <div class="form-group mb-3">
+                            <label for="id_sub_region" class="form-label">Sub-Region*</label>
+                            <select name="sub_region" class="form-control" id="id_sub_region" required>
+                                <option value="">---------</option>
+                                {% for sub_region in forms.country.fields.sub_region.queryset %}
+                                    <option value="{{ sub_region.pk }}" 
+                                        {% if forms.country.sub_region.value == sub_region.pk %}selected{% endif %}>
+                                        {{ sub_region.get_region_name_display }} ({{ sub_region.major_region }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            {% if forms.country.sub_region.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.country.sub_region.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Country Flag field -->
+                        <div class="form-group mb-3">
+                            <label for="id_country_flag" class="form-label">Country Flag</label>
+                            <input type="file" name="country_flag" class="form-control" id="id_country_flag"
+                                accept="image/*" onchange="previewImage(event, 'countryFlagPreview')">
+                            <img id="countryFlagPreview" class="preview-image"
+                                {% if forms.country.country_flag.value %}src="{{ forms.country.country_flag.value.url }}" style="display:block;"{% endif %}>
+                            {% if forms.country.country_flag.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.country.country_flag.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit button -->
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save mr-2"></i>Save Country
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- ===================== EXPORTER FORM TAB ===================== -->
+    <div class="tab-pane fade" id="exporter-form" role="tabpanel">
+        <div class="form-container">
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="exporter">
+                
+                <div class="row">
+                    <!-- Left column -->
+                    <div class="col-md-6">
+                        <!-- User field -->
+                        <div class="form-group mb-3">
+                            <label for="id_user" class="form-label">User</label>
+                            <select name="user" class="form-control" id="id_user">
+                                <option value="">---------</option>
+                                {% for user in forms.exporter.fields.user.queryset %}
+                                    <option value="{{ user.pk }}" 
+                                        {% if forms.exporter.user.value == user.pk %}selected{% endif %}>
+                                        {{ user.username }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            {% if forms.exporter.user.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.exporter.user.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- ID Number field -->
+                        <div class="form-group mb-3">   
+                            <label for="id_id_number" class="form-label">ID Number*</label>
+                            <input type="number" name="id_number" class="form-control" id="id_id_number" required>
+                            {% if forms.exporter.id_number.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.exporter.id_number.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Exporter Name field -->
+                        <div class="form-group mb-3">
+                            <label for="id_exporter_name" class="form-label">Exporter Name*</label>
+                            <input type="text" name="exporter_name" class="form-control" id="id_exporter_name" required
+                                value="{{ forms.exporter.exporter_name.value|default_if_none:'' }}">
+                            {% if forms.exporter.exporter_name.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.exporter.exporter_name.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Contact Person field -->
+                        <div class="form-group mb-3">
+                            <label for="id_contact_person" class="form-label">Contact Person*</label>
+                            <input type="text" name="contact_person" class="form-control" id="id_contact_person" required
+                                value="{{ forms.exporter.contact_person.value|default_if_none:'' }}">
+                            {% if forms.exporter.contact_person.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.exporter.contact_person.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Right column -->
+                    <div class="col-md-6">
+                        <!-- Address field -->
+                        <div class="form-group mb-3">
+                            <label for="id_address" class="form-label">Address*</label>
+                            <textarea name="address" class="form-control" id="id_address" rows="3" required>{{ forms.exporter.address.value|default_if_none:'' }}</textarea>
+                            {% if forms.exporter.address.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.exporter.address.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- License Number field -->
+                        <div class="form-group mb-3">
+                            <label for="id_license_no" class="form-label">License Number</label>
+                            <input type="text" name="license_no" class="form-control" id="id_license_no"
+                                value="{{ forms.exporter.license_no.value|default_if_none:'' }}">
+                            {% if forms.exporter.license_no.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.exporter.license_no.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Exporter Status field -->
+                        <div class="form-group mb-3">
+                            <label for="id_exporter_status" class="form-label">Status*</label>
+                            <select name="exporter_status" class="form-control" id="id_exporter_status" required>
+                                <option value="">---------</option>
+                                {% for value, label in forms.exporter.fields.exporter_status.choices %}
+                                    <option value="{{ value }}" 
+                                        {% if forms.exporter.exporter_status.value == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            {% if forms.exporter.exporter_status.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ forms.exporter.exporter_status.errors|join:", " }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit button -->
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save mr-2"></i>Save Exporter
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

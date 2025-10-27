@@ -1,0 +1,120 @@
+{% load static %}
+{% for patient in patients %}
+<tr><td></td></tr>
+<tr>
+    <!-- Avatar/ID Column -->
+    {% if patient.user.avatar %}
+    <td class="avatar-td" style="background-image: url('{{ patient.user.avatar.url }}');">
+        <a href="{% url 'pharmacy:patient_detail' patient.pk %}" title="See Patient Details"><span class="text-muted badge badge-pill badge-info">{{ patient.user.id }}</span>
+        </a>
+    </td>
+    {% else %}
+    <td>
+        <i class="fas fa-user-circle fa-2x text-muted"></i>
+        {{ patient.user.id }}
+    </td>
+    {% endif %}
+
+    <!-- Full Name Column -->
+    <td class="text-left full-name">
+        <a href="{% url 'pharmacy:patient_detail' patient.pk %}" title="View Details">
+            {{ patient.user.get_full_name }}<br>
+            <span class="id-label">Patient ID:</span> 
+            <span class="text-muted badge badge-pill badge-info"> {{ patient.id }}</span>
+            {% if not patient.is_active %}
+                <span class="badge badge-danger ml-2">Inactive</span>
+            {% endif %}
+        </a>
+    </td>
+
+    <!-- Registration Number Column -->
+    <td class="font-small muted">
+        <span class="text-monospace">{{ patient.registration_number }}</span>
+        {% if patient.medical_record_number %}
+            <br>
+            <small class="text-muted">MRN: {{ patient.medical_record_number }}</small>
+        {% endif %}
+    </td>
+
+    <!-- Blood Type Column -->
+    <td class="font-small muted">
+        {% if patient.blood_type %}
+            <span class="badge badge-pill mb-2
+                {% if patient.blood_type == 'O-' %}
+                    badge-danger
+                {% elif patient.blood_type|slice:'-1:' == '-' %}
+                    badge-warning
+                {% else %}
+                    badge-success
+                {% endif %}">
+                {{ patient.blood_type }}
+            </span>
+            <small class="text-muted">
+                <div><i class="fas fa-map-marker-alt mr-1"></i>{{ patient.village.name }}</div>
+            </small>
+        {% else %}
+            <span class="text-muted">Unknown</span>
+        {% endif %}
+    </td>
+
+    <!-- Contact Column -->
+    <td class="font-small muted">
+        <div class="mb-2">
+            <i class="fas fa-phone-alt mr-2"></i>{{ patient.user.phone_number|default:"-" }}
+        </div>
+        {% if patient.village %}
+            <small class="text-muted">
+                <div><i class="fas fa-map-marker-alt mr-1"></i>{{ patient.village.name }}</div>
+            </small>
+        {% endif %}
+    </td>
+
+    <!-- Actions Column -->
+    <td>
+        <div class="crud-btns">
+            <!-- View Button -->
+            <div>
+                <a href="{% url 'pharmacy:patient_detail' patient.pk %}"
+                    class="btn btn-icon-only btn-outline-info btn-sm btn-pill"
+                    title="View Details">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+
+            {% if can_manage_patient %}
+                <!-- Edit Button -->
+                <div>
+                    <a href="{% url 'pharmacy:patient_update' patient.pk %}" 
+                        class="btn btn-icon-only btn-warning btn-sm btn-pill"
+                        title="Edit">
+                        <i class="fa fa-edit"></i>
+                    </a>
+                </div>
+
+                <!-- Delete Button -->
+                <div>
+                    <a href="{% url 'pharmacy:patient_delete' patient.pk %}"
+                        class="btn btn-icon-only btn-outline-danger btn-sm btn-pill"
+                        title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </td>
+    <!-- QR Code Column -->
+    {% if patient.qr_code %}
+    <td class="qr-code-td" style="background-image: url('{{ user.qr_code.url }}');"></td>
+    {% else %}
+    <td>NONE!</td>
+    {% endif %}
+</tr>
+{% empty %}
+<tr>
+    <td colspan="6" class="text-center text-muted py-4">
+        No patients found matching your filters.
+        {% if request.GET %}Try adjusting your search criteria.{% endif %}
+    </td>
+</tr>
+{% endfor %}
+<tr><td></td></tr>

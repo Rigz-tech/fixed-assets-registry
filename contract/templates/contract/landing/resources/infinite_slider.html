@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dual Identical Infinite Sliders (Opposite Directions)</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --item-width: 180px;
+            /* width of each card */
+            --item-height: 140px;
+            /* height of each card */
+            --gap: 12px;
+            /* gap between cards */
+            --duration: 22s;
+            /* animation duration (same for both) */
+            --scale-on-hover: 1.15;
+        }
+
+        /* Page */
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            font-family: Inter, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: #eaeaea;
+            padding: 28px 20px 60px;
+            color: #222;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 20px;
+            font-weight: 700
+        }
+
+        h2 {
+            margin: 6px 0 18px;
+            font-size: 14px;
+            color: #4b4b4b
+        }
+
+        /* Slider wrapper (identical for both) */
+        .slider-wrap {
+            width: 100%;
+            max-width: 1080px;
+            margin: 18px 0;
+        }
+
+        .slider-title {
+            margin: 0 0 8px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* The viewport that masks overflowing items */
+        .slider {
+            position: relative;
+            height: var(--item-height);
+            overflow: hidden;
+            /* clip overflow for seamless mask */
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* subtle left/right fade */
+        .slider::before,
+        .slider::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 140px;
+            height: 100%;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        .slider::before {
+            left: 0;
+            background: linear-gradient(to right, #fff 0%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        .slider::after {
+            right: 0;
+            background: linear-gradient(to left, #fff 0%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        /* marquee container (holds track) */
+        .marquee {
+            height: 100%;
+            display: block;
+            /* keep relative for children */
+            position: relative;
+        }
+
+        /* track: two copies of the set placed in a row for seamless loop */
+        .marquee-track {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            gap: var(--gap);
+            /* ensure a smooth transform rendering */
+            will-change: transform;
+            /* animation is driven by a CSS variable so we can flip the animation used */
+            animation: var(--marquee-animation) var(--duration) linear infinite;
+            animation-timing-function: linear;
+            margin: 0;
+            padding: 16px;
+            list-style: none;
+        }
+
+        /* Every slide item (identical size) */
+        .marquee-item {
+            flex: 0 0 var(--item-width);
+            width: var(--item-width);
+            height: var(--item-height);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+            transition: transform 260ms cubic-bezier(.2, .9, .3, 1), box-shadow 260ms;
+            transform-origin: center center;
+            color: #fff;
+            font-size: 56px;
+            position: relative;
+        }
+
+        /* icon color backgrounds for better visuals (keeps items visually varied) */
+        .marquee-item:nth-child(12n+1) {
+            background: #dd3f3f
+        }
+
+        /* angular-ish */
+        .marquee-item:nth-child(12n+2) {
+            background: #f0db4f;
+            color: #222
+        }
+
+        /* js */
+        .marquee-item:nth-child(12n+3) {
+            background: #8cc84b
+        }
+
+        /* node */
+        .marquee-item:nth-child(12n+4) {
+            background: #e54d26
+        }
+
+        /* html5 */
+        .marquee-item:nth-child(12n+5) {
+            background: #3a6ea5
+        }
+
+        /* less */
+        .marquee-item:nth-child(12n+6) {
+            background: #cf6b34
+        }
+
+        /* gulp */
+        .marquee-item:nth-child(12n+7) {
+            background: #f48024
+        }
+
+        /* stack overflow */
+        .marquee-item:nth-child(12n+8) {
+            background: #1f1f1f
+        }
+
+        /* codepen */
+        .marquee-item:nth-child(12n+9) {
+            background: #ff9900
+        }
+
+        /* aws */
+        .marquee-item:nth-child(12n+10) {
+            background: #fca326
+        }
+
+        /* gitlab */
+        .marquee-item:nth-child(12n+11) {
+            background: #2aa1f4
+        }
+
+        /* chrome */
+        .marquee-item:nth-child(12n+12) {
+            background: #3cba54
+        }
+
+        /* google */
+
+        /* scale + bring to front when hovering an item */
+        .marquee-item:hover {
+            transform: scale(var(--scale-on-hover));
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+            z-index: 80;
+        }
+
+        /* Pause the animation when hovering the slider (or any item inside it).
+     This targets only the hovered slider — both sliders are independent. */
+        .slider:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* keyframes: RIGHT-TO-LEFT (items move left) => translate track from 0 to -50% */
+        @keyframes marquee-rtl {
+            0% {
+                transform: translateX(0%);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* keyframes: LEFT-TO-RIGHT (items move right) => translate track from -50% to 0 */
+        @keyframes marquee-ltr {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0%);
+            }
+        }
+
+        /* make sure both tracks are wide enough (we use two copies in markup so % translations work) */
+        .marquee-track>.marquee-item {
+            box-sizing: border-box;
+        }
+
+        /* responsiveness */
+        @media (max-width:900px) {
+            :root {
+                --item-width: 140px;
+                --item-height: 120px;
+            }
+
+            .slider::before,
+            .slider::after {
+                width: 100px;
+            }
+        }
+
+        @media (max-width:560px) {
+            :root {
+                --item-width: 110px;
+                --item-height: 96px;
+                --duration: 18s;
+            }
+
+            h1 {
+                font-size: 17px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header style="text-align:center; width:100%; max-width:1080px;">
+        <h1>Dual identical infinite sliders</h1>
+        <h2>They are identical in everything — only animation direction differs</h2>
+    </header>
+
+    <!-- Slider 1 — LEFT → RIGHT (items move to the right) -->
+    <div class="slider-wrap">
+        <div class="slider" aria-label="Slider left-to-right" role="region">
+            <!-- set CSS variable to use marquee-ltr for this slider -->
+            <ul class="marquee-track" style="--marquee-animation: marquee-ltr;">
+                <!-- 12 items (first copy) -->
+                <li class="marquee-item"><span class="fab fa-angular" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-js" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-node" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-html5" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-less" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-gulp" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-stack-overflow" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-codepen" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-aws" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-gitlab" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-chrome" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-google" aria-hidden="true"></span></li>
+
+                <!-- 12 items duplicated (second copy) - required for seamless looping -->
+                <li class="marquee-item"><span class="fab fa-angular" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-js" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-node" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-html5" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-less" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-gulp" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-stack-overflow" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-codepen" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-aws" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-gitlab" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-chrome" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-google" aria-hidden="true"></span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Slider 2 — RIGHT → LEFT (items move to the left) -->
+    <div class="slider-wrap">
+        <div class="slider" aria-label="Slider right-to-left" role="region">
+            <!-- set CSS variable to use marquee-rtl for this slider -->
+            <ul class="marquee-track" style="--marquee-animation: marquee-rtl;">
+                <!-- same 12 items (first copy) -->
+                <li class="marquee-item"><span class="fab fa-angular" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-js" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-node" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-html5" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-less" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-gulp" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-stack-overflow" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-codepen" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-aws" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-gitlab" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-chrome" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-google" aria-hidden="true"></span></li>
+
+                <!-- duplicated copy -->
+                <li class="marquee-item"><span class="fab fa-angular" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-js" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-node" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-html5" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-less" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-gulp" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-stack-overflow" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-codepen" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-aws" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-gitlab" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-chrome" aria-hidden="true"></span></li>
+                <li class="marquee-item"><span class="fab fa-google" aria-hidden="true"></span></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        /* No JS required for animation — everything handled with CSS.
+           Small UX improvement: keyboard users can also pause when focusing an item.
+           Add a focus handler to pause animation while a child receives focus. */
+        document.querySelectorAll('.marquee-track').forEach(track => {
+            track.querySelectorAll('.marquee-item').forEach(item => {
+                item.setAttribute('tabindex', '0'); // make focusable for keyboard users
+                item.addEventListener('focus', () => track.style.animationPlayState = 'paused');
+                item.addEventListener('blur', () => track.style.animationPlayState = '');
+            });
+        });
+    </script>
+</body>
+
+</html>

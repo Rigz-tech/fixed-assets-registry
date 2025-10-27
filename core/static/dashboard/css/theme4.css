@@ -1,0 +1,522 @@
+:root {
+    /* A4 Dimensions (approximate for 144 PPI screens) */
+    --a4-width: 74rem;   /* ≈ 210mm */
+    --a4-height: 105rem; /* ≈ 297mm */
+    
+    /* Natural/Medical Theme (DEFAULT) */
+    --theme-primary: #6a3093;
+    --theme-secondary: #a044ff;
+    --theme-accent: #ffd700;
+    --theme-danger: #800020;
+    --theme-success: #50c878;
+    --theme-light: #f5f5f5;
+    --theme-dark: #333333;
+    --theme-white: #ffffff;
+    --theme-text: #333333;
+    --theme-bg: #f9f5ff;
+    
+    /* Natural theme background */
+    --bg-image: url('{% static "assets/img/bg/pharmacy_drug_bg_001.jpg" %}');
+    
+    /* Glassmorphism Effects (Only used when theme is activated) */
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    --glass-blur: blur(8px);
+}
+
+/* Glassmorphism Theme (ONLY when data-theme="glassmorphism" is set) */
+:root[data-theme="glassmorphism"] {
+    --theme-primary: #00f7ff;
+    --theme-secondary: #ff00f7;
+    --theme-accent: #f7ff00;
+    --theme-danger: #ff00f7;
+    --theme-success: #00f7ff;
+    --theme-light: rgba(255, 255, 255, 0.9);
+    --theme-dark: #1a1a1a;
+    --theme-white: rgba(255, 255, 255, 0.9);
+    --theme-text: rgba(255, 255, 255, 0.9);
+    --theme-bg: transparent;
+    --glass-blur: blur(12px);
+    --bg-image: url('{% static "assets/img/bg/ict_neon_coffee_bg.jpg" %}');
+}
+
+/* ===== BASE STYLES ===== */
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    background-image: var(--bg-image);
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: var(--theme-text);
+}
+
+/* ===== LAYOUT COMPONENTS ===== */
+.dashboard-container {
+    width: 100%;
+    max-width: var(--a4-width);
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 20px;
+    background-color: var(--theme-white);
+    box-shadow: 0 10px 30px rgba(106, 48, 147, 0.1);
+}
+
+body[data-theme="glassmorphism"] .dashboard-container {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+/* ===== NAVIGATION ===== */
+.navbar {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, var(--theme-primary), var(--theme-danger));
+    box-shadow: 0 4px 20px rgba(106, 48, 147, 0.2);
+}
+
+body[data-theme="glassmorphism"] .navbar {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--theme-primary);
+    box-shadow: 0 4px 30px rgba(0, 247, 255, 0.2);
+}
+
+/* ===== BASE STYLES ===== */
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+body:not([data-theme="glassmorphism"]) {
+    background-image: var(--bg-image-medical);
+    color: var(--theme-text);
+}
+
+body[data-theme="glassmorphism"] {
+    background-image: var(--bg-image-glassmorphism);
+    color: var(--theme-text);
+}
+
+/* ===== LAYOUT COMPONENTS ===== */
+.dashboard-container {
+    width: 100%;
+    max-width: var(--a4-width);
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+body:not([data-theme="glassmorphism"]) .dashboard-container {
+    background-color: var(--theme-white);
+    box-shadow: 0 10px 30px rgba(106, 48, 147, 0.1);
+}
+
+body[data-theme="glassmorphism"] .dashboard-container {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    width: 42%;
+    margin: 0 auto;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.navbar {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+nav .container-fluid {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+body:not([data-theme="glassmorphism"]) .navbar {
+    background: linear-gradient(135deg, var(--theme-primary), var(--theme-danger));
+    box-shadow: 0 4px 20px rgba(106, 48, 147, 0.2);
+}
+
+body[data-theme="glassmorphism"] .navbar {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--theme-primary);
+    box-shadow: 0 4px 30px rgba(0, 247, 255, 0.2);
+}
+
+body[data-theme="glassmorphism"] .navbar-brand,
+body[data-theme="glassmorphism"] .nav-link {
+    color: var(--theme-primary) !important;
+    text-shadow: 0 0 8px rgba(0, 247, 255, 0.5);
+}
+
+body[data-theme="glassmorphism"] .nav-link.active {
+    color: var(--theme-accent) !important;
+    text-shadow: 0 0 8px rgba(247, 255, 0, 0.5);
+}
+
+/* ===== CARD STYLES ===== */
+.card {
+    margin-bottom: 25px;
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+body:not([data-theme="glassmorphism"]) .card {
+    background: var(--theme-light);
+    box-shadow: 8px 8px 15px rgba(163, 177, 198, 0.3),
+                -8px -8px 15px rgba(255, 255, 255, 0.8);
+}
+
+body[data-theme="glassmorphism"] .card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+body:not([data-theme="glassmorphism"]) .card:hover {
+    box-shadow: 12px 12px 20px rgba(163, 177, 198, 0.4),
+                -12px -12px 20px rgba(255, 255, 255, 0.9);
+}
+
+body[data-theme="glassmorphism"] .card:hover {
+    box-shadow: 0 15px 30px rgba(0, 247, 255, 0.3);
+    border: 1px solid var(--theme-secondary);
+}
+
+/* Card Header */
+.card-header {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 15px 20px;
+    border-radius: 15px 15px 0 0 !important;
+    border-bottom: none;
+}
+
+body:not([data-theme="glassmorphism"]) .card-header {
+    background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+    color: white;
+}
+
+body[data-theme="glassmorphism"] .card-header {
+    background: linear-gradient(135deg, 
+                rgba(0, 247, 255, 0.3), 
+                rgba(255, 0, 247, 0.3));
+    color: white;
+    border-bottom: 1px solid var(--theme-primary) !important;
+}
+
+/* ===== STAT CARDS ===== */
+.stat-card {
+    text-align: center;
+    padding: 20px;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+body:not([data-theme="glassmorphism"]) .stat-card {
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    box-shadow: 5px 5px 10px rgba(163, 177, 198, 0.2),
+                -5px -5px 10px rgba(255, 255, 255, 0.8);
+}
+
+body[data-theme="glassmorphism"] .stat-card {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--theme-primary);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+body:not([data-theme="glassmorphism"]) .stat-card:hover {
+    box-shadow: 8px 8px 15px rgba(163, 177, 198, 0.3),
+                -8px -8px 15px rgba(255, 255, 255, 0.9);
+}
+
+body[data-theme="glassmorphism"] .stat-card:hover {
+    box-shadow: 0 10px 20px rgba(0, 247, 255, 0.3);
+    border: 1px solid var(--theme-accent);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+body:not([data-theme="glassmorphism"]) .stat-value {
+    color: var(--theme-primary);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+body[data-theme="glassmorphism"] .stat-value {
+    color: var(--theme-primary);
+    text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+body:not([data-theme="glassmorphism"]) .stat-label {
+    color: var(--theme-primary);
+    opacity: 0.8;
+}
+
+body[data-theme="glassmorphism"] .stat-label {
+    color: var(--theme-text);
+    opacity: 0.9;
+}
+
+/* ===== TABLES ===== */
+.table-responsive {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+body:not([data-theme="glassmorphism"]) .table-responsive {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+body[data-theme="glassmorphism"] .table-responsive {
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: var(--glass-blur);
+}
+
+.table {
+    margin-bottom: 0;
+    color: var(--theme-dark);
+}
+
+body[data-theme="glassmorphism"] .table {
+    color: var(--theme-text);
+}
+
+.table th {
+    font-weight: 600;
+}
+
+body:not([data-theme="glassmorphism"]) .table th {
+    background-color: rgba(106, 48, 147, 0.1);
+    color: var(--theme-primary);
+}
+
+body[data-theme="glassmorphism"] .table th {
+    background-color: rgba(0, 247, 255, 0.2) !important;
+    color: var(--theme-primary);
+}
+
+body[data-theme="glassmorphism"] .table td {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+    border-color: rgba(0, 247, 255, 0.1) !important;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(106, 48, 147, 0.05);
+}
+
+body[data-theme="glassmorphism"] .table-hover tbody tr:hover {
+    background-color: rgba(0, 247, 255, 0.1) !important;
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+    background-color: var(--theme-primary);
+    border-color: var(--theme-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--theme-secondary);
+    border-color: var(--theme-secondary);
+}
+
+body[data-theme="glassmorphism"] .btn-outline-light {
+    border-color: var(--theme-primary);
+    color: var(--theme-primary);
+}
+
+body[data-theme="glassmorphism"] .btn-outline-light:hover {
+    background-color: var(--theme-primary);
+    color: var(--theme-dark);
+    box-shadow: 0 0 15px var(--theme-primary);
+}
+
+/* ===== LOADING OVERLAY ===== */
+#loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+body:not([data-theme="glassmorphism"]) #loading-overlay {
+    background: rgba(106, 48, 147, 0.5);
+}
+
+body[data-theme="glassmorphism"] #loading-overlay {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+body[data-theme="glassmorphism"] .spinner-border {
+    color: var(--theme-primary);
+    text-shadow: 0 0 10px var(--theme-primary);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+body[data-theme="glassmorphism"] .pulse {
+    animation: pulse 2s infinite;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    border-radius: 10px;
+    background: #f1f1f1;
+}
+
+body[data-theme="glassmorphism"] ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: var(--theme-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--theme-secondary);
+}
+
+/* ===== THEME TOGGLE ===== */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1100;
+}
+
+#themeToggleBtn {
+    background: var(--theme-primary);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+#themeToggleBtn:hover {
+    background: var(--theme-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 15px;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    
+    .card-header {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+    }
+    
+    .chart-container {
+        height: 200px;
+    }
+    
+    .table th, .table td {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        background-color: white !important;
+        color: black !important;
+    }
+    
+    .dashboard-container {
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        background: white !important;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+    
+    .card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #eee !important;
+        background: white !important;
+    }
+    
+    body[data-theme="glassmorphism"] .table th, 
+    body[data-theme="glassmorphism"] .table td {
+        color: black !important;
+        background: white !important;
+    }
+    
+    body[data-theme="glassmorphism"] .stat-value, 
+    body[data-theme="glassmorphism"] .stat-label {
+        color: black !important;
+    }
+}

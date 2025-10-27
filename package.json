@@ -1,0 +1,9 @@
+{
+  "name": "django-project-root",
+  "version": "1.0.0",
+  "description": "Root package.json for Django project with Tailwind CSS",
+  "dependencies": {
+    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/typography": "^0.5.19"
+  }
+}

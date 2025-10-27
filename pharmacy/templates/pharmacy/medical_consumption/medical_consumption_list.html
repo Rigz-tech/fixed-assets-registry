@@ -1,0 +1,101 @@
+{% extends 'pharmacy/crud_templates/base_list.html' %}
+{% load static %}
+
+{% block list_stylesheets %}
+{{ block.super }}
+<style>
+    .consumption-status {
+        font-weight: bold;
+    }
+    .consumption-drug {
+        font-weight: bold;
+    }
+    .consumption-custom {
+        font-style: italic;
+    }
+    .patient-name {
+        text-transform: capitalize;
+    }
+    .date-cell {
+        white-space: nowrap;
+    }
+    .quantity-cell {
+        text-align: center;
+    }
+</style>
+{% endblock list_stylesheets %}
+
+{% block list_icon %}fa-pills{% endblock %}
+{% block list_title %}MEDICAL CONSUMPTIONS{% endblock %}
+{% block list_url %}{% url 'pharmacy:medical_consumption_list' %}{% endblock %}
+{% block create_url %}{% url 'pharmacy:medical_consumption_create' %}{% endblock %}
+
+{% block main_title %}
+<i class="fas fa-pills mr-2"></i>Medical Consumptions
+{% endblock main_title %}
+
+{% block list_filters %}
+<div class="input-group">
+    <div class="input-group-append" title="Refresh">
+        <a href="{% url 'pharmacy:medical_consumption_list' %}" class="btn btn-primary">
+            <i class="fas fa-redo"></i>
+        </a>
+    </div>
+    <input type="text" name="search" class="form-control" placeholder="Search..." value="{{ request.GET.search }}">
+    <input type="date" name="start_date" class="form-control" placeholder="From" value="{{ request.GET.start_date }}">
+    <input type="date" name="end_date" class="form-control" placeholder="To" value="{{ request.GET.end_date }}">
+    <div class="input-group-append">
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+</div>
+<div class="row mt-4" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <select name="patient" class="form-control">
+            <option value="">All Patients</option>
+            {% for patient in patients %}
+            <option value="{{ patient.id }}" 
+                {% if request.GET.patient == patient.id|stringformat:"s" %} selected {% endif %}>
+                {{ patient.user.get_full_name }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <select name="drug" class="form-control">
+            <option value="">All Drugs</option>
+            {% for drug in drugs %}
+            <option value="{{ drug.id }}" 
+                {% if request.GET.drug == drug.id|stringformat:"s" %} selected {% endif %}>
+                {{ drug.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <select name="prescriber" class="form-control">
+            <option value="">All Prescribers</option>
+            {% for staff in prescribers %}
+            <option value="{{ staff.id }}" 
+                {% if request.GET.prescriber == staff.id|stringformat:"s" %} selected {% endif %}>
+                {{ staff.user.get_full_name }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+{% endblock list_filters %}
+
+{% block table_headers %}
+<th class="border-0" scope="col"><i class="fas fa-calendar-alt mr-2"></i>Date</th>
+<th class="border-0" scope="col"><i class="fas fa-user-injured mr-2"></i>Patient</th>
+<th class="border-0" scope="col"><i class="fas fa-pills mr-2"></i>Item</th>
+<th class="border-0" scope="col"><i class="fas fa-hashtag mr-2"></i>Qty</th>
+<th class="border-0" scope="col"><i class="fas fa-user-md mr-2"></i>Prescriber</th>
+<th class="border-0" scope="col"><i class="fas fa-tasks mr-2"></i>Actions</th>
+{% endblock table_headers %}
+
+{% block table_body %}
+{% include 'pharmacy/medical_consumption/partials/medical_consumption_list_rows.html' %}
+{% endblock table_body %}

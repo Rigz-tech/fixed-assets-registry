@@ -1,0 +1,103 @@
+{% load static %}
+{% for drug in drugs %}
+<tr>
+    <!-- Image Column -->
+    {% if drug.img %}
+    <td class="avatar-td" style="background-image: url('{{ drug.img.url }}');">
+        <span class="text-muted badge badge-pill badge-info">{{ drug.id }}</span>
+    </td>
+    {% else %}
+    <td class="avatar-td" style="background-image: url('{% static 'drugs_img/default_avatar.svg' %}');">
+        <span class="text-muted badge badge-pill badge-info">{{ drug.id }}</span>
+    </td>
+    {% endif %}
+
+    <!-- Name Column -->
+    <td class="text-left">
+        <a href="{% url 'pharmacy:drug_detail' drug.pk %}" title="View Details">
+            <strong>{{ drug.brand_name }}</strong><br>
+            <small class="text-muted">{{ drug.name }}</small>
+        </a>
+    </td>
+
+    <!-- ATC Code Column -->
+    <td class="drug-code">
+        {{ drug.atc_code|default:"-" }}
+    </td>
+
+    <!-- Form Column -->
+    <td>
+        <span class="badge badge-pill badge-secondary">
+            {{ drug.get_form_display }}
+        </span>
+    </td>
+
+    <!-- Stock Column -->
+    <td class="{% if drug.stock <= drug.low_stock_threshold %}stock-low{% else %}stock-ok{% endif %}">
+        {{ drug.stock }}
+        {% if drug.stock <= drug.low_stock_threshold %}
+            <i class="fas fa-exclamation-triangle ml-1"></i>
+        {% endif %}
+    </td>
+
+    <!-- Expiry Column -->
+    <td class="{% if drug.is_expired %}expired{% elif drug.expires_soon %}expires-soon{% endif %}">
+        {{ drug.expiry_date|date:"Y-m-d" }}<br>
+        <small>
+            {% if drug.is_expired %}
+                Expired
+            {% elif drug.expires_soon %}
+                {{ drug.days_until_expiry }} days left
+            {% else %}
+                Valid
+            {% endif %}
+        </small>
+    </td>
+
+    <!-- Actions Column -->
+    <td>
+        <div class="crud-btns">
+            <!-- View Button -->
+            <div>
+                <a href="{% url 'pharmacy:drug_detail' drug.pk %}"
+                    class="btn btn-icon-only btn-outline-info btn-sm btn-pill"
+                    title="View Details">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+
+            {% if perms.pharmacy.change_drug %}
+                <!-- Edit Button -->
+                <div>
+                    <a href="{% url 'pharmacy:drug_update' drug.pk %}" 
+                        class="btn btn-icon-only btn-warning btn-sm btn-pill"
+                        title="Edit">
+                        <i class="fa fa-edit"></i>
+                    </a>
+                </div>
+            {% endif %}
+
+            {% if perms.pharmacy.delete_drug %}
+                <!-- Delete Button -->
+                <div>
+                    <a href="{% url 'pharmacy:drug_delete' drug.pk %}"
+                        class="btn btn-icon-only btn-outline-danger btn-sm btn-pill"
+                        title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="7" class="text-center text-muted py-4">
+        No drugs found matching your filters.
+        {% if request.GET %}Try adjusting your search criteria.{% endif %}
+    </td>
+</tr>
+{% endfor %}
+<tr>
+    <td></td>
+</tr>

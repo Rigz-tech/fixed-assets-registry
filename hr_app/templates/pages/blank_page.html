@@ -1,0 +1,34 @@
+{% extends '../core/base.html' %}
+{% load static %}
+{% block content %}
+<div class="container-scroller">
+  {% include '../components/probanner.html' %}
+  <!-- partial:partials/_sidebar.html -->
+  {% include '../components/nav.html' %}
+  <!-- partial -->
+  <div class="container-fluid page-body-wrapper">
+    <!-- partial:partials/_navbar.html -->
+    {% include '../components/nav2.html' %}
+    <!-- partial -->
+    <div class="main-panel">
+      <div class="content-wrapper">
+        <!-- { % include '../components/main_panel.html' %} -->
+        <h1 style="text-align:center; color:white; font-size:xx-large;">KoPIS - PROFILES</h1>
+        <hr style="text-align:center; color:white; font-size:small;">
+        <div class="kopis-container" style="height: 330px; overflow-y: hidden; flex-direction: row;">
+          <div class="col-12 grid-margin stretch-card" style="background-image: url('{% static "kopis/img/coffee-5447420_1920.jpg" %}'); height: 100%;">
+            <div class="card corona-gradient-card" style="background: none;">
+              <div class="card-body py-0 px-0 px-sm-3">
+                {% include '../components/main_panel_components/profiles.html' %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- main-panel ends -->
+  </div>
+  <!-- page-body-wrapper ends -->
+</div>
+<!-- container-scroller -->
+{% endblock %}

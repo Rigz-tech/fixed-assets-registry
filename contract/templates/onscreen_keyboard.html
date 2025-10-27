@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Keyboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        #inputField {
+            width: 80%;
+            padding: 10px;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        .keyboard {
+            display: inline-block;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .key {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            margin: 5px;
+            line-height: 50px;
+            text-align: center;
+            background-color: #f2f2f2;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2em;
+        }
+        .key:hover {
+            background-color: #ddd;
+        }
+        .key-row {
+            margin-bottom: 10px;
+        }
+        #clear {
+            background-color: #ffcccc;
+        }
+        #clear:hover {
+            background-color: #ff9999;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Number Keyboard</h1>
+    <input type="text" id="inputField" placeholder="Type here..." readonly>
+
+    <div class="keyboard">
+        <!-- Number keys 0-9 arranged in a single row -->
+        <div class="key-row">
+            <span class="key" data-key="0">0</span>
+            <span class="key" data-key="1">1</span>
+            <span class="key" data-key="2">2</span>
+            <span class="key" data-key="3">3</span>
+            <span class="key" data-key="4">4</span>
+            <span class="key" data-key="5">5</span>
+            <span class="key" data-key="6">6</span>
+            <span class="key" data-key="7">7</span>
+            <span class="key" data-key="8">8</span>
+            <span class="key" data-key="9">9</span>
+        </div>
+        <div class="key-row">
+            <span class="key" data-key="M">M</span>
+            <span class="key" data-key="NM">NM</span>
+            <span class="key" data-key="-">-</span>
+        </div>
+        <div class="key-row">
+            <span class="key" id="clear">Clear</span>
+        </div>
+    </div>
+
+    <script>
+        const inputField = document.getElementById('inputField');
+        const keys = document.querySelectorAll('.key');
+
+        keys.forEach(key => {
+            key.addEventListener('click', function() {
+                const keyValue = this.getAttribute('data-key');
+                if (keyValue) {
+                    inputField.value += keyValue === 'NM' ? 'NM' : keyValue;
+                }
+            });
+        });
+
+        document.getElementById('clear').addEventListener('click', function() {
+            inputField.value = '';
+        });
+    </script>
+</body>
+</html>

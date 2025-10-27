@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block head_title %}Login | CIC{% endblock %}</title>
+
+    <!-- Compiled Tailwind CSS (works offline) -->
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+
+    <!-- Tailwind Theme Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        maroon: { 500: '#7B1113', 600: '#610B0C', 700: '#470808' },
+                        navy: { 500: '#1E3A8A', 600: '#152D5C', 700: '#0D1E3A' },
+                        gold: { 400: '#FFD700', 500: '#D4AF37', 600: '#B8860B' },
+                        coffee: { 900: '#3B2F2F' },
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Local FontAwesome (v4.7.0) -->
+    <link rel="stylesheet" href="{% static 'assets/font-awesome-4.7.0/css/font-awesome.min.css' %}">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'assets/img/brand/ciclogo.svg' %}" type="image/png">
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body class="h-screen w-screen flex items-center justify-center font-poppins overflow-hidden relative"
+    style="background-image: url({% static 'assets/img/bg/coffee_graphical_line.jpg' %}); background-size: cover; background-position: center; background-repeat: no-repeat;">
+
+    <!-- Dark overlay for readability -->
+    <div class="absolute inset-0 bg-black/40 dark:bg-black/50 z-0"></div>
+
+    <!-- Decorative glows -->
+    <div
+        class="absolute -top-20 -left-20 w-96 h-96 bg-gradient-to-br from-gold-500/30 via-maroon-500/20 to-navy-500/30 rounded-full blur-3xl animate-pulse z-10">
+    </div>
+    <div
+        class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-gradient-to-tr from-maroon-700/20 via-navy-600/30 to-gold-500/20 rounded-full blur-3xl animate-pulse z-10">
+    </div>
+
+    <div class="relative z-20">
+        {% block content %}{% endblock %}
+    </div>
+    {% block extra_scripts %}{% endblock %}
+</body>
+
+
+</html>

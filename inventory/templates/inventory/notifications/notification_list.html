@@ -1,0 +1,229 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block page_title %}Notifications{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-gray-500">Notifications</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900">Notifications</h2>
+                <p class="text-gray-600 mt-1">Stay updated with system alerts and messages</p>
+            </div>
+            <div class="flex space-x-3">
+                {% if unread_count > 0 %}
+                <form method="post" action="{% url 'inventory:mark_all_notifications_read' %}" class="inline">
+                    {% csrf_token %}
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center">
+                        <i class="fas fa-check-double mr-2"></i>
+                        Mark All Read
+                    </button>
+                </form>
+                {% endif %}
+                <div class="flex items-center space-x-2">
+                    <div class="w-3 h-3 {% if unread_count > 0 %}bg-red-500{% else %}bg-green-500{% endif %} rounded-full"></div>
+                    <span class="text-sm text-gray-600">
+                        {% if unread_count > 0 %}{{ unread_count }} unread{% else %}All caught up{% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications List -->
+    {% if notifications %}
+    <div class="space-y-4">
+        {% for notification in notifications %}
+        <div class="bg-white rounded-xl shadow-lg p-6 {% if not notification.is_read %}border-l-4 border-l-blue-500{% endif %}">
+            <div class="flex items-start justify-between">
+                <div class="flex items-start space-x-4">
+                    <!-- Notification Icon -->
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg flex items-center justify-center
+                            {% if not notification.is_read %}bg-blue-100{% else %}bg-gray-100{% endif %}">
+                            {% if notification.notification_type == 'MAINTENANCE' %}
+                                <i class="fas fa-wrench {% if not notification.is_read %}text-blue-600{% else %}text-gray-600{% endif %}"></i>
+                            {% elif notification.notification_type == 'TENDER' %}
+                                <i class="fas fa-gavel {% if not notification.is_read %}text-blue-600{% else %}text-gray-600{% endif %}"></i>
+                            {% elif notification.notification_type == 'INVENTORY' %}
+                                <i class="fas fa-box {% if not notification.is_read %}text-blue-600{% else %}text-gray-600{% endif %}"></i>
+                            {% elif notification.notification_type == 'SYSTEM' %}
+                                <i class="fas fa-cog {% if not notification.is_read %}text-blue-600{% else %}text-gray-600{% endif %}"></i>
+                            {% else %}
+                                <i class="fas fa-bell {% if not notification.is_read %}text-blue-600{% else %}text-gray-600{% endif %}"></i>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Notification Content -->
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-semibold text-gray-900 {% if not notification.is_read %}font-bold{% endif %}">
+                                {{ notification.title }}
+                            </h3>
+                            <div class="flex items-center space-x-2">
+                                {% if not notification.is_read %}
+                                    <span class="inline-flex items-center px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
+                                        New
+                                    </span>
+                                {% endif %}
+                                <span class="text-sm text-gray-500">
+                                    {{ notification.created_at|timesince }} ago
+                                </span>
+                            </div>
+                        </div>
+
+                        <p class="mt-1 text-sm text-gray-600">
+                            {{ notification.message }}
+                        </p>
+
+                        {% if notification.related_object_type and notification.related_object_id %}
+                        <div class="mt-3">
+                            <a href="{% url notification.get_related_url_name notification.related_object_id %}"
+                               class="inline-flex items-center text-sm text-blue-600 hover:text-blue-800 font-medium">
+                                View Details
+                                <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center space-x-2">
+                    {% if not notification.is_read %}
+                    <form method="post" action="{% url 'inventory:mark_notification_read' notification.pk %}" class="inline">
+                        {% csrf_token %}
+                        <button type="submit" class="text-gray-400 hover:text-blue-600 transition-colors duration-200"
+                                title="Mark as read">
+                            <i class="fas fa-check"></i>
+                        </button>
+                    </form>
+                    {% endif %}
+                    <button class="text-gray-400 hover:text-red-600 transition-colors duration-200"
+                            title="Delete notification"
+                            onclick="deleteNotification({{ notification.pk }})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <div class="mt-6 flex justify-center">
+        <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
+            {% if page_obj.has_previous %}
+                <a href="?page=1" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                    <i class="fas fa-angle-double-left"></i>
+                </a>
+                <a href="?page={{ page_obj.previous_page_number }}" class="relative inline-flex items-center px-2 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                    <i class="fas fa-angle-left"></i>
+                </a>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <span class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-blue-50 text-sm font-medium text-blue-600">{{ num }}</span>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <a href="?page={{ num }}" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}" class="relative inline-flex items-center px-2 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                    <i class="fas fa-angle-right"></i>
+                </a>
+                <a href="?page={{ page_obj.paginator.num_pages }}" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                    <i class="fas fa-angle-double-right"></i>
+                </a>
+            {% endif %}
+        </nav>
+    </div>
+    {% endif %}
+
+    {% else %}
+    <!-- Empty State -->
+    <div class="bg-white rounded-xl shadow-lg p-12 text-center">
+        <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-bell-slash text-green-600 text-3xl"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">No notifications</h3>
+        <p class="text-gray-600 mb-6">You're all caught up! No new notifications at this time.</p>
+        <a href="{% url 'inventory:dashboard' %}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+            <i class="fas fa-tachometer-alt mr-2"></i>
+            Go to Dashboard
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- Quick Actions -->
+    {% if notifications %}
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {% if unread_count > 0 %}
+            <form method="post" action="{% url 'inventory:mark_all_notifications_read' %}">
+                {% csrf_token %}
+                <button type="submit" class="w-full flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                    <i class="fas fa-check-double text-gray-600 mr-2"></i>
+                    <span class="text-sm font-medium text-gray-700">Mark All Read</span>
+                </button>
+            </form>
+            {% endif %}
+
+            <a href="{% url 'inventory:dashboard' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-tachometer-alt text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Dashboard</span>
+            </a>
+
+            <a href="{% url 'inventory:maintenance_list' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-wrench text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Maintenance</span>
+            </a>
+
+            <a href="{% url 'inventory:tender_list' %}" class="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <i class="fas fa-gavel text-gray-600 mr-2"></i>
+                <span class="text-sm font-medium text-gray-700">Tenders</span>
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function deleteNotification(notificationId) {
+    if (confirm('Are you sure you want to delete this notification?')) {
+        // Create a form to submit the delete request
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/inventory/notifications/' + notificationId + '/delete/';
+
+        // Add CSRF token
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        const csrfField = document.createElement('input');
+        csrfField.type = 'hidden';
+        csrfField.name = 'csrfmiddlewaretoken';
+        csrfField.value = csrfToken;
+        form.appendChild(csrfField);
+
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+</script>
+{% endblock %}

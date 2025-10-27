@@ -1,0 +1,413 @@
+{% extends '../core/base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    /* Green Theme Styling */
+    .a4-container {
+        width: 210mm;
+        /* Remove fixed height to allow content to expand */
+        /* height: 297mm; */
+        background: linear-gradient(to bottom, gold 3%, #00d007 7%, #ffffff 14%, #ffffff 21%, #ffffff 28%, #ffffff 35%, #ffffff 42%, #ffffff 49%, #ffffff 63%, #ffffff 56%, #ffffff 70%, #ffffff 77%, #ffffff 84%, #ffffff 93%, #00d007 97%, gold 100%);
+        padding: 4mm; /* Further reduced padding */
+        margin: auto;
+        box-shadow: 0 3px 7px rgba(0, 0, 0, 0.2);
+        font-family: "Arial", sans-serif;
+        color: #2e7d32;
+        /* Dark Green */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-radius: 7px;
+        border: gold solid 0.2rem;
+        /* Dark Green Border */
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        align-content: center;
+        flex-direction: column;
+    }
+
+    .title {
+        font-size: 36px; /* Further Reduced font size */
+        /* Reduced font size */
+        font-weight: bold;
+        width: 100%;
+        text-align: center;
+        padding: 4px 0; /* Further Reduced padding */
+        /* Reduced padding */
+        margin: 4px; /* Further Reduced margin */
+        /* Reduced margin */
+        border-radius: 3px;
+        color: rgb(6, 87, 0);
+        text-transform: uppercase;
+    }
+
+    .profile-section {
+        display: flex;
+        align-items: flex-start;
+        /* Align items to the top */
+        justify-content: space-between;
+        align-content: center;
+        /* Space between profile image and info */
+        /* text-align: left; */
+        gap: 0.8rem; /* Further Reduced gap */
+        /* Reduced gap */
+        margin-bottom: 0.4rem; /* Further Reduced margin */
+        /* Reduced margin */
+        width: 100%;
+    }
+
+    .profile-image {
+        display: flex;
+        flex-direction: column;
+        /* align-items: center; */
+        /* background: linear-gradient(to right, #003b05, #018c08); */
+        /* color: white; */
+        /* border-radius: 7px; */
+        width: fit-content;
+        height: fit-content;
+        text-align: center;
+        /* margin: 0.5rem; */
+        /* Reduced margin */
+        /* border: #018c08 solid 1px; */
+        /* padding: 0.5rem; */
+        /* Reduced padding */
+    }
+
+    .profile-image img {
+        height: 11rem; /* Further reduced */
+        width: auto;
+        object-fit: cover;
+        border-radius: 1rem;
+    }
+
+    .profile-img {
+        width: 6.5rem; /* Further Reduced image size */
+        /* Reduced image size */
+        height: auto;
+        object-fit: cover;
+    }
+
+    .profile-info {
+        font-size: 11px; /* Further Reduced font size */
+        /* Reduced font size */
+        /* flex-grow: 1; */
+    }
+
+    .section {
+        width: 100%;
+        margin-top: 0.4rem; /* Further Reduced margin */
+        /* Reduced margin */
+    }
+
+    .section-title {
+        font-size: 13px; /* Further Reduced font size */
+        /* Reduced font size */
+        font-weight: bold;
+        color: #2e7d32;
+        border-bottom: 2px solid #a5d6a7;
+        padding-bottom: 1px; /* Further Reduced padding */
+        /* Reduced padding */
+        margin-bottom: 2px; /* Further Reduced margin */
+        /* Reduced margin */
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px; /* Further Reduced gap */
+        /* Reduced gap */
+        font-size: 11px; /* Further Reduced font size */
+        /* Reduced font size */
+    }
+
+    .qr-section {
+        text-align: center;
+        margin-top: 8px; /* Further Reduced margin */
+        /* Reduced margin */
+    }
+
+    .qr-container {
+        display: flex;
+        justify-content: center;
+    }
+
+    .qr-img {
+        width: 130px; /* Further Reduced QR code size */
+        /* Reduced QR code size */
+        height: 130px;
+        object-fit: contain;
+    }
+
+    /* Font Awesome Icons */
+    .fa-icon {
+        color: #1b5e20;
+        margin-right: 2px; /* Further Reduced margin */
+        /* Reduced margin */
+    }
+
+    .profile-banner {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        align-content: center;
+        width: 100%;
+        gap: 0.8rem; /* Further Reduced gap */
+        /* Reduced gap */
+    }
+
+    .profile-banner img {
+        height: 6.5rem; /* Further reduced logo size */
+        /* Reduced logo size */
+        width: auto;
+    }
+
+    .name {
+        font-size: 1.1rem; /* Further Reduced font size */
+        /* Reduced font size */
+        font-weight: bold;
+        padding: 0.05rem;
+        color: black;
+    }
+
+    .name i {
+        color: green;
+    }
+
+    .profile-image-info {
+        display: flex;
+        flex-direction: column;
+        align-items: left;
+        justify-content: start;
+        text-align: left;
+        font-size: small;
+        padding: 0.3rem; /* Further Reduced padding */
+        /* Reduced padding */
+        gap: 0.05rem; /* Further Reduced gap */
+        /* Reduced gap */
+        width: fit-content;
+    }
+
+    .profile-image-info i {
+        color: #15ff00;
+    }
+
+    .profile-image-info :any-link {
+        color: #fff700;
+    }
+
+    .profile-id-name {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.05rem; /* Further Reduced gap */
+        /* Reduced gap */
+        width: 100%;
+        padding: 0.05rem; /* Further Reduced padding */
+        /* Reduced padding */
+    }
+
+    .profile-detail {
+        font-size: small;
+        font-weight: bolder;
+        color: rgb(7, 177, 7);
+    }
+
+    .sub-title {
+        text-shadow: black 0.1em 0.1em 0.2em;
+        font-family: sans-serif;
+        font-size: 1.8rem;
+    }
+    .profile-info-sub {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.05rem;
+        /* Reduced gap */
+        width: 100%;
+        padding: 0.05rem;
+        /* Reduced padding */   
+    }
+    .info-set {
+        padding: 0.05rem;
+    }
+    .kopis-logo-container {
+        position: relative; /* Required for absolute positioning of the child */
+        width: 80%; /* Just for example */
+        margin: 0 auto; /* Center the container */
+    }
+    .logo-kopis {
+        position: absolute; /* Absolute positioning */
+        top: -100px; /* Position from the top of the container */
+        left: 540px; /* Position from the left of the container */
+        width: 150px; /* Set a fixed width */
+        height: auto; /* Maintain aspect ratio */
+        background: linear-gradient(to left, goldenrod, gold, limegreen, green); /* Gradient background */
+        border-top-left-radius: 50%;
+        border-bottom-left-radius: 50%;
+        /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); */
+        padding: 0.5rem;
+    }
+
+    /*Print Style*/
+    @media print {
+        .a4-container {
+            box-shadow: none;
+            border: none;
+        }
+    }
+</style>
+
+<div class="container-scroller">
+    {% include '../components/nav.html' %}
+    <div class="container-fluid page-body-wrapper">
+        {% include '../components/nav2.html' %}
+        <div class="main-panel">
+            <div class="content-wrapper">
+                <div class="kopis-container">
+                    <div class="col-12 grid-margin stretch-card" style="background-image: url('{% static "kopis/img/coffee-5447420_1920.jpg" %}'); height: 100%;">
+                        <div class="card corona-gradient-card" style="background: none;">
+                            <div class="card-body py-3 px-3">
+                                <!-- Grower Profile Section -->
+                                <div class="a4-container" id="profile-content">
+                                    <div class="profile-banner">
+                                        <div class="info-set">
+                                            <img src="{% static 'kopis/img/ciclogo.png' %}" alt="KoPIS Logo">
+                                        </div>
+                                        <div class="header">
+                                            <div class="title text-center">Green Gold Card</div>
+                                            <div class="sub-title" style="color: gold; font-weight: bold;">PNG Coffee Farmers</div>
+                                        </div>
+                                        <div class="info-set">
+                                            <img src="{% static 'kopis/img/png_50_anniversary.png' %}" alt="KoPIS Logo">
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <!-- Profile Summary -->
+                                    <div class="profile-section">
+                                        <div class="profile-image">
+                                            <div class="info-set">
+                                                <img src="{{ grower.profile_pic.url }}" alt="Grower Profile Picture"
+                                                    class="profile-img">
+                                            </div>
+                                            <div class="profile-image-info">
+                                                <div class="info-set"><i class="fas fa-signature fa-icon"></i>
+                                                    <strong>Signature:</strong>
+                                                    <div class="profile-detail"
+                                                        style="color: gold;">
+                                                        {% if grower.farmer_signature %}
+                                                            {{ grower.farmer_signature }}
+                                                        {% else %}
+                                                            <img src="{% static 'assets/images/signature.svg' %}" alt="Signature"
+                                                            style="width: 7rem; height: auto;">
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                                <!--<div class="signature-placeholder"></div>-->
+                                            </div>
+                                        </div>
+                                        <div class="profile-info">
+                                            <div class="profile-info-sub">
+                                                <div class="info-set">
+                                                    <i class="fas fa-id-card fa-icon"></i>
+                                                    <strong>ID Number : </strong>
+                                                    <span class="profile-detail" id="farmer-id">
+                                                        {{ grower.id }}
+                                                    </span>
+                                                </div>
+                                                <div class="info-set">
+                                                    <i class="fas fa-check-circle fa-icon"></i>
+                                                    <strong>Status : </strong>
+                                                    <span class="profile-detail">
+                                                        {{ grower.grower_status }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="profile-id-name" 
+                                                style="background: rgba(255, 217, 0, 0.777); 
+                                                        border-radius: 100px;
+                                                        padding: 0 0 0 0.5rem;">
+                                                <div class="name">
+                                                    <i class="fas fa-user fa-icon"></i>
+                                                    <span class="profile-detail" id="farmer-name" 
+                                                        style="font-size: large; color: black;">
+                                                        {{ grower.name }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="profile-info-sub">
+                                                <div class="info-set">
+                                                    <i class="fas fa-calendar fa-icon"></i>
+                                                    <strong>Date of Birth : </strong>
+                                                    <span class="profile-detail">
+                                                        {{ grower.date_of_birth }}
+                                                    </span>
+                                                </div>
+                                                <div class="info-set">
+                                                    <i class="fas fa-birthday-cake fa-icon"></i>
+                                                    <strong>Age : </strong> 
+                                                    <span class="profile-detail">
+                                                        {{ grower.age }}
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <div class="profile-info-sub">
+                                                <div class="info-set">
+                                                    <i class="fas fa-phone fa-icon"></i><strong>Phone : </strong> 
+                                                    <span
+                                                    class="profile-detail">{{ grower.phone_number }}
+                                                </span>
+                                            </div>
+                                                <div class="info-set">
+                                                    <i class="fas fa-venus-mars fa-icon"></i>
+                                                    <strong>Gender : </strong> 
+                                                    <span class="profile-detail">
+                                                        {{ grower.gender }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="info-set">
+                                                <i class="fas fa-envelope fa-icon"></i><strong>Email : </strong> 
+                                                <span class="profile-detail">{{ grower.email }}</span>
+                                            </div>
+                                            <div class="info-set">
+                                                <i class="fas fa-map-marker-alt fa-icon"></i><strong>Address : </strong>
+                                                <span class="profile-detail">{{ grower.address }}</span>
+                                            </div>
+                                            <div class="info-set">
+                                                <i class="fas fa-map-marker fa-icon"></i><strong>Location : </strong>
+                                                <span class="profile-detail">{{ grower.location }}</span>
+                                            </div>
+                                            <div class="info-set">
+                                                <i class="fas fa-certificate fa-icon"></i><strong>Certification & Compliance : </strong> 
+                                                <span class="profile-detail">{{ grower.certification_type }}<span>
+                                            </div>
+                                        </div>
+                                        <!-- QR Code -->
+                                        <!-- QR Code -->
+                                        <div class="qr-section">
+                                            <div class="section-title">Scan Me</div>
+                                            <div class="qr-container">
+                                                <img src="{% static 'kopis/img/qr_sample.png' %}" alt="QR Code"
+                                                    class="qr-img">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% include '../components/footer.html' %}
+        </div>
+    </div>
+</div>
+{% endblock %}

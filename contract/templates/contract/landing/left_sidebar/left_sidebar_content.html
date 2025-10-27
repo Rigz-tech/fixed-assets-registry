@@ -1,0 +1,158 @@
+<div class="ls-wrapper">
+    <div class="ls-nav-item">
+        <div class="ls-mega-box">
+            <h5 class="neon-text">NAVIGATION</h5>
+
+            <!-- User List Container (initially hidden) -->
+            <div id="user-list-container" class="mt-4 mb-2" style="display: none;">
+                <h4 class="mb-1">Search User</h4>
+                <!-- Search and Filter Bar -->
+                <div class="filter-card mb-2">
+                    <div class="filter-card-body">
+                        <form hx-get="{% url 'landing_page' %}" 
+                            hx-target="#ls-content-dest"
+                            hx-trigger="keyup delay:500ms, change delay:500ms, search"
+                            class="row g-3">
+                            <input type="hidden" name="user_list" value="1">
+                            <div class="col-md-4 mb-2">
+                                <input type="text" name="q" class="form-control" 
+                                    placeholder="Search users..." value="{{ search_query }}">
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <input type="number" name="id" class="form-control" 
+                                    placeholder="Filter by ID" value="{{ filter_id }}">
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <select name="user_type" class="form-select">
+                                    <option value="">All Types</option>
+                                    {% for value, label in CustomUser.UserType.choices %}
+                                        <option value="{{ value }}" {% if user_type == value %}selected{% endif %}>
+                                            {{ label }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-filter"></i> Filter
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                {% comment %}
+                <!-- User List Content (will be loaded via HTMX) -->
+                <div id="user-list-content">
+                    {% include 'contract/landing/partials/user_list_content.html' %}
+                </div>
+                {% endcomment %}
+            </div>
+            <div id="ls-content-dest" class="ls-content">
+                <!-- Users Section -->
+                <div class="ls-section">
+                    <header class="ls-section-header"><i class="fas fa-user"></i> USERS</header>
+                    <div class="ls-nav-links">
+                        <a href="{% url 'customuser_list' %}" class="ls-nav-link">
+                            <i class="fas fa-eye mr-2"></i> Users List
+                        </a>
+                        <a href="{% url 'customuser_create' %}" class="ls-nav-link">
+                            <i class="fas fa-user-plus mr-2"></i> Add User
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Exporters Section -->
+                <div class="ls-section">
+                    <header class="ls-section-header"><i class="fas fa-user-tie"></i> EXPORTERS</header>
+                    <div class="ls-nav-links">
+                        <a href="{% url 'exporter_list' %}" class="ls-nav-link">
+                            <i class="fas fa-eye mr-2"></i> Exporters List
+                        </a>
+                        <a href="{% url 'exporter_create' %}" class="ls-nav-link">
+                            <i class="fas fa-user-plus mr-2"></i> Add Exporter
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Regions Section -->
+                <div class="ls-section">
+                    <header class="ls-section-header"><i class="fas fa-globe"></i> REGIONS</header>
+                    <div class="ls-nav-links">
+                        <a href="{% url 'worldmajorregion_list' %}" class="ls-nav-link">
+                            <i class="fas fa-eye mr-2"></i> Major Regions
+                        </a>
+                        <a href="{% url 'worldmajorregion_create' %}" class="ls-nav-link">
+                            <i class="fas fa-plus-circle mr-2"></i> Add Major Region
+                        </a>
+                        <a href="{% url 'worldsubregion_list' %}" class="ls-nav-link">
+                            <i class="fas fa-globe-asia mr-2"></i> Sub Regions
+                        </a>
+                        <a href="{% url 'worldsubregion_create' %}" class="ls-nav-link">
+                            <i class="fas fa-plus-circle mr-2"></i> Add Sub Region
+                        </a>
+                        <a href="{% url 'country_list' %}" class="ls-nav-link">
+                            <i class="fas fa-flag mr-2"></i> Countries
+                        </a>
+                        <a href="{% url 'create_country' %}" class="ls-nav-link">
+                            <i class="fas fa-plus-circle mr-2"></i> Add Country
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contracts Section -->
+                <div class="ls-section">
+                    <header class="ls-section-header"><i class="fas fa-file-contract"></i> CONTRACTS</header>
+                    <div class="ls-nav-links">
+                        <a href="{% url 'contractid_list' %}" class="ls-nav-link">
+                            <i class="fas fa-eye mr-2"></i> Contract IDs
+                        </a>
+                        <a href="{% url 'contractid_create' %}" class="ls-nav-link">
+                            <i class="fas fa-plus-circle mr-2"></i> Add Contract ID
+                        </a>
+                        <a href="{% url 'contract_list_view' %}" class="ls-nav-link">
+                            <i class="fas fa-file-alt mr-2"></i> Contracts
+                        </a>
+                        <a href="{% url 'contract_create_view' %}" class="ls-nav-link">
+                            <i class="fas fa-plus-circle mr-2"></i> Add Contract
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Operations Section -->
+                <div class="ls-section">
+                    <header class="ls-section-header"><i class="fas fa-coffee"></i> OPERATIONS</header>
+                    <div class="ls-nav-links">
+                        <a href="{% url 'coffeevariety_list' %}" class="ls-nav-link">
+                            <i class="fas fa-seedling mr-2"></i> Coffee Varieties
+                        </a>
+                        <a href="{% url 'coffeevariety_create' %}" class="ls-nav-link">
+                            <i class="fas fa-plus-circle mr-2"></i> Add Variety
+                        </a>
+                        <a href="{% url 'qc_list' %}" class="ls-nav-link">
+                            <i class="fas fa-check-circle mr-2"></i> Quality Control
+                        </a>
+                        <a href="{% url 'qc_create' %}" class="ls-nav-link">
+                            <i class="fas fa-plus-circle mr-2"></i> Add QC
+                        </a>
+                        <a href="{% url 'shipment_list' %}" class="ls-nav-link">
+                            <i class="fas fa-ship mr-2"></i> Shipments
+                        </a>
+                        <a href="{% url 'shipment_create' %}" class="ls-nav-link">
+                            <i class="fas fa-plus-circle mr-2"></i> Add Shipment
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dashboard Section -->
+                <div class="ls-section">
+                    <header class="ls-section-header"><i class="fas fa-chart-bar"></i> DASHBOARD</header>
+                    <div class="ls-nav-links">
+                        <a href="{% url 'dashboard' %}" class="ls-nav-link">
+                            <i class="fas fa-tachometer-alt mr-2"></i> Main Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

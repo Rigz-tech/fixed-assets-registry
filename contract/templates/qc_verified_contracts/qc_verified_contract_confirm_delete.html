@@ -1,0 +1,12 @@
+<!-- coffee_exports/coffee_export_form.html -->
+{% extends "../layouts/base.html" %}
+
+{% block content %}
+  <h1>Confirm Delete</h1>
+  <p>Are you sure you want to delete the coffee export "{{ object.contract_id }}"?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirm</button>
+  </form>
+  <a href="{% url 'qc_verified_contract_list' %}">Cancel</a>
+{% endblock %}

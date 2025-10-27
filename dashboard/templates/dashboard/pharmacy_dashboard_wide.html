@@ -1,0 +1,436 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+<div class="row">
+    <!-- Summary Cards -->
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-value">{{ prescriptions.total_prescriptions }}</div>
+            <div class="stat-label">Total Prescriptions</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-value">{{ patients.total_patients }}</div>
+            <div class="stat-label">Total Patients</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-value">{{ inventory.total_drugs }}</div>
+            <div class="stat-label">Drugs in Inventory</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-value">${{ financials.total_revenue|floatformat:2 }}</div>
+            <div class="stat-label">30-Day Revenue</div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- Prescription Trends -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                Prescription Trends (Last 30 Days)
+            </div>
+            <div class="card-body">
+                <canvas id="prescriptionChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Revenue Trends -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                Revenue Trends (Last 30 Days)
+            </div>
+            <div class="card-body">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- Inventory Status -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                Inventory Status
+            </div>
+            <div class="card-body">
+                <canvas id="inventoryChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Demographics -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                Patient Age Groups
+            </div>
+            <div class="card-body">
+                <canvas id="ageChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Status -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                Appointment Status
+            </div>
+            <div class="card-body">
+                <canvas id="appointmentChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- Top Drugs -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                Top 10 Prescribed Drugs
+            </div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Drug</th>
+                            <th>Prescriptions</th>
+                            <th>Dispensations</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for drug in prescriptions.top_drugs %}
+                        <tr>
+                            <td>{{ drug.name }} ({{ drug.brand_name }})</td>
+                            <td>{{ drug.prescription_count }}</td>
+                            <td>{{ drug.dispensation_count }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Doctors -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                Top 5 Prescribing Doctors
+            </div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Specialization</th>
+                            <th>Prescriptions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for doctor in prescriptions.top_doctors %}
+                        <tr>
+                            <td>{{ doctor.user.get_full_name }}</td>
+                            <td>{% if doctor.specialization %}{{ doctor.specialization.name }}{% else %}N/A{% endif %}
+                            </td>
+                            <td>{{ doctor.prescription_count }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- Alerts -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                Stock Alerts
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for alert in stock_alerts %}
+                    <div class="alert-item">
+                        <strong>{{ alert.drug.name }}</strong> -
+                        Stock below threshold ({{ alert.threshold }})
+                        <small class="text-muted d-block">{{ alert.created_at|date:"M d, Y" }}</small>
+                    </div>
+                    {% empty %}
+                    <div class="alert-item text-muted">No active stock alerts</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expiry Alerts -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                Expiring Soon (Next 60 Days)
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for batch in expiry_alerts %}
+                    <div class="alert-item">
+                        <strong>{{ batch.drug.name }}</strong> -
+                        Expires {{ batch.expiration_date|date:"M d, Y" }}
+                        <small class="text-muted d-block">Batch: {{ batch.batch_number }}</small>
+                    </div>
+                    {% empty %}
+                    <div class="alert-item text-muted">No drugs expiring soon</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to pharmacy_dashboard.html -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <form id="dateRangeForm" class="row">
+                        <div class="col-md-3">
+                            <label for="startDate" class="form-label">Start Date</label>
+                            <input type="date" class="form-control" id="startDate"
+                                value="{{ thirty_days_ago|date:'Y-m-d' }}">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="endDate" class="form-label">End Date</label>
+                            <input type="date" class="form-control" id="endDate" value="{{ today|date:'Y-m-d' }}">
+                        </div>
+                        <div class="col-md-2 align-self-end">
+                            <button type="submit" class="btn btn-primary">Apply</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add export buttons to relevant sections -->
+<div class="card-header d-flex justify-content-between align-items-center">
+    <span>Prescription Trends (Last 30 Days)</span>
+    <button class="btn btn-sm btn-outline-secondary export-btn" data-chart-id="prescriptionChart">
+        <i class="bi bi-download"></i> Export
+    </button>
+</div>
+
+<!-- Add export buttons to relevant sections -->
+<div class="card-header d-flex justify-content-between align-items-center">
+    <span>Revenue Trends (Last 30 Days)</span>
+    <button class="btn btn-sm btn-outline-secondary export-btn" data-chart-id="revenueChart">
+        <i class="bi bi-download"></i> Export
+    </button>
+</div>
+
+<!-- Wrap chart sections -->
+<div class="chart-container" data-chart-id="prescriptionChart">
+    <div class="card">
+        <div class="card-header">Prescription Trends</div>
+        <div class="card-body">
+            <div class="chart-error alert alert-danger d-none"></div>
+            <canvas id="prescriptionChart"></canvas>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+    // Add error handling
+    function safeChartInit(chartId, initFn) {
+        try {
+            initFn();
+        } catch (error) {
+            console.error(`Error initializing ${chartId}:`, error);
+            const container = document.querySelector(`[data-chart-id="${chartId}"]`);
+            const errorEl = container?.querySelector('.chart-error');
+            if (errorEl) {
+                errorEl.textContent = `Failed to load chart: ${error.message}`;
+                errorEl.classList.remove('d-none');
+            }
+        }
+    }
+    
+    // Usage:
+    safeChartInit('prescriptionChart', () => {
+        new Chart(document.getElementById('prescriptionChart').getContext('2d'), {
+            // config
+        });
+    });
+    </script>
+
+<script>
+    // Add export functionality
+    document.querySelectorAll('.export-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const chartId = this.dataset.chartId;
+            const chart = Chart.getChart(document.getElementById(chartId));
+            const a = document.createElement('a');
+            a.href = chart.toBase64Image();
+            a.download = `${chartId}.png`;
+            a.click();
+        });
+    });
+    </script>
+
+<script>
+    // Wait for DOM to be fully loaded
+    document.addEventListener('DOMContentLoaded', function () {
+        // Prescription Chart
+        const prescriptionCtx = document.getElementById('prescriptionChart');
+        // In pharmacy_dashboard.html, escape JSON data
+        const prescriptionLabels = JSON.parse('{{ prescription_labels|escapejs }}');
+        const prescriptionData = JSON.parse('{{ prescription_data|escapejs }}');
+        if (prescriptionCtx) {
+            new Chart(prescriptionCtx.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: prescriptionLabels,
+                    datasets: [{
+                        label: 'Daily Prescriptions',
+                        data: prescriptionData,
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1,
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Revenue Chart
+        const revenueCtx = document.getElementById('revenueChart');
+        // In pharmacy_dashboard.html, escape JSON data
+        const revenueLabels = JSON.parse('{{ revenue_labels|escapejs }}');
+        const revenueData = JSON.parse('{{ revenue_data|escapejs }}');
+        if (revenueCtx) {
+            new Chart(revenueCtx.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: revenueLabels,
+                    datasets: [{
+                        label: 'Daily Revenue ($)',
+                        data: revenueData,
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Inventory Chart
+        const inventoryCtx = document.getElementById('inventoryChart');
+        if (inventoryCtx) {
+            const inventoryLabels = JSON.parse('{{ inventory_labels|escapejs }}');
+            const inventoryData = JSON.parse('{{ inventory_data|escapejs }}');
+            new Chart(inventoryCtx.getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: inventoryLabels,
+                    datasets: [{
+                        data: inventoryData,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 206, 86, 0.7)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true
+                }
+            });
+        }
+
+        // Age Group Chart
+        const ageCtx = document.getElementById('ageChart');
+        if (ageCtx) {
+            const ageLabels = JSON.parse('{{ age_labels|escapejs }}');
+            const ageData = JSON.parse('{{ age_data|escapejs }}');
+            new Chart(ageCtx.getContext('2d'), {
+                type: 'pie',
+                data: {
+                    labels: ageLabels,
+                    datasets: [{
+                        data: ageData,
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 206, 86, 0.7)',
+                            'rgba(75, 192, 192, 0.7)',
+                            'rgba(153, 102, 255, 0.7)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true
+                }
+            });
+        }
+
+        // Appointment Chart
+        const appointmentCtx = document.getElementById('appointmentChart');
+        if (appointmentCtx) {
+            const appointmentLabels = JSON.parse('{{ appointment_labels|escapejs }}');
+            const appointmentData = JSON.parse('{{ appointment_data|escapejs }}');
+            new Chart(appointmentCtx.getContext('2d'), {
+                type: 'pie',
+                data: {
+                    labels: appointmentLabels,
+                    datasets: [{
+                        data: appointmentData,
+                        backgroundColor: [
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(75, 192, 192, 0.7)',
+                            'rgba(255, 99, 132, 0.7)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

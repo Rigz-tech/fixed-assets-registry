@@ -1,0 +1,144 @@
+{% extends "../contract/layouts/base.html" %}
+
+{% block content %}
+
+{% block stylesheets %}
+<style>
+    .content-details {
+        display: flex;
+        justify-content: space-around;
+    }
+
+    .contract-details {
+  margin-bottom: 20px;
+}
+
+.contract-details .detail-row {
+  display: flex;
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.contract-details .detail-row > div:first-child {
+  flex: 0 0 50%; /* Adjust width as needed */
+  font-weight: bold;
+}
+
+.contract-details .detail-row > div:last-child {
+  flex: 1;
+  font-weight: bold;
+}
+
+.small-caps {
+    font-size: small; /* Adjust as needed, e.g., '0.8em' for a specific size */
+    text-transform: uppercase; /* This makes the text appear in small caps */
+    color: slategray;
+}
+
+</style>
+{% endblock stylesheets %}
+<section class="section section bg-soft pb-5 overflow-hidden z-2 mt-4">
+  <div class="container z-2" id="accordionContractCards">
+    <div class="container text-center">
+      <div class="row justify-content-center">
+        <div class="col-md-8 text-left">
+          <div class="h3" style="font-weight: bold;">
+              
+            <div class="mb-4">
+              <img class="rounded-circle img-thumbnail image-sm border-light shadow-inset p-1 mr-2"
+                src="{{ contract.exporter.user.avatar.url }}">
+                {{ contract.contract_id }}
+              </div>
+          </div>
+          <div class="content-details">
+            <div class="doc-content card bg-primary shadow-soft border-light p-3">
+              <div class="contract-details">
+                <div class="detail-row">
+                  <div><strong class="small-caps">Exporter:</strong></div>
+                  <div>{{ contract.exporter }}</div>
+                </div>
+                <div class="detail-row">
+                  <div><strong class="small-caps">Member Country:</strong></div>
+                  <div>{{ contract.country }}</div>
+                </div>
+                <div class="detail-row">
+                  <div><strong class="small-caps">CIC Contract Number:</strong></div>
+                  <div>{{ contract.cic_contract_number }}</div>
+                </div>
+                <div class="detail-row">
+                  <div><strong class="small-caps">Coffee Grade:</strong></div>
+                  <div>{{ contract.coffee_grade }}</div>
+                </div>
+                <div class="detail-row">
+                  <div><strong class="small-caps">Shipment Mode:</strong></div>
+                  <div>{{ contract.shipment_mode }}</div>
+                </div>
+                <div class="detail-row">
+                  <div><strong class="small-caps">Packaging Mode:</strong></div>
+                  <div>{{ contract.get_packaging_mode_display }}</div>
+                </div>
+                <div class="detail-row">
+                  <div><strong class="small-caps">Quantity in Bags:</strong></div>
+                  <div>{{ contract.quantity_in_bags }}</div>
+                </div>
+                <div class="detail-row">
+                  <div><strong class="small-caps">Total Kg per Bag:</strong></div>
+                  <div>{{ contract.total_kg_per_bag }}</div>
+                </div>
+                <div class="detail-row">
+                  <div><strong class="small-caps">FOB Price (PGK):</strong></div>
+                  <div>{{ contract.fob_price_pgk }}</div>
+                </div>
+                <div class="detail-row">
+                  <div><strong class="small-caps">Date of Contract:</strong></div>
+                  <div>{{ contract.date_of_contract }}</div>
+                </div>
+                <div class="detail-row">
+                  <div><strong class="small-caps">Estimated Shipment Date:</strong></div>
+                  <div>{{ contract.estimated_shipment_date }}</div>
+                </div>
+                <div class="detail-row">
+                  <div><strong class="small-caps">Status:</strong></div>
+                  <div>{{ contract.get_status_display }}</div>
+                </div>
+              </div>
+            </div>
+            <div class="qc-content card bg-primary shadow-soft border-light p-3">
+              <h5 style="font-weight: bold;">Quality Control Information</h5>
+              <hr>
+              {% if contract.quality_check_date %}
+              <div class="contract-details">
+                <div class="detail-row">
+                  <div><strong class="small-caps">Quality Check Date:</strong></div>
+                  <div>{{ contract.quality_check_date }}</div>
+                </div>
+                <div class="detail-row">
+                  <div><strong class="small-caps">Sampling Date:</strong></div>
+                  <div>{{ contract.sampling_date }}</div>
+                </div>
+                <div class="detail-row">
+                  <div><strong class="small-caps">Testing Date:</strong></div> 
+                  <div>{{ contract.testing_date }}</div> 
+                </div> 
+              </div> 
+              {% else %}
+              <p>No quality control information available.</p>
+              {% endif %}
+            </div>
+          </div>
+          <hr>
+          <div class="content-details">
+            <div><a href="{% url 'qc_verified_contract_update' contract.pk %}" class="btn btn-warning">Edit</a></div>
+            <div><a href="{% url 'qc_verified_contract_delete' contract.pk %}" class="btn btn-danger">Delete</a></div>
+            <div><a href="{% url 'qc_verified_contract_list' %}" class="btn btn-secondary">Back to List</a></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}

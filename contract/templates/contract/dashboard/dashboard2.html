@@ -1,0 +1,674 @@
+{% extends './base.html' %}
+
+{% block title %}Coffee Export Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background-color: #2c2c2c; /* Dark background */
+        color: #f8f5f2; /* Light text color */
+        font-family: 'Roboto', sans-serif;
+    }
+    .dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+    .chart-container {
+        background-color: #3a3a3a; /* Darker container */
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        padding: 20px;
+        transition: all 0.3s ease;
+    }
+    .chart-container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+    }
+    h1, h2, h4 {
+        color: #d4af37; /* Gold color for headings */
+        font-weight: 700;
+    }
+    .stats-container {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+    .stat-card {
+        background-color: #6f4e37; /* Coffee brown */
+        color: #ffffff;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        flex: 1;
+        margin: 0 10px;
+    }
+    .stat-card h3 {
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+    .stat-card p {
+        font-size: 0.9rem;
+        margin: 0;
+    }
+    /* Add styles for filter controls */
+    .filter-controls {
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .filter-controls select {
+        margin: 0 10px;
+        padding: 5px;
+        border-radius: 5px;
+    }
+    .filter-controls button {
+        padding: 5px 10px;
+        background-color: #d4af37;
+        color: #2c2c2c;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    
+</style>
+{% endblock extra_css %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="text-center my-4">Coffee Export Dashboard</h1>
+    
+    <!-- Add filter controls -->
+    <div class="filter-controls">
+        <label for="year-select">Year:</label>
+        <select id="year-select">
+            <option value="">All Years</option>
+            {% for year in available_years %}
+                <option value="{{ year }}">{{ year }}</option>
+            {% endfor %}
+        </select>
+        <label for="month-select">Month:</label>
+        <select id="month-select">
+            <option value="">All Months</option>
+            {% for month in available_months %}
+                <option value="{{ month }}">{{ month }}</option>
+            {% endfor %}
+        </select>
+        <button id="apply-filter">Apply Filter</button>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3 id="total-contracts">{{ total_contracts }}</h3>
+            <p>Total Contracts</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="total-bags">{{ total_bags }}</h3>
+            <p>Total Bags Exported</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="total-fob-value">{{ total_fob_value|floatformat:2 }}</h3>
+            <p>Total FOB Value (PGK)</p>
+        </div>
+    </div>
+
+    <!-- Dashboard charts -->
+    <div class="dashboard">
+        <div class="chart-container">
+            <h4>Coffee Grade Distribution</h4>
+            <canvas id="gradeChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h4>Top Exporting Countries</h4>
+            <canvas id="bagsChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h4>FOB Price vs Exchange Rate</h4>
+            <canvas id="fobExchangeChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h4>Processing Methods</h4>
+            <canvas id="processingChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h4>Shipment Mode Distribution</h4>
+            <canvas id="shipmentModeChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h4>Contract Status Overview</h4>
+            <canvas id="statusChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h4>Monthly Average Exchange Rate</h4>
+            <canvas id="monthlyExchangeChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h4>Monthly Average FOB Price</h4>
+            <canvas id="monthlyFobChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h4>Highest vs Lowest FOB Price</h4>
+            <canvas id="fobExtremesChart"></canvas>
+        </div>
+    </div>
+
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Global chart objects
+let gradeChart, bagsChart, fobExchangeChart, processingChart, shipmentModeChart, statusChart, monthlyExchangeChart, monthlyFobChart, fobExtremesChart;
+
+// Color palette
+const colors = {
+    red: '#FF6384', orange: '#FF9F40', yellow: '#FFCD56', green: '#4BC0C0',
+    blue: '#36A2EB', purple: '#9966FF', grey: '#C9CBCF', teal: '#4DB6AC',
+    pink: '#FF80AB', indigo: '#3F51B5', lime: '#CDDC39', brown: '#795548'
+};
+
+// Common chart options
+const commonOptions = {
+    responsive: true,
+    plugins: {
+        legend: {
+            labels: {
+                color: '#ffffff',
+                usePointStyle: true,
+                pointStyle: 'circle'
+            }
+        }
+    },
+    scales: {
+        x: {
+            ticks: { color: '#ffffff' },
+            grid: { color: '#444444' }
+        },
+        y: {
+            ticks: { color: '#ffffff' },
+            grid: { color: '#444444' }
+        }
+    }
+};
+
+// Circular legend plugin
+function createCircularLegendPlugin() {
+    return {
+        id: 'circularLegend',
+        beforeDraw: (chart) => {
+            chart.legend.legendItems.forEach(item => {
+                item.pointStyle = 'circle';
+            });
+        }
+    };
+}
+
+// Chart creation and update functions
+function createGradeChartConfig(data) {
+    return {
+        type: 'pie',
+        data: {
+            labels: data.map(item => item.coffee_grade),
+            datasets: [{
+                data: data.map(item => item.count),
+                backgroundColor: Object.values(colors)
+            }]
+        },
+        options: {
+            ...commonOptions,
+            plugins: {
+                ...commonOptions.plugins,
+                title: {
+                    display: true,
+                    text: 'Coffee Grade Distribution',
+                    color: '#ffffff'
+                }
+            }
+        },
+        plugins: [createCircularLegendPlugin()]
+    };
+}
+
+function updateGradeChart(data) {
+    gradeChart.data.labels = data.map(item => item.coffee_grade);
+    gradeChart.data.datasets[0].data = data.map(item => item.count);
+    gradeChart.update();
+}
+
+function createBagsChartConfig(data) {
+    return {
+        type: 'bar',
+        data: {
+            labels: data.map(item => item.country__country_name),
+            datasets: [{
+                label: 'Number of Bags',
+                data: data.map(item => item.total_bags),
+                backgroundColor: colors.green
+            }]
+        },
+        options: {
+            ...commonOptions,
+            indexAxis: 'y',
+            scales: {
+                x: {
+                    ...commonOptions.scales.x,
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Number of Bags',
+                        color: '#ffffff'
+                    }
+                },
+                y: {
+                    ...commonOptions.scales.y,
+                    title: {
+                        display: true,
+                        text: 'Countries',
+                        color: '#ffffff'
+                    }
+                }
+            }
+        }
+    };
+}
+
+function updateBagsChart(data) {
+    bagsChart.data.labels = data.map(item => item.country__country_name);
+    bagsChart.data.datasets[0].data = data.map(item => item.total_bags);
+    bagsChart.update();
+}
+
+function createFobExchangeChartConfig(data) {
+    return {
+        type: 'line',
+        data: {
+            labels: data.map(item => new Date(item.month).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })),
+            datasets: [
+                {
+                    label: 'FOB Price (PGK)',
+                    data: data.map(item => item.avg_fob),
+                    borderColor: colors.blue,
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    fill: false,
+                    yAxisID: 'y-fob',
+                },
+                {
+                    label: 'Exchange Rate',
+                    data: data.map(item => item.avg_exchange),
+                    borderColor: colors.red,
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    fill: false,
+                    yAxisID: 'y-exchange',
+                }
+            ]
+        },
+        options: {
+            ...commonOptions,
+            scales: {
+                x: {
+                    ...commonOptions.scales.x,
+                    title: {
+                        display: true,
+                        text: 'Month',
+                        color: '#ffffff'
+                    }
+                },
+                'y-fob': {
+                    type: 'linear',
+                    display: true,
+                    position: 'left',
+                    title: {
+                        display: true,
+                        text: 'FOB Price (PGK)',
+                        color: '#ffffff'
+                    },
+                    ticks: { color: '#ffffff' },
+                    grid: { color: '#444444' }
+                },
+                'y-exchange': {
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    title: {
+                        display: true,
+                        text: 'Exchange Rate',
+                        color: '#ffffff'
+                    },
+                    ticks: { color: '#ffffff' },
+                    grid: {
+                        drawOnChartArea: false,
+                        color: '#444444'
+                    }
+                }
+            },
+            plugins: {
+                ...commonOptions.plugins,
+                tooltip: {
+                    mode: 'index',
+                    intersect: false,
+                }
+            }
+        },
+        plugins: [createCircularLegendPlugin()]
+    };
+}
+
+function updateFobExchangeChart(data) {
+    fobExchangeChart.data.labels = data.map(item => new Date(item.month).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }));
+    fobExchangeChart.data.datasets[0].data = data.map(item => item.avg_fob);
+    fobExchangeChart.data.datasets[1].data = data.map(item => item.avg_exchange);
+    fobExchangeChart.update();
+}
+
+function createProcessingChartConfig(data) {
+    return {
+        type: 'doughnut',
+        data: {
+            labels: data.map(item => item.processing_method || 'Unknown'),
+            datasets: [{
+                data: data.map(item => item.count),
+                backgroundColor: Object.values(colors)
+            }]
+        },
+        options: {
+            ...commonOptions,
+            plugins: {
+                ...commonOptions.plugins,
+                legend: {
+                    ...commonOptions.plugins.legend,
+                    position: 'bottom',
+                },
+                title: {
+                    display: true,
+                    text: 'Processing Methods',
+                    color: '#ffffff'
+                }
+            }
+        },
+        plugins: [createCircularLegendPlugin()]
+    };
+}
+
+function updateProcessingChart(data) {
+    processingChart.data.labels = data.map(item => item.processing_method || 'Unknown');
+    processingChart.data.datasets[0].data = data.map(item => item.count);
+    processingChart.update();
+}
+
+function createShipmentModeChartConfig(data) {
+    return {
+        type: 'pie',
+        data: {
+            labels: data.map(item => item.shipment_mode),
+            datasets: [{
+                data: data.map(item => item.count),
+                backgroundColor: [colors.orange, colors.blue, colors.green]
+            }]
+        },
+        options: {
+            ...commonOptions,
+            plugins: {
+                ...commonOptions.plugins,
+                legend: {
+                    ...commonOptions.plugins.legend,
+                    position: 'bottom',
+                },
+                title: {
+                    display: true,
+                    text: 'Shipment Mode Distribution',
+                    color: '#ffffff'
+                }
+            }
+        },
+        plugins: [createCircularLegendPlugin()]
+    };
+}
+
+function updateShipmentModeChart(data) {
+    shipmentModeChart.data.labels = data.map(item => item.shipment_mode);
+    shipmentModeChart.data.datasets[0].data = data.map(item => item.count);
+    shipmentModeChart.update();
+}
+
+function createStatusChartConfig(data) {
+    return {
+        type: 'bar',
+        data: {
+            labels: data.map(item => item.status),
+            datasets: [{
+                label: 'Contracts Count',
+                data: data.map(item => item.count),
+                backgroundColor: Object.values(colors)
+            }]
+        },
+        options: {
+            ...commonOptions,
+            indexAxis: 'y',
+            scales: {
+                x: {
+                    ...commonOptions.scales.x,
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Number of Contracts',
+                        color: '#ffffff'
+                    }
+                },
+                y: {
+                    ...commonOptions.scales.y,
+                    title: {
+                        display: true,
+                        text: 'Contract Status',
+                        color: '#ffffff'
+                    }
+                }
+            },
+            plugins: {
+                ...commonOptions.plugins,
+                legend: {
+                    display: false,
+                }
+            }
+        }
+    };
+}
+
+function updateStatusChart(data) {
+    statusChart.data.labels = data.map(item => item.status);
+    statusChart.data.datasets[0].data = data.map(item => item.count);
+    statusChart.update();
+}
+
+function createMonthlyExchangeChartConfig(data) {
+    return {
+        type: 'line',
+        data: {
+            labels: data.map(item => new Date(item.month).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })),
+            datasets: [{
+                label: 'Average Exchange Rate',
+                data: data.map(item => item.avg_exchange),
+                borderColor: colors.blue,
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                fill: false,
+            }]
+        },
+        options: {
+            ...commonOptions,
+            scales: {
+                ...commonOptions.scales,
+                y: {
+                    ...commonOptions.scales.y,
+                    title: {
+                        display: true,
+                        text: 'Exchange Rate',
+                        color: '#ffffff'
+                    }
+                }
+            }
+        },
+        plugins: [createCircularLegendPlugin()]
+    };
+}
+
+function updateMonthlyExchangeChart(data) {
+    monthlyExchangeChart.data.labels = data.map(item => new Date(item.month).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }));
+    monthlyExchangeChart.data.datasets[0].data = data.map(item => item.avg_exchange);
+    monthlyExchangeChart.update();
+}
+
+function createMonthlyFobChartConfig(data) {
+    return {
+        type: 'line',
+        data: {
+            labels: data.map(item => new Date(item.month).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })),
+            datasets: [{
+                label: 'Average FOB Price (PGK)',
+                data: data.map(item => item.avg_fob),
+                borderColor: colors.green,
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                fill: false,
+            }]
+        },
+        options: {
+            ...commonOptions,
+            scales: {
+                ...commonOptions.scales,
+                y: {
+                    ...commonOptions.scales.y,
+                    title: {
+                        display: true,
+                        text: 'FOB Price (PGK)',
+                        color: '#ffffff'
+                    }
+                }
+            }
+        },
+        plugins: [createCircularLegendPlugin()]
+    };
+}
+
+function updateMonthlyFobChart(data) {
+    monthlyFobChart.data.labels = data.map(item => new Date(item.month).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }));
+    monthlyFobChart.data.datasets[0].data = data.map(item => item.avg_fob);
+    monthlyFobChart.update();
+}
+
+function createFobExtremesChartConfig(highestFob, lowestFob) {
+    return {
+        type: 'pie',
+        data: {
+            labels: ['Highest FOB', 'Lowest FOB'],
+            datasets: [{
+                data: [highestFob, lowestFob],
+                backgroundColor: [colors.green, colors.red],
+                borderColor: [colors.green, colors.red],
+            }]
+        },
+        options: {
+            ...commonOptions,
+            plugins: {
+                ...commonOptions.plugins,
+                legend: {
+                    ...commonOptions.plugins.legend,
+                    position: 'bottom',
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.label || '';
+                            if (label) {
+                                label += ': ';
+                            }
+                            if (context.parsed !== null) {
+                                label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'PGK' }).format(context.parsed);
+                            }
+                            return label;
+                        }
+                    }
+                }
+            }
+        },
+        plugins: [createCircularLegendPlugin()]
+    };
+}
+
+function updateFobExtremesChart(highestFob, lowestFob) {
+    fobExtremesChart.data.datasets[0].data = [highestFob, lowestFob];
+    fobExtremesChart.update();
+}
+
+// Initialize charts
+function initializeCharts(data) {
+    gradeChart = new Chart(document.getElementById('gradeChart'), createGradeChartConfig(data.grade_data));
+    bagsChart = new Chart(document.getElementById('bagsChart'), createBagsChartConfig(data.bags_data));
+    fobExchangeChart = new Chart(document.getElementById('fobExchangeChart'), createFobExchangeChartConfig(data.fob_exchange_data));
+    processingChart = new Chart(document.getElementById('processingChart'), createProcessingChartConfig(data.processing_data));
+    shipmentModeChart = new Chart(document.getElementById('shipmentModeChart'), createShipmentModeChartConfig(data.shipment_mode_data));
+    statusChart = new Chart(document.getElementById('statusChart'), createStatusChartConfig(data.status_data));
+    monthlyExchangeChart = new Chart(document.getElementById('monthlyExchangeChart'), createMonthlyExchangeChartConfig(data.monthly_data));
+    monthlyFobChart = new Chart(document.getElementById('monthlyFobChart'), createMonthlyFobChartConfig(data.monthly_data));
+    fobExtremesChart = new Chart(document.getElementById('fobExtremesChart'), createFobExtremesChartConfig(data.highest_fob, data.lowest_fob));
+}
+
+// Update charts with new data
+function updateCharts(data) {
+    updateGradeChart(data.grade_data);
+    updateBagsChart(data.bags_data);
+    updateFobExchangeChart(data.fob_exchange_data);
+    updateProcessingChart(data.processing_data);
+    updateShipmentModeChart(data.shipment_mode_data);
+    updateStatusChart(data.status_data);
+    updateMonthlyExchangeChart(data.monthly_data);
+    updateMonthlyFobChart(data.monthly_data);
+    updateFobExtremesChart(data.highest_fob, data.lowest_fob);
+
+    // Update statistics
+    document.getElementById('total-contracts').textContent = data.total_contracts;
+    document.getElementById('total-bags').textContent = data.total_bags.toLocaleString();
+    document.getElementById('total-fob-value').textContent = data.total_fob_value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// Fetch filtered data and update charts
+function fetchFilteredData() {
+    const year = document.getElementById('year-select').value;
+    const month = document.getElementById('month-select').value;
+    fetch(`/api/dashboard-data/?year=${year}&month=${month}`)
+        .then(response => response.json())
+        .then(data => {
+            updateCharts(data);
+        });
+}
+
+/// Initialize charts with initial data
+initializeCharts({
+    grade_data: {{ grade_data|safe }},
+    bags_data: {{ bags_data|safe }},
+    fob_exchange_data: {{ fob_exchange_data|safe }},
+    processing_data: {{ processing_data|safe }},
+    shipment_mode_data: {{ shipment_mode_data|safe }},
+    status_data: {{ status_data|safe }},
+    total_contracts: {{ total_contracts }},
+    total_bags: {{ total_bags }},
+    total_fob_value: {{ total_fob_value }}
+});
+
+// Fetch and initialize charts (add this to the end of your existing script)
+function fetchFilteredData() {
+    const year = document.getElementById('year-select').value;
+    const month = document.getElementById('month-select').value;
+
+    fetch(`/api/dashboard-data/?year=${year}&month=${month}`)
+        .then(response => response.json())
+        .then(data => {
+            updateCharts(data);
+        });
+}
+
+// Add filter functionality
+document.getElementById('apply-filter').addEventListener('click', fetchFilteredData);
+</script>
+{% endblock extra_js %}

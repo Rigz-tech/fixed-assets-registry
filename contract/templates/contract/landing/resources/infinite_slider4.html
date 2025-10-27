@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dual Infinite Sliders</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<style>
+body {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    background: #eaeaea;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+section {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+}
+section h1 { margin: 15px 0 0 0; text-align: center; }
+section h3 { margin: 0 0 25px 0; text-align: center; }
+@media (max-width: 992px) { section { padding: 0 20px; } }
+
+.slide-option { margin: 0 0 50px 0; width: 100%; }
+.slide-option .no-marg { margin: 0; }
+
+.highway-slider {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 150px;
+}
+.highway-barrier {
+    overflow: hidden;
+    position: relative;
+}
+.highway-lane {
+    display: flex;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.highway-car {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent; /* default no background */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease, background 0.3s ease;
+    cursor: pointer;
+    border-radius: 7%; /* makes hover background circular */
+}
+
+/* Hover effects */
+.highway-car:hover {
+    transform: scale(1.2);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    background: #fff;          /* white background */
+    z-index: 20;               /* stay above other items */
+}
+.highway-car:hover {
+    animation-play-state: paused !important;
+}
+.highway-lane:hover .highway-car {
+    animation-play-state: paused;
+}
+
+/* Default icon style */
+.highway-car span.fab {
+    font-size: 65px;
+    color: #999; /* plain gray by default */
+    transition: color 0.3s ease;
+}
+
+/* Hover/active icon colors */
+.highway-car:nth-child(6n+1):hover span.fab { color: #cb5454; }
+.highway-car:nth-child(6n+2):hover span.fab { color: #cb8054; }
+.highway-car:nth-child(6n+3):hover span.fab { color: #cbba54; }
+.highway-car:nth-child(6n+4):hover span.fab { color: #69b46e; }
+.highway-car:nth-child(6n+5):hover span.fab { color: #6091b0; }
+.highway-car:nth-child(6n+6):hover span.fab { color: #9d69b4; }
+
+/* First slider animations (right to left) */
+#infinite .highway-barrier {
+    background: #fff;
+    box-shadow: 0 3px 10px -3px rgba(0,0,0,0.3);
+}
+#infinite .highway-barrier::before,
+#infinite .highway-barrier::after {
+    content: " ";
+    position: absolute;
+    z-index: 9;
+    width: 180px;
+    height: 100%;
+    top: 0;
+}
+#infinite .highway-barrier::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+}
+#infinite .highway-barrier::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+}
+#infinite .highway-lane { width: calc(180px * 24); }
+#infinite .highway-car { width: 180px; animation: translateinfinite 25s linear infinite; }
+
+@keyframes translateinfinite {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(calc(-180px * 12)); }
+}
+
+/* Second slider animations (left to right) */
+#infinite-reverse .highway-barrier {
+    background: #fff;
+    box-shadow: 0 3px 10px -3px rgba(0,0,0,0.3);
+    margin-top: 30px;
+}
+#infinite-reverse .highway-barrier::before,
+#infinite-reverse .highway-barrier::after {
+    content: " ";
+    position: absolute;
+    z-index: 9;
+    width: 180px;
+    height: 100%;
+    top: 0;
+}
+#infinite-reverse .highway-barrier::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+}
+#infinite-reverse .highway-barrier::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+}
+#infinite-reverse .highway-lane { width: calc(180px * 24); }
+#infinite-reverse .highway-car { width: 180px; animation: translateinfinite-reverse 25s linear infinite; }
+
+@keyframes translateinfinite-reverse {
+    0%   { transform: translateX(calc(-180px * 12)); }
+    100% { transform: translateX(0); }
+}
+</style>
+</head>
+<body>
+
+<section>
+    <div class="container">
+        <h1>Pure CSS, Responsive, Infinite Loop Sliders</h1>
+        <h3>Hover over an item to pause, zoom, highlight with white background, and colorize the icon.</h3>
+    </div>
+</section>
+
+<section class="slide-option">
+    <div class="container">
+        <h3 class="no-marg">Closed infinite loop (Right to Left)</h3>
+    </div>
+    <div id="infinite" class="highway-slider">
+        <div class="highway-barrier">
+            <ul class="highway-lane">
+                <li class="highway-car"><span class="fab fa-angular"></span></li>
+                <li class="highway-car"><span class="fab fa-js"></span></li>
+                <li class="highway-car"><span class="fab fa-node"></span></li>
+                <li class="highway-car"><span class="fab fa-html5"></span></li>
+                <li class="highway-car"><span class="fab fa-less"></span></li>
+                <li class="highway-car"><span class="fab fa-gulp"></span></li>
+                <li class="highway-car"><span class="fab fa-stack-overflow"></span></li>
+                <li class="highway-car"><span class="fab fa-codepen"></span></li>
+                <li class="highway-car"><span class="fab fa-aws"></span></li>
+                <li class="highway-car"><span class="fab fa-gitlab"></span></li>
+                <li class="highway-car"><span class="fab fa-chrome"></span></li>
+                <li class="highway-car"><span class="fab fa-google"></span></li>
+                <!-- repeat -->
+                <li class="highway-car"><span class="fab fa-angular"></span></li>
+                <li class="highway-car"><span class="fab fa-js"></span></li>
+                <li class="highway-car"><span class="fab fa-node"></span></li>
+                <li class="highway-car"><span class="fab fa-html5"></span></li>
+                <li class="highway-car"><span class="fab fa-less"></span></li>
+                <li class="highway-car"><span class="fab fa-gulp"></span></li>
+                <li class="highway-car"><span class="fab fa-stack-overflow"></span></li>
+                <li class="highway-car"><span class="fab fa-codepen"></span></li>
+                <li class="highway-car"><span class="fab fa-aws"></span></li>
+                <li class="highway-car"><span class="fab fa-gitlab"></span></li>
+                <li class="highway-car"><span class="fab fa-chrome"></span></li>
+                <li class="highway-car"><span class="fab fa-google"></span></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="container" style="margin-top: 30px;">
+        <h3 class="no-marg">Closed infinite loop (Left to Right)</h3>
+    </div>
+    <div id="infinite-reverse" class="highway-slider">
+        <div class="highway-barrier">
+            <ul class="highway-lane">
+                <li class="highway-car"><span class="fab fa-angular"></span></li>
+                <li class="highway-car"><span class="fab fa-js"></span></li>
+                <li class="highway-car"><span class="fab fa-node"></span></li>
+                <li class="highway-car"><span class="fab fa-html5"></span></li>
+                <li class="highway-car"><span class="fab fa-less"></span></li>
+                <li class="highway-car"><span class="fab fa-gulp"></span></li>
+                <li class="highway-car"><span class="fab fa-stack-overflow"></span></li>
+                <li class="highway-car"><span class="fab fa-codepen"></span></li>
+                <li class="highway-car"><span class="fab fa-aws"></span></li>
+                <li class="highway-car"><span class="fab fa-gitlab"></span></li>
+                <li class="highway-car"><span class="fab fa-chrome"></span></li>
+                <li class="highway-car"><span class="fab fa-google"></span></li>
+                <!-- repeat -->
+                <li class="highway-car"><span class="fab fa-angular"></span></li>
+                <li class="highway-car"><span class="fab fa-js"></span></li>
+                <li class="highway-car"><span class="fab fa-node"></span></li>
+                <li class="highway-car"><span class="fab fa-html5"></span></li>
+                <li class="highway-car"><span class="fab fa-less"></span></li>
+                <li class="highway-car"><span class="fab fa-gulp"></span></li>
+                <li class="highway-car"><span class="fab fa-stack-overflow"></span></li>
+                <li class="highway-car"><span class="fab fa-codepen"></span></li>
+                <li class="highway-car"><span class="fab fa-aws"></span></li>
+                <li class="highway-car"><span class="fab fa-gitlab"></span></li>
+                <li class="highway-car"><span class="fab fa-chrome"></span></li>
+                <li class="highway-car"><span class="fab fa-google"></span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

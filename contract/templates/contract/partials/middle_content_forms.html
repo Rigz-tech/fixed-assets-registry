@@ -1,0 +1,411 @@
+{% load static %}
+
+<style>
+    :root {
+        --neumorphic-light: #e0e5ec;
+        --neumorphic-dark: #a3b1c6;
+        --primary-color: #4b6cb7;
+        --primary-light: #668ce6;
+        --primary-dark: #2e4b8f;
+        --shadow-distance: 8px;
+        --form-shadow: 5px 5px 10px var(--neumorphic-dark), -5px -5px 10px white;
+        --inset-shadow: inset 3px 3px 5px var(--neumorphic-dark), inset -3px -3px 5px white;
+    }
+
+    .navbar-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        align-content: center;
+        gap: 0.5rem;
+        list-style: none;
+        margin: auto;
+        margin-top: -1rem;
+    }
+
+    .blended {
+        position: relative;
+        top: 1.5rem;
+    }
+
+    .blending {
+        position: relative;
+        top: 0.5rem;
+    }
+
+    .neumorphic-nav-item {
+        padding: 0.5rem;
+        text-decoration: none;
+        color: slategray;
+        font-weight: 500;
+        border-radius: 10px;
+        /*
+    background: #f0f0f0;
+    box-shadow: 3px 3px 6px #d9d9d9, 
+                -3px -3px 6px #ffffff;
+    */
+        transition: all 0.3s ease;
+        font-size: x-small;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        color: var(--primary-color);
+    }
+
+    .link-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .neumorphic-nav-item a {
+        text-decoration: none;
+    }
+
+    .neumorphic-nav-item:hover {
+        box-shadow: inset 3px 3px 6px #d9d9d9,
+            inset -3px -3px 6px #ffffff;
+        color: var(--primary-color);
+        background: var(--neumorphic-light);
+    }
+
+    .form-title {
+        margin-top: 2rem;
+    }
+
+    /* Shortcuts Links */
+
+    .views-shortcuts {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .views-shortcuts i {
+        color: gray;
+    }
+
+    .views-shortcuts i:hover {
+        color: blue;
+    }
+
+    .i-label {
+        display: flex;
+        flex-direction: column;
+        font-size: x-small;
+        font-variant-caps: all-small-caps;
+    }
+
+    .i-label .muted a:hover {
+        color: maroon;
+        font-size: small;
+        font-weight: bold;
+    }
+
+    .icon-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    .popup-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10000 !important;
+        background-color: rgba(0, 0, 0, 0.21);
+        border-radius: 50px;
+        box-shadow: 0 2px 8px var(--neumorphic-dark);
+        align-items: center;
+        justify-content: center;
+        align-content: center;
+        padding: 5px;
+        white-space: nowrap;
+        overflow: hidden;
+        height: 2.5rem;
+    }
+
+    .icon-container:hover .popup-links {
+        display: flex;
+        gap: 7px;
+    }
+
+    .popup-links a {
+        display: block;
+        margin: 2px 0;
+        padding: 5px 10px;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .popup-links a.btn-success {
+        background: radial-gradient(circle at center, red, maroon);
+        color: white;
+        border-bottom-left-radius: 1rem;
+        border-top-left-radius: 1rem;
+    }
+
+    .popup-links a.btn-success:hover {
+        background: radial-gradient(circle at center, maroon, red);
+        width: 2.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .popup-links a.btn-info {
+        background: radial-gradient(circle at center, blue, darkblue);
+        color: white;
+        border-bottom-right-radius: 1rem;
+        border-top-right-radius: 1rem;
+    }
+
+    .popup-links a.btn-info:hover {
+        background: radial-gradient(circle at center, darkblue, blue);
+        width: 2.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .popup-links i {
+        color: white;
+    }
+
+    .views-shortcuts i {
+        color: gray;
+    }
+
+    .views-shortcuts i:hover {
+        color: blue;
+    }
+
+    .i-label {
+        display: flex;
+        flex-direction: column;
+        font-size: x-small;
+        font-variant-caps: all-small-caps;
+    }
+
+    .i-label .muted a:hover {
+        color: maroon;
+        font-size: small;
+        font-weight: bold;
+    }
+
+    .icon-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    @media (max-width: 768px) {
+        .views-shortcuts {
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .nav-item .link-item {
+            font-size: small;
+        }
+
+        .nav-item i {
+            font-size: larger;
+        }
+
+        .navbar-nav {
+            margin-top: 1rem;
+        }
+
+        .blending,
+        .blended {
+            top: 0;
+        }
+    }
+
+    @media (min-width: 769px) {
+        .views-shortcuts {
+            flex-direction: column;
+            gap: 7px;
+        }
+    }
+
+    .form-container {
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .nav-tabs .nav-link {
+            font-weight: 500;
+            color: #495057;
+        }
+        .nav-tabs .nav-link.active {
+            font-weight: 600;
+            color: #0d6efd;
+            border-bottom: 2px solid #0d6efd;
+        }
+        .preview-image {
+            max-width: 150px;
+            max-height: 150px;
+            margin-top: 10px;
+            display: none;
+        }
+        .messages {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            max-width: 400px;
+        }
+</style>
+
+<!-- Neumorphic Navbar -->
+
+<!-- Messages container for Django messages -->
+{% if messages %}
+<div id="messages" class="messages">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="nav nav-tabs mb-4 navbar-nav" id="formTabs" role="tablist">
+    <!-- User Tab -->
+    <div class="nav-item" role="presentation">
+        <div class="neumorphic-nav-item icon-container">
+            <div class="link-item nav-link active" id="user-tab" data-bs-toggle="tab" data-bs-target="#user-form" type="button" role="tab">
+                <div><i class="fas fa-users"></i></div>
+                <div>USERS</div>
+            </div>
+            <!-- Pop-up links -->
+            <div class="popup-links p-2">
+                <a href="{% url 'user_create' %}" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill">
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+                <a href="{% url 'user_list' %}" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Exporter Tab -->
+    <div class="nav-item blending" role="presentation">
+        <div class="neumorphic-nav-item icon-container">
+            <div class="link-item nav-link" id="exporter-tab" data-bs-toggle="tab" data-bs-target="#exporter-form" type="button" role="tab">
+                <div><i class="fas fa-ship"></i></div>
+                <div>EXPORTERS</div>
+            </div>
+            <!-- Pop-up links -->
+            <div class="popup-links p-2">
+                <a href="{% url 'exporter_create' %}" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill">
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+                <a href="{% url 'exporter_list' %}" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Region Tab -->
+    <div class="nav-item blended" role="presentation">
+        <div class="neumorphic-nav-item icon-container">
+            <div class="link-item nav-link" id="region-tab" data-bs-toggle="tab" data-bs-target="#region-form" type="button" role="tab">
+                <div><i class="fas fa-globe"></i></div>
+                <div>REGIONS</div>
+            </div>
+            <!-- Pop-up links -->
+            <div class="popup-links p-2">
+                <a href="{% url 'region_create' %}" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill">
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+                <a href="{% url 'region_list' %}" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Country Tab -->
+    <div class="nav-item blended" role="presentation">
+        <div class="neumorphic-nav-item icon-container">
+            <div class="link-item nav-link" id="country-tab" data-bs-toggle="tab" data-bs-target="#country-form" type="button" role="tab">
+                <div><i class="fas fa-flag"></i></div>
+                <div>COUNTRIES</div>
+            </div>
+            <!-- Pop-up links -->
+            <div class="popup-links p-2">
+                <a href="{% url 'country_create' %}" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill">
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+                <a href="{% url 'country_list' %}" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- User Tab -->
+    <div class="nav-item" role="presentation">
+        <div class="neumorphic-nav-item icon-container">
+            <div class="link-item nav-link active" id="user-tab2" data-bs-toggle="tab" data-bs-target="#user-form" type="button" role="tab">
+                <div><i class="fas fa-users"></i></div>
+                <div>USERS</div>
+            </div>
+            <!-- Pop-up links -->
+            <div class="popup-links p-2">
+                <a href="{% url 'user_create' %}" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill">
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+                <a href="{% url 'user_list' %}" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="form-title"><i class="fas fa-user-plus"></i> Middle Content Forms</h3>
+
+{% include 'contract/partials/forms_content.html' %}
+
+<!--{ % include 'contract/partials/tab_content_panes.html' %}-->
+
+<!-- External JavaScript dependencies -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script>
+    /**
+     * Preview image before upload
+     * @param {Event} event - The file input change event
+     * @param {string} previewId - The ID of the image preview element
+     */
+    function previewImage(event, previewId) {
+        const input = event.target;
+        const preview = document.getElementById(previewId);
+        
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    // Auto-close alerts after 5 seconds
+    document.addEventListener('DOMContentLoaded', function() {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(alert => {
+            setTimeout(() => {
+                alert.classList.remove('show');
+                setTimeout(() => alert.remove(), 150);
+            }, 5000);
+        });
+    });
+</script>

@@ -1,0 +1,199 @@
+{% extends 'inventory/base.html' %}
+{% load static %}
+
+{% block title %}Course Generator{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-graduation-cap"></i> Course Generator
+                    </h3>
+                    <div class="card-tools">
+                        <a href="{% url 'course_list' %}" class="btn btn-sm btn-secondary">
+                            <i class="fas fa-list"></i> View All Courses
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <form method="post">
+                                {% csrf_token %}
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="{{ form.title.id_for_label }}">Course Title *</label>
+                                            {{ form.title }}
+                                            {% if form.title.errors %}
+                                                <div class="text-danger">{{ form.title.errors.0 }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="{{ form.subject.id_for_label }}">Subject *</label>
+                                            {{ form.subject }}
+                                            {% if form.subject.errors %}
+                                                <div class="text-danger">{{ form.subject.errors.0 }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="{{ form.level.id_for_label }}">Level *</label>
+                                            {{ form.level }}
+                                            {% if form.level.errors %}
+                                                <div class="text-danger">{{ form.level.errors.0 }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="{{ form.duration_hours.id_for_label }}">Duration (Hours) *</label>
+                                            {{ form.duration_hours }}
+                                            {% if form.duration_hours.errors %}
+                                                <div class="text-danger">{{ form.duration_hours.errors.0 }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.description.id_for_label }}">Course Description *</label>
+                                    {{ form.description }}
+                                    {% if form.description.errors %}
+                                        <div class="text-danger">{{ form.description.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.target_audience.id_for_label }}">Target Audience *</label>
+                                    {{ form.target_audience }}
+                                    {% if form.target_audience.errors %}
+                                        <div class="text-danger">{{ form.target_audience.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.learning_objectives.id_for_label }}">Learning Objectives *</label>
+                                    <small class="form-text text-muted">Enter each objective on a new line</small>
+                                    {{ form.learning_objectives }}
+                                    {% if form.learning_objectives.errors %}
+                                        <div class="text-danger">{{ form.learning_objectives.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.prerequisites.id_for_label }}">Prerequisites</label>
+                                    <small class="form-text text-muted">Optional - Any prior knowledge required</small>
+                                    {{ form.prerequisites }}
+                                    {% if form.prerequisites.errors %}
+                                        <div class="text-danger">{{ form.prerequisites.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group mt-4">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-magic"></i> Generate Course Materials
+                                    </button>
+                                    <a href="{% url 'course_list' %}" class="btn btn-secondary btn-lg ml-2">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">
+                                        <i class="fas fa-info-circle"></i> What happens next?
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <i class="fas fa-check-circle text-success"></i>
+                                        <strong>Course Structure:</strong> Automatically generated modules based on your learning objectives
+                                    </div>
+                                    <div class="mb-3">
+                                        <i class="fas fa-file-pdf text-danger"></i>
+                                        <strong>PDF Document:</strong> Complete course guide with all details
+                                    </div>
+                                    <div class="mb-3">
+                                        <i class="fas fa-code text-info"></i>
+                                        <strong>HTML Version:</strong> Web-ready course content
+                                    </div>
+                                    <div class="mb-3">
+                                        <i class="fas fa-image text-warning"></i>
+                                        <strong>Visual Overview:</strong> Course summary image
+                                    </div>
+                                    <div class="mb-3">
+                                        <i class="fas fa-file-alt text-secondary"></i>
+                                        <strong>Multiple Formats:</strong> Text, CSV, and JSON exports
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card bg-info">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0 text-white">
+                                        <i class="fas fa-lightbulb"></i> Tips
+                                    </h5>
+                                </div>
+                                <div class="card-body text-white">
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-arrow-right"></i> Be specific with learning objectives</li>
+                                        <li><i class="fas fa-arrow-right"></i> Each objective becomes a module</li>
+                                        <li><i class="fas fa-arrow-right"></i> Duration affects module breakdown</li>
+                                        <li><i class="fas fa-arrow-right"></i> All materials are downloadable</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Auto-resize textareas
+    $('textarea').each(function () {
+        this.setAttribute('style', 'height:' + (this.scrollHeight) + 'px;overflow-y:hidden;');
+    }).on('input', function () {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight) + 'px';
+    });
+
+    // Form validation feedback
+    $('form').on('submit', function(e) {
+        var isValid = true;
+        $(this).find('input[required], textarea[required], select[required]').each(function() {
+            if (!$(this).val()) {
+                $(this).addClass('is-invalid');
+                isValid = false;
+            } else {
+                $(this).removeClass('is-invalid');
+            }
+        });
+
+        if (!isValid) {
+            e.preventDefault();
+            alert('Please fill in all required fields.');
+        }
+    });
+});
+</script>
+{% endblock %}

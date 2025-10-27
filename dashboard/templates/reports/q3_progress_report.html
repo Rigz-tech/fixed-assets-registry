@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CIC Fixed Assets Registry - Q3 Progress Report</title>
+
+    <!-- Simplified, formal styles -->
+    <style>
+        :root {
+            --primary-color: #1a3c5e; /* Dark blue for headers */
+            --secondary-color: #0077b6; /* Accent blue */
+            --success-color: #2a9d8f; /* Green for completion */
+            --warning-color: #e9c46a; /* Yellow for highlights */
+            --light-color: #f8f9fa; /* Light background */
+            --dark-color: #212529; /* Main text */
+            --border-color: #dee2e6; /* Light border */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; }
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .a4-container {
+            width: 210mm;
+            min-height: 297mm;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+            margin: 0 auto;
+        }
+
+        .page {
+            padding: 15mm;
+            min-height: 297mm;
+            position: relative;
+        }
+
+        .page-break { page-break-after: always; }
+
+        /* Header banner */
+        .header-banner {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 15px 20mm;
+            text-align: center;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        .header-banner h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .header-details {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .header-details p { margin: 2px 0; }
+
+        .section { margin-bottom: 20px; padding-bottom: 10px; }
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+        }
+        .status-highlight {
+            background: var(--light-color);
+            padding: 12px;
+            border-radius: 4px;
+            border-left: 3px solid var(--warning-color);
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+        .status-highlight h3 {
+            color: var(--warning-color);
+            margin-bottom: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .resolution-item {
+            background: #fff;
+            border-left: 3px solid var(--secondary-color);
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .resolution-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .resolution-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .progress-input-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .progress-text {
+            font-weight: 600;
+            font-size: 0.85rem;
+            min-width: 45px;
+            text-align: center;
+        }
+        .completion-badge {
+            background: var(--success-color);
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            display: none;
+        }
+        .save-status {
+            opacity: 0;
+            transition: opacity 0.5s;
+            color: var(--success-color);
+            font-size: 0.75rem;
+        }
+        .save-status.show { opacity: 1; }
+
+        .resolution-details-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+        }
+
+        .attendees-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .attendee {
+            background: var(--light-color);
+            padding: 8px;
+            border-left: 2px solid var(--secondary-color);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .signature-area {
+            text-align: right;
+            margin-top: 25px;
+        }
+        .signature-line {
+            width: 180px;
+            border-top: 1px solid var(--dark-color);
+            margin-left: auto;
+            margin-top: 40px;
+        }
+        .signature-name {
+            font-weight: 600;
+            margin-top: 8px;
+            font-size: 0.95rem;
+        }
+        .signature-title {
+            font-style: italic;
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        .report-footer {
+            text-align: center;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        .progress-slider {
+            width: 130px;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: var(--border-color);
+            border-radius: 3px;
+            outline: none;
+        }
+        .progress-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            border: 2px solid #fff;
+            cursor: pointer;
+        }
+        .progress-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            border: 2px solid #fff;
+            cursor: pointer;
+        }
+
+        .actions { text-align: center; margin: 14px 0; }
+        .btn {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            margin: 0 6px;
+        }
+        .btn:hover { background: #005f8c; transform: translateY(-1px); }
+
+        @media print {
+            .actions, .progress-slider, .no-print, .save-status { display: none !important; }
+            body { background: #fff; padding: 0; }
+            .a4-container { box-shadow: none; width: auto; height: auto; }
+            .page { padding: 10mm; }
+            .progress-text, .completion-badge { display: inline !important; }
+            .header-banner { padding: 10px 10mm; }
+            .print-only { display: flex !important; }
+        }
+    </style>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" />
+</head>
+<body>
+    <div class="actions no-print">
+        <button class="btn" id="btn-pdf"><i class="fas fa-file-pdf"></i> Download as PDF</button>
+        <button class="btn" id="btn-jpg"><i class="fas fa-file-image"></i> Download as JPG</button>
+        <button class="btn" id="btn-docx"><i class="fas fa-file-word"></i> Download as Word</button>
+    </div>
+
+    <div class="a4-container" id="report-content">
+        <!-- Page 1: Header, Executive Summary, Resolutions 1-2 -->
+        <div class="page" id="page-1">
+            <div class="header-banner">
+                <h1>CIC Fixed Assets Registry</h1>
+                <div class="header-details">
+                    <h2 style="margin-bottom: 10px; color: #d8ca00;">Third Quarter Progress Report</h2>
+                    <p style="margin-bottom: 10px; color: #e9dcdc; text-align: left;"><span style="font-weight: bold; color: #02e4e4;">Reporting Period:</span> July - September 2025</p>
+                    <p style="margin-bottom: 10px; color: #e9dcdc; text-align: left;"><span style="font-weight: bold; color: #02e4e4;">Prepared by:</span> Rigolo Bauge Robin, Software Developer</p>
+                    <p style="margin-bottom: 10px; color: #e9dcdc; text-align: left;"><span style="font-weight: bold; color: #02e4e4;">Organization:</span> Coffee Industry Corporation</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">1. Executive Summary</h2>
+                <p>This report outlines the progress made on the CIC Fixed Assets Registry (formerly Inventory Management System) during the third quarter of 2025. The system has undergone significant enhancements based on the resolutions from the initial presentation meeting held on 10th October 2025.</p>
+                <div class="status-highlight">
+                    <h3><i class="fas fa-exclamation-circle"></i> Important Note</h3>
+                    <p>The progress indicators below reflect the implementation status of the resolutions agreed upon during the initial presentation meeting. Each resolution has been translated into actionable development tasks with their current completion status.</p>
+                    <p class="no-print"><strong>Refer to the sliders below for tasks progress.</strong></p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">2. Meeting Resolutions Progress Tracking</h2>
+                <p>The following resolutions from the meeting on 10th October 2025 have been converted into development tasks with their current implementation status:</p>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.1 System Renaming</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="100" class="progress-slider" data-resolution="1">
+                                <span class="progress-text">100%</span>
+                                <span class="completion-badge">Completed</span>
+                            </div>
+                            <span class="save-status" id="save-status-1">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">100%</span>
+                            <span class="completion-badge">Completed</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">The application shall be renamed from 'Inventory Management System' to 'CIC Fixed Assets Registry' to reflect its broader function.</div>
+                </div>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.2 Fixed Asset Threshold</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="100" class="progress-slider" data-resolution="2">
+                                <span class="progress-text">100%</span>
+                                <span class="completion-badge">Completed</span>
+                            </div>
+                            <span class="save-status" id="save-status-2">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">100%</span>
+                            <span class="completion-badge">Completed</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Any item valued above PGK 1,000 will be categorized as a fixed asset and must be recorded within the system.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2: Resolutions 3-7 -->
+        <div class="page page-break" id="page-2">
+            <div class="section">
+                <h2 class="section-title">2. Meeting Resolutions Progress Tracking (Continued)</h2>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.3 Automated Depreciation Logic</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="75" class="progress-slider" data-resolution="3">
+                                <span class="progress-text">75%</span>
+                            </div>
+                            <span class="save-status" id="save-status-3">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">75%</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Incorporate automated depreciation calculations for all registered fixed assets using appropriate accounting methods.</div>
+                    <div class="resolution-details">
+                        <div class="resolution-details-title">Implementation Details:</div>
+                        <p>Straight-line method fully implemented. Diminishing balance method in development. Testing phase ongoing.</p>
+                    </div>
+                </div>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.4 LTE Framework Implementation</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="10" class="progress-slider" data-resolution="4">
+                                <span class="progress-text">10%</span>
+                            </div>
+                            <span class="save-status" id="save-status-4">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">10%</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Establish Long-Term Engagement framework for continuous system maintenance and sustainability.</div>
+                    <div class="resolution-details">
+                        <div class="resolution-details-title">Current Status:</div>
+                        <p>Documentation in progress. Role definition and transition planning underway.</p>
+                    </div>
+                </div>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.5 Automated Disposal Price Calculation</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="30" class="progress-slider" data-resolution="5">
+                                <span class="progress-text">30%</span>
+                            </div>
+                            <span class="save-status" id="save-status-5">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">30%</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Introduce automated disposal price calculation for assets disposed through tender.</div>
+                    <div class="resolution-details">
+                        <div class="resolution-details-title">Development Status:</div>
+                        <p>Core algorithm implemented. Integration with tender module in progress.</p>
+                    </div>
+                </div>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.6 Enhanced SKU Naming Convention</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="90" class="progress-slider" data-resolution="6">
+                                <span class="progress-text">90%</span>
+                            </div>
+                            <span class="save-status" id="save-status-6">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">90%</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Implement composite SKU key with embedded descriptive metadata.</div>
+                    <div class="resolution-details">
+                        <div class="resolution-details-title">Technical Specification:</div>
+                        <p>Pattern: [CATEGORY_CODE]-[OFFICE_ACRONYM]-[YEAR]-[AUTO_INCREMENT] (e.g., LAPTOP-CIC-2024-001)</p>
+                    </div>
+                </div>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.7 Dashboard Redesign</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="50" class="progress-slider" data-resolution="7">
+                                <span class="progress-text">50%</span>
+                            </div>
+                            <span class="save-status" id="save-status-7">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">50%</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Redesign dashboard with dynamic data visualizations and statistical summaries.</div>
+                    <div class="resolution-details">
+                        <div class="resolution-details-title">Current Status:</div>
+                        <p>Wireframes approved. Core visualization components in development.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: Resolutions 8-13 -->
+        <div class="page page-break" id="page-3">
+            <div class="section">
+                <h2 class="section-title">2. Meeting Resolutions Progress Tracking (Continued)</h2>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.8 Enhanced Authentication System</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="50" class="progress-slider" data-resolution="8">
+                                <span class="progress-text">50%</span>
+                            </div>
+                            <span class="save-status" id="save-status-8">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">50%</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Strengthen authentication with role-based access, MFA, and detailed permission mapping.</div>
+                    <div class="resolution-details">
+                        <div class="resolution-details-title">Implementation Details:</div>
+                        <p>Role-based access implemented. MFA integration in testing phase.</p>
+                    </div>
+                </div>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.9 Comprehensive Profiling Module</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="30" class="progress-slider" data-resolution="9">
+                                <span class="progress-text">30%</span>
+                            </div>
+                            <span class="save-status" id="save-status-9">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">30%</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Implement profiling module for housing assets with associated white goods and property components.</div>
+                </div>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.10 Expanded Vehicle Asset Profiling</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="70" class="progress-slider" data-resolution="10">
+                                <span class="progress-text">70%</span>
+                            </div>
+                            <span class="save-status" id="save-status-10">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">70%</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Expand vehicle asset profiling to include engine number, service routing, and mechanical identifiers.</div>
+                </div>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.11 Automated Notification System</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="50" class="progress-slider" data-resolution="11">
+                                <span class="progress-text">50%</span>
+                            </div>
+                            <span class="save-status" id="save-status-11">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">50%</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Implement automated notifications for due vehicle registrations, maintenance, or tender processes.</div>
+                </div>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.12 Checklist Module for Asset Accountability</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="25" class="progress-slider" data-resolution="12">
+                                <span class="progress-text">25%</span>
+                            </div>
+                            <span class="save-status" id="save-status-12">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">25%</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Develop checklist module linked to responsible officers for proper asset accountability during employee offboarding.</div>
+                </div>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.13 Optimized Asset Status System</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="50" class="progress-slider" data-resolution="13">
+                                <span class="progress-text">50%</span>
+                            </div>
+                            <span class="save-status" id="save-status-13">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">50%</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Optimize asset status system to include comprehensive classifications with documentation and audit trails.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 4: Resolutions 14-16, Meeting Attendees, Next Steps -->
+        <div class="page page-break" id="page-4">
+            <div class="section">
+                <h2 class="section-title">2. Meeting Resolutions Progress Tracking (Continued)</h2>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.14 Asset Registry Profile Templates</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="100" class="progress-slider" data-resolution="14">
+                                <span class="progress-text">100%</span>
+                                <span class="completion-badge">Completed</span>
+                            </div>
+                            <span class="save-status" id="save-status-14">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">100%</span>
+                            <span class="completion-badge">Completed</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Awaiting official asset registry profile templates from Corporate Services Manager.</div>
+                    <div class="resolution-details">
+                        <div class="resolution-details-title">Dependency:</div>
+                        <p>Pending receipt of templates from CSM to ensure alignment with organizational standards.</p>
+                    </div>
+                </div>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.15 System Hosting</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="0" class="progress-slider" data-resolution="15">
+                                <span class="progress-text">0%</span>
+                            </div>
+                            <span class="save-status" id="save-status-15">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">0%</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Application initially hosted locally within CIC infrastructure.</div>
+                </div>
+
+                <div class="resolution-item">
+                    <div class="resolution-header">
+                        <div class="resolution-title">2.16 Customized Reporting Modules</div>
+                        <div class="progress-container no-print">
+                            <div class="progress-input-container">
+                                <input type="range" min="0" max="100" value="10" class="progress-slider" data-resolution="16">
+                                <span class="progress-text">10%</span>
+                            </div>
+                            <span class="save-status" id="save-status-16">Saved</span>
+                        </div>
+                        <div class="progress-container print-only">
+                            <span class="progress-text">10%</span>
+                        </div>
+                    </div>
+                    <div class="resolution-description">Customize reporting and dashboard modules per management requirements with export to PDF, Word, and Excel.</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">3. Meeting Attendees</h2>
+                <div class="attendees-list">
+                    <div class="attendee"><strong>Rigolo Bauge Robin</strong><br>System Developer and Presenter</div>
+                    <div class="attendee"><strong>Brian Manny</strong><br>ICT Program Manager</div>
+                    <div class="attendee"><strong>Smith Babah</strong><br>Corporate Services Manager</div>
+                    <div class="attendee"><strong>Rex Muritawa</strong><br>Senior ICT Officer</div>
+                    <div class="attendee"><strong>Rose Romalus</strong><br>Senior Quality Control Officer</div>
+                    <div class="attendee"><strong>Marie Kiliawi</strong><br>Senior Export Officer</div>
+                    <div class="attendee"><strong>Josephine Nombe</strong><br>PA to ICT Program Manager</div>
+                    <div class="attendee"><strong>Carlson Tiamani</strong><br>ICT Officer</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">4. Next Steps</h2>
+                <p>The next progress review meeting is scheduled for <strong>29th October 2025</strong> to review implementation progress and newly integrated features.</p>
+                <p>Development priorities for the coming quarter will focus on completing the dashboard redesign, finalizing the notification system, and advancing the profiling modules once template dependencies are resolved.</p>
+            </div>
+
+            <div class="signature-area">
+                <div class="signature-line"></div>
+                <div class="signature-name">Rigolo Bauge Robin</div>
+                <div class="signature-title">Software Developer</div>
+            </div>
+
+            <div class="report-footer">
+                <p>CIC Fixed Assets Registry - Q3 Progress Report | Generated on: 15th October 2025</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sliders = document.querySelectorAll('.progress-slider');
+
+            sliders.forEach(slider => {
+                const resolutionId = slider.getAttribute('data-resolution');
+                const progressText = slider.nextElementSibling;
+                const completionBadge = progressText ? progressText.nextElementSibling : null;
+                const saveStatus = document.getElementById(`save-status-${resolutionId}`);
+
+                if (progressText) progressText.textContent = slider.value + '%';
+                if (completionBadge && parseInt(slider.value) === 100) completionBadge.style.display = 'inline-block';
+
+                slider.addEventListener('input', function() {
+                    const value = this.value;
+                    if (progressText) progressText.textContent = value + '%';
+                    if (completionBadge) {
+                        completionBadge.style.display = (parseInt(value) === 100) ? 'inline-block' : 'none';
+                    }
+                    if (saveStatus) {
+                        saveStatus.classList.add('show');
+                        setTimeout(() => saveStatus.classList.remove('show'), 1500);
+                    }
+                    console.log(`Resolution ${resolutionId} progress updated to ${value}%`);
+                });
+            });
+        });
+
+        function mmToPx(mm, dpi = 96) {
+            return Math.round((mm / 25.4) * dpi);
+        }
+
+        async function generatePDFFile(filename = 'CIC_Q3_Progress_Report.pdf') {
+            const { jsPDF } = window.jspdf;
+            const content = document.getElementById('report-content');
+            const controls = document.querySelectorAll('.no-print');
+            controls.forEach(el => el.style.display = 'none');
+
+            const scale = 2;
+            const pages = document.querySelectorAll('.page');
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const pageWidth = pdf.internal.pageSize.getWidth();
+            const pageHeight = pdf.internal.pageSize.getHeight();
+
+            for (let i = 0; i < pages.length; i++) {
+                const page = pages[i];
+                const canvas = await html2canvas(page, {
+                    scale: scale,
+                    useCORS: true,
+                    allowTaint: true,
+                    logging: false,
+                    width: page.offsetWidth,
+                    height: page.offsetHeight
+                });
+
+                const imgData = canvas.toDataURL('image/png');
+                const imgProps = pdf.getImageProperties(imgData);
+                const pdfImgWidth = pageWidth;
+                const pdfImgHeight = (imgProps.height * pdfImgWidth) / imgProps.width;
+
+                if (i > 0) pdf.addPage();
+                pdf.addImage(imgData, 'PNG', 0, 0, pdfImgWidth, pdfImgHeight);
+
+                pdf.setFontSize(8);
+                pdf.setTextColor(70,70,70);
+                pdf.text("CIC Fixed Assets Registry – Q3 Progress Report", pageWidth / 2, 8, { align: 'center' });
+
+                pdf.setFontSize(7);
+                pdf.setTextColor(100,100,100);
+                pdf.text("Rigolo Bauge Robin – Software Developer", 10, pageHeight - 8);
+                pdf.text(`Page ${i + 1} of ${pages.length}`, pageWidth / 2, pageHeight - 8, { align: 'center' });
+                pdf.text("October 2025", pageWidth - 10, pageHeight - 8, { align: 'right' });
+            }
+
+            controls.forEach(el => el.style.display = '');
+            pdf.save(filename);
+        }
+
+        async function generateJPGFile(filename = 'CIC_Q3_Progress_Report.jpg') {
+            const content = document.getElementById('report-content');
+            const controls = document.querySelectorAll('.no-print');
+            controls.forEach(el => el.style.display = 'none');
+
+            const canvas = await html2canvas(content, { scale: 2, useCORS: true, allowTaint: true });
+            controls.forEach(el => el.style.display = '');
+
+            const dataURL = canvas.toDataURL('image/jpeg', 0.95);
+            const link = document.createElement('a');
+            link.href = dataURL;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        }
+
+        function generateWordFile(filename = 'CIC_Q3_Progress_Report.docx') {
+            // Create a simple Word document using a data URI
+            const content = document.getElementById('report-content');
+            const controls = document.querySelectorAll('.no-print');
+            controls.forEach(el => el.style.display = 'none');
+            
+            // Create a simplified text version of the report
+            let wordContent = `CIC Fixed Assets Registry - Q3 Progress Report
+Third Quarter Progress Report
+
+Reporting Period: July - September 2025
+Prepared by: Rigolo Bauge Robin, Software Developer
+Organization: Coffee Industry Corporation
+
+1. Executive Summary
+
+This report outlines the progress made on the CIC Fixed Assets Registry (formerly Inventory Management System) during the third quarter of 2025. The system has undergone significant enhancements based on the resolutions from the initial presentation meeting held on 10th October 2025.
+
+Important Note: The progress indicators below reflect the implementation status of the resolutions agreed upon during the initial presentation meeting. Each resolution has been translated into actionable development tasks with their current completion status.
+
+2. Meeting Resolutions Progress Tracking
+
+The following resolutions from the meeting on 10th October 2025 have been converted into development tasks with their current implementation status:
+
+2.1 System Renaming - 100% Completed
+The application shall be renamed from 'Inventory Management System' to 'CIC Fixed Assets Registry' to reflect its broader function.
+
+2.2 Fixed Asset Threshold - 100% Completed
+Any item valued above PGK 1,000 will be categorized as a fixed asset and must be recorded within the system.
+
+2.3 Automated Depreciation Logic - 75%
+Incorporate automated depreciation calculations for all registered fixed assets using appropriate accounting methods.
+Implementation Details: Straight-line method fully implemented. Diminishing balance method in development. Testing phase ongoing.
+
+2.4 LTE Framework Implementation - 10%
+Establish Long-Term Engagement framework for continuous system maintenance and sustainability.
+Current Status: Documentation in progress. Role definition and transition planning underway.
+
+2.5 Automated Disposal Price Calculation - 30%
+Introduce automated disposal price calculation for assets disposed through tender.
+Development Status: Core algorithm implemented. Integration with tender module in progress.
+
+2.6 Enhanced SKU Naming Convention - 90%
+Implement composite SKU key with embedded descriptive metadata.
+Technical Specification: Pattern: [CATEGORY_CODE]-[OFFICE_ACRONYM]-[YEAR]-[AUTO_INCREMENT] (e.g., LAPTOP-CIC-2024-001)
+
+2.7 Dashboard Redesign - 50%
+Redesign dashboard with dynamic data visualizations and statistical summaries.
+Current Status: Wireframes approved. Core visualization components in development.
+
+2.8 Enhanced Authentication System - 50%
+Strengthen authentication with role-based access, MFA, and detailed permission mapping.
+Implementation Details: Role-based access implemented. MFA integration in testing phase.
+
+2.9 Comprehensive Profiling Module - 30%
+Implement profiling module for housing assets with associated white goods and property components.
+
+2.10 Expanded Vehicle Asset Profiling - 70%
+Expand vehicle asset profiling to include engine number, service routing, and mechanical identifiers.
+
+2.11 Automated Notification System - 50%
+Implement automated notifications for due vehicle registrations, maintenance, or tender processes.
+
+2.12 Checklist Module for Asset Accountability - 25%
+Develop checklist module linked to responsible officers for proper asset accountability during employee offboarding.
+
+2.13 Optimized Asset Status System - 50%
+Optimize asset status system to include comprehensive classifications with documentation and audit trails.
+
+2.14 Asset Registry Profile Templates - 100% Completed
+Awaiting official asset registry profile templates from Corporate Services Manager.
+Dependency: Pending receipt of templates from CSM to ensure alignment with organizational standards.
+
+2.15 System Hosting - 0%
+Application initially hosted locally within CIC infrastructure.
+
+2.16 Customized Reporting Modules - 10%
+Customize reporting and dashboard modules per management requirements with export to PDF, Word, and Excel.
+
+3. Meeting Attendees
+
+- Rigolo Bauge Robin - System Developer and Presenter
+- Brian Manny - ICT Program Manager
+- Smith Babah - Corporate Services Manager
+- Rex Muritawa - Senior ICT Officer
+- Rose Romalus - Senior Quality Control Officer
+- Marie Kiliawi - Senior Export Officer
+- Josephine Nombe - PA to ICT Program Manager
+- Carlson Tiamani - ICT Officer
+
+4. Next Steps
+
+The next progress review meeting is scheduled for 29th October 2025 to review implementation progress and newly integrated features.
+
+Development priorities for the coming quarter will focus on completing the dashboard redesign, finalizing the notification system, and advancing the profiling modules once template dependencies are resolved.
+
+Signature:
+_________________________
+Rigolo Bauge Robin
+Software Developer
+
+CIC Fixed Assets Registry - Q3 Progress Report | Generated on: 15th October 2025
+`;
+
+            // Create a Blob with the content
+            const blob = new Blob([wordContent], { type: 'application/msword' });
+            
+            // Create a download link
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            
+            // Append to the document, click, and remove
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            controls.forEach(el => el.style.display = '');
+        }
+
+        document.getElementById('btn-pdf').addEventListener('click', function() {
+            const btn = this;
+            btn.disabled = true;
+            btn.textContent = 'Generating PDF...';
+            setTimeout(async () => {
+                try {
+                    await generatePDFFile();
+                } catch (err) {
+                    console.error('PDF generation failed', err);
+                    alert('PDF generation failed. See console for details.');
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-file-pdf"></i> Download as PDF';
+                }
+            }, 50);
+        });
+
+        document.getElementById('btn-jpg').addEventListener('click', function() {
+            const btn = this;
+            btn.disabled = true;
+            btn.textContent = 'Generating JPG...';
+            setTimeout(async () => {
+                try {
+                    await generateJPGFile();
+                } catch (err) {
+                    console.error('JPG generation failed', err);
+                    alert('JPG generation failed. See console for details.');
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-file-image"></i> Download as JPG';
+                }
+            }, 50);
+        });
+
+        document.getElementById('btn-docx').addEventListener('click', function() {
+            const btn = this;
+            btn.disabled = true;
+            btn.textContent = 'Generating Word...';
+            setTimeout(() => {
+                try {
+                    generateWordFile();
+                } catch (err) {
+                    console.error('Word generation failed', err);
+                    alert('Word generation failed. See console for details.');
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-file-word"></i> Download as Word';
+                }
+            }, 50);
+        });
+    </script>
+</body>
+</html>

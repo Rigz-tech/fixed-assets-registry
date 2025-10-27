@@ -1,0 +1,257 @@
+{% extends 'inventory/base.html' %}
+{% load static %}
+{% load inventory_extras %}
+
+{% block title %}Transactions - Inventory Management System{% endblock %}
+
+{% block page_title %}Transactions{% endblock %}
+
+{% block page_actions %}
+<div class="flex space-x-3">
+    <a href="{% url 'inventory:transaction_create' %}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        <i class="fas fa-plus mr-2"></i> New Transaction
+    </a>
+    <a href="{% url 'inventory:transaction_bulk_import' %}" class="inline-flex items-center px-4 py-2 border border-gray-600 shadow-sm text-sm font-medium rounded-md text-white bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+        <i class="fas fa-upload mr-2"></i> Bulk Import
+    </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="bg-gray-800 shadow rounded-lg overflow-hidden border border-gray-700">
+    <div class="px-6 py-5 bg-gray-700 border-b border-gray-600 flex justify-between items-center">
+        <div>
+            <h3 class="text-lg font-semibold text-white">
+                Transaction List
+            </h3>
+            <p class="mt-1 max-w-2xl text-sm text-gray-400">
+                Manage and track all inventory transactions and movements.
+            </p>
+        </div>
+        <div class="flex items-center space-x-3">
+            <a href="{% url 'inventory:transaction_create' %}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                <i class="fas fa-plus mr-2"></i> Add New
+            </a>
+            <form class="flex items-center space-x-3" method="get" {% if request.headers.HX_Request %}hx-get="{% url 'inventory:transaction_list' %}" hx-target="#transaction-table"{% endif %}>
+                <input type="text" name="search" value="{{ request.GET.search }}" placeholder="Search transactions..." class="form-input w-64">
+                <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    <i class="fas fa-search mr-2"></i> Search
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="p-6">
+        <!-- Summary Cards -->
+        {% if total_transactions %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div class="bg-gray-700 rounded-lg p-6 border border-gray-600">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-exchange-alt text-2xl text-indigo-400"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-semibold text-white">{{ total_transactions }}</h4>
+                        <p class="text-sm text-gray-400">Total Transactions</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-700 rounded-lg p-6 border border-gray-600">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-dollar-sign text-2xl text-green-400"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-semibold text-white">${{ total_value|floatformat:2 }}</h4>
+                        <p class="text-sm text-gray-400">Total Value</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-700 rounded-lg p-6 border border-gray-600">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-chart-pie text-2xl text-yellow-400"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-semibold text-white">{{ type_breakdown|length }}</h4>
+                        <p class="text-sm text-gray-400">Transaction Types</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Filters -->
+        <div class="bg-gray-700 rounded-lg p-6 mb-6 border border-gray-600">
+            <form method="get" class="grid grid-cols-1 md:grid-cols-6 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Search</label>
+                    <input type="text" name="search" value="{{ request.GET.search }}" placeholder="Item name, SKU, or note..." class="form-input w-full">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Item</label>
+                    <select name="item" class="form-select w-full">
+                        <option value="">All Items</option>
+                        {% for item in search_form.item.field.queryset %}
+                            <option value="{{ item.pk }}" {% if request.GET.item|add:"0" == item.pk %}selected{% endif %}>
+                                {{ item.name }} ({{ item.sku }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Type</label>
+                    <select name="transaction_type" class="form-select w-full">
+                        <option value="">All Types</option>
+                        {% for value, label in search_form.transaction_type.field.choices %}
+                            {% if value %}
+                                <option value="{{ value }}" {% if request.GET.transaction_type == value %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">From Date</label>
+                    <input type="date" name="start_date" value="{{ request.GET.start_date }}" class="form-input w-full">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">To Date</label>
+                    <input type="date" name="end_date" value="{{ request.GET.end_date }}" class="form-input w-full">
+                </div>
+                <div class="flex items-end">
+                    <button type="submit" class="w-full inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <i class="fas fa-filter mr-2"></i> Filter
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Transactions Table -->
+        {% if transactions %}
+        <div class="overflow-x-auto" id="transaction-table">
+            <table class="min-w-full divide-y divide-gray-700">
+                <thead class="bg-gray-700">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Date</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Item</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">SKU</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Type</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Quantity</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Unit Cost</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Total Value</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Note</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-gray-800 divide-y divide-gray-700">
+                    {% for transaction in transactions %}
+                    <tr class="hover:bg-gray-750 transition-colors duration-150">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">{{ transaction.transaction_date }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                            <a href="{% url 'inventory:item_detail' sku=transaction.item.sku %}" class="text-indigo-400 hover:text-indigo-300">
+                                {{ transaction.item.name }}
+                            </a>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                            <code class="bg-gray-700 px-2 py-1 rounded text-xs">{{ transaction.item.sku }}</code>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {% if transaction.transaction_type == 'PURCHASE' %}bg-green-100 text-green-800{% elif transaction.transaction_type == 'SALE' %}bg-blue-100 text-blue-800{% elif transaction.transaction_type == 'ADJUSTMENT' %}bg-yellow-100 text-yellow-800{% elif transaction.transaction_type == 'DISPOSAL' %}bg-red-100 text-red-800{% else %}bg-gray-100 text-gray-800{% endif %}">
+                                {% if transaction.transaction_type == 'PURCHASE' %}<i class="fas fa-shopping-cart mr-1"></i>{% endif %}
+                                {% if transaction.transaction_type == 'SALE' %}<i class="fas fa-cash-register mr-1"></i>{% endif %}
+                                {% if transaction.transaction_type == 'ADJUSTMENT' %}<i class="fas fa-sliders-h mr-1"></i>{% endif %}
+                                {% if transaction.transaction_type == 'DISPOSAL' %}<i class="fas fa-trash mr-1"></i>{% endif %}
+                                {{ transaction.get_transaction_type_display }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-right font-medium">
+                            {% if transaction.transaction_type in 'PURCHASE,ADJUSTMENT' %}
+                                <span class="text-green-400">+{{ transaction.quantity }}</span>
+                            {% else %}
+                                <span class="text-red-400">-{{ transaction.quantity }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300 text-right">${{ transaction.unit_cost|floatformat:2 }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300 text-right font-medium">${{ transaction.unit_cost|floatformat:2 }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                            {% if transaction.note %}
+                                <span title="{{ transaction.note }}">{{ transaction.note|truncatechars:30 }}</span>
+                            {% else %}
+                                <span class="text-gray-500">-</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <div class="flex space-x-3">
+                                <a href="{% url 'inventory:transaction_detail' pk=transaction.pk %}" class="text-indigo-400 hover:text-indigo-300">
+                                    <i class="fas fa-eye mr-1"></i> View
+                                </a>
+                                <a href="{% url 'inventory:transaction_update' pk=transaction.pk %}" class="text-indigo-400 hover:text-indigo-300">
+                                    <i class="fas fa-edit mr-1"></i> Edit
+                                </a>
+                                <a href="{% url 'inventory:transaction_delete' pk=transaction.pk %}" class="text-red-400 hover:text-red-300">
+                                    <i class="fas fa-trash mr-1"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <div class="mt-6 flex justify-between items-center">
+            <div class="text-sm text-gray-400">
+                Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ paginator.count }} transactions
+            </div>
+            <div class="flex space-x-2">
+                {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}{% for key, value in request.GET.items %}{% if value and key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="px-3 py-2 bg-gray-700 text-gray-300 rounded-md hover:bg-gray-600">Previous</a>
+                {% endif %}
+                {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% for key, value in request.GET.items %}{% if value and key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="px-3 py-2 bg-gray-700 text-gray-300 rounded-md hover:bg-gray-600">Next</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="text-center py-12">
+            <i class="fas fa-exchange-alt text-5xl text-gray-600 mb-4"></i>
+            <h3 class="text-lg font-medium text-white mb-2">No transactions yet</h3>
+            <p class="text-gray-400 mb-6 max-w-md mx-auto">Get started by creating your first transaction to track inventory movements.</p>
+            <a href="{% url 'inventory:transaction_create' %}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                <i class="fas fa-plus mr-2"></i> Add New Transaction
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .form-input {
+        @apply w-full px-3 py-2 bg-gray-600 border border-gray-500 rounded-md shadow-sm text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500;
+    }
+    .form-select {
+        @apply w-full px-3 py-2 bg-gray-600 border border-gray-500 rounded-md shadow-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Auto-submit form when filters change
+document.addEventListener('DOMContentLoaded', function() {
+    const filterInputs = document.querySelectorAll('input[name="search"], select[name="item"], select[name="transaction_type"], input[name="start_date"], input[name="end_date"]');
+    filterInputs.forEach(input => {
+        input.addEventListener('change', function() {
+            // Small delay to allow user to make multiple changes
+            setTimeout(() => {
+                this.closest('form').submit();
+            }, 500);
+        });
+    });
+});
+</script>
+{% endblock %}

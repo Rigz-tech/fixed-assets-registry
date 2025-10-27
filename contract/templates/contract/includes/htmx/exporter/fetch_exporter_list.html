@@ -1,0 +1,30 @@
+<div id="content" class="content shadow-inset border border-light rounded">
+    <div class="card-header shadow-soft border border-light rounded p3 mb-1" style="margin: auto;">
+      {% for exporter in exporters %}
+      <div class="content-card mb-3">
+      <div><i class="fas fa-globe mr-2"></i>{{ exporter }}</div>
+      <div class="crud-btn">
+        <div>
+          <button
+          class="btn btn-icon-only btn-pill btn-primary"
+          hx-get="{% url 'exporter_update' exporter.pk %}"
+          hx-target="#content"
+          hx-swap="innerHTML">
+          <i class="fas fa-edit"></i>
+        </button>
+        </div>
+        <div>
+          <button
+          class="btn btn-icon-only btn-pill btn-primary"
+          hx-get="{% url 'exporter_delete' exporter.pk %}"
+          hx-target="#content"
+          hx-swap="innerHTML">
+          <i class="fas fa-trash"></i>
+        </button>
+        </div>
+      </div>
+    </div>
+      {% endfor %}
+    </div>
+  </div>
+  

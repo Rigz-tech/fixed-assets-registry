@@ -1,0 +1,87 @@
+    function toggleTheme() {
+        const root = document.documentElement;
+        const isDarkMode = root.classList.toggle('dark-mode');
+
+        if (isDarkMode) {
+            root.style.setProperty('--blue', getComputedStyle(root).getPropertyValue('--blue-dark'));
+            root.style.setProperty('--indigo', getComputedStyle(root).getPropertyValue('--indigo-dark'));
+            root.style.setProperty('--purple', getComputedStyle(root).getPropertyValue('--purple-dark'));
+            root.style.setProperty('--pink', getComputedStyle(root).getPropertyValue('--pink-dark'));
+            root.style.setProperty('--red', getComputedStyle(root).getPropertyValue('--red-dark'));
+            root.style.setProperty('--orange', getComputedStyle(root).getPropertyValue('--orange-dark'));
+            root.style.setProperty('--yellow', getComputedStyle(root).getPropertyValue('--yellow-dark'));
+            root.style.setProperty('--green', getComputedStyle(root).getPropertyValue('--green-dark'));
+            root.style.setProperty('--teal', getComputedStyle(root).getPropertyValue('--teal-dark'));
+            root.style.setProperty('--cyan', getComputedStyle(root).getPropertyValue('--cyan-dark'));
+            root.style.setProperty('--white', getComputedStyle(root).getPropertyValue('--white-dark'));
+            root.style.setProperty('--gray', getComputedStyle(root).getPropertyValue('--gray-dark'));
+            root.style.setProperty('--gray-dark', getComputedStyle(root).getPropertyValue('--gray-dark-dark'));
+            root.style.setProperty('--primary', getComputedStyle(root).getPropertyValue('--primary-dark'));
+            root.style.setProperty('--secondary', getComputedStyle(root).getPropertyValue('--secondary-dark'));
+            root.style.setProperty('--success', getComputedStyle(root).getPropertyValue('--success-dark'));
+            root.style.setProperty('--info', getComputedStyle(root).getPropertyValue('--info-dark'));
+            root.style.setProperty('--warning', getComputedStyle(root).getPropertyValue('--warning-dark'));
+            root.style.setProperty('--danger', getComputedStyle(root).getPropertyValue('--danger-dark'));
+            root.style.setProperty('--light', getComputedStyle(root).getPropertyValue('--light-dark'));
+            root.style.setProperty('--dark', getComputedStyle(root).getPropertyValue('--dark-dark'));
+            root.style.setProperty('--default', getComputedStyle(root).getPropertyValue('--default-dark'));
+            root.style.setProperty('--neutral', getComputedStyle(root).getPropertyValue('--neutral-dark'));
+            root.style.setProperty('--soft', getComputedStyle(root).getPropertyValue('--soft-dark'));
+            root.style.setProperty('--black', getComputedStyle(root).getPropertyValue('--black-dark'));
+            root.style.setProperty('--gray-100', getComputedStyle(root).getPropertyValue('--gray-100-dark'));
+            root.style.setProperty('--gray-200', getComputedStyle(root).getPropertyValue('--gray-200-dark'));
+            root.style.setProperty('--gray-300', getComputedStyle(root).getPropertyValue('--gray-300-dark'));
+            root.style.setProperty('--gray-400', getComputedStyle(root).getPropertyValue('--gray-400-dark'));
+            root.style.setProperty('--gray-500', getComputedStyle(root).getPropertyValue('--gray-500-dark'));
+            root.style.setProperty('--gray-600', getComputedStyle(root).getPropertyValue('--gray-600-dark'));
+            root.style.setProperty('--gray-700', getComputedStyle(root).getPropertyValue('--gray-700-dark'));
+            root.style.setProperty('--gray-800', getComputedStyle(root).getPropertyValue('--gray-800-dark'));
+            root.style.setProperty('--facebook', getComputedStyle(root).getPropertyValue('--facebook-dark'));
+            root.style.setProperty('--dribbble', getComputedStyle(root).getPropertyValue('--dribbble-dark'));
+            root.style.setProperty('--github', getComputedStyle(root).getPropertyValue('--github-dark'));
+            root.style.setProperty('--behance', getComputedStyle(root).getPropertyValue('--behance-dark'));
+            root.style.setProperty('--twitter', getComputedStyle(root).getPropertyValue('--twitter-dark'));
+            root.style.setProperty('--slack', getComputedStyle(root).getPropertyValue('--slack-dark'));
+        } else {
+            // Reset to light theme
+            root.style.removeProperty('--blue');
+            root.style.removeProperty('--indigo');
+            root.style.removeProperty('--purple');
+            root.style.removeProperty('--pink');
+            root.style.removeProperty('--red');
+            root.style.removeProperty('--orange');
+            root.style.removeProperty('--yellow');
+            root.style.removeProperty('--green');
+            root.style.removeProperty('--teal');
+            root.style.removeProperty('--cyan');
+            root.style.removeProperty('--white');
+            root.style.removeProperty('--gray');
+            root.style.removeProperty('--gray-dark');
+            root.style.removeProperty('--primary');
+            root.style.removeProperty('--secondary');
+            root.style.removeProperty('--success');
+            root.style.removeProperty('--info');
+            root.style.removeProperty('--warning');
+            root.style.removeProperty('--danger');
+            root.style.removeProperty('--light');
+            root.style.removeProperty('--dark');
+            root.style.removeProperty('--default');
+            root.style.removeProperty('--neutral');
+            root.style.removeProperty('--soft');
+            root.style.removeProperty('--black');
+            root.style.removeProperty('--gray-100');
+            root.style.removeProperty('--gray-200');
+            root.style.removeProperty('--gray-300');
+            root.style.removeProperty('--gray-400');
+            root.style.removeProperty('--gray-500');
+            root.style.removeProperty('--gray-600');
+            root.style.removeProperty('--gray-700');
+            root.style.removeProperty('--gray-800');
+            root.style.removeProperty('--facebook');
+            root.style.removeProperty('--dribbble');
+            root.style.removeProperty('--github');
+            root.style.removeProperty('--behance');
+            root.style.removeProperty('--twitter');
+            root.style.removeProperty('--slack');
+        }
+    }

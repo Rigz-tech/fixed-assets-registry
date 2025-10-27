@@ -1,0 +1,18 @@
+# Add 'locations' to INSTALLED_APPS
+INSTALLED_APPS = [
+    ...
+    'locations',
+]
+
+# Static files configuration
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'locations/static'),
+]
+
+THEN ...
+
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser  # Create admin user if needed
+python manage.py runserver

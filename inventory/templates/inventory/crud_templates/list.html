@@ -1,0 +1,196 @@
+{% extends '../../contract/layouts/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+{% block stylesheets %}
+<style>
+    .content-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .custom-alert {
+        background-image: linear-gradient(to right, limegreen, green);
+        /* Lime-green background */
+        color: white;
+        /* White text */
+        font-weight: bold;
+        /* Optional: Bold text for better readability */
+        border: none;
+        /* Remove the border for a cleaner look */
+    }
+
+    .custom-alert .btn-close {
+        color: white;
+        /* Ensure the close button is white */
+    }
+
+    .model-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        align-content: center;
+        letter-spacing: 1rem;
+        font-weight: 500;
+        color: slateblue;
+        text-transform: uppercase;
+    }
+
+    .app-breadcrumb {
+        text-transform: uppercase;
+        color: slategray;
+        font-size: smaller;
+    }
+
+    .info {
+        color: slategrey;
+        font-size: smaller;
+    }
+
+    .h3 {
+        font-weight: bold;
+        color: blueviolet;
+    }
+
+    .crud-btns {
+        margin: auto;
+        padding: 0.5rem 0 0.5rem 0;
+    }
+
+    /* Accordion */
+    .accordion-card {
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .accordion-header {
+            background: linear-gradient(to right, darkblue, blue);
+            color: white;
+            padding: 12px 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+        
+        .accordion-content {
+            background: #f8f9fa;
+            padding: 15px;
+            display: none; /* Hidden by default */
+        }
+
+        .accordion-footer {
+            background: silver; 
+            font-weight: bold;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: space-around;
+        }
+        
+        .action-buttons a {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+        }
+
+
+    @media (max-width:600px) {
+        .home-card {
+            margin-top: 49px;
+        }
+    }
+</style>
+{% endblock stylesheets %}
+
+{% include "../mega_menu.html" %}
+
+<section class="section section bg-soft pb-4 overflow-hidden z-2">
+    <div class="container z-2">
+        <div class="row justify-content-center text-center pt-1">
+            <div class="col-lg-8 col-xl-8">
+                <div class="container mt-1">
+                
+                    {% block model_content %}
+                    {% endblock model_content %}
+                    
+                    <!-- Pagination -->
+                    {% include './pagination.html' %}
+                </div>
+                <div class="home-card flex-column flex-wrap flex-md-row justify-content-md-center mb-5 mt-50">
+                    <div>
+                        <a href="{% url 'index' %}" class="btn btn-primary">
+                            <span class="fas fa-home mr-2"></span> Home
+                        </a>
+                    </div>
+                </div>
+                <a href="{% url 'index' %}" title="Home" target="_blank"
+                    class="d-flex justify-content-center flex-column">
+                    <img src="{% static 'assets/img/brand/ciclogo.svg' %}" height="25" class="mb-3" alt="CIC Logo" />
+                    <span class="text-muted font-small">A CIC service</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Automatically hide messages after 2 seconds
+    setTimeout(function () {
+        var alertElement = document.querySelector('.custom-alert');
+        if (alertElement) {
+            alertElement.classList.remove('show');
+            alertElement.classList.add('fade');
+            alertElement.addEventListener('transitionend', function () {
+                alertElement.remove();
+            });
+        }
+    }, 2000);
+</script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        // Handle accordion toggle
+        $('.accordion-header').click(function() {
+            // Close all other accordion items first
+            $('.accordion-content').not($(this).next()).slideUp();
+            $('.accordion-header i').not($(this).find('i')).removeClass('fa-chevron-up').addClass('fa-chevron-down');
+            
+            // Toggle current item
+            $(this).next('.accordion-content').slideToggle();
+            $(this).find('i').toggleClass('fa-chevron-down fa-chevron-up');
+        });
+        
+        // Close all when clicking anywhere else
+        $(document).click(function(e) {
+            if (!$(e.target).closest('.accordion-header, .accordion-content').length) {
+                $('.accordion-content').slideUp();
+                $('.accordion-header i').removeClass('fa-chevron-up').addClass('fa-chevron-down');
+            }
+        });
+        
+        // Prevent closing when clicking inside content
+        $('.accordion-content').click(function(e) {
+            e.stopPropagation();
+        });
+    });
+    </script>
+
+{% endblock content %}

@@ -1,0 +1,343 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Depreciation Guide - Inventory Management System{% endblock %}
+
+{% block page_title %}Depreciation Guide{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:item_list' %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">Items</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:inventory_help' %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">Help Guide</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-sm font-medium text-gray-500">Depreciation Guide</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block page_actions %}
+<div class="flex space-x-3">
+    <a href="{% url 'inventory:inventory_help' %}"
+        class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+        <i class="fas fa-arrow-left mr-2"></i> Back to Help Guide
+    </a>
+    <a href="{% url 'inventory:item_list' %}"
+        class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+        <i class="fas fa-list mr-2"></i> View Items
+    </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-6 sm:px-6 lg:px-8">
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-lg shadow-lg p-8 text-white mb-8">
+        <h1 class="text-3xl font-bold mb-4">Understanding Depreciation</h1>
+        <p class="text-xl opacity-90">Learn how asset values decrease over time and how to manage depreciation in your inventory</p>
+    </div>
+
+    <!-- What is Depreciation -->
+    <div class="bg-white shadow rounded-lg mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">📊 What is Depreciation?</h2>
+        </div>
+        <div class="p-6">
+            <div class="prose max-w-none">
+                <p class="text-gray-600 mb-4">
+                    <strong>Depreciation</strong> is the gradual decrease in the value of an asset over time due to wear and tear, obsolescence, or age. It's how we account for the fact that assets lose value as they're used.
+                </p>
+                
+                <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-6">
+                    <p class="text-blue-700">
+                        <strong>Simple Example:</strong> A vehicle purchased for $30,000 today won't be worth $30,000 in 5 years. Depreciation helps us track this decreasing value accurately.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Concepts -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <!-- Cost Price -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200 bg-green-50">
+                <h3 class="text-lg font-semibold text-gray-800">💰 Cost Price</h3>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-shopping-cart text-green-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold">Original Purchase Price</p>
+                        <p class="text-sm text-gray-600">What you paid for the asset</p>
+                    </div>
+                </div>
+                <ul class="text-gray-600 space-y-2">
+                    <li>• Includes purchase price + any additional costs</li>
+                    <li>• Base value for all depreciation calculations</li>
+                    <li>• Recorded when asset is first added to inventory</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Salvage Value -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200 bg-yellow-50">
+                <h3 class="text-lg font-semibold text-gray-800">🎯 Salvage Value</h3>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-dollar-sign text-yellow-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold">End-of-Life Value</p>
+                        <p class="text-sm text-gray-600">What it's worth when you're done using it</p>
+                    </div>
+                </div>
+                <ul class="text-gray-600 space-y-2">
+                    <li>• Estimated resale/scrap value</li>
+                    <li>• Asset never depreciates below this value</li>
+                    <li>• Typically 5-20% of original cost</li>
+                </ul>
+                
+                <div class="mt-4 p-3 bg-yellow-100 rounded border border-yellow-200">
+                    <p class="text-sm text-yellow-800">
+                        <strong>Example:</strong> A $10,000 computer system might have a salvage value of $500 after 3 years.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Useful Life -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200 bg-blue-50">
+                <h3 class="text-lg font-semibold text-gray-800">⏰ Useful Life</h3>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-clock text-blue-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold">Expected Service Period</p>
+                        <p class="text-sm text-gray-600">How long the asset will be used</p>
+                    </div>
+                </div>
+                <ul class="text-gray-600 space-y-2">
+                    <li>• Measured in years</li>
+                    <li>• Based on asset type and usage</li>
+                    <li>• Government standards often apply</li>
+                </ul>
+                
+                <div class="mt-4">
+                    <h4 class="font-semibold text-gray-700 mb-2">Common Useful Life Periods:</h4>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <p>• Vehicles: 5-15 years</p>
+                        <p>• Computers: 3-5 years</p>
+                        <p>• Office Equipment: 5-10 years</p>
+                        <p>• Buildings: 20-50 years</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selling Price -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200 bg-purple-50">
+                <h3 class="text-lg font-semibold text-gray-800">📈 Selling Price</h3>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-chart-line text-purple-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold">Current Market Value</p>
+                        <p class="text-sm text-gray-600">Automatically calculated current worth</p>
+                    </div>
+                </div>
+                <ul class="text-gray-600 space-y-2">
+                    <li>• Updated based on depreciation</li>
+                    <li>• Used for tender reserve pricing</li>
+                    <li>• Reflects current asset value</li>
+                </ul>
+                
+                <div class="mt-4 p-3 bg-purple-100 rounded border border-purple-200">
+                    <p class="text-sm text-purple-800">
+                        <strong>Note:</strong> This field is automatically calculated by the system based on your depreciation settings.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Depreciation Methods -->
+    <div class="bg-white shadow rounded-lg mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">🔄 Depreciation Methods</h2>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Straight Line Method -->
+                <div class="border border-gray-200 rounded-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-equals text-green-600"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800">Straight Line Method</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Equal depreciation amount each year</p>
+                    
+                    <div class="bg-green-50 p-4 rounded mb-4">
+                        <p class="text-sm font-mono text-green-800">
+                            Annual Depreciation = (Cost Price - Salvage Value) ÷ Useful Life
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-2 text-sm text-gray-600">
+                        <p><strong>Best for:</strong> Assets with consistent usage</p>
+                        <p><strong>Example:</strong> Office furniture, buildings</p>
+                        <p><strong>Simple & predictable</strong></p>
+                    </div>
+                    
+                    <div class="mt-4 p-3 bg-gray-100 rounded">
+                        <p class="text-xs text-gray-600">
+                            <strong>Example:</strong> $10,000 asset, $1,000 salvage, 5-year life = $1,800 depreciation per year
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Declining Balance Method -->
+                <div class="border border-gray-200 rounded-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-chart-line-down text-blue-600"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-800">Declining Balance</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Higher depreciation in early years</p>
+                    
+                    <div class="bg-blue-50 p-4 rounded mb-4">
+                        <p class="text-sm font-mono text-blue-800">
+                            Annual Depreciation = Current Value × Depreciation Rate
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-2 text-sm text-gray-600">
+                        <p><strong>Best for:</strong> Assets that lose value quickly</p>
+                        <p><strong>Example:</strong> Computers, vehicles, technology</p>
+                        <p><strong>Matches actual usage patterns</strong></p>
+                    </div>
+                    
+                    <div class="mt-4 p-3 bg-gray-100 rounded">
+                        <p class="text-xs text-gray-600">
+                            <strong>Example:</strong> $10,000 asset, 20% rate = $2,000 first year, $1,600 second year
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Practical Examples -->
+    <div class="bg-white shadow rounded-lg">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">🎯 Practical Examples</h2>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Vehicle Example -->
+                <div class="border border-gray-200 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">🚗 Vehicle Depreciation</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Cost Price:</span>
+                            <span class="font-semibold">$25,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Salvage Value:</span>
+                            <span class="font-semibold">$5,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Useful Life:</span>
+                            <span class="font-semibold">5 years</span>
+                        </div>
+                        <div class="flex justify-between border-t pt-2">
+                            <span class="text-gray-600">Annual Depreciation:</span>
+                            <span class="font-semibold text-green-600">$4,000/year</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 bg-blue-50 rounded">
+                        <p class="text-sm text-blue-800">
+                            After 3 years, vehicle value = $25,000 - ($4,000 × 3) = $13,000
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Computer Example -->
+                <div class="border border-gray-200 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">💻 Computer Equipment</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Cost Price:</span>
+                            <span class="font-semibold">$1,200</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Salvage Value:</span>
+                            <span class="font-semibold">$100</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Useful Life:</span>
+                            <span class="font-semibold">3 years</span>
+                        </div>
+                        <div class="flex justify-between border-t pt-2">
+                            <span class="text-gray-600">Annual Depreciation:</span>
+                            <span class="font-semibold text-green-600">$367/year</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 bg-purple-50 rounded">
+                        <p class="text-sm text-purple-800">
+                            After 2 years, computer value = $1,200 - ($367 × 2) = $466
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Reference -->
+    <div class="mt-8 bg-gradient-to-r from-green-500 to-emerald-600 rounded-lg shadow-lg p-6 text-white">
+        <h2 class="text-xl font-bold mb-4">💡 Depreciation Quick Reference</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="flex items-start">
+                <i class="fas fa-lightbulb mt-1 mr-3"></i>
+                <span>Use Straight Line for consistent, predictable assets</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-lightbulb mt-1 mr-3"></i>
+                <span>Use Declining Balance for technology and fast-depreciating items</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-lightbulb mt-1 mr-3"></i>
+                <span>Set realistic salvage values - don't default to zero</span>
+            </div>
+            <div class="flex items-start">
+                <i class="fas fa-lightbulb mt-1 mr-3"></i>
+                <span>Review and update useful life periods regularly</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

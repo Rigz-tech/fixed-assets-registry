@@ -1,0 +1,64 @@
+/* Global styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f7f7;
+}
+
+h1 {
+  text-align: center;
+  color: #6b4423; /* Brown color for the title */
+  padding: 20px 0;
+  background-color: #e5d4b5; /* Light brown background for the title */
+  margin-bottom: 20px;
+}
+
+.grower-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Profile card styles */
+.profile-card {
+  background-color: #ffd700; /* Gold background color for the card */
+  border: 1px solid #6b4423; /* Brown border */
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+  padding: 20px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2); /* Box shadow for depth */
+  transition: transform 0.2s;
+}
+
+.profile-card:hover {
+  transform: scale(1.05); /* Hover effect to slightly scale up the card */
+}
+
+.profile-card a {
+  text-decoration: none;
+  color: #6b4423; /* Brown color for links */
+}
+
+.profile-card h2 {
+  color: #6b4423; /* Brown color for the name */
+  /* margin-top: 10px; */
+}
+
+.profile-card p {
+  color: #008000; /* Green color for ID */
+  font-weight: bold;
+}
+
+.profile-card img {
+  max-width: 100%;
+  border-radius: 50%;
+  /* margin-top: 10px; */
+  /* border: 4px solid #6b4423; */ /* Brown border for the image */
+}
+
+/* Link styles */
+.profile-card a:hover {
+  color: #800080; /* Purple color for links on hover */
+}

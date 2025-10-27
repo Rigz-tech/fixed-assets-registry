@@ -1,0 +1,240 @@
+{% extends "inventory/base.html" %}
+
+{% load static %}
+
+{% block title %} CEMFS {% endblock %}
+
+<!-- Specific Page CSS goes HERE  -->
+
+{% block content %}
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!--Local JQUERY-->
+<script src="{% static 'assets/jquery/jquery-3.6.0.min.js' %}"></script>
+<script src="{% static 'assets/js/quality_control.js' %}"></script>
+<!-- HTMX Local -->
+<script src="{% static 'assets/htmx/htmx.js' %}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+
+{% block stylesheets %}
+<style>
+    :root {
+        --coffee-primary: linear-gradient(to right, #8B0000, #1E3A8A);
+        --coffee-gold: linear-gradient(to right, #D4AF37, #B8860B);
+    }
+
+    .greet {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .coffee-badge {
+        font-weight: 400;
+        font-size: 0.875rem;
+        background: var(--coffee-primary);
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .icon-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .crud {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .crud-head {
+        width: 20%;
+    }
+
+    .crud-btns {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 70%;
+    }
+
+    .lead {
+        font-size: medium;
+    }
+
+    /* Coffee theme section styling */
+    section {
+        background: linear-gradient(135deg, #f8f5f0, #fef9e7);
+        position: relative;
+        z-index: auto; /* Prevent creating new stacking context */
+    }
+
+    section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.03"><defs><pattern id="coffee" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="%238B4513"/></pattern></defs><rect width="100" height="100" fill="url(%23coffee)"/></svg>');
+        pointer-events: none;
+        z-index: -1; /* Put background behind content */
+    }
+
+    .max-w-4xl {
+        position: relative;
+        z-index: auto; /* Prevent creating new stacking context */
+    }
+
+    /* Fix mega-menu positioning - only target the mega-menu dropdown specifically */
+    nav .group [class*="absolute"][class*="left-1/2"][class*="transform"] {
+        top: 100% !important;
+        margin-top: 0 !important;
+    }
+
+    /* Ensure navigation stays above content */
+    nav.nav-gradient {
+        position: relative;
+        z-index: 1000 !important;
+    }
+
+    /* Dark theme coffee styling */
+    .dark-theme section {
+        background: linear-gradient(135deg, #2a1810, #1a0f08);
+    }
+
+    .dark-theme .coffee-badge {
+        background: var(--coffee-gold);
+        color: #8B0000;
+    }
+
+    .mega-menu {
+        position: absolute;
+        top: 100% !important;
+        margin-top: 0 !important;
+    }
+
+    @media (max-width:600px) {
+        .profile-header {
+            margin-top: 100px !important;
+        }
+    }
+</style>
+{% endblock stylesheets %}
+
+<section class="py-8 overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-center text-center pt-4">
+            <div class="w-full lg:w-3/4 xl:w-2/3">
+                <!-- Your content here -->
+                <hr>
+                <div class="text-sm text-gray-500 mb-2">Click Labels below to Flip down each form.</div>
+                {% include 'inventory/includes/forms/forms.html' %}
+                <hr>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% comment %}
+{% include './index_components.html' %}
+{% endcomment %}
+
+{% endblock content %}
+
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+
+
+<script>
+    function goToHomeAndClickButton() {
+        // Django will render the URL as a string within the script
+        const homeUrl = "{% url 'index' %}";
+
+        // Get the current page's URL
+        const currentPage = window.location.pathname;
+
+        // Function to open the accordion
+        function openAccordion() {
+            const accordionButton = document.querySelector('[data-bs-target="#collapseContract"]');
+            if (accordionButton) {
+                const collapseElement = document.querySelector('#collapseContract');
+                if (collapseElement && !collapseElement.classList.contains('show')) {
+                    // Manually show the collapse element
+                    collapseElement.classList.add('show');
+                    accordionButton.setAttribute('aria-expanded', 'true');
+                    const chevron = accordionButton.querySelector('.fa-chevron-down');
+                    if (chevron) {
+                        chevron.style.transform = 'rotate(180deg)';
+                    }
+                }
+            } else {
+                console.error("Accordion with target '#collapseContract' not found.");
+            }
+        }
+
+        // Check if the current page matches the homeUrl
+        if (currentPage === homeUrl) {
+            // We're already on the home page, open the accordion
+            window.addEventListener('load', openAccordion);
+        } else {
+            // We're on a different page, navigate to the home page
+            window.location.href = homeUrl;
+
+            // Once the page has loaded, open the accordion
+            window.addEventListener('load', openAccordion);
+        }
+    }
+</script>
+<script>
+    document.getElementById('openAccordionButton').addEventListener('click', function () {
+        const accordionButton = document.querySelector('[data-bs-target="#collapseContract"]');
+        if (accordionButton) {
+            const collapseElement = document.querySelector('#collapseContract');
+            if (collapseElement && !collapseElement.classList.contains('show')) {
+                // Manually show the collapse element
+                collapseElement.classList.add('show');
+                accordionButton.setAttribute('aria-expanded', 'true');
+                const chevron = accordionButton.querySelector('.fa-chevron-down');
+                if (chevron) {
+                    chevron.style.transform = 'rotate(180deg)';
+                }
+            }
+        } else {
+            console.error("Accordion with target '#collapseContract' not found.");
+        }
+    });
+
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Check if the query parameter "success" is present
+        const urlParams = new URLSearchParams(window.location.search);
+        const success = urlParams.get('success');
+
+        // If "success" parameter is found, show the modal (if it exists)
+        if (success === 'true') {
+            const successModal = document.getElementById('successModal');
+            if (successModal) {
+                successModal.classList.add('show');
+                successModal.style.display = 'block';
+            }
+        }
+    });
+    console.log("OKOK");
+</script>
+
+{% endblock javascripts %}

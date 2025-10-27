@@ -1,0 +1,103 @@
+{% extends 'pharmacy/crud_templates/base_list.html' %}
+{% load static %}
+
+{% block list_stylesheets %}
+{{ block.super }}
+<style>
+    .expired-batch {
+        text-decoration: line-through;
+        color: #dc3545;
+    }
+    .expires-soon {
+        color: #ffc107;
+        font-weight: bold;
+    }
+    .stock-low {
+        color: #fd7e14;
+    }
+    .stock-out {
+        color: #dc3545;
+    }
+</style>
+{% endblock list_stylesheets %}
+
+{% block list_icon %}fa-boxes{% endblock %}
+{% block list_title %}DRUG BATCHES{% endblock %}
+{% block list_url %}{% url 'pharmacy:drugbatch_list' %}{% endblock %}
+{% block create_url %}{% url 'pharmacy:drugbatch_create' %}{% endblock %}
+
+{% block main_title %}
+<i class="fas fa-pills mr-2"></i>Drug Batches
+{% endblock main_title %}
+
+{% block list_filters %}
+<div class="input-group">
+    <div class="input-group-append" title="Refresh">
+        <a href="{% url 'pharmacy:drugbatch_list' %}" class="btn btn-primary">
+            <i class="fas fa-redo"></i>
+        </a>
+    </div>
+    <input type="text" name="q" class="form-control" placeholder="Search batches..." value="{{ search_query }}">
+    <input type="text" name="batch_number" class="form-control" placeholder="Batch No." value="{{ batch_number }}">
+    <select name="drug" class="form-control">
+        <option value="all">All Drugs</option>
+        {% for drug in drugs %}
+        <option value="{{ drug.id }}" {% if selected_drug == drug.id|stringformat:"s" %}selected{% endif %}>{{ drug.name }}</option>
+        {% endfor %}
+    </select>
+    <select name="supplier" class="form-control">
+        <option value="all">All Suppliers</option>
+        {% for supplier in suppliers %}
+        <option value="{{ supplier.id }}" {% if selected_supplier == supplier.id|stringformat:"s" %}selected{% endif %}>{{ supplier.name }}</option>
+        {% endfor %}
+    </select>
+    <div class="input-group-append">
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+</div>
+<div class="row mt-4" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <select name="expiry_status" class="form-control">
+            <option value="all">All Expiry Status</option>
+            <option value="valid" {% if selected_expiry_status == 'valid' %}selected{% endif %}>Valid</option>
+            <option value="soon" {% if selected_expiry_status == 'soon' %}selected{% endif %}>Expires Soon</option>
+            <option value="expired" {% if selected_expiry_status == 'expired' %}selected{% endif %}>Expired</option>
+        </select>
+    </div>
+    <div>
+        <select name="stock_status" class="form-control">
+            <option value="all">All Stock Status</option>
+            <option value="low" {% if selected_stock_status == 'low' %}selected{% endif %}>Low Stock</option>
+            <option value="out" {% if selected_stock_status == 'out' %}selected{% endif %}>Out of Stock</option>
+        </select>
+    </div>
+    <div>
+        <input type="date" name="manufacturing_date_from" class="form-control" placeholder="Manufactured From" value="{{ manufacturing_date_from }}">
+    </div>
+    <div>
+        <input type="date" name="manufacturing_date_to" class="form-control" placeholder="Manufactured To" value="{{ manufacturing_date_to }}">
+    </div>
+    <div>
+        <input type="date" name="expiry_date_from" class="form-control" placeholder="Expires From" value="{{ expiry_date_from }}">
+    </div>
+    <div>
+        <input type="date" name="expiry_date_to" class="form-control" placeholder="Expires To" value="{{ expiry_date_to }}">
+    </div>
+</div>
+{% endblock list_filters %}
+
+{% block table_headers %}
+<th class="border-0" scope="col"><i class="fas fa-hashtag mr-2"></i>Batch No.</th>
+<th class="border-0" scope="col"><i class="fas fa-pills mr-2"></i>Drug</th>
+<th class="border-0" scope="col"><i class="fas fa-truck mr-2"></i>Supplier</th>
+<th class="border-0" scope="col"><i class="fas fa-industry mr-2"></i>Manufactured</th>
+<th class="border-0" scope="col"><i class="fas fa-calendar-times mr-2"></i>Expires</th>
+<th class="border-0" scope="col"><i class="fas fa-boxes mr-2"></i>Stock</th>
+<th class="border-0" scope="col"><i class="fas fa-tasks mr-2"></i>Actions</th>
+{% endblock table_headers %}
+
+{% block table_body %}
+{% include 'pharmacy/drugbatch/partials/drugbatch_list_rows.html' %}
+{% endblock table_body %}

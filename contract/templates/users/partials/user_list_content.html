@@ -1,0 +1,121 @@
+{% comment %}
+Partial loaded via HTMX into #user-content
+Supports both card and table views
+{% endcomment %}
+
+{% with view=request.GET.view|default:"card" %}
+
+<!-- =============================
+     CARD VIEW (Default)
+============================= -->
+<div class="view-mode {% if view != 'card' %}hidden{% endif %}" id="card-view">
+    <div class="card-container">
+        {% for user in users %}
+        <div class="user-card">
+            <div class="avatar-section">
+                <i class="fas fa-user-circle fa-4x" style="color:var(--secondary);"></i>
+            </div>
+            <h3>{{ user.username }}</h3>
+            <p style="color:gray;">{{ user.email }}</p>
+            <p><strong>Role:</strong> {{ user.role|default:"User" }}</p>
+            <p><strong>Joined:</strong> {{ user.date_joined|date:"M d, Y" }}</p>
+            <div class="btn-group">
+                <button class="btn-primary"><i class="fas fa-eye"></i></button>
+                <button class="btn-secondary"><i class="fas fa-edit"></i></button>
+                <button class="btn-danger"><i class="fas fa-trash-alt"></i></button>
+            </div>
+        </div>
+        {% empty %}
+        <div style="text-align:center; width:100%; padding:20px; color:gray;">
+            <i class="fas fa-info-circle"></i> No users found.
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+    <div class="pagination-container">
+        {% if page_obj.has_previous %}
+        <button hx-get="?page={{ page_obj.previous_page_number }}" hx-target="#user-content" class="pagination-btn">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+        <button hx-get="?page={{ num }}" hx-target="#user-content"
+            class="pagination-btn {% if num == page_obj.number %}active{% endif %}">
+            {{ num }}
+        </button>
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <button hx-get="?page={{ page_obj.next_page_number }}" hx-target="#user-content" class="pagination-btn">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<!-- =============================
+     TABLE VIEW
+============================= -->
+<div class="view-mode {% if view != 'table' %}hidden{% endif %}" id="table-view">
+    <table class="user-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Date Joined</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.role|default:"User" }}</td>
+                <td>{{ user.date_joined|date:"M d, Y" }}</td>
+                <td>
+                    <div class="btn-group">
+                        <button class="btn-primary"><i class="fas fa-eye"></i></button>
+                        <button class="btn-secondary"><i class="fas fa-edit"></i></button>
+                        <button class="btn-danger"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align:center; color:gray;">No users found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if is_paginated %}
+    <div class="pagination-container">
+        {% if page_obj.has_previous %}
+        <button hx-get="?page={{ page_obj.previous_page_number }}" hx-target="#user-content" class="pagination-btn">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+        <button hx-get="?page={{ num }}" hx-target="#user-content"
+            class="pagination-btn {% if num == page_obj.number %}active{% endif %}">
+            {{ num }}
+        </button>
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <button hx-get="?page={{ page_obj.next_page_number }}" hx-target="#user-content" class="pagination-btn">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endwith %}

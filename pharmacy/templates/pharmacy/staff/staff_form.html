@@ -1,0 +1,134 @@
+{% extends '../crud_templates/create.html' %}
+{% load static %}
+{% block form %}
+
+<div class="container mt-4">
+    <div class="table-responsive-sm shadow-soft rounded">
+        <div class="d-flex justify-content-between">
+            <div class="form-title mb-4 p-2">
+                <div>
+                    <i class="fas fa-user ml-4"></i>
+                    <span>{% if object.pk %}Update{% else %} Add {% endif %} <span class="model-name">{{ model_name }}</span> Form</span>
+                </div>
+            </div>
+            <div class="m-2">
+                {% if object.pk %}
+                {# Update button - links to CustomUser edit form #}
+                <a href="{% url 'customuser_update' pk=object.user.pk %}" title="Edit User Account"
+                    class="btn btn-primary btn-pill btn-icon-only">
+                    <i class="fas fa-edit"></i>
+                </a>
+                {% else %}
+                {# Create button - now includes next parameter #}
+                <a href="{% url 'customuser_create' %}?next={% url 'pharmacy:staff_create' %}"
+                    title="Create User Account" class="btn btn-primary btn-pill btn-icon-only">
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if not object.pk %}
+        <div class="info mb-4">
+            If user account doesn't exist, click <i class="fas fa-plus-circle"></i> to create one first.
+            {% if request.GET.user_id %}
+            <div class="alert alert-success mt-2">
+                User account selected. Complete the staff profile below.
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="container rounded pt-2">
+            {% if form.initial.staff_type and not object.pk %}
+            <div class="alert alert-info">
+                You're adding a new {{ form.initial.staff_type|lower }}. The staff type is pre-selected.
+            </div>
+            {% endif %}
+
+            <form method="post" enctype="multipart/form-data" class="text-left"
+                action="{% if object.pk %}{% url 'pharmacy:staff_update' object.pk %}{% else %}{% url 'pharmacy:staff_create' %}{% endif %}">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+
+                {# Display user information for existing staff #}
+                {% if object.pk %}
+                <div class="form-group row align-items-center mb-3">
+                    <label class="col-sm-3 col-form-label">Associated User</label>
+                    <div class="col-sm-9">
+                        <input type="text" class="form-control"
+                            value="{{ object.user.get_full_name|default:object.user.username }}" readonly>
+                        <small class="form-text text-muted">
+                            Edit user account details via the <i class="fas fa-edit"></i> button above
+                        </small>
+                    </div>
+                </div>
+                {% endif %}
+
+                {# Show user field when creating new staff and no specific user is selected #}
+                {% if not object.pk and not request.GET.user_id %}
+                <div class="form-group row align-items-center mb-3">
+                    <label for="{{ form.user.id_for_label }}" class="col-sm-3 col-form-label">
+                        {{ form.user.label }}
+                        <span class="text-danger">*</span>
+                    </label>
+                    <div class="col-sm-9">
+                        {{ form.user }}
+                        <small class="form-text text-muted">
+                            Select an existing user or <a
+                                href="{% url 'customuser_create' %}?next={% url 'pharmacy:staff_create' %}">create a new
+                                one</a>
+                        </small>
+                        {% for error in form.user.errors %}
+                        <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% elif request.GET.user_id %}
+                {# Hidden user field when coming from user creation #}
+                {{ form.user }}
+                {% endif %}
+
+                {# Staff profile fields #}
+                {% for field in form %}
+                {% if field.name != 'user' %}
+                <div class="form-group row align-items-center mb-3">
+                    <label for="{{ field.id_for_label }}" class="col-sm-3 col-form-label">
+                        {{ field.label }}
+                        {% if field.field.required %}<span class="text-danger">*</span>{% endif %}
+                    </label>
+                    <div class="col-sm-9">
+                        {{ field }}
+                        {% if field.help_text %}
+                        <small class="form-text text-muted">{{ field.help_text }}</small>
+                        {% endif %}
+                        {% for error in field.errors %}
+                        <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+
+                <div class="mt-4 d-flex form-footer">
+                    <div>
+                        <a href="{% url 'pharmacy:home' %}" class="btn btn-primary mb-4">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn btn-outline-secondary mb-4">
+                            <i class="fas fa-save"></i> {% if object.pk %}Update{% else %}Save{% endif %}
+                        </button>
+                    </div>
+                    <div>
+                        <a href="{% url 'pharmacy:staff_list' %}" class="btn btn-primary mb-4">
+                            <i class="fas fa-users"></i> Staff List
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock form %}

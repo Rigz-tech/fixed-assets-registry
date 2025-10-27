@@ -1,0 +1,23 @@
+{% extends '../core/base.html' %}
+{% load static %}
+{% block content %}
+<div class="container-scroller">
+  <!-- { % include '../components/probanner.html' %} -->
+  <!-- partial:partials/_sidebar.html -->
+  {% include '../components/nav.html' %}
+  <!-- partial -->
+  <div class="container-fluid page-body-wrapper">
+    <!-- partial:partials/_navbar.html -->
+    {% include '../components/nav2.html' %}
+    <!-- partial -->
+    <div class="main-panel">
+      <div class="content-wrapper">
+        {% include '../components/main_panel.html' %}
+      </div>
+    </div>
+    <!-- main-panel ends -->
+  </div>
+  <!-- page-body-wrapper ends -->
+</div>
+<!-- container-scroller -->
+{% endblock %}

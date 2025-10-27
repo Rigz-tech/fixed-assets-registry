@@ -1,0 +1,45 @@
+{% load static %}
+
+<div class="d-flex align-items-center auth">
+    {% if user.is_authenticated %}
+    <div class="user">
+        <div class="btn btn-outline-primary btn-pill btn-icon-only">
+            <div class="active-dot"><i class="fas fa-circle"></i></div>
+            <div><img src="{{ user.avatar_url }}"></div>
+        </div>
+        <div class="small">{{ user.username }}</div>
+    </div>
+    <div class="logout">
+        <a href="{% url 'account_logout' %}" title="Logout">
+            <div class="btn btn-outline-primary btn-pill btn-icon-only">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <div class="small muted">Logout</div>
+        </a>
+    </div>
+    {% else %}
+    <div class="login">
+        <a href="{% url 'account_login' %}" target="_blank" title="Sign in">
+            <div class="btn btn-outline-primary btn-pill btn-icon-only">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="small muted">Login</div>
+        </a>
+    </div>
+    {% endif %}
+    <div>
+        <button class="navbar-toggler btn btn-primary btn-pill btn-icon-only" type="button" data-toggle="collapse"
+            data-target="#navbar_global" aria-controls="navbar_global" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+    <a>
+        <div class="mode">
+            <div class=" btn btn-outline-primary btn-pill btn-icon-only">
+                <i id="icon" class="fas fa-moon"></i>
+            </div>
+            <div class="small muted">Mode</div>
+        </div>
+    </a>
+</div>

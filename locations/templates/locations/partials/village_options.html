@@ -1,0 +1,6 @@
+<option value="">All Villages</option>
+{% for village in villages %}
+<option value="{{ village.id }}">{{ village.name }}</option>
+{% empty %}
+<option disabled>No Villages available</option>
+{% endfor %}

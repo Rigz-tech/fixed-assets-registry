@@ -1,0 +1,61 @@
+<div class="card card-sm card-body bg-primary border-light mb-0">
+  <a href="#panel-1" 
+        data-target="#panel-1" 
+        class="accordion-panel-header" 
+        data-toggle="collapse" 
+        role="button" 
+        aria-expanded="false" 
+        aria-controls="panel-1" 
+        title="Add Region" 
+        hx-get="{% url 'fetch_region_form' %}" 
+        hx-target="#region-form" 
+        hx-swap="outerHTML">
+    <span class="icon-title h6 mb-0 font-weight-bold">
+      <span class="fas fa-donate"></span>
+      Add a New Region
+    </span>
+    <span class="icon">
+      <span class="fas fa-plus-circle"></span>
+    </span>
+  </a>
+  <div class="collapse" id="panel-1">
+    <div class="pt-3">
+      {% comment %}{% include './htmx/exporter/exporter_form.html' %}{% endcomment %}
+
+      <div id="message"></div>
+      <!-- Section for displaying messages -->
+
+      <form id="region-form" 
+            method="post" 
+            hx-post="{% url 'fetch_region_form' %}" 
+            hx-target="#message" 
+            hx-swap="innerHTML">
+        {% csrf_token %} 
+        <div id="add-region-form">
+        {{ form.as_p }}
+        </div>
+        <button type="submit">Add Region</button>
+      </form>
+
+      <script>
+        // Handle the response from the server
+        document.addEventListener("htmx:afterSwap", function (event) {
+          if (event.detail.xhr.response) {
+            const response = JSON.parse(event.detail.xhr.response);
+            const messageDiv = document.getElementById("message");
+
+            if (response.success) {
+              messageDiv.innerHTML = `<p style="color: green;">${response.message}</p>`;
+              document.getElementById("region-form").reset(); // Reset the form
+            } else {
+              const errorMessages = Object.values(response.errors)
+                .flat()
+                .join("<br>");
+              messageDiv.innerHTML = `<p style="color: red;">${errorMessages}</p>`;
+            }
+          }
+        });
+      </script>
+    </div>
+  </div>
+</div>

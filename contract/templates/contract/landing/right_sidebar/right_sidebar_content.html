@@ -1,0 +1,353 @@
+<!-- User List Container (initially hidden) -->
+<div id="user-list-container-right" class="mt-1 mb-2" style="display: none;">
+    <h4 class="mb-1">Search User</h4>
+    <!-- Search and Filter Bar -->
+    <div class="filter-card mb-2">
+        <div class="filter-card-body">
+            <form hx-get="{% url 'landing_page' %}" 
+                hx-target="#ls-content-dest"
+                hx-trigger="keyup delay:500ms, change delay:500ms, search"
+                class="row g-3">
+                <input type="hidden" name="user_list" value="1">
+                <div class="col-md-4 mb-2">
+                    <input type="text" name="q" class="form-control" 
+                        placeholder="Search users..." value="{{ search_query }}">
+                </div>
+                <div class="col-md-3 mb-2">
+                    <input type="number" name="id" class="form-control" 
+                        placeholder="Filter by ID" value="{{ filter_id }}">
+                </div>
+                <div class="col-md-3 mb-2">
+                    <select name="user_type" class="form-select">
+                        <option value="">All Types</option>
+                        {% for value, label in CustomUser.UserType.choices %}
+                            <option value="{{ value }}" {% if user_type == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-filter"></i> Filter
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% comment %}
+    <!-- User List Content (will be loaded via HTMX) -->
+    <div id="user-list-content-right">
+        {% include 'contract/landing/partials/user_list_content.html' %}
+    </div>
+    {% endcomment %}
+</div>
+
+<h5 class="neon-text">APPLICATIONS PORTAL</h5>
+
+<!-- Honeycomb Grid -->
+<div id="rightbar-content" class="honeycomb-container">
+    <!-- Row 1 -->
+    <div class="honeycomb-row">
+        <div class="hexagon-menu-item" onclick="window.location.href='{% url 'home' %}'">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-file-export"></i></div>
+                    <div class="honeycomb-title">Exports</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Row 2-->
+    <div class="honeycomb-row">
+        <div class="hexagon-menu-item" onclick="window.location.href='{% url 'staffclub:staffclub_home' %}'">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-users"></i></div>
+                    <div class="honeycomb-title">Staff Club</div>
+                </div>
+            </div>
+        </div>
+        <!-- User Form Button -->
+        <div class="hexagon-menu-item" onclick="showForm('user')">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-user"></i></div>
+                    <div class="honeycomb-title">User</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Row 3 -->
+    <div class="honeycomb-row">
+        <!-- Exporter Form Button -->
+        <div class="hexagon-menu-item" onclick="showForm('exporter')">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-truck"></i></div>
+                    <div class="honeycomb-title">Exporter</div>
+                </div>
+            </div>
+        </div>
+        <!-- Country Form Button -->
+        <div class="hexagon-menu-item" onclick="showForm('country')">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-globe"></i></div>
+                    <div class="honeycomb-title">Country</div>
+                </div>
+            </div>
+        </div>
+        <!-- Region Form Button -->
+        <div class="hexagon-menu-item" onclick="showForm('major_region')">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-map"></i></div>
+                    <div class="honeycomb-title">Region</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="honeycomb-row">
+        <!-- Subregion Form Button -->
+        <div class="hexagon-menu-item" onclick="showForm('sub_region')">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-map-marked"></i></div>
+                    <div class="honeycomb-title">Subregion</div>
+                </div>
+            </div>
+        </div>
+        <!-- Variety Form Button -->
+        <div class="hexagon-menu-item" onclick="showForm('variety')">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-map-marked"></i></div>
+                    <div class="honeycomb-title">Variety</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 5 -->
+    <div class="honeycomb-row">
+        <div class="hexagon-menu-item" onclick="window.location.href='{% url 'inventory:index' %}'">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-boxes"></i></div>
+                    <div class="honeycomb-title">Inventory</div>
+                </div>
+            </div>
+        </div>
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-truck"></i></div>
+                    <div class="honeycomb-title">Logistics</div>
+                </div>
+            </div>
+        </div>
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <div class="honeycomb-title">Finance</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 6 -->
+    <div class="honeycomb-row">
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-project-diagram"></i></div>
+                    <div class="honeycomb-title">Projects</div>
+                </div>
+            </div>
+        </div>
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-clipboard-check"></i></div>
+                    <div class="honeycomb-title">Quality Control</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 7 -->
+    <div class="honeycomb-row">
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-microscope"></i></div>
+                    <div class="honeycomb-title">R&D Lab</div>
+                </div>
+            </div>
+        </div>
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-warehouse"></i></div>
+                    <div class="honeycomb-title">Warehousing</div>
+                </div>
+            </div>
+        </div>
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-handshake"></i></div>
+                    <div class="honeycomb-title">Procurement</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Row 8-->
+    <div class="honeycomb-row">
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <div class="honeycomb-title">Field Ops</div>
+                </div>
+            </div>
+        </div>
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-headset"></i></div>
+                    <div class="honeycomb-title">Support</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 9 -->
+    <div class="honeycomb-row">
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-chart-pie"></i></div>
+                    <div class="honeycomb-title">Reports</div>
+                </div>
+            </div>
+        </div>
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-cogs"></i></div>
+                    <div class="honeycomb-title">Settings</div>
+                </div>
+            </div>
+        </div>
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-book"></i></div>
+                    <div class="honeycomb-title">Knowledge Base</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 10 -->
+    <div class="honeycomb-row">
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-bullhorn"></i></div>
+                    <div class="honeycomb-title">Announcements</div>
+                </div>
+            </div>
+        </div>
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="honeycomb-title">Certifications</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 11 -->
+    <div class="honeycomb-row">
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-tools"></i></div>
+                    <div class="honeycomb-title">Maintenance</div>
+                </div>
+            </div>
+        </div>
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-flask"></i></div>
+                    <div class="honeycomb-title">Testing</div>
+                </div>
+            </div>
+        </div>
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-sitemap"></i></div>
+                    <div class="honeycomb-title">Org Chart</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 12 -->
+    <div class="honeycomb-row">
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="honeycomb-title">Training</div>
+                </div>
+            </div>
+        </div>
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-flag"></i></div>
+                    <div class="honeycomb-title">Compliance</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 13 -->
+    <div class="honeycomb-row">
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-lightbulb"></i></div>
+                    <div class="honeycomb-title">Innovation</div>
+                </div>
+            </div>
+        </div>
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-globe-americas"></i></div>
+                    <div class="honeycomb-title">Sustainability</div>
+                </div>
+            </div>
+        </div>
+        <div class="hexagon-menu-item">
+            <div class="hexagon-inner">
+                <div class="honeycomb-content">
+                    <div class="honeycomb-icon"><i class="fas fa-briefcase-medical"></i></div>
+                    <div class="honeycomb-title">Health & Safety</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

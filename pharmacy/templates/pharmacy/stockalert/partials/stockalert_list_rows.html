@@ -1,0 +1,91 @@
+{% load static %}
+
+{% for alert in alerts %}
+<tr class="{% if alert.resolved %}alert-resolved{% else %}alert-unresolved{% endif %}">
+    <!-- Drug Column -->
+    <td>
+        <a href="{% url 'pharmacy:drug_detail' alert.drug.pk %}" title="View Drug">
+            <strong>{{ alert.drug.brand_name }}</strong>
+            <small class="d-block text-muted">{{ alert.drug.name }}</small>
+        </a>
+    </td>
+
+    <!-- Threshold Column -->
+    <td class="threshold-highlight">
+        {{ alert.threshold }}
+    </td>
+
+    <!-- Current Stock Column -->
+    <td>
+        {{ alert.drug.stock }}
+    </td>
+
+    <!-- Created Column -->
+    <td>
+        {{ alert.created_at|date:"Y-m-d" }}
+    </td>
+
+    <!-- Resolved Column -->
+    <td>
+        {% if alert.resolved %}
+            {{ alert.resolved_at|date:"Y-m-d" }}
+        {% else %}
+            <span class="text-danger">Unresolved</span>
+        {% endif %}
+    </td>
+
+    <!-- Actions Column -->
+    <td>
+        <div class="crud-btns">
+            <!-- View Button -->
+            <div>
+                <a href="{% url 'pharmacy:stockalert_detail' alert.pk %}"
+                    class="btn btn-icon-only btn-outline-info btn-sm btn-pill"
+                    title="View Details">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+
+            {% if perms.pharmacy.change_stockalert %}
+                <!-- Edit Button -->
+                <div>
+                    <a href="{% url 'pharmacy:stockalert_update' alert.pk %}" 
+                        class="btn btn-icon-only btn-warning btn-sm btn-pill"
+                        title="Edit">
+                        <i class="fa fa-edit"></i>
+                    </a>
+                </div>
+            {% endif %}
+
+            {% if perms.pharmacy.delete_stockalert %}
+                <!-- Delete Button -->
+                <div>
+                    <a href="{% url 'pharmacy:stockalert_delete' alert.pk %}"
+                        class="btn btn-icon-only btn-outline-danger btn-sm btn-pill"
+                        title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            {% endif %}
+            
+            {% if not alert.resolved and perms.pharmacy.resolve_stockalert %}
+                <!-- Resolve Button -->
+                <div>
+                    <a href="{% url 'pharmacy:stockalert_resolve' alert.pk %}" 
+                        class="btn btn-icon-only btn-success btn-sm btn-pill"
+                        title="Mark as Resolved">
+                        <i class="fas fa-check"></i>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="6" class="text-center text-muted py-4">
+        No stock alerts found matching your filters.
+        {% if request.GET %}Try adjusting your search criteria.{% endif %}
+    </td>
+</tr>
+{% endfor %}

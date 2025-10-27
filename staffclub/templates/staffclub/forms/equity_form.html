@@ -1,0 +1,81 @@
+<!-- Equity Form -->
+<div class="card card-sm card-body bg-primary border-light mb-0">
+    <div class="card-header bg-primary" id="headingEquity">
+        <h2 class="mb-0">
+            <a href="#collapseEquity" class="accordion-panel-header" role="button" data-toggle="collapse"
+                data-target="#collapseEquity" aria-expanded="false" aria-controls="collapseEquity">
+                <div class="icon-title h5 font-weight-bold">
+                    <div><i class="fas fa-user-tie mr-2"></i>Register Equity</div>
+                    <div><i class="fas fa-plus-circle"></i></div>
+                </div>
+            </a>
+        </h2>
+    </div>
+    <div id="collapseEquity" class="collapse" aria-labelledby="headingEquity" data-parent="#accordionForms">
+        <div class="pt-3">
+            <div class="container shadow-inset border border-light rounded">
+                <div class="crud mt-3 mb-3">
+                    <div class="crud-head font-weight-bold">
+                        <div><i class="fa fa-tasks mr-2"></i>Equity</div>
+                    </div>
+                    <div class="crud-btns">
+                        <div>
+                            <a href="{% url 'region_list' %}" title="View all Equitys" target="_blank
+                                class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-leaf"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-coffee"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <form id="equityForm" method="post" enctype="multipart/form-data" hx-post="{% url 'index' %}"
+                    hx-target="#message" hx-swap="innerHTML">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="equity">
+                    {{ equity_form.non_field_errors }}
+                    {% for field in equity_form %}
+                    <div class="form-group floating-label">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ field.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill mb-3 mr-4">
+                        <i class="fas fa-home"></i>
+                    </a>
+                    <button type="submit" class="btn btn-primary mb-3">Register Equity</button>
+                    <a href="#collapseEquity" class="btn btn-icon-only btn-primary btn-pill mb-3 ml-4" role="button"
+                        data-toggle="collapse" data-target="#collapseEquity" aria-expanded="false"
+                        aria-controls="collapseEquity">
+                        <span class="icon-title h6 mb-0 font-weight-bold">
+                            <span><i class="fa fa-times" aria-hidden="true"></i></span>
+                        </span>
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

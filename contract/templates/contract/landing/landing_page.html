@@ -1,0 +1,55 @@
+{% extends 'contract/landing/landing_base.html' %}
+{% load static %}
+
+{% block stylesheets %}
+
+<style>
+    #honeycomb-container-mobile {
+        display: none;
+    }
+    @media (max-width: 768px) {
+        #honeycomb-container-desktop {
+            display: none;
+        }
+        #honeycomb-container-mobile {
+            display: block;
+        }
+    }
+</style>
+
+{% endblock stylesheets %}
+
+{% block content %}
+<!-- Welcome Section -->
+<div class="welcome-text">
+    <div class="neumorpic-popup">
+        {% include 'contract/neumorpic_popup.html' %}
+    </div>
+    <div class="text-center">
+        <div class="neon-text">
+            <span class="great-vibes-text">Welcome to</span>
+        </div>
+        <!-- Platform Title -->
+        <div class="platform-text">
+            <h2 class="neon-text">CIC Software Systems Platform</h2>
+        </div>
+    </div>
+    <div class="logo intense-glow">
+        <img src="{% static 'assets/img/brand/ciclogo.svg' %}" height="200" alt="Coffee Industry Portal Logo">
+    </div>
+</div>
+<h3 class="neon-text">APPLICATIONS PORTAL</h3>
+<hr style="margin: 2rem 0 2rem 0; border-color: goldenrod;">
+<!-- Main Content -->
+<div id="honeycomb-container-desktop" class="container-wrapper" style="margin-bottom: 2rem;">
+    {% include 'contract/landing/right_sidebar/honeycomb_desktop.html' %}
+</div>
+<div id="honeycomb-container-mobile" class="container-wrapper" style="margin-bottom: 2rem;">
+    {% include 'contract/landing/right_sidebar/honeycomb_mobile.html' %}
+</div>
+<hr style="margin: 2rem 0 2rem 0; border-color: goldenrod;">
+{% endblock content %}
+
+{% block scripts %}
+
+{% endblock scripts %}

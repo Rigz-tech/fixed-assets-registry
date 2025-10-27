@@ -1,0 +1,462 @@
+{% load static %}
+
+<div class="container-fluid neumorphic-container">
+    <!-- Neumorphic Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light mb-4 neumorphic-nav">
+        <div class="container">
+            <a class="navbar-brand neumorphic-brand" href="#">
+                <img src="{% static 'assets/images/logo.png' %}" alt="Logo" class="logo">
+                <span class="ms-2">Management System</span>
+            </a>
+            <button class="navbar-toggler neumorphic-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link neumorphic-nav-item" href="{% url 'user_list_view' %}">Users</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link neumorphic-nav-item" href="{% url 'exporter_list_view' %}">Exporters</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link neumorphic-nav-item" href="{% url 'region_overview' %}">Regions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link neumorphic-nav-item" href="{% url 'country_list_view' %}">Countries</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="row">
+        <!-- Left Sidebar -->
+        <div class="col-md-3">
+            <!-- Forms Card -->
+            <div class="neumorphic-card mb-4">
+                <div class="neumorphic-card-header">
+                    <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Management Forms</h5>
+                </div>
+                <div class="neumorphic-card-body p-0">
+                    <div class="list-group list-group-flush">
+                        <button class="list-group-item list-group-item-action neumorphic-list-item active" 
+                                hx-get="{% url 'landing_page' %}?form=user" 
+                                hx-target="#form-container">
+                            <i class="fas fa-user me-2"></i> User Management
+                        </button>
+                        <button class="list-group-item list-group-item-action neumorphic-list-item" 
+                                hx-get="{% url 'landing_page' %}?form=exporter" 
+                                hx-target="#form-container">
+                            <i class="fas fa-truck me-2"></i> Exporter Registration
+                        </button>
+                        <button class="list-group-item list-group-item-action neumorphic-list-item" 
+                                hx-get="{% url 'landing_page' %}?form=major_region" 
+                                hx-target="#form-container">
+                            <i class="fas fa-globe-americas me-2"></i> Major Region
+                        </button>
+                        <button class="list-group-item list-group-item-action neumorphic-list-item" 
+                                hx-get="{% url 'landing_page' %}?form=sub_region" 
+                                hx-target="#form-container">
+                            <i class="fas fa-map-marked-alt me-2"></i> Sub Region
+                        </button>
+                        <button class="list-group-item list-group-item-action neumorphic-list-item" 
+                                hx-get="{% url 'landing_page' %}?form=country" 
+                                hx-target="#form-container">
+                            <i class="fas fa-flag me-2"></i> Country
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Card -->
+            <div class="neumorphic-card">
+                <div class="neumorphic-card-header">
+                    <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Quick Stats</h5>
+                </div>
+                <div class="neumorphic-card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span><i class="fas fa-users me-2"></i>Total Users:</span>
+                        <span class="neumorphic-badge">{{ users_count }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span><i class="fas fa-truck me-2"></i>Active Exporters:</span>
+                        <span class="neumorphic-badge success">{{ active_exporters_count }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span><i class="fas fa-flag me-2"></i>Countries:</span>
+                        <span class="neumorphic-badge info">{{ countries_count }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="col-md-9">
+            <!-- Form Container -->
+            <div id="form-container" class="neumorphic-card p-4 mb-4">
+                <h3 class="form-title neumorphic-text"><i class="fas fa-user-plus"></i> User Management</h3>
+                <form class="neumorphic-form" method="post" enctype="multipart/form-data" 
+                    hx-post="{% url 'landing_page' %}" hx-target="#results-container"
+                    hx-encoding="multipart/form-data">
+                    <input type="hidden" name="form_type" value="user">
+                    {% csrf_token %}
+                    
+                    <!-- Username and Email -->
+                    <div class="form-group neumorphic-form-group">
+                        <label for="{{ form.username.id_for_label }}">Username</label>
+                        <div class="input-with-icon neumorphic-input-container">
+                            <i class="fas fa-user icon-plain"></i>
+                            <input type="text" 
+                                id="{{ form.username.id_for_label }}" 
+                                name="{{ form.username.html_name }}"
+                                value="{{ form.username.value|default:'' }}"
+                                class="neumorphic-input"
+                                placeholder="Enter username" 
+                                required>
+                        </div>
+                        {% if form.username.errors %}
+                        <div class="form-error neumorphic-error">
+                            {{ form.username.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group neumorphic-form-group">
+                        <label for="{{ form.email.id_for_label }}">Email</label>
+                        <div class="input-with-icon neumorphic-input-container">
+                            <i class="fas fa-envelope icon-plain"></i>
+                            <input type="email" 
+                                id="{{ form.email.id_for_label }}" 
+                                name="{{ form.email.html_name }}"
+                                value="{{ form.email.value|default:'' }}"
+                                class="neumorphic-input"
+                                placeholder="your@email.com" 
+                                required>
+                        </div>
+                        {% if form.email.errors %}
+                        <div class="form-error neumorphic-error">
+                            {{ form.email.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- First and Last Name -->
+                    <div class="form-group neumorphic-form-group">
+                        <label for="{{ form.first_name.id_for_label }}">First Name</label>
+                        <div class="input-with-icon neumorphic-input-container">
+                            <i class="fas fa-signature icon-plain"></i>
+                            <input type="text" 
+                                id="{{ form.first_name.id_for_label }}" 
+                                name="{{ form.first_name.html_name }}"
+                                value="{{ form.first_name.value|default:'' }}"
+                                class="neumorphic-input"
+                                placeholder="First name">
+                        </div>
+                        {% if form.first_name.errors %}
+                        <div class="form-error neumorphic-error">
+                            {{ form.first_name.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group neumorphic-form-group">
+                        <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+                        <div class="input-with-icon neumorphic-input-container">
+                            <i class="fas fa-signature icon-plain"></i>
+                            <input type="text" 
+                                id="{{ form.last_name.id_for_label }}" 
+                                name="{{ form.last_name.html_name }}"
+                                value="{{ form.last_name.value|default:'' }}"
+                                class="neumorphic-input"
+                                placeholder="Last name">
+                        </div>
+                        {% if form.last_name.errors %}
+                        <div class="form-error neumorphic-error">
+                            {{ form.last_name.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Additional Fields -->
+                    <div class="form-group neumorphic-form-group">
+                        <label for="{{ form.gender.id_for_label }}">Gender</label>
+                        <div class="input-with-icon neumorphic-input-container">
+                            <i class="fas fa-venus-mars icon-plain"></i>
+                            <select id="{{ form.gender.id_for_label }}" 
+                                    name="{{ form.gender.html_name }}"
+                                    class="neumorphic-input">
+                                {% for value, label in form.gender.field.choices %}
+                                <option value="{{ value }}" {% if form.gender.value == value %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        {% if form.gender.errors %}
+                        <div class="form-error neumorphic-error">
+                            {{ form.gender.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group neumorphic-form-group">
+                        <label for="{{ form.date_of_birth.id_for_label }}">Date of Birth</label>
+                        <div class="input-with-icon neumorphic-input-container">
+                            <i class="fas fa-birthday-cake icon-plain"></i>
+                            <input type="date" 
+                                id="{{ form.date_of_birth.id_for_label }}" 
+                                name="{{ form.date_of_birth.html_name }}"
+                                value="{{ form.date_of_birth.value|default:'' }}"
+                                class="neumorphic-input">
+                        </div>
+                        {% if form.date_of_birth.errors %}
+                        <div class="form-error neumorphic-error">
+                            {{ form.date_of_birth.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group neumorphic-form-group">
+                        <label for="{{ form.phone_number.id_for_label }}">Phone Number</label>
+                        <div class="input-with-icon neumorphic-input-container">
+                            <i class="fas fa-phone icon-plain"></i>
+                            <input type="text" 
+                                id="{{ form.phone_number.id_for_label }}" 
+                                name="{{ form.phone_number.html_name }}"
+                                value="{{ form.phone_number.value|default:'+67582585348' }}"
+                                class="neumorphic-input"
+                                placeholder="Phone number">
+                        </div>
+                        {% if form.phone_number.errors %}
+                        <div class="form-error neumorphic-error">
+                            {{ form.phone_number.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Profile Picture Section -->
+                    <div class="form-group neumorphic-form-group">
+                        <label for="{{ form.avatar.id_for_label }}">Profile Picture</label>
+                        <div class="neumorphic-file-upload">
+                            <i class="fas fa-camera icon-plain"></i>
+                            <input type="file" 
+                                id="{{ form.avatar.id_for_label }}" 
+                                name="{{ form.avatar.html_name }}"
+                                class="neumorphic-file-input"
+                                accept="image/*">
+                            <label for="{{ form.avatar.id_for_label }}" class="neumorphic-file-label">
+                                <span class="file-upload-text">Choose file</span>
+                                <span class="file-name-display" id="avatarFileName">No file chosen</span>
+                            </label>
+                        </div>
+                        {% if form.avatar.errors %}
+                        <div class="form-error neumorphic-error">
+                            {{ form.avatar.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-footer neumorphic-form-footer">
+                        <button type="submit" class="neumorphic-btn primary">
+                            <i class="fas fa-save"></i> Save User
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results/Notifications Section -->
+            <div id="results-container" class="mt-3"></div>
+
+            <!-- Recent Activity Section -->
+            <div class="neumorphic-card">
+                <div class="neumorphic-card-header">
+                    <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Activity</h5>
+                </div>
+                <div class="neumorphic-card-body">
+                    <ul class="list-group list-group-flush">
+                        {% for activity in recent_activities %}
+                        <li class="list-group-item neumorphic-list-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted">{{ activity.timestamp|date:"M d, Y H:i" }}</small>
+                                <div>{{ activity.message }}</div>
+                            </div>
+                            <span class="neumorphic-badge">{{ activity.type }}</span>
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item neumorphic-list-item">No recent activity</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --neumorphic-light: #e0e5ec;
+        --neumorphic-dark: #a3b1c6;
+        --primary-color: #4b6cb7;
+        --shadow-distance: 8px;
+        --form-shadow: 5px 5px 10px var(--neumorphic-dark), -5px -5px 10px white;
+        --inset-shadow: inset 3px 3px 5px var(--neumorphic-dark), inset -3px -3px 5px white;
+    }
+    
+    /* Form Styles */
+    .neumorphic-form {
+        background: var(--neumorphic-light);
+        border-radius: 15px;
+        padding: 20px;
+    }
+    
+    .form-title.neumorphic-text {
+        color: var(--primary-color);
+        margin-bottom: 20px;
+        font-weight: 600;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+    
+    .neumorphic-form-group {
+        margin-bottom: 20px;
+    }
+    
+    .neumorphic-form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #555;
+    }
+    
+    .neumorphic-input-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        border-radius: 10px;
+        box-shadow: var(--inset-shadow);
+        padding: 5px 10px;
+    }
+    
+    .neumorphic-input {
+        width: 100%;
+        padding: 10px 10px 10px 35px;
+        border: none;
+        background: transparent;
+        color: #333;
+        font-size: 14px;
+        border-radius: 10px;
+    }
+    
+    .neumorphic-input:focus {
+        outline: none;
+        box-shadow: var(--inset-shadow);
+    }
+    
+    .input-with-icon .icon-plain {
+        position: absolute;
+        left: 15px;
+        color: #777;
+        z-index: 1;
+    }
+    
+    /* File Upload */
+    .neumorphic-file-upload {
+        position: relative;
+        display: flex;
+        align-items: center;
+        border-radius: 10px;
+        box-shadow: var(--inset-shadow);
+        padding: 5px 10px;
+    }
+    
+    .neumorphic-file-input {
+        width: 0.1px;
+        height: 0.1px;
+        opacity: 0;
+        overflow: hidden;
+        position: absolute;
+        z-index: -1;
+    }
+    
+    .neumorphic-file-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 10px 10px 10px 35px;
+        cursor: pointer;
+    }
+    
+    .file-upload-text {
+        color: #777;
+    }
+    
+    .file-name-display {
+        color: #333;
+        margin-left: 10px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 150px;
+    }
+    
+    /* Form Footer */
+    .neumorphic-form-footer {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 25px;
+    }
+    
+    /* Error Messages */
+    .neumorphic-error {
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 5px;
+        padding: 5px 10px;
+        border-radius: 5px;
+        background: rgba(220, 53, 69, 0.1);
+    }
+    
+    /* Button Styles */
+    .neumorphic-btn {
+        border: none;
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        box-shadow: var(--form-shadow);
+        background: var(--neumorphic-light);
+        color: #333;
+    }
+    
+    .neumorphic-btn i {
+        margin-right: 8px;
+    }
+    
+    .neumorphic-btn.primary {
+        background: var(--primary-color);
+        color: white;
+        box-shadow: 3px 3px 6px var(--neumorphic-dark), 
+                    -3px -3px 6px white,
+                    inset 0 0 0 transparent;
+    }
+    
+    .neumorphic-btn.primary:hover {
+        box-shadow: inset 3px 3px 5px rgba(0,0,0,0.2), 
+                    inset -3px -3px 5px rgba(255,255,255,0.2);
+    }
+    
+    /* Existing neumorphic styles remain unchanged */
+    /* ... */
+</style>
+
+<script>
+    // File upload name display
+    document.getElementById('{{ form.avatar.id_for_label }}').addEventListener('change', function(e) {
+        const fileName = e.target.files[0] ? e.target.files[0].name : 'No file chosen';
+        document.getElementById('avatarFileName').textContent = fileName;
+    });
+</script>

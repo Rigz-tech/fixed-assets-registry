@@ -1,0 +1,60 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Workflow Guide - Inventory Management System{% endblock %}
+
+{% block page_title %}Workflow Guide{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:item_list' %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">Items</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:help_guide' %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">Help Guide</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-sm font-medium text-gray-500">Workflow Guide</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block page_actions %}
+<div class="flex space-x-3">
+    <a href="{% url 'inventory:help_guide' %}"
+        class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+        <i class="fas fa-arrow-left mr-2"></i> Back to Help Guide
+    </a>
+    <a href="{% url 'inventory:item_list' %}"
+        class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+        <i class="fas fa-list mr-2"></i> View Items
+    </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-6 sm:px-6 lg:px-8">
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-green-600 to-emerald-700 rounded-lg shadow-lg p-8 text-white mb-8">
+        <h1 class="text-3xl font-bold mb-4">Workflow Guide</h1>
+        <p class="text-xl opacity-90">Step-by-step processes for effective inventory management</p>
+    </div>
+
+    <!-- Main Workflow Content -->
+    <div class="bg-white shadow rounded-lg">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800">🔄 Inventory Management Workflows</h2>
+        </div>
+        <div class="p-6">
+            <!-- Add your workflow content here -->
+            <p class="text-gray-600">Workflow guide content coming soon...</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

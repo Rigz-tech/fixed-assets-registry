@@ -1,0 +1,959 @@
+{% extends 'inventory/base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}{% if form.instance.pk %} Update {% else %} Add {% endif %} Item - Inventory Management System{% endblock %}
+
+{% block page_title %}{% if form.instance.pk %} Update Item {% else %} Add New Item {% endif %}{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:item_list' %}"
+            class="text-sm font-medium text-gray-500 hover:text-gray-700">Items</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-sm font-medium text-gray-500">{% if form.instance.pk %} Update {% else %} Add {% endif %}</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block page_actions %}
+<a href="{% url 'inventory:item_list' %}"
+    class="my-4 ml-3 inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+    <i class="fas fa-arrow-left mr-2"></i> Back to List
+</a>
+{% endblock %}
+
+{% block content %}
+<style>
+    .add-link {
+        color: #D4AF37;
+        transition: all 0.3s ease;
+        margin-left: 0.5rem;
+    }
+    .add-link:hover {
+        color: #90EE90;
+        transform: scale(1.2);
+        cursor: pointer;
+    }
+    .field-with-add-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .field-with-add-link label {
+        flex: 1;
+        margin-bottom: 0 !important;
+    }
+    .dropdown-section {
+        border: 1px solid #4B5563;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #374151 0%, #1F2937 100%);
+    }
+    .dropdown-section h4 {
+        color: #D4AF37;
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+    }
+    .dropdown-section h4 i {
+        margin-right: 0.5rem;
+    }
+    .conditional-section {
+        transition: all 0.3s ease-in-out;
+    }
+</style>
+<div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="max-w-6xl w-full mx-auto">
+        <div style="box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);"
+            class="bg-gray-800 rounded-lg shadow-xl overflow-hidden">
+            <div class="p-8">
+                <h2 class="text-center text-3xl font-extrabold text-white mb-2">
+                    {% if form.instance.pk %} Update Inventory Item {% else %} Add New Inventory Item {% endif %}
+                </h2>
+                <p class="text-center text-gray-400 mb-6">Manage your inventory items</p>
+
+                <form method="post" enctype="multipart/form-data" novalidate class="space-y-6">
+                    {% csrf_token %}
+
+                    <!-- Form Errors -->
+                    {% if form.errors %}
+                    <div class="rounded-md bg-red-900 p-4 mb-6">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-exclamation-circle text-red-400"></i>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-sm font-medium text-red-200">There were errors with your submission</h3>
+                                <div class="mt-2 text-sm text-red-300">
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        {% for field in form %}
+                                        {% for error in field.errors %}
+                                        <li>{{ field.label }}: {{ error }}</li>
+                                        {% endfor %}
+                                        {% endfor %}
+                                        {% for error in form.non_field_errors %}
+                                        <li>{{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Basic Information Card -->
+                    <div class="bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-lg font-medium text-white mb-4">Basic Information</h3>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Enter the basic details of the inventory item.</p>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label for="{{ form.name.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.name.label }}</label>
+                                {% render_field form.name class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter item name" %}
+                                {% if form.name.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.name.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.description.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.description.label }}</label>
+                                {% render_field form.description class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" rows="3" placeholder="Enter item description" %}
+                                {% if form.description.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.description.help_text }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Classification & Units Card -->
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-tags"></i>Classification & Units</h4>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Categorize and specify measurement units for this item.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="field-with-add-link">
+                                <label for="{{ form.category.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-1">
+                                    {{ form.category.label }}
+                                </label>
+                                <a href="{% url 'inventory:inventory_category_create' %}" title="Add new category">
+                                    <i class="fas fa-plus-circle add-link"></i>
+                                </a>
+                            </div>
+                            <div class="field-with-add-link">
+                                <label for="{{ form.unit.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-1">
+                                    {{ form.unit.label }}
+                                </label>
+                                <a href="{% url 'inventory:unit_create' %}" title="Add new unit">
+                                    <i class="fas fa-plus-circle add-link"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div>
+                                {% render_field form.category class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.category.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.category.help_text }}</p>
+                                {% endif %}
+                            </div>
+                            <div>
+                                {% render_field form.unit class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.unit.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.unit.help_text }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inventory Details Card -->
+                    <div class="bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-lg font-medium text-white mb-4">Inventory Details</h3>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Stock and pricing information.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label for="{{ form.quantity.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.quantity.label }}</label>
+                                {% render_field form.quantity class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" min="0" %}
+                                {% if form.quantity.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.quantity.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.reorder_level.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.reorder_level.label }}</label>
+                                {% render_field form.reorder_level class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" min="0" %}
+                                {% if form.reorder_level.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.reorder_level.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.expiry_date.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.expiry_date.label }}</label>
+                                {% render_field form.expiry_date class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.expiry_date.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.expiry_date.help_text }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div>
+                                <label for="{{ form.cost_price.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.cost_price.label }}</label>
+                                <div class="relative rounded-md shadow-sm">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span class="text-gray-400 sm:text-sm">$</span>
+                                    </div>
+                                    {% render_field form.cost_price class="appearance-none relative block w-full px-3 py-3 pl-7 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="0.00" %}
+                                </div>
+                                {% if form.cost_price.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.cost_price.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.selling_price.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.selling_price.label }} (Disposal Price)</label>
+                                <div class="relative rounded-md shadow-sm">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span class="text-gray-400 sm:text-sm">$</span>
+                                    </div>
+                                    {% render_field form.selling_price class="appearance-none relative block w-full px-3 py-3 pl-7 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="0.00" %}
+                                </div>
+                                {% if form.selling_price.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.selling_price.help_text }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Asset Details Card -->
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-info-circle"></i>Asset Details</h4>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Additional asset identification and tracking information.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="{{ form.asset_register_no.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.asset_register_no.label }}</label>
+                                {% render_field form.asset_register_no class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter asset register number" %}
+                                {% if form.asset_register_no.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.asset_register_no.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.model_number.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.model_number.label }}</label>
+                                {% render_field form.model_number class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter model number" %}
+                                {% if form.model_number.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.model_number.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.serial_number.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.serial_number.label }}</label>
+                                {% render_field form.serial_number class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter serial number" %}
+                                {% if form.serial_number.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.serial_number.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.warranty_expiration.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.warranty_expiration.label }}</label>
+                                {% render_field form.warranty_expiration class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" type="date" %}
+                                {% if form.warranty_expiration.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.warranty_expiration.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.current_condition.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.current_condition.label }}</label>
+                                {% render_field form.current_condition class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.current_condition.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.current_condition.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div class="flex items-center">
+                                {% render_field form.purchased_via_procurement class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded" %}
+                                <label for="{{ form.purchased_via_procurement.id_for_label }}"
+                                    class="ml-2 block text-sm text-gray-300">{{ form.purchased_via_procurement.label }}</label>
+                                {% if form.purchased_via_procurement.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.purchased_via_procurement.help_text }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Details Card (Conditional) -->
+                    <div class="dropdown-section conditional-section" id="vehicle-fields" style="display: none;">
+                        <h4><i class="fas fa-car"></i>Vehicle Details</h4>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Vehicle-specific information for vehicles and motorbikes.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="{{ form.registration_expiry_date.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.registration_expiry_date.label }}</label>
+                                {% render_field form.registration_expiry_date class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" type="date" %}
+                                {% if form.registration_expiry_date.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.registration_expiry_date.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.engine_number.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.engine_number.label }}</label>
+                                {% render_field form.engine_number class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Engine number" %}
+                                {% if form.engine_number.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.engine_number.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.service_routing.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.service_routing.label }}</label>
+                                {% render_field form.service_routing class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Service routing" %}
+                                {% if form.service_routing.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.service_routing.help_text }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <label for="{{ form.mechanical_identifiers.id_for_label }}"
+                                class="block text-sm font-medium text-gray-300 mb-1">{{ form.mechanical_identifiers.label }}</label>
+                            {% render_field form.mechanical_identifiers class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" rows="2" placeholder="Other mechanical identifiers" %}
+                            {% if form.mechanical_identifiers.help_text %}
+                            <p class="mt-1 text-xs text-gray-400">{{ form.mechanical_identifiers.help_text }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Property Information Card (Conditional) -->
+                    <div class="dropdown-section conditional-section" id="property-fields" style="display: none;">
+                        <h4><i class="fas fa-home"></i>Property Information</h4>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Property register details for buildings and land assets.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="{{ form.section.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.section.label }}</label>
+                                {% render_field form.section class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter section" %}
+                                {% if form.section.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.section.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.allotment.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.allotment.label }}</label>
+                                {% render_field form.allotment class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter allotment" %}
+                                {% if form.allotment.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.allotment.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div class="flex items-center">
+                                {% render_field form.is_wip class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded" %}
+                                <label for="{{ form.is_wip.id_for_label }}"
+                                    class="ml-2 block text-sm text-gray-300">{{ form.is_wip.label }}</label>
+                                {% if form.is_wip.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.is_wip.help_text }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-4 mt-4">
+                            <div>
+                                <label for="{{ form.white_goods.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.white_goods.label }}</label>
+                                {% render_field form.white_goods class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" rows="2" placeholder="Enter white goods details" %}
+                                {% if form.white_goods.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.white_goods.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.property_components.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.property_components.label }}</label>
+                                {% render_field form.property_components class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" rows="2" placeholder="Enter property components" %}
+                                {% if form.property_components.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.property_components.help_text }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Depreciation Information Card -->
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-chart-line"></i>Depreciation Information</h4>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Depreciation settings for asset value tracking.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="{{ form.purchase_date.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.purchase_date.label }}</label>
+                                {% render_field form.purchase_date class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" type="date" %}
+                                {% if form.purchase_date.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.purchase_date.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.useful_life_years.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.useful_life_years.label }}</label>
+                                {% render_field form.useful_life_years class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" min="1" max="100" placeholder="Enter useful life in years" %}
+                                {% if form.useful_life_years.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.useful_life_years.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.salvage_value.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.salvage_value.label }}</label>
+                                <div class="relative rounded-md shadow-sm">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span class="text-gray-400 sm:text-sm">$</span>
+                                    </div>
+                                    {% render_field form.salvage_value class="appearance-none relative block w-full px-3 py-3 pl-7 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="0.00" %}
+                                </div>
+                                {% if form.salvage_value.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.salvage_value.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.depreciation_rate.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.depreciation_rate.label }}</label>
+                                <div class="relative rounded-md shadow-sm">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                        <span class="text-gray-400 sm:text-sm">%</span>
+                                    </div>
+                                    {% render_field form.depreciation_rate class="appearance-none relative block w-full px-3 py-3 pr-7 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter depreciation rate" %}
+                                </div>
+                                {% if form.depreciation_rate.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.depreciation_rate.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.depreciation_method.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.depreciation_method.label }}</label>
+                                {% render_field form.depreciation_method class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.depreciation_method.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.depreciation_method.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.inventory_valuation_method.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.inventory_valuation_method.label }}</label>
+                                {% render_field form.inventory_valuation_method class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.inventory_valuation_method.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.inventory_valuation_method.help_text }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Asset Status Card -->
+                    <div class="bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-lg font-medium text-white mb-4">Asset Status</h3>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Current status and disposal information.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="{{ form.asset_status.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.asset_status.label }}</label>
+                                {% render_field form.asset_status class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.asset_status.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.asset_status.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.status_document.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.status_document.label }}</label>
+                                {% render_field form.status_document class="appearance-none relative block w-full px-3 py-2 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.status_document.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.status_document.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.disposal_reason.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.disposal_reason.label }}</label>
+                                {% render_field form.disposal_reason class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.disposal_reason.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.disposal_reason.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.disposal_date.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.disposal_date.label }}</label>
+                                {% render_field form.disposal_date class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" type="date" %}
+                                {% if form.disposal_date.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.disposal_date.help_text }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <label for="{{ form.disposal_notes.id_for_label }}"
+                                class="block text-sm font-medium text-gray-300 mb-1">{{ form.disposal_notes.label }}</label>
+                            {% render_field form.disposal_notes class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" rows="3" placeholder="Disposal notes" %}
+                            {% if form.disposal_notes.help_text %}
+                            <p class="mt-1 text-xs text-gray-400">{{ form.disposal_notes.help_text }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Organizational Information Card -->
+                    <div class="dropdown-section">
+                        <h4><i class="fas fa-building"></i>Organizational Information</h4>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Assign this item to organizational units and personnel.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="field-with-add-link">
+                                <label for="{{ form.supplier.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-1">
+                                    {{ form.supplier.label }}
+                                </label>
+                                <a href="{% url 'inventory:supplier_create' %}" title="Add new supplier">
+                                    <i class="fas fa-plus-circle add-link"></i>
+                                </a>
+                            </div>
+                            <div class="field-with-add-link">
+                                <label for="{{ form.location.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-1">
+                                    {{ form.location.label }}
+                                </label>
+                                <a href="{% url 'inventory:location_create' %}" title="Add new location">
+                                    <i class="fas fa-plus-circle add-link"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div>
+                                {% render_field form.supplier class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.supplier.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.supplier.help_text }}</p>
+                                {% endif %}
+                            </div>
+                            <div>
+                                {% render_field form.location class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.location.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.location.help_text }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div class="field-with-add-link">
+                                <label for="{{ form.program.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-1">
+                                    {{ form.program.label }}
+                                </label>
+                                <a href="{% url 'inventory:inventory_program_create' %}" title="Add new program">
+                                    <i class="fas fa-plus-circle add-link"></i>
+                                </a>
+                            </div>
+                            <div class="field-with-add-link">
+                                <label for="{{ form.office.id_for_label }}" class="block text-sm font-medium text-gray-300 mb-1">
+                                    {{ form.office.label }}
+                                </label>
+                                <a href="{% url 'inventory:office_create' %}" title="Add new office">
+                                    <i class="fas fa-plus-circle add-link"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div>
+                                {% render_field form.program class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.program.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.program.help_text }}</p>
+                                {% endif %}
+                            </div>
+                            <div>
+                                {% render_field form.office class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.office.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.office.help_text }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div>
+                                <label for="{{ form.officer.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.officer.label }}</label>
+                                {% render_field form.officer class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter officer name" %}
+                                {% if form.officer.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.officer.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.vehicle_registration.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.vehicle_registration.label }}</label>
+                                {% render_field form.vehicle_registration class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter vehicle registration" %}
+                                {% if form.vehicle_registration.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.vehicle_registration.help_text }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tender Management Card -->
+                    <div class="bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-lg font-medium text-white mb-4">Tender Management</h3>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Manage tender eligibility and status of this item.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Tender Eligibility -->
+                            <div>
+                                <label for="{{ form.tender_eligibility.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.tender_eligibility.label }}</label>
+                                {% render_field form.tender_eligibility class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm select2-style" id="tender_eligibility_select" %}
+                                {% if form.tender_eligibility.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.tender_eligibility.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <!-- Tender Status -->
+                            <div>
+                                <label for="{{ form.tender_status.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.tender_status.label }}</label>
+                                {% render_field form.tender_status class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm select2-style" id="tender_status_select" %}
+                                {% if form.tender_status.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.tender_status.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <!-- Conditional Tender Fields (only show if eligible) -->
+                            <div id="tender-specific-fields" class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4 hidden">
+                                <div>
+                                    <label for="{{ form.tender.id_for_label }}"
+                                        class="block text-sm font-medium text-gray-300 mb-1">{{ form.tender.label }}</label>
+                                    {% render_field form.tender class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm select2-style" %}
+                                    {% if form.tender.help_text %}
+                                    <p class="mt-1 text-xs text-gray-400">{{ form.tender.help_text }}</p>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    <label for="{{ form.tender_proposal_date.id_for_label }}"
+                                        class="block text-sm font-medium text-gray-300 mb-1">{{ form.tender_proposal_date.label }}</label>
+                                    {% render_field form.tender_proposal_date class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                    {% if form.tender_proposal_date.help_text %}
+                                    <p class="mt-1 text-xs text-gray-400">{{ form.tender_proposal_date.help_text }}</p>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    <label for="{{ form.tender_award_date.id_for_label }}"
+                                        class="block text-sm font-medium text-gray-300 mb-1">{{ form.tender_award_date.label }}</label>
+                                    {% render_field form.tender_award_date class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                    {% if form.tender_award_date.help_text %}
+                                    <p class="mt-1 text-xs text-gray-400">{{ form.tender_award_date.help_text }}</p>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    <label for="{{ form.tender_sale_price.id_for_label }}"
+                                        class="block text-sm font-medium text-gray-300 mb-1">{{ form.tender_sale_price.label }}</label>
+                                    <div class="relative rounded-md shadow-sm">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <span class="text-gray-400 sm:text-sm">$</span>
+                                        </div>
+                                        {% render_field form.tender_sale_price class="appearance-none relative block w-full px-3 py-3 pl-7 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="0.00" %}
+                                    </div>
+                                    {% if form.tender_sale_price.help_text %}
+                                    <p class="mt-1 text-xs text-gray-400">{{ form.tender_sale_price.help_text }}</p>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    <label for="{{ form.tender_buyer.id_for_label }}"
+                                        class="block text-sm font-medium text-gray-300 mb-1">{{ form.tender_buyer.label }}</label>
+                                    {% render_field form.tender_buyer class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Enter buyer information" %}
+                                    {% if form.tender_buyer.help_text %}
+                                    <p class="mt-1 text-xs text-gray-400">{{ form.tender_buyer.help_text }}</p>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    <label for="{{ form.tender_reserve_price.id_for_label }}"
+                                        class="block text-sm font-medium text-gray-300 mb-1">{{ form.tender_reserve_price.label }}</label>
+                                    <div class="relative rounded-md shadow-sm">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <span class="text-gray-400 sm:text-sm">$</span>
+                                        </div>
+                                        {% render_field form.tender_reserve_price class="appearance-none relative block w-full px-3 py-3 pl-7 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="0.00" %}
+                                    </div>
+                                    {% if form.tender_reserve_price.help_text %}
+                                    <p class="mt-1 text-xs text-gray-400">{{ form.tender_reserve_price.help_text }}</p>
+                                    {% endif %}
+                                </div>
+
+                                <div class="md:col-span-2">
+                                    <label for="{{ form.tender_notes.id_for_label }}"
+                                        class="block text-sm font-medium text-gray-300 mb-1">{{ form.tender_notes.label }}</label>
+                                    {% render_field form.tender_notes class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" rows="3" placeholder="Additional tender notes" %}
+                                    {% if form.tender_notes.help_text %}
+                                    <p class="mt-1 text-xs text-gray-400">{{ form.tender_notes.help_text }}</p>
+                                    {% endif %}
+                                </div>
+
+                                <div class="md:col-span-2">
+                                    <label for="{{ form.tender_conditions.id_for_label }}"
+                                        class="block text-sm font-medium text-gray-300 mb-1">{{ form.tender_conditions.label }}</label>
+                                    {% render_field form.tender_conditions class="appearance-none relative block w-full px-3 py-3 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" rows="3" placeholder="Specific tender conditions" %}
+                                    {% if form.tender_conditions.help_text %}
+                                    <p class="mt-1 text-xs text-gray-400">{{ form.tender_conditions.help_text }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Media Card -->
+                    <div class="bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-lg font-medium text-white mb-4">Media & Files</h3>
+                        <p class="mt-1 text-sm text-gray-400 mb-4">Upload images and documents related to this item.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="{{ form.picture.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.picture.label }}</label>
+                                {% if form.instance.picture %}
+                                <div class="mb-2">
+                                    <img src="{{ form.instance.picture.url }}" alt="Current image"
+                                        class="h-32 w-32 object-cover rounded-md">
+                                </div>
+                                {% endif %}
+                                {% render_field form.picture class="appearance-none relative block w-full px-3 py-2 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.picture.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.picture.help_text }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label for="{{ form.receipt_file.id_for_label }}"
+                                    class="block text-sm font-medium text-gray-300 mb-1">{{ form.receipt_file.label }}</label>
+                                {% if form.instance.receipt_file %}
+                                <div class="mb-2">
+                                    <a href="{{ form.instance.receipt_file.url }}" target="_blank"
+                                        class="text-indigo-400 hover:text-indigo-300 flex items-center">
+                                        <i class="fas fa-file-pdf mr-2"></i> View current file
+                                    </a>
+                                </div>
+                                {% endif %}
+                                {% render_field form.receipt_file class="appearance-none relative block w-full px-3 py-2 border border-gray-600 bg-gray-600 text-white rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" %}
+                                {% if form.receipt_file.help_text %}
+                                <p class="mt-1 text-xs text-gray-400">{{ form.receipt_file.help_text }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="flex justify-between">
+                        <a href="{% url 'inventory:item_list' %}"
+                            class="inline-flex justify-center py-2 px-4 border border-gray-600 shadow-sm text-sm font-medium rounded-md text-gray-300 bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Cancel
+                        </a>
+                        <button type="submit"
+                            class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-500 hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            {% if form.instance.pk %}Update Item{% else %}Create Item{% endif %}
+                        </button>
+                    </div>
+                </form>
+                <!-- Add this near your form actions -->
+                <div class="flex justify-between items-center mt-4">
+                    <div>
+                        <a href="{% url 'inventory:inventory_help' %}" 
+                        class="inline-flex items-center text-sm text-blue-600 hover:text-blue-800">
+                            <i class="fas fa-question-circle mr-2"></i>
+                            Need Help? View Guide
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Tender Management Logic
+        const tenderEligibilitySelect = document.getElementById('tender_eligibility_select');
+        const tenderStatusSelect = document.getElementById('tender_status_select');
+        const tenderSpecificFields = document.getElementById('tender-specific-fields');
+
+        function updateTenderFields() {
+            const isEligible = tenderEligibilitySelect.value === 'ELIGIBLE';
+            
+            if (isEligible) {
+                tenderStatusSelect.disabled = false;
+                tenderSpecificFields.classList.remove('hidden');
+                tenderStatusSelect.title = '';
+            } else {
+                tenderStatusSelect.disabled = true;
+                tenderSpecificFields.classList.add('hidden');
+                tenderStatusSelect.value = 'NOT_ON_TENDER';
+                tenderStatusSelect.title = 'Enable tender eligibility first';
+            }
+        }
+
+        if (tenderEligibilitySelect) {
+            tenderEligibilitySelect.addEventListener('change', updateTenderFields);
+            updateTenderFields();
+        }
+
+        // Conditional Field Logic for Asset Types
+        const categoryField = document.querySelector('[name="category"]');
+        const propertyFields = document.getElementById('property-fields');
+        const vehicleFields = document.getElementById('vehicle-fields');
+
+        function updateConditionalFields() {
+            if (categoryField && categoryField.value) {
+                const selectedOption = categoryField.options[categoryField.selectedIndex];
+                const assetType = selectedOption.textContent.toLowerCase();
+
+                // Property fields for buildings, land, etc.
+                const showPropertyFields = ['building', 'land', 'land lease', 'land improvement'].some(type =>
+                    assetType.includes(type)
+                );
+
+                // Vehicle fields for vehicles, motorbikes
+                const showVehicleFields = ['vehicle', 'motor', 'car', 'bike', 'truck'].some(type =>
+                    assetType.includes(type)
+                );
+
+                // Toggle visibility
+                if (propertyFields) {
+                    propertyFields.style.display = showPropertyFields ? 'block' : 'none';
+                    if (!showPropertyFields) {
+                        document.querySelector('[name="section"]').value = '';
+                        document.querySelector('[name="allotment"]').value = '';
+                        document.querySelector('[name="is_wip"]').checked = false;
+                        document.querySelector('[name="white_goods"]').value = '';
+                        document.querySelector('[name="property_components"]').value = '';
+                    }
+                }
+
+                if (vehicleFields) {
+                    vehicleFields.style.display = showVehicleFields ? 'block' : 'none';
+                    if (!showVehicleFields) {
+                        document.querySelector('[name="registration_expiry_date"]').value = '';
+                        document.querySelector('[name="engine_number"]').value = '';
+                        document.querySelector('[name="service_routing"]').value = '';
+                        document.querySelector('[name="mechanical_identifiers"]').value = '';
+                    }
+                }
+            } else {
+                if (propertyFields) propertyFields.style.display = 'none';
+                if (vehicleFields) vehicleFields.style.display = 'none';
+            }
+        }
+
+        if (categoryField) {
+            categoryField.addEventListener('change', updateConditionalFields);
+            updateConditionalFields();
+        }
+
+        // Form Validation
+        const form = document.querySelector('form');
+        let alertAlreadyShown = false;
+
+        form.addEventListener('submit', function (e) {
+            let isValid = true;
+            const requiredFields = form.querySelectorAll('[required]');
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('border-red-500');
+                } else {
+                    field.classList.remove('border-red-500');
+                }
+            });
+            
+            // Additional validation for tender fields
+            const tenderEligibility = document.getElementById('tender_eligibility_select').value;
+            const tenderStatus = document.getElementById('tender_status_select').value;
+            const tenderField = document.querySelector('[name="tender"]');
+            
+            if (tenderEligibility === 'ELIGIBLE' && tenderStatus === 'ON_TENDER' && (!tenderField || !tenderField.value)) {
+                isValid = false;
+                alert('Tender must be selected when status is "On Tender"');
+            }
+            
+            if (!isValid) {
+                e.preventDefault();
+                if (!alertAlreadyShown) {
+                    alert('Please fill in all required fields.');
+                    alertAlreadyShown = true;
+                }
+            }
+        });
+
+        // Auto-calculate selling price based on depreciation
+        const costPriceField = document.querySelector('[name="cost_price"]');
+        const sellingPriceField = document.querySelector('[name="selling_price"]');
+        const purchaseDateField = document.querySelector('[name="purchase_date"]');
+        const usefulLifeField = document.querySelector('[name="useful_life_years"]');
+        const salvageValueField = document.querySelector('[name="salvage_value"]');
+
+        function calculateDepreciatedValue() {
+            if (costPriceField && sellingPriceField && purchaseDateField && usefulLifeField && salvageValueField) {
+                const costPrice = parseFloat(costPriceField.value) || 0;
+                const salvageValue = parseFloat(salvageValueField.value) || 0;
+                const usefulLife = parseInt(usefulLifeField.value) || 1;
+                const purchaseDate = new Date(purchaseDateField.value);
+                const today = new Date();
+
+                if (costPrice > 0 && purchaseDateField.value) {
+                    const ageMs = today - purchaseDate;
+                    const ageYears = ageMs / (1000 * 60 * 60 * 24 * 365.25);
+                    const remainingLife = Math.max(0, usefulLife - ageYears);
+                    
+                    if (remainingLife > 0) {
+                        const annualDepreciation = (costPrice - salvageValue) / usefulLife;
+                        const depreciatedValue = costPrice - (annualDepreciation * ageYears);
+                        sellingPriceField.value = Math.max(salvageValue, depreciatedValue).toFixed(2);
+                    } else {
+                        sellingPriceField.value = salvageValue.toFixed(2);
+                    }
+                }
+            }
+        }
+
+        // Add event listeners for auto-calculation
+        if (costPriceField) costPriceField.addEventListener('blur', calculateDepreciatedValue);
+        if (purchaseDateField) purchaseDateField.addEventListener('change', calculateDepreciatedValue);
+        if (usefulLifeField) usefulLifeField.addEventListener('blur', calculateDepreciatedValue);
+        if (salvageValueField) salvageValueField.addEventListener('blur', calculateDepreciatedValue);
+    });
+</script>
+{% endblock %}

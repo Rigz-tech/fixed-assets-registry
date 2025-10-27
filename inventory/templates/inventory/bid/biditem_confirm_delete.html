@@ -1,0 +1,176 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block page_title %}Delete Bid Item{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:tender_list' %}" class="text-blue-600 hover:text-blue-800">Tenders</a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <a href="{% url 'inventory:tender_detail' bid_item.bid.tender.pk %}" class="text-blue-600 hover:text-blue-800">
+            {{ bid_item.bid.tender.tender_number }}
+        </a>
+    </div>
+</li>
+<li>
+    <div class="flex items-center">
+        <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+        <span class="text-gray-500">Delete Bid Item</span>
+    </div>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <!-- Header -->
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">Delete Bid Item</h2>
+            <p class="text-gray-600 mt-1">Are you sure you want to delete this bid item?</p>
+        </div>
+
+        <!-- Warning Alert -->
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+            <div class="flex">
+                <i class="fas fa-exclamation-triangle text-red-400 mt-0.5 mr-3"></i>
+                <div class="flex-1">
+                    <h3 class="text-sm font-medium text-red-800">This action cannot be undone</h3>
+                    <p class="mt-1 text-sm text-red-700">
+                        Deleting this bid item will permanently remove it from the tender bid.
+                        This action cannot be recovered.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bid Item Details -->
+        <div class="bg-gray-50 rounded-lg p-6 mb-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Bid Item Details</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Item</label>
+                    <div class="mt-1 text-sm text-gray-900 font-medium">
+                        {{ bid_item.item.name }}
+                    </div>
+                    <div class="text-xs text-gray-500">{{ bid_item.item.sku }}</div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Quantity</label>
+                    <div class="mt-1 text-sm text-gray-900">
+                        {{ bid_item.quantity }}
+                        {% if bid_item.item.unit %}
+                            {{ bid_item.item.unit.name }}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Reserve Price</label>
+                    <div class="mt-1 text-sm text-gray-900 font-medium">
+                        ${{ bid_item.reserve_price|floatformat:2 }}
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-500">Total Value</label>
+                    <div class="mt-1 text-sm text-gray-900 font-medium">
+                        ${{ bid_item.total_value|floatformat:2 }}
+                    </div>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-500">Condition</label>
+                    <div class="mt-1">
+                        <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full
+                            {% if bid_item.condition == 'NEW' %}bg-green-100 text-green-800
+                            {% elif bid_item.condition == 'EXCELLENT' %}bg-blue-100 text-blue-800
+                            {% elif bid_item.condition == 'GOOD' %}bg-yellow-100 text-yellow-800
+                            {% elif bid_item.condition == 'FAIR' %}bg-orange-100 text-orange-800
+                            {% elif bid_item.condition == 'POOR' %}bg-red-100 text-red-800
+                            {% else %}bg-gray-100 text-gray-800{% endif %}">
+                            {{ bid_item.get_condition_display }}
+                        </span>
+                    </div>
+                </div>
+
+                {% if bid_item.description %}
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-500">Description</label>
+                    <div class="mt-1 text-sm text-gray-900 bg-white rounded p-3 border">
+                        {{ bid_item.description|truncatechars:200 }}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Tender Information -->
+        <div class="bg-blue-50 rounded-lg p-4 mb-6">
+            <div class="flex items-center">
+                <i class="fas fa-info-circle text-blue-400 mr-3"></i>
+                <div>
+                    <h3 class="font-medium text-blue-900">Tender: {{ bid_item.bid.tender.tender_number }}</h3>
+                    <p class="text-sm text-blue-700">{{ bid_item.bid.tender.title }}</p>
+                    <p class="text-xs text-blue-600">Bid by: {{ bid_item.bid.bidder_name }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Impact Information -->
+        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+            <div class="flex">
+                <i class="fas fa-info-circle text-yellow-400 mt-0.5 mr-3"></i>
+                <div class="flex-1">
+                    <h3 class="text-sm font-medium text-yellow-800">Impact on Bid</h3>
+                    <p class="mt-1 text-sm text-yellow-700">
+                        Removing this item will reduce the total bid value by ${{ bid_item.total_value|floatformat:2 }}.
+                        The bidder may need to be notified of this change.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+
+            <!-- Hidden confirmation field -->
+            <input type="hidden" name="confirm_delete" value="1">
+
+            <!-- Action Buttons -->
+            <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+                <a href="{% url 'inventory:tender_detail' bid_item.bid.tender.pk %}" class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-6 py-2 rounded-lg transition-colors duration-200 font-medium">
+                    <i class="fas fa-times mr-2"></i>
+                    Cancel
+                </a>
+                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition-colors duration-200 font-medium">
+                    <i class="fas fa-trash mr-2"></i>
+                    Delete Item
+                </button>
+            </div>
+        </form>
+
+        <!-- Alternative Actions -->
+        <div class="mt-6 pt-6 border-t border-gray-200">
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="{% url 'inventory:biditem_update' bid_item.pk %}" class="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200 text-sm font-medium text-gray-700">
+                    <i class="fas fa-edit mr-2"></i>
+                    Edit Instead
+                </a>
+                <a href="{% url 'inventory:biditem_create' %}" class="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200 text-sm font-medium text-gray-700">
+                    <i class="fas fa-plus mr-2"></i>
+                    Add Different Item
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

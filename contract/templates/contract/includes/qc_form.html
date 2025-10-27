@@ -1,0 +1,42 @@
+<!--
+<h5 class="font-weight-bold mb-4 mt-4">Attach QC Certification</h5>
+<form method="POST" hx-post="{% url 'qc_form' contract.id %}" hx-target="#modal-content">
+    {% csrf_token %}
+    <div class="form-group floating-label">
+        {{ form.as_p }}
+    </div>
+    <button type="submit">Save</button>
+</form>
+-->
+
+<div class="pt-3">
+    <div class="container shadow-inset border border-light rounded">
+        <h5 class="font-weight-bold mb-4 mt-4">Attach QC Certification</h5>
+        <form method="POST" 
+            enctype="multipart/form-data" 
+            hx-post="{% url 'qc_form' contract.id %}"
+            hx-target="#modal-content">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="quality_control">
+            {{ form.non_field_errors }}
+            {% for field in form %}
+            <div class="form-group floating-label">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                <div class="invalid-feedback d-block">
+                    {{ field.errors }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <a href="{% url 'index' %}" class="btn btn-icon-only btn-primary btn-pill mb-3 mr-4">
+                <i class="fas fa-home"></i>
+            </a>
+            <button type="submit" class="btn btn-primary mb-3"><i class="fas fa-save mr-2"></i>Save</button>
+            <a href="{% url 'contract_list' %}" class="btn btn-icon-only btn-primary btn-pill mb-3 ml-4">
+                <i class="fas fa-times"></i>
+            </a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,343 @@
+<style>
+    .views-shortcuts {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        flex-wrap: wrap;
+        flex-direction: row !important;
+    }
+
+    .views-shortcuts i {
+        color: gray;
+    }
+
+    .views-shortcuts i:hover {
+        color: blue;
+    }
+
+    .i-label {
+        display: flex;
+        flex-direction: column;
+        font-size: x-small;
+        font-variant-caps: all-small-caps;
+    }
+
+    .i-label .muted a:hover {
+        color: maroon;
+        font-size: small;
+        font-weight: bold;
+    }
+
+    .icon-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    .popup-links {
+        display: none;
+        position: absolute;
+        /* top: 100%; */
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+        background-color: rgba(0, 0, 0, 0.21);
+        border-radius: 7px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        padding: 5px;
+        white-space: nowrap;
+    }
+
+    .icon-container:hover .popup-links {
+        display: flex;
+        gap: 7px;
+    }
+
+    .popup-links a {
+        display: block;
+        margin: 2px 0;
+        padding: 5px 10px;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .popup-links a.btn-success {
+        background-color: #28a745;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+
+    .views-shortcuts i {
+        color: gray;
+    }
+
+    .views-shortcuts i:hover {
+        color: blue;
+    }
+
+    .i-label {
+        display: flex;
+        flex-direction: column;
+        font-size: x-small;
+        font-variant-caps: all-small-caps;
+    }
+
+    .i-label .muted a:hover {
+        color: maroon;
+        font-size: small;
+        font-weight: bold;
+    }
+
+    .icon-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    .popup-links {
+        display: none;
+        position: absolute;
+        /* top: 100%; */
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+        background-color: rgba(0, 0, 0, 0.21);
+        border-radius: 7px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        padding: 5px;
+        white-space: nowrap;
+    }
+
+    .icon-container:hover .popup-links {
+        display: flex;
+        gap: 7px;
+    }
+
+    .popup-links a {
+        display: block;
+        margin: 2px 0;
+        padding: 5px 10px;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .popup-links a.btn-success {
+        background-color: #28a745;
+        color: white;
+    }
+
+    .popup-links a.btn-info {
+        background-color: #17a2b8;
+        color: white;
+    }
+    .popup-links i {
+        color: white;
+    }
+    
+    @media (max-width: 768px) {
+        .views-shortcuts {
+            flex-direction: column;
+            gap: 7px;
+        }
+    }
+
+    @media (min-width: 769px) {
+        .views-shortcuts {
+            flex-direction: column;
+            gap: 7px;
+        }
+    }
+
+    .popup-links a.btn-info {
+        background-color: #17a2b8;
+        color: white;
+    }
+    .popup-links i {
+        color: white;
+    }
+    
+    @media (max-width: 768px) {
+        .views-shortcuts {
+            flex-direction: column;
+            gap: 7px;
+        }
+    }
+
+    @media (min-width: 769px) {
+        .views-shortcuts {
+            flex-direction: column;
+            gap: 7px;
+        }
+    }
+
+</style>
+
+
+<div class="mt-4 mb-4"><i class="fas fa-eye mr-2"></i>SHORTCUT LINKS</div>
+
+<div class="views-shortcuts muted">
+    <div class="i-label">
+        <div class="icon-container">
+            <a title="View all Contracts" 
+                class="btn btn-icon-only btn-primary btn-pill">
+                <i class="fas fa-file-alt"></i>
+            </a>
+            <!-- Pop-up links -->
+            <div class="popup-links p-2">
+                <a href="{% url 'contract_create' %}" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill">
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+                <a href="{% url 'contract_list' %}" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+        </div>
+        <div class="muted mt-2">
+            <a href="{% url 'contract_list' %}"><i class="fas fa-file-contract mr-1"></i>CONTRACTS</a>
+        </div>
+    </div>
+    <div class="i-label">
+        <div class="icon-container">
+            <a title="View all Users" 
+                class="btn btn-icon-only btn-primary btn-pill">
+                <i class="fas fa-user-plus"></i>
+            </a>
+            <!-- Pop-up links -->
+            <div class="popup-links p-2">
+                <a href="{% url 'account_signup' %}" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill">
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+                <a href="{% url 'customuser_list' %}" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+        </div>
+        <div class="muted mt-2">
+            <a href="{% url 'customuser_list' %}"><i class="fas fa-user mr-1"></i>Users</a>
+        </div>
+    </div>
+    <div class="i-label">
+        <div class="icon-container">
+            <a title="View all Exporters" 
+                class="btn btn-icon-only btn-primary btn-pill">
+                <i class="fas fa-ship"></i>
+            </a>
+            <!-- Pop-up links -->
+            <div class="popup-links p-2">
+                <a href="{% url 'exporter_create' %}" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill">
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+                <a href="{% url 'exporter_list' %}" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+        </div>
+        <div class="muted mt-2">
+            <a href="{% url 'exporter_list' %}"><i class="fas fa-ship mr-1"></i>EXPORTERS</a>
+        </div>
+    </div>
+    <div class="i-label">
+        <div class="icon-container">
+            <a title="View all Countries" 
+                class="btn btn-icon-only btn-primary btn-pill">
+                <i class="fas fa-flag"></i>
+            </a>
+            <!-- Pop-up links -->
+            <div class="popup-links p-2">
+                <a href="{% url 'country_create' %}" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill">
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+                <a href="{% url 'country' %}" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+        </div>
+        <div class="muted mt-2">
+            <a href="{% url 'country' %}"><i class="fas fa-flag mr-1"></i>COUNTRIES</a>
+        </div>
+    </div>
+    <div class="i-label">
+        <div class="icon-container">
+            <a title="View all Coffee Export Contracts" 
+                class="btn btn-icon-only btn-primary btn-pill">
+                <i class="fas fa-file-alt"></i>
+            </a>
+            <!-- Pop-up links -->
+            <div class="popup-links p-2">
+                <a href="{% url 'coffee_export_create' %}" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill">
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+                <a href="{% url 'coffee_export_list' %}" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+        </div>
+        <div class="muted mt-2">
+            <a href="{% url 'coffee_export_list' %}"><i class="fas fa-flag mr-1"></i>COFFEE EXPORTS</a>
+        </div>
+    </div>
+    <div class="i-label">
+        <div class="icon-container">
+            <a title="View all Sub Regions" 
+                class="btn btn-icon-only btn-primary btn-pill">
+                <i class="fas fa-globe-asia"></i>
+            </a>
+            <!-- Pop-up links -->
+            <div class="popup-links p-2">
+                <a href="{% url 'sub_region_create' %}" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill">
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+                <a href="{% url 'sub_region_list' %}" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+        </div>
+        <div class="muted mt-2">
+            <a href="{% url 'sub_region_list' %}"><i class="fas fa-globe-asia mr-1"></i>SUB REGIONS</a>
+        </div>
+    </div>
+    <div class="i-label">
+        <div class="icon-container">
+            <a title="View all Regions" 
+                class="btn btn-icon-only btn-primary btn-pill">
+                <i class="fas fa-globe"></i>
+            </a>
+            <!-- Pop-up links -->
+            <div class="popup-links p-2">
+                <a href="{% url 'region_create' %}" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill">
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+                <a href="{% url 'region_list' %}" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+        </div>
+        <div class="muted mt-2">
+            <a href="{% url 'region_list' %}"><i class="fas fa-globe mr-1"></i>REGIONS</a>
+        </div>
+    </div>
+    <div class="i-label">
+        <div class="icon-container">
+            <a title="View all Contracts" 
+                class="btn btn-icon-only btn-primary btn-pill">
+                <i class="fas fa-coffee"></i>
+            </a>
+            <!-- Pop-up links -->
+            <div class="popup-links p-2">
+                <a href="{% url 'qc_verified_contract_create' %}" title="CREATE" class="btn btn-sm btn-icon-only btn-success btn-pill">
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+                <a href="{% url 'qc_verified_contract_list' %}" title="VIEW" class="btn btn-sm btn-icon-only btn-info btn-pill">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+        </div>
+        <div class="muted mt-2">
+            <a href="{% url 'qc_list' %}"><i class="fas fa-coffee mr-1"></i>QC</a>
+        </div>
+    </div>
+</div>

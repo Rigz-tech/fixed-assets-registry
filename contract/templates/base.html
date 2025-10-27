@@ -1,0 +1,1210 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block head_title %} Coffee Industry Corporation (CIC) - {% block title %} User Management System {% endblock title %}{% endblock head_title %}</title>
+    <link href="{% static 'css/output.css' %}" rel="stylesheet">
+    <link type="text/css" href="{% static 'vendor/@fortawesome/fontawesome-free/css/all.min.css' %}" rel="stylesheet" />
+    
+    <!--HTMX cdn -->
+    <script src="https://unpkg.com/htmx.org@1.9.8"></script>
+    <!--HTMX local-->
+    <script src="{% static 'vendor/htmx.org/htmx.min.js' %}"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        maroon: '#8B0000',
+                        navy: '#1E3A8A',
+                        coffee: '#6F4E37',
+                        cream: '#F8F5F0'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* === BASE STYLES === */
+        .profile-image {
+            background: linear-gradient(135deg, #8B0000, #D4AF37);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-gradient {
+            background: linear-gradient(135deg, #8B0000, #1E3A8A);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37, #B8860B);
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #B8860B, #D4AF37);
+        }
+
+        /* === NAVIGATION & LAYERING === */
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .nav-center {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        nav.nav-gradient {
+            position: relative;
+            z-index: 50;
+        }
+
+        .group:hover .mega-menu {
+            display: block !important;
+        }
+
+        .mega-menu {
+            z-index: 1000 !important;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* === PAGE HEADER === */
+        .page-header {
+            background: linear-gradient(135deg, #8B0000, #1E3A8A);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+
+        /* === DARK THEME STYLES === */
+        .dark-theme main {
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            color: #e5e5e5;
+        }
+
+        .dark-theme .dashboard-content {
+            background-color: #2d3748 !important;
+            color: #f7fafc !important;
+        }
+
+        .dark-theme .dashboard-card {
+            background-color: #1a202c !important;
+            color: #e2e8f0 !important;
+            border: 1px solid #4a5568;
+        }
+
+        .dark-theme .dashboard-text {
+            color: #e2e8f0 !important;
+        }
+
+        .dark-theme .dashboard-number {
+            color: #f7fafc !important;
+        }
+
+        .dark-theme .dashboard-label {
+            color: #cbd5e0 !important;
+        }
+
+        .dark-theme .report-data {
+            color: #f7fafc !important;
+        }
+
+        .dark-theme .report-number {
+            color: #ffffff !important;
+        }
+
+        .dark-theme .report-value {
+            color: #e2e8f0 !important;
+        }
+
+        .dark-theme .data-table {
+            color: #e2e8f0 !important;
+        }
+
+        .dark-theme .data-table th {
+            color: #f7fafc !important;
+        }
+
+        .dark-theme .data-table td {
+            color: #cbd5e0 !important;
+        }
+
+        .dark-theme .stat-number {
+            color: #ffffff !important;
+        }
+
+        .dark-theme .stat-label {
+            color: #a0aec0 !important;
+        }
+
+        .dark-theme .metric-value {
+            color: #f7fafc !important;
+        }
+
+        .dark-theme .metric-label {
+            color: #cbd5e0 !important;
+        }
+
+        .dark-theme .chart-label {
+            color: #e2e8f0 !important;
+        }
+
+        .dark-theme .chart-value {
+            color: #ffffff !important;
+        }
+
+        .dark-theme .text-gray-900 {
+            color: #f7fafc !important;
+        }
+
+        .dark-theme .text-gray-800 {
+            color: #e2e8f0 !important;
+        }
+
+        .dark-theme .text-gray-700 {
+            color: #cbd5e0 !important;
+        }
+
+        .dark-theme .text-gray-600 {
+            color: #a0aec0 !important;
+        }
+
+        .dark-theme .text-gray-500 {
+            color: #718096 !important;
+        }
+
+        .dark-theme .text-gray-400 {
+            color: #4a5568 !important;
+        }
+
+        .dark-theme .text-gray-300 {
+            color: #2d3748 !important;
+        }
+
+        .dark-theme .bg-gray-50 {
+            background-color: #1a202c !important;
+        }
+
+        .dark-theme .border-gray-200 {
+            border-color: #4a5568 !important;
+        }
+
+        .dark-theme .divide-gray-200 {
+            border-color: #4a5568 !important;
+        }
+
+        .dark-theme .bg-blue-600 {
+            background-color: #3182ce !important;
+        }
+
+        .dark-theme .hover\:text-blue-500:hover {
+            color: #63b3ed !important;
+        }
+
+        .dark-theme .text-blue-600 {
+            color: #63b3ed !important;
+        }
+
+        .dark-theme .hover\:text-blue-600:hover {
+            color: #90cdf4 !important;
+        }
+
+        .dark-theme .bg-red-600 {
+            background-color: #e53e3e !important;
+        }
+
+        .dark-theme .text-red-600 {
+            color: #fc8181 !important;
+        }
+
+        .dark-theme .bg-red-100 {
+            background-color: #742a2a !important;
+        }
+
+        .dark-theme .bg-green-100 {
+            background-color: #22543d !important;
+        }
+
+        .dark-theme .bg-purple-100 {
+            background-color: #553c9a !important;
+        }
+
+        .dark-theme .bg-yellow-100 {
+            background-color: #744210 !important;
+        }
+
+        .dark-theme .bg-orange-100 {
+            background-color: #7b341e !important;
+        }
+
+        .dark-theme .bg-blue-100 {
+            background-color: #2a4365 !important;
+        }
+
+        .dark-theme .shadow-lg {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+        }
+
+        .dark-theme .shadow-md {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        .dark-theme footer {
+            background: linear-gradient(135deg, #8B0000, #1E3A8A) !important;
+            color: #ffffff !important;
+        }
+
+        .dark-theme footer * {
+            color: inherit !important;
+        }
+
+        .dark-theme footer .text-gray-300 {
+            color: #d1d5db !important;
+        }
+
+        .dark-theme footer .text-gray-400 {
+            color: #9ca3af !important;
+        }
+
+        .dark-theme footer .text-gold {
+            color: #D4AF37 !important;
+        }
+
+        /* === INTERACTIVE ELEMENTS === */
+        .theme-toggle {
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .message-container {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === LOGO SIZING === */
+        .logo img,
+        img[alt*="Logo"],
+        img[alt*="logo"],
+        img[alt*="CIC"],
+        img[alt*="ciclogo"] {
+            max-width: 7rem !important;
+            max-height: 7rem !important;
+            width: auto !important;
+            height: auto !important;
+        }
+
+        .logo,
+        .navbar-brand img,
+        .brand img {
+            max-width: 7rem !important;
+            max-height: 7rem !important;
+        }
+
+        nav .logo img,
+        nav img[alt*="Logo"],
+        .navbar-brand img,
+        nav .brand img {
+            max-width: 3.5rem !important;
+            max-height: 3.5rem !important;
+        }
+
+        header .logo img,
+        header img[alt*="Logo"] {
+            max-width: 7rem !important;
+            max-height: 7rem !important;
+        }
+
+        footer .logo img,
+        footer img[alt*="Logo"] {
+            max-width: 7rem !important;
+            max-height: 7rem !important;
+        }
+
+        /* === ENHANCED FOOTER STYLES === */
+        .footer-enhanced {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateX(8px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-link-text {
+            font-size: 16px;
+            font-weight: 500;
+            color: white;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover .footer-link-text {
+            color: #D4AF37;
+        }
+
+        .social-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-button.facebook {
+            background: linear-gradient(135deg, #1877F2, #42A5F5);
+            color: white;
+        }
+
+        .social-button.linkedin {
+            background: linear-gradient(135deg, #0077B5, #42A5F5);
+            color: white;
+        }
+
+        .social-button.twitter {
+            background: linear-gradient(135deg, #1DA1F2, #42A5F5);
+            color: white;
+        }
+
+        .social-button.email {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #8B0000;
+        }
+
+        .social-button:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .social-button:hover::before {
+            left: 100%;
+        }
+
+        /* Plain Social Icons (color on hover) */
+        .social-icon-plain {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: #D4AF37;
+        }
+
+        .social-icon-plain.facebook:hover {
+            background: linear-gradient(135deg, #1877F2, #42A5F5);
+            color: white;
+            border-color: #1877F2;
+            transform: scale(1.1);
+        }
+
+        .social-icon-plain.linkedin:hover {
+            background: linear-gradient(135deg, #0077B5, #42A5F5);
+            color: white;
+            border-color: #0077B5;
+            transform: scale(1.1);
+        }
+
+        .social-icon-plain.twitter:hover {
+            background: linear-gradient(135deg, #1DA1F2, #42A5F5);
+            color: white;
+            border-color: #1DA1F2;
+            transform: scale(1.1);
+        }
+
+        .social-icon-plain.email:hover {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #8B0000;
+            border-color: #D4AF37;
+            transform: scale(1.1);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(4px);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom-link {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: #9CA3AF;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-bottom-link:hover {
+            color: #D4AF37;
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        @keyframes animate-gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .animate-gradient {
+            background-size: 200% 200%;
+            animation: animate-gradient 3s ease infinite;
+        }
+
+        .animation-delay-1000 {
+            animation-delay: 1s;
+        }
+
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+
+        /* ===== HONEYCOMB GRID STYLES ===== */
+        .honeycomb-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .honeycomb-row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: -15px;
+            gap: 8px;
+        }
+
+        .hexagon-menu-item {
+            position: relative;
+            width: 70px;
+            height: 70px;
+            margin: 0 0px;
+            margin-right: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .hexagon-menu-item:hover {
+            transform: scale(1.05) translateY(-3px);
+            z-index: 10;
+        }
+
+        .hexagon-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: rgba(212, 175, 55, 0.1);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hexagon-menu-item:hover .hexagon-inner {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .honeycomb-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 4px;
+        }
+
+        .honeycomb-icon {
+            font-size: 16px;
+            color: #D4AF37;
+            margin-bottom: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hexagon-menu-item:hover .honeycomb-icon {
+            color: #FFD700;
+            transform: scale(1.1);
+        }
+
+        .honeycomb-title {
+            font-size: 8px;
+            font-weight: 500;
+            color: #D4AF37;
+            line-height: 1.1;
+            transition: all 0.3s ease;
+        }
+
+        .hexagon-menu-item:hover .honeycomb-title {
+            color: #FFD700;
+        }
+
+        /* Responsive adjustments for minimalist honeycomb */
+        @media (max-width: 480px) {
+            .hexagon-menu-item {
+                width: 50px;
+                height: 50px;
+            }
+
+            .honeycomb-icon {
+                font-size: 14px;
+            }
+
+            .honeycomb-title {
+                font-size: 7px;
+            }
+        }
+
+        /* ===== SOCIAL HONEYCOMB STYLES ===== */
+        .social-honeycomb-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 200px;
+        }
+
+        .social-honeycomb-row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: -8px;
+            gap: 4px;
+        }
+
+        .social-hexagon {
+            position: relative;
+            width: 45px;
+            height: 45px;
+            margin: 0 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .social-hexagon:hover {
+            transform: scale(1.1) translateY(-3px);
+            z-index: 10;
+        }
+
+        .social-hexagon-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: rgba(212, 175, 55, 0.1);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .social-hexagon:hover .social-hexagon-inner {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+        }
+
+        .social-honeycomb-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #D4AF37;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .social-hexagon:hover .social-honeycomb-content {
+            color: #FFD700;
+        }
+
+        /* Social hexagon specific colors */
+        .social-hexagon-inner {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .social-hexagon:hover .social-hexagon-inner {
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        /* Responsive adjustments for social honeycomb */
+        @media (max-width: 480px) {
+            .social-hexagon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .social-honeycomb-content {
+                font-size: 16px;
+            }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body class="bg-gradient-to-br from-cream to-amber-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="nav-gradient shadow-lg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Left Section - Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="{% url 'landing_page' %}" class="flex items-center space-x-2">
+                            <div class="logo intense-glow">
+                                <img src="{% static 'assets/img/brand/ciclogo.svg' %}" height="24" alt="CIC Logo"
+                                    class="w-6 h-6">
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Center Section - Navigation Links -->
+                <div class="hidden md:flex items-center justify-center absolute left-1/2 transform -translate-x-1/2">
+                    <div class="flex items-center space-x-2">
+                        <!-- Home -->
+                        <a href="{% url 'landing_page' %}"
+                            class="text-gold hover:text-yellow-300 px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 flex items-center">
+                            <i class="fas fa-home mr-2"></i> Home
+                        </a>
+
+                        <!-- Users Mega Menu -->
+                        <div class="relative group">
+                            <a href="{% url 'customuser_list' %}"
+                                class="text-white hover:text-gold px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 inline-flex items-center bg-white bg-opacity-10 hover:bg-opacity-20">
+                                <i class="fas fa-users mr-2"></i> USERS
+                                <i
+                                    class="fas fa-chevron-down ml-2 text-xs transition-transform duration-200 group-hover:rotate-180"></i>
+                            </a>
+
+                            <!-- Mega Menu Dropdown -->
+                            <div
+                                class="absolute left-1/2 transform -translate-x-1/2 -mt-1 hidden group-hover:block w-screen max-w-4xl z-[1000]">
+                                <div
+                                    class="bg-gradient-to-br from-gray-800 to-gray-900 shadow-2xl rounded-lg p-4 border-t-4 border-gold mx-auto transition-all duration-200 ease-in-out backdrop-blur-sm">
+
+                                    <!-- User Management Section -->
+                                    <div class="mb-4">
+                                        <h3
+                                            class="text-sm font-semibold text-gold uppercase tracking-wide mb-3 flex items-center">
+                                            <i class="fas fa-user-cog mr-2 text-blue-400"></i>
+                                            User Management
+                                        </h3>
+                                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                            <a href="{% url 'customuser_list' %}"
+                                                class="group flex items-center p-3 rounded-lg border border-gray-600 bg-gray-700 hover:border-blue-400 hover:bg-gray-600 transition-all duration-200">
+                                                <div
+                                                    class="flex-shrink-0 h-8 w-8 rounded-full bg-blue-900 text-blue-300 flex items-center justify-center group-hover:bg-blue-800 transition-colors duration-200 mr-3">
+                                                    <i class="fas fa-list text-xs"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-medium text-white truncate">All Users</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'customuser_create' %}"
+                                                class="group flex items-center p-3 rounded-lg border border-gray-600 bg-gray-700 hover:border-indigo-400 hover:bg-gray-600 transition-all duration-200">
+                                                <div
+                                                    class="flex-shrink-0 h-8 w-8 rounded-full bg-indigo-900 text-indigo-300 flex items-center justify-center group-hover:bg-indigo-800 transition-colors duration-200 mr-3">
+                                                    <i class="fas fa-user-plus text-xs"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-medium text-white truncate">Add User</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'customuser:customuser_list' %}"
+                                                class="group flex items-center p-3 rounded-lg border border-gray-600 bg-gray-700 hover:border-purple-400 hover:bg-gray-600 transition-all duration-200">
+                                                <div
+                                                    class="flex-shrink-0 h-8 w-8 rounded-full bg-purple-900 text-purple-300 flex items-center justify-center group-hover:bg-purple-800 transition-colors duration-200 mr-3">
+                                                    <i class="fas fa-users-cog text-xs"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-medium text-white truncate">User Management
+                                                    </p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'account_signup' %}"
+                                                class="group flex items-center p-3 rounded-lg border border-gray-600 bg-gray-700 hover:border-green-400 hover:bg-gray-600 transition-all duration-200">
+                                                <div
+                                                    class="flex-shrink-0 h-8 w-8 rounded-full bg-green-900 text-green-300 flex items-center justify-center group-hover:bg-green-800 transition-colors duration-200 mr-3">
+                                                    <i class="fas fa-user-plus text-xs"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-medium text-white truncate">Register User</p>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Contracts Section -->
+                                    <div class="mb-4">
+                                        <h3
+                                            class="text-sm font-semibold text-gold uppercase tracking-wide mb-3 flex items-center">
+                                            <i class="fas fa-file-contract mr-2 text-green-400"></i>
+                                            Contract Management
+                                        </h3>
+                                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                            <a href="{% url 'contract_list' %}"
+                                                class="group flex items-center p-3 rounded-lg border border-gray-600 bg-gray-700 hover:border-green-400 hover:bg-gray-600 transition-all duration-200">
+                                                <div
+                                                    class="flex-shrink-0 h-8 w-8 rounded-full bg-green-900 text-green-300 flex items-center justify-center group-hover:bg-green-800 transition-colors duration-200 mr-3">
+                                                    <i class="fas fa-list text-xs"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-medium text-white truncate">All Contracts</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'contract_create' %}"
+                                                class="group flex items-center p-3 rounded-lg border border-gray-600 bg-gray-700 hover:border-purple-400 hover:bg-gray-600 transition-all duration-200">
+                                                <div
+                                                    class="flex-shrink-0 h-8 w-8 rounded-full bg-purple-900 text-purple-300 flex items-center justify-center group-hover:bg-purple-800 transition-colors duration-200 mr-3">
+                                                    <i class="fas fa-plus text-xs"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-medium text-white truncate">New Contract</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'coffee_export_list' %}"
+                                                class="group flex items-center p-3 rounded-lg border border-gray-600 bg-gray-700 hover:border-yellow-400 hover:bg-gray-600 transition-all duration-200">
+                                                <div
+                                                    class="flex-shrink-0 h-8 w-8 rounded-full bg-yellow-900 text-yellow-300 flex items-center justify-center group-hover:bg-yellow-800 transition-colors duration-200 mr-3">
+                                                    <i class="fas fa-shipping-fast text-xs"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-medium text-white truncate">Coffee Exports
+                                                    </p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'exporter_list' %}"
+                                                class="group flex items-center p-3 rounded-lg border border-gray-600 bg-gray-700 hover:border-teal-400 hover:bg-gray-600 transition-all duration-200">
+                                                <div
+                                                    class="flex-shrink-0 h-8 w-8 rounded-full bg-teal-900 text-teal-300 flex items-center justify-center group-hover:bg-teal-800 transition-colors duration-200 mr-3">
+                                                    <i class="fas fa-building text-xs"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-medium text-white truncate">Exporters</p>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Countries & Regions Section -->
+                                    <div>
+                                        <h3
+                                            class="text-sm font-semibold text-gold uppercase tracking-wide mb-3 flex items-center">
+                                            <i class="fas fa-globe mr-2 text-red-400"></i>
+                                            Global Data
+                                        </h3>
+                                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                                            <a href="{% url 'country_list' %}"
+                                                class="group flex items-center p-3 rounded-lg border border-gray-600 bg-gray-700 hover:border-red-400 hover:bg-gray-600 transition-all duration-200">
+                                                <div
+                                                    class="flex-shrink-0 h-8 w-8 rounded-full bg-red-900 text-red-300 flex items-center justify-center group-hover:bg-red-800 transition-colors duration-200 mr-3">
+                                                    <i class="fas fa-flag text-xs"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-medium text-white truncate">Countries</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'worldsubregion_list' %}"
+                                                class="group flex items-center p-3 rounded-lg border border-gray-600 bg-gray-700 hover:border-pink-400 hover:bg-gray-600 transition-all duration-200">
+                                                <div
+                                                    class="flex-shrink-0 h-8 w-8 rounded-full bg-pink-900 text-pink-300 flex items-center justify-center group-hover:bg-pink-800 transition-colors duration-200 mr-3">
+                                                    <i class="fas fa-map text-xs"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-medium text-white truncate">Regions</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'coffeevariety_list' %}"
+                                                class="group flex items-center p-3 rounded-lg border border-gray-600 bg-gray-700 hover:border-rose-400 hover:bg-gray-600 transition-all duration-200">
+                                                <div
+                                                    class="flex-shrink-0 h-8 w-8 rounded-full bg-rose-900 text-rose-300 flex items-center justify-center group-hover:bg-rose-800 transition-colors duration-200 mr-3">
+                                                    <i class="fas fa-seedling text-xs"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-medium text-white truncate">Coffee Varieties
+                                                    </p>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inventory Link -->
+                        <a href="{% url 'inventory:dashboard' %}"
+                            class="text-gold hover:text-yellow-300 px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 flex items-center">
+                            <i class="fas fa-boxes mr-2"></i> Inventory
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Section - User Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Theme Toggle Button -->
+                    <button id="theme-toggle"
+                        class="theme-toggle bg-white bg-opacity-10 rounded-full p-2 text-white hover:bg-opacity-20 transition-colors duration-200"
+                        title="Toggle Dark/Light Theme">
+                        <i class="fas fa-moon text-lg" id="theme-icon"></i>
+                    </button>
+
+                    {% if user.is_authenticated %}
+                    <!-- User menu -->
+                    <div class="relative" x-data="{ open: false }">
+                        <button @click="open = !open"
+                            class="bg-white bg-opacity-10 rounded-full p-2 text-white hover:bg-opacity-20 transition-colors duration-200">
+                            <div
+                                class="h-8 w-8 rounded-full bg-gold text-maroon flex items-center justify-center font-bold">
+                                {% if user.avatar %}
+                                <img src="{{ user.avatar.url }}" alt="User Avatar" class="w-8 h-8 rounded-full">
+                                {% else %}
+                                {{ user.username|first|upper }}
+                                {% endif %}
+                            </div>
+                        </button>
+
+                        <div x-show="open" @click.away="open = false"
+                            class="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50">
+                            <div class="py-1">
+                                <div class="px-4 py-2 text-sm text-gray-700 border-b border-gray-200">
+                                    <div class="font-medium">{{ user.username }}</div>
+                                    <div class="text-xs text-gray-500">{{ user.email }}</div>
+                                </div>
+                                <a href="{% url 'account_change_password' %}"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-key mr-2"></i> Change Password
+                                </a>
+                                <a href="{% url 'account_email' %}"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-envelope mr-2"></i> Email Settings
+                                </a>
+                                <div class="border-t border-gray-200"></div>
+                                <a href="{% url 'account_logout' %}"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-sign-out-alt mr-2"></i> Sign Out
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="flex space-x-2">
+                        <a href="{% url 'account_login' %}"
+                            class="bg-gold hover:bg-yellow-600 text-maroon px-4 py-2 rounded-lg transition-colors duration-200 font-medium">
+                            <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+                        </a>
+                        <a href="{% url 'account_signup' %}"
+                            class="bg-white hover:bg-gray-100 text-maroon border border-gold px-4 py-2 rounded-lg transition-colors duration-200 font-medium">
+                            <i class="fas fa-user-plus mr-2"></i>Sign Up
+                        </a>
+                    </div>
+                    {% endif %}
+
+                    <!-- Mobile menu button -->
+                    <button class="md:hidden bg-white bg-opacity-10 rounded-md p-2 text-white hover:bg-opacity-20">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Messages -->
+        {% if messages %}
+        <div class="mb-6 message-container">
+            {% for message in messages %}
+            <div
+                class="bg-white rounded-lg shadow-md p-4 mb-3 border-l-4 {% if message.tags == 'error' %}border-red-500 bg-red-50{% elif message.tags == 'success' %}border-green-500 bg-green-50{% else %}border-blue-500 bg-blue-50{% endif %}">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        {% if message.tags == 'error' %}
+                        <i class="fas fa-exclamation-circle text-red-500"></i>
+                        {% elif message.tags == 'success' %}
+                        <i class="fas fa-check-circle text-green-500"></i>
+                        {% else %}
+                        <i class="fas fa-info-circle text-blue-500"></i>
+                        {% endif %}
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium text-gray-800">{{ message }}</p>
+                    </div>
+                    <div class="ml-auto">
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()"
+                            class="text-gray-400 hover:text-gray-600 transition-colors duration-200">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Breadcrumb Navigation -->
+        {% block breadcrumb %}
+        <div class="mb-6">
+            <nav class="flex" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                    <li class="inline-flex items-center">
+                        <a href="{% url 'landing_page' %}"
+                            class="text-gray-700 hover:text-blue-600 dark:text-gray-400 dark:hover:text-white">
+                            <i class="fas fa-home mr-2"></i>Home
+                        </a>
+                    </li>
+                    {% block breadcrumb_items %}
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                            <span class="text-gray-500 dark:text-gray-400">User Management</span>
+                        </div>
+                    </li>
+                    {% endblock %}
+                </ol>
+            </nav>
+        </div>
+        {% endblock %}
+
+        <!-- Page Header -->
+        <div class="mb-8">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden page-header z-10 relative">
+                <div class="p-6 text-white relative">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h1 class="text-3xl font-bold">{% block page_title %}User Management System{% endblock %}
+                            </h1>
+                            <p class="text-gold mt-2 font-medium">User Management System</p>
+                        </div>
+                        <div class="hidden md:block">
+                            <div class="flex space-x-4">
+                                <div
+                                    class="bg-white bg-opacity-20 rounded-lg p-3 transition-transform duration-200 hover:scale-105">
+                                    <i class="fas fa-users text-2xl text-gold"></i>
+                                </div>
+                                <div
+                                    class="bg-white bg-opacity-20 rounded-lg p-3 transition-transform duration-200 hover:scale-105">
+                                    <i class="fas fa-file-contract text-2xl text-gold"></i>
+                                </div>
+                                <div
+                                    class="bg-white bg-opacity-20 rounded-lg p-3 transition-transform duration-200 hover:scale-105">
+                                    <i class="fas fa-globe text-2xl text-gold"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Actions -->
+        {% block page_actions %}{% endblock %}
+
+        <!-- Content -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    {% include 'contract/layouts/footer.html' %}
+
+    <!-- Alpine.js for interactivity -->
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+    <!-- Theme Toggle JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const body = document.body;
+            const currentTheme = localStorage.getItem('theme') || 'light';
+
+            if (currentTheme === 'dark') {
+                body.classList.add('dark-theme');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                body.classList.remove('dark-theme');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+
+            themeToggle.addEventListener('click', function () {
+                if (body.classList.contains('dark-theme')) {
+                    body.classList.remove('dark-theme');
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    body.classList.add('dark-theme');
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+
+            // Footer Contact Form Handler
+            const contactForm = document.getElementById('footer-contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    const name = document.getElementById('contact-name').value;
+                    const email = document.getElementById('contact-email').value;
+                    const message = document.getElementById('contact-message').value;
+
+                    // Basic validation
+                    if (!name || !email || !message) {
+                        alert('Please fill in all fields');
+                        return;
+                    }
+
+                    // Email validation
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        alert('Please enter a valid email address');
+                        return;
+                    }
+
+                    // Simulate form submission
+                    const submitBtn = contactForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+                    submitBtn.disabled = true;
+
+                    // Simulate API call
+                    setTimeout(() => {
+                        alert('Thank you for your enquiry! We will get back to you soon.');
+                        contactForm.reset();
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }, 2000);
+                });
+            }
+        });
+    </script>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+
+</html>

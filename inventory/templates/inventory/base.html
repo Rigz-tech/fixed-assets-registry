@@ -1,0 +1,2017 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block head_title %} CIC-FAR {% block title %} 
+        Fixed Assets Registry {% endblock %}
+        {% endblock %}
+    </title>
+    <link href="{% static 'css/output.css' %}" rel="stylesheet">
+    <link type="text/css" href="{% static 'vendor/@fortawesome/fontawesome-free/css/all.min.css' %}" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        maroon: '#8B0000',
+                        navy: '#1E3A8A',
+                        coffee: '#6F4E37',
+                        cream: '#F8F5F0'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* === BASE STYLES === */
+        .profile-image { background: linear-gradient(135deg, #8B0000, #D4AF37); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .nav-gradient { background: linear-gradient(135deg, #8B0000, #1E3A8A); }
+        .btn-gold { background: linear-gradient(135deg, #D4AF37, #B8860B); }
+        .btn-gold:hover { background: linear-gradient(135deg, #B8860B, #D4AF37); }
+
+        /* === SIDEBAR STYLES === */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(2px);
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .workflow-sidebar {
+            position: fixed;
+            left: -320px;
+            top: 0;
+            width: 320px;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1f3c 0%, #2d1b2b 100%);
+            z-index: 9999;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+            overflow-y: auto;
+            border-right: 3px solid #D4AF37;
+        }
+
+        .workflow-sidebar.open {
+            left: 0;
+        }
+
+        .sidebar-toggle {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #D4AF37, #B8860B);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            z-index: 10000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-toggle:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        .sidebar-toggle:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .sidebar-toggle.open {
+            left: 340px;
+        }
+
+        .sidebar-toggle i {
+            font-size: 20px;
+            color: #8B0000;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-toggle.open i {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-header {
+            background: linear-gradient(135deg, #8B0000, #1E3A8A);
+            padding: 20px;
+            border-bottom: 2px solid #D4AF37;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .sidebar-header h3 {
+            color: #D4AF37;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 0;
+            text-align: center;
+        }
+
+        .sidebar-content {
+            padding: 20px;
+        }
+
+        .role-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .role-btn {
+            padding: 12px;
+            border: 1px solid #D4AF37;
+            background: transparent;
+            color: #D4AF37;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .role-btn:hover::before {
+            left: 100%;
+        }
+
+        .role-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateX(5px);
+        }
+
+        .role-btn.active {
+            background: linear-gradient(135deg, #D4AF37, #B8860B);
+            color: #8B0000;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #D4AF37, #B8860B);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -23px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            background: #D4AF37;
+            border-radius: 50%;
+            border: 3px solid #1a1f3c;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .timeline-item.active::before {
+            background: #B8860B;
+            box-shadow: 0 0 15px rgba(184, 134, 11, 0.8);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(184, 134, 11, 0.8); }
+            50% { box-shadow: 0 0 25px rgba(184, 134, 11, 1); }
+        }
+
+        .timeline-item:nth-child(1) { transition-delay: 0.1s; }
+        .timeline-item:nth-child(2) { transition-delay: 0.2s; }
+        .timeline-item:nth-child(3) { transition-delay: 0.3s; }
+        .timeline-item:nth-child(4) { transition-delay: 0.4s; }
+        .timeline-item:nth-child(5) { transition-delay: 0.5s; }
+
+        .timeline-phase {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .phase-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #D4AF37, #B8860B);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: #8B0000;
+            font-size: 14px;
+        }
+
+        .phase-title {
+            color: #D4AF37;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            padding: 8px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .step-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateX(5px);
+        }
+
+        .step-number {
+            width: 20px;
+            height: 20px;
+            background: #D4AF37;
+            color: #8B0000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            margin-right: 10px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 0 0 4px 0;
+            line-height: 1.3;
+        }
+
+        .step-description {
+            color: #D4AF37;
+            font-size: 10px;
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        .sidebar-footer {
+            position: sticky;
+            bottom: 0;
+            background: linear-gradient(135deg, #8B0000, #1E3A8A);
+            padding: 15px 20px;
+            border-top: 2px solid #D4AF37;
+            text-align: center;
+        }
+
+        .sidebar-footer p {
+            color: #D4AF37;
+            font-size: 10px;
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        /* Dark theme adjustments */
+        .dark-theme .workflow-sidebar {
+            background: linear-gradient(135deg, #2a1810 0%, #1a0f08 100%);
+            border-right: 3px solid #D4AF37;
+        }
+
+        .dark-theme .sidebar-header {
+            background: linear-gradient(135deg, #8B0000, #1E3A8A, #2a1810);
+        }
+
+        .dark-theme .timeline::before {
+            background: linear-gradient(to bottom, #D4AF37, #B8860B);
+        }
+
+        .dark-theme .timeline-item::before {
+            border-color: #2a1810;
+        }
+
+        .dark-theme .role-btn {
+            border-color: #D4AF37;
+            color: #D4AF37;
+        }
+
+        .dark-theme .role-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .dark-theme .role-btn.active {
+            background: linear-gradient(135deg, #D4AF37, #B8860B);
+            color: #8B0000;
+        }
+
+        .dark-theme .timeline-phase {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        .dark-theme .phase-header {
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .dark-theme .step-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .dark-theme .sidebar-footer {
+            background: linear-gradient(135deg, #8B0000, #1E3A8A, #2a1810);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .workflow-sidebar {
+                width: 280px;
+                left: -280px;
+            }
+
+            .sidebar-toggle.open {
+                left: 300px;
+            }
+
+            .sidebar-content {
+                padding: 15px;
+            }
+
+            .role-btn {
+                padding: 10px;
+                font-size: 11px;
+            }
+
+            .sidebar-toggle {
+                width: 45px;
+                height: 45px;
+                left: 15px;
+            }
+
+            .sidebar-toggle.open {
+                left: 295px;
+            }
+        }
+
+        /* Mobile touch improvements */
+        @media (max-width: 480px) {
+            .workflow-sidebar {
+                width: 100vw;
+                left: -100vw;
+            }
+
+            .sidebar-toggle {
+                width: 40px;
+                height: 40px;
+                left: 10px;
+                bottom: 20px;
+                top: auto;
+                transform: none;
+            }
+
+            .sidebar-toggle.open {
+                left: 10px;
+                transform: translateY(0);
+            }
+
+            .sidebar-header {
+                padding: 15px;
+            }
+
+            .sidebar-header h3 {
+                font-size: 14px;
+            }
+        }
+        
+        /* === NAVIGATION & LAYERING === */
+        .nav-container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .nav-center { position: absolute; left: 50%; transform: translateX(-50%); }
+        nav.nav-gradient { position: relative; z-index: 50; }
+        .group:hover .mega-menu { display: block !important; }
+        .mega-menu { z-index: 1000 !important; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); }
+        
+        /* === PAGE HEADER === */
+        .page-header { 
+            background: linear-gradient(135deg, #8B0000, #1E3A8A); 
+            position: relative; 
+            overflow: hidden; 
+            z-index: 1;
+        }
+        .page-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+        
+        /* === COFFEE THEME DARK MODE STYLES === */
+        .dark-theme {
+            background: linear-gradient(135deg, #2a1810, #1a0f08, #2d1b0e) !important;
+            color: #f4e4bc !important;
+        }
+
+        /* Dark theme backgrounds with coffee colors */
+        .dark-theme main {
+            background: linear-gradient(135deg, #2a1810, #1a0f08) !important;
+            color: #f4e4bc !important;
+        }
+
+        .dark-theme .bg-white {
+            background: linear-gradient(135deg, #3d2417, #2a1810) !important;
+            color: #f4e4bc !important;
+            border: 1px solid #8B4513 !important;
+        }
+
+        .dark-theme .dashboard-content {
+            background: linear-gradient(135deg, #2a1810, #1a0f08) !important;
+            color: #f4e4bc !important;
+        }
+
+        .dark-theme .dashboard-card {
+            background: linear-gradient(135deg, #3d2417, #2a1810) !important;
+            color: #f4e4bc !important;
+            border: 1px solid #8B4513 !important;
+        }
+
+        /* Coffee theme text colors */
+        .dark-theme .text-gray-900 { color: #f4e4bc !important; }
+        .dark-theme .text-gray-800 { color: #e6d3a3 !important; }
+        .dark-theme .text-gray-700 { color: #d4c085 !important; }
+        .dark-theme .text-gray-600 { color: #c2a668 !important; }
+        .dark-theme .text-gray-500 { color: #b8954d !important; }
+        .dark-theme .text-gray-400 { color: #a68b3a !important; }
+        .dark-theme .text-gray-300 { color: #947e2f !important; }
+
+        /* Coffee theme borders */
+        .dark-theme .border-gray-200 { border-color: #8B4513 !important; }
+        .dark-theme .border-gray-300 { border-color: #A0522D !important; }
+        .dark-theme .divide-gray-200 { border-color: #8B4513 !important; }
+
+        /* Coffee theme form elements */
+        .dark-theme input[type="text"],
+        .dark-theme input[type="email"],
+        .dark-theme input[type="number"],
+        .dark-theme input[type="date"],
+        .dark-theme input[type="file"],
+        .dark-theme select,
+        .dark-theme textarea {
+            background: linear-gradient(135deg, #3d2417, #2a1810) !important;
+            color: #f4e4bc !important;
+            border-color: #8B4513 !important;
+        }
+
+        .dark-theme input:focus,
+        .dark-theme select:focus,
+        .dark-theme textarea:focus {
+            border-color: #D4AF37 !important;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2) !important;
+        }
+
+        /* Coffee theme labels */
+        .dark-theme label {
+            color: #f4e4bc !important;
+        }
+
+        /* Coffee theme buttons */
+        .dark-theme .bg-blue-600 {
+            background: linear-gradient(135deg, #8B0000, #1E3A8A) !important;
+        }
+
+        .dark-theme .bg-blue-700 {
+            background: linear-gradient(135deg, #660000, #1a2a7a) !important;
+        }
+
+        .dark-theme .hover\:bg-blue-500:hover {
+            background: linear-gradient(135deg, #A0522D, #2d4a9a) !important;
+        }
+
+        .dark-theme .text-blue-600 { color: #D4AF37 !important; }
+        .dark-theme .hover\:text-blue-600:hover { color: #f0c674 !important; }
+
+        /* Coffee theme status colors */
+        .dark-theme .bg-red-50 { background: linear-gradient(135deg, #4a1a1a, #3d1414) !important; }
+        .dark-theme .border-red-500 { border-color: #8B0000 !important; }
+        .dark-theme .text-red-700 { color: #ff6b6b !important; }
+
+        .dark-theme .bg-green-50 { background: linear-gradient(135deg, #1a3d1a, #142d14) !important; }
+        .dark-theme .border-green-500 { border-color: #228B22 !important; }
+        .dark-theme .text-green-700 { color: #90EE90 !important; }
+
+        .dark-theme .bg-yellow-50 { background: linear-gradient(135deg, #3d2d1a, #2d2414) !important; }
+        .dark-theme .border-yellow-500 { border-color: #D4AF37 !important; }
+        .dark-theme .text-yellow-700 { color: #f0c674 !important; }
+
+        .dark-theme .bg-blue-50 { background: linear-gradient(135deg, #1a1a3d, #14142d) !important; }
+        .dark-theme .border-blue-500 { border-color: #1E3A8A !important; }
+        .dark-theme .text-blue-700 { color: #87CEEB !important; }
+
+        /* Coffee theme shadows with warm tones */
+        .dark-theme .shadow-lg {
+            box-shadow: 0 10px 25px -5px rgba(139, 69, 19, 0.3), 0 10px 10px -5px rgba(139, 69, 19, 0.2) !important;
+        }
+
+        .dark-theme .shadow-md {
+            box-shadow: 0 4px 6px -1px rgba(139, 69, 19, 0.3), 0 2px 4px -1px rgba(139, 69, 19, 0.2) !important;
+        }
+
+        /* Coffee theme footer */
+        .dark-theme footer {
+            background: linear-gradient(135deg, #8B0000, #1E3A8A, #8B4513) !important;
+            color: #f4e4bc !important;
+        }
+
+        .dark-theme footer * { color: inherit !important; }
+        .dark-theme footer .text-gray-300 { color: #d4c085 !important; }
+        .dark-theme footer .text-gray-400 { color: #b8954d !important; }
+        .dark-theme footer .text-gold { color: #D4AF37 !important; }
+
+        /* Coffee theme navigation */
+        .dark-theme .nav-gradient {
+            background: linear-gradient(135deg, #8B0000, #1E3A8A, #2a1810) !important;
+        }
+
+        .dark-theme .page-header {
+            background: linear-gradient(135deg, #8B0000, #1E3A8A, #2a1810) !important;
+        }
+        
+        /* === INTERACTIVE ELEMENTS === */
+        .theme-toggle { transition: all 0.3s ease; }
+        .theme-toggle:hover { transform: scale(1.1); }
+        .message-container { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* === LOGO SIZING === */
+        .logo img, img[alt*="Logo"], img[alt*="logo"], img[alt*="CIC"], img[alt*="ciclogo"] { max-width: 7rem !important; max-height: 7rem !important; width: auto !important; height: auto !important; }
+        .logo, .navbar-brand img, .brand img { max-width: 7rem !important; max-height: 7rem !important; }
+        nav .logo img, nav img[alt*="Logo"], .navbar-brand img, nav .brand img { max-width: 3.5rem !important; max-height: 3.5rem !important; }
+        header .logo img, header img[alt*="Logo"] { max-width: 7rem !important; max-height: 7rem !important; }
+        footer .logo img, footer img[alt*="Logo"] { max-width: 7rem !important; max-height: 7rem !important; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-gradient-to-br from-cream to-amber-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="nav-gradient shadow-lg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Left Section - Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="{% url 'landing_page' %}" class="flex items-center space-x-2">
+                            <div class="logo intense-glow">
+                                <img src="{% static 'assets/img/brand/ciclogo.svg' %}" height="24" alt="CIC Logo" class="w-6 h-6">
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Center Section - Navigation Links -->
+                <div class="hidden md:flex items-center justify-center absolute left-1/2 transform -translate-x-1/2">
+                    <div class="flex items-center space-x-2">
+                        <!-- Home -->
+                        <a href="{% url 'inventory:dashboard' %}" 
+                        class="text-gold hover:text-yellow-300 px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 flex items-center">
+                            <i class="fas fa-home mr-2"></i> Home
+                        </a>
+                
+                        <!-- Inventory Mega Menu -->
+                        <div class="relative group">
+                            <a href="{% url 'inventory:dashboard' %}" 
+                            class="text-white hover:text-gold px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 inline-flex items-center bg-white bg-opacity-10 hover:bg-opacity-20">
+                                <i class="fas fa-boxes mr-2"></i> Inventory
+                                <i class="fas fa-chevron-down ml-2 text-xs transition-transform duration-200 group-hover:rotate-180"></i>
+                            </a>
+
+                            <!-- Mega Menu Dropdown -->
+                            <div class="mega-menu absolute left-1/2 transform -translate-x-1/2 -mt-1 hidden group-hover:block w-screen max-w-4xl z-[1000]">
+                                <div class="shadow-2xl rounded-xl p-6 border-t-4 border-yellow-400 mx-auto transition-all duration-300 ease-out backdrop-blur-xl"
+                                    style="background: linear-gradient(135deg, #1a1f3c 0%, #2d1b2b 100%);">
+
+                                    <!-- Row 1: Core Inventory -->
+                                    <div class="mb-6">
+                                        <h3 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-4 flex items-center">
+                                            <i class="fas fa-warehouse mr-2 text-blue-400"></i>
+                                            Core Inventory
+                                        </h3>
+                                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                            <a href="{% url 'inventory:item_create' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-blue-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-blue-900/80 text-blue-300 flex items-center justify-center group-hover:bg-blue-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-plus text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Add Item</p>
+                                                    <p class="text-xs text-gray-400 truncate">Create new inventory</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'inventory:item_list' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-indigo-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-indigo-900/80 text-indigo-300 flex items-center justify-center group-hover:bg-indigo-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-list text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">All Items</p>
+                                                    <p class="text-xs text-gray-400 truncate">View all inventory</p>
+                                                </div>
+                                            </a>
+                                            {% comment %}
+                                            <a href="{% url 'inventory:item_export_pdf' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-gray-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-gray-700/80 text-gray-300 flex items-center justify-center group-hover:bg-gray-600/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-file-pdf text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Export PDF</p>
+                                                    <p class="text-xs text-gray-400 truncate">Generate reports</p>
+                                                </div>
+                                            </a>
+                                            {% endcomment %}
+
+                                            <div class="bg-gray-800 rounded-xl border border-gray-600 overflow-hidden hover:border-indigo-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <!-- Section Header -->
+                                                <div class="px-4 py-3 border-b border-gray-700">
+                                                    <h3 class="text-xs font-bold text-gray-300 uppercase tracking-wider flex items-center">
+                                                        Catalog PDF Report
+                                                    </h3>
+                                                </div>
+                                                
+                                                <!-- Tab Container - Two seamless buttons -->
+                                                <div class="flex">
+                                                    <!-- System Report Catalog PDF Tab -->
+                                                    <a href="{% url 'inventory:item_export_pdf' %}" title="Export Catalog PDF"
+                                                        class="flex-1 flex items-center justify-center p-2 border-r border-gray-700 bg-gray-750 hover:bg-blue-900/40 transition-all duration-300 group relative overflow-hidden">
+                                                        <!-- Content -->
+                                                        <div class="relative z-10 flex items-center space-x-2">
+                                                            <span class="h-5 w-5 rounded-md text-blue-300 flex items-center justify-center group-hover:bg-blue-700 group-hover:scale-110 transition-all duration-300 shadow-sm">
+                                                                <i class="fas fa-file-pdf text-xs" onMouseOver="this.style.color='cyan'" onMouseOut="this.style.color='gray'"></i>
+                                                            </span>
+                                                            <span class="text-sm font-medium text-gray-300 group-hover:text-blue-300 group-hover:translate-x-1 transition-all duration-300" onMouseOver="this.style.color='cyan'" onMouseOut="this.style.color='gray'">Export</span>
+                                                        </div>
+                                                    </a>
+                                            
+                                                    <!-- Automation Documentation Tab -->
+                                                    <a href="{% url 'inventory:inventory_catalog' %}" title="Catalog View" target="_blank"
+                                                        class="flex-1 flex items-center justify-center p-2 bg-gray-750 hover:bg-purple-900/40 transition-all duration-300 group relative overflow-hidden">
+                                                        
+                                                        <!-- Content -->
+                                                        <div class="relative z-10 flex items-center space-x-2">
+                                                            <span class="h-5 w-5 rounded-md text-purple-300 flex items-center justify-center group-hover:bg-purple-700 group-hover:scale-110 transition-all duration-300 shadow-sm" onMouseOver="this.style.color='hotpink'" onMouseOut="this.style.color='gray'">
+                                                                <i class="fas fa-file-pdf text-xs"></i>
+                                                            </span>
+                                                            <span class="text-sm font-medium text-gray-300 group-hover:text-purple-300 group-hover:translate-x-1 transition-all duration-300" onMouseOver="this.style.color='hotpink'" onMouseOut="this.style.color='gray'">Catalog</span>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                            <a href="{% url 'inventory:transaction_list' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-emerald-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-emerald-900/80 text-emerald-300 flex items-center justify-center group-hover:bg-emerald-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-exchange-alt text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Transactions</p>
+                                                    <p class="text-xs text-gray-400 truncate">Transaction history</p>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Row 2: Configuration & Tenders -->
+                                    <div class="mb-6">
+                                        <h3 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-4 flex items-center">
+                                            <i class="fas fa-cog mr-2 text-green-400"></i>
+                                            Configuration & Tenders
+                                        </h3>
+                                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                            <a href="{% url 'inventory:inventory_category_list' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-green-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-green-900/80 text-green-300 flex items-center justify-center group-hover:bg-green-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-tags text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Categories</p>
+                                                    <p class="text-xs text-gray-400 truncate">Item categories</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'inventory:office_list' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-blue-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-blue-900/80 text-blue-300 flex items-center justify-center group-hover:bg-blue-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-building text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Offices</p>
+                                                    <p class="text-xs text-gray-400 truncate">Office management</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'inventory:tender_list' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-red-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-red-900/80 text-red-300 flex items-center justify-center group-hover:bg-red-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-gavel text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Tenders</p>
+                                                    <p class="text-xs text-gray-400 truncate">Tender management</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'inventory:maintenance_list' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-amber-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-amber-900/80 text-amber-300 flex items-center justify-center group-hover:bg-amber-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-tools text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Maintenance</p>
+                                                    <p class="text-xs text-gray-400 truncate">Equipment maintenance</p>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Row 3: Organization & Setup -->
+                                    <div class="mb-6">
+                                        <h3 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-4 flex items-center">
+                                            <i class="fas fa-building mr-2 text-orange-400"></i>
+                                            Organization & Setup
+                                        </h3>
+                                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                            <a href="{% url 'inventory:inventory_program_list' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-indigo-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-indigo-900/80 text-indigo-300 flex items-center justify-center group-hover:bg-indigo-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-project-diagram text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Programs</p>
+                                                    <p class="text-xs text-gray-400 truncate">Program management</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'inventory:unit_list' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-green-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-green-900/80 text-green-300 flex items-center justify-center group-hover:bg-green-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-weight text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Units</p>
+                                                    <p class="text-xs text-gray-400 truncate">Item units</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'inventory:supplier_list' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-purple-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-purple-900/80 text-purple-300 flex items-center justify-center group-hover:bg-purple-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-truck text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Suppliers</p>
+                                                    <p class="text-xs text-gray-400 truncate">Vendor management</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'inventory:location_list' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-orange-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-orange-900/80 text-orange-300 flex items-center justify-center group-hover:bg-orange-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-map-marker-alt text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Locations</p>
+                                                    <p class="text-xs text-gray-400 truncate">Asset locations</p>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Row 3: Reports & Advanced -->
+                                    <div class="mb-6">
+                                        <h3 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-4 flex items-center">
+                                            <i class="fas fa-chart-pie mr-2 text-cyan-400"></i>
+                                            Reports & Advanced
+                                        </h3>
+                                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                            <a href="{% url 'inventory:report_dashboard' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-cyan-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-cyan-900/80 text-cyan-300 flex items-center justify-center group-hover:bg-cyan-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-chart-bar text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Reports</p>
+                                                    <p class="text-xs text-gray-400 truncate">Analytics & reports</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'inventory:workflow_guide' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-violet-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-violet-900/80 text-violet-300 flex items-center justify-center group-hover:bg-violet-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-route text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Workflow</p>
+                                                    <p class="text-xs text-gray-400 truncate">Process guidance</p>
+                                                </div>
+                                            </a>
+                                            {% comment %}
+                                            <!--
+                                            <a href="{% url 'inventory:documentation' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-indigo-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-indigo-900/80 text-indigo-300 flex items-center justify-center group-hover:bg-indigo-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-book text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Documentation</p>
+                                                    <p class="text-xs text-gray-400 truncate">System docs</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'inventory:automation_documentation' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-indigo-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-indigo-900/80 text-indigo-300 flex items-center justify-center group-hover:bg-indigo-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-book text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Documentation</p>
+                                                    <p class="text-xs text-gray-400 truncate">Automation docs</p>
+                                                </div>
+                                            </a>
+                                            -->
+                                            {% endcomment %}
+                                            <div class="bg-gray-800 rounded-xl border border-gray-600 overflow-hidden hover:border-indigo-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <!-- Section Header -->
+                                                <div class="px-4 py-3 border-b border-gray-700">
+                                                    <h3 class="text-xs font-bold text-gray-300 uppercase tracking-wider flex items-center">
+                                                        Documentation
+                                                    </h3>
+                                                </div>
+                                                
+                                                <!-- Tab Container - Two seamless buttons -->
+                                                <div class="flex">
+                                                    <!-- System Documentation Tab -->
+                                                    <a href="{% url 'inventory:documentation' %}" 
+                                                        class="flex-1 flex items-center justify-center p-2 border-r border-gray-700 bg-gray-750 hover:bg-blue-900/40 transition-all duration-300 group relative overflow-hidden">
+                                                        <!-- Content -->
+                                                        <div class="relative z-10 flex items-center space-x-2">
+                                                            <span class="h-5 w-5 rounded-md text-blue-300 flex items-center justify-center group-hover:bg-blue-700 group-hover:scale-110 transition-all duration-300 shadow-sm">
+                                                                <i class="fas fa-book text-xs" onMouseOver="this.style.color='cyan'" onMouseOut="this.style.color='gray'"></i>
+                                                            </span>
+                                                            <span class="text-sm font-medium text-gray-300 group-hover:text-blue-300 group-hover:translate-x-1 transition-all duration-300" onMouseOver="this.style.color='cyan'" onMouseOut="this.style.color='gray'">System</span>
+                                                        </div>
+                                                    </a>
+                                            
+                                                    <!-- Automation Documentation Tab -->
+                                                    <a href="{% url 'inventory:automation_documentation' %}" 
+                                                        class="flex-1 flex items-center justify-center p-2 bg-gray-750 hover:bg-purple-900/40 transition-all duration-300 group relative overflow-hidden">
+                                                        
+                                                        <!-- Content -->
+                                                        <div class="relative z-10 flex items-center space-x-2">
+                                                            <span class="h-5 w-5 rounded-md text-purple-300 flex items-center justify-center group-hover:bg-purple-700 group-hover:scale-110 transition-all duration-300 shadow-sm" onMouseOver="this.style.color='hotpink'" onMouseOut="this.style.color='gray'">
+                                                                <i class="fas fa-robot text-xs"></i>
+                                                            </span>
+                                                            <span class="text-sm font-medium text-gray-300 group-hover:text-purple-300 group-hover:translate-x-1 transition-all duration-300" onMouseOver="this.style.color='hotpink'" onMouseOut="this.style.color='gray'">Auto</span>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                            <a href="{% url 'inventory:notification_list' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-yellow-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-yellow-900/80 text-yellow-300 flex items-center justify-center group-hover:bg-yellow-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-bell text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Notifications</p>
+                                                    <p class="text-xs text-gray-400 truncate">System alerts</p>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Row 4: Quick Actions -->
+                                    <div>
+                                        <h3 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-4 flex items-center">
+                                            <i class="fas fa-bolt mr-2 text-yellow-400"></i>
+                                            Quick Actions
+                                        </h3>
+                                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                            <a href="{% url 'inventory:item_create' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-blue-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-blue-900/80 text-blue-300 flex items-center justify-center group-hover:bg-blue-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-plus text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Add Item</p>
+                                                    <p class="text-xs text-gray-400 truncate">Quick create</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'inventory:tender_create' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-red-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-red-900/80 text-red-300 flex items-center justify-center group-hover:bg-red-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-gavel text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Create Tender</p>
+                                                    <p class="text-xs text-gray-400 truncate">New tender</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'inventory:transaction_create' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-emerald-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-emerald-900/80 text-emerald-300 flex items-center justify-center group-hover:bg-emerald-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-exchange-alt text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">New Transaction</p>
+                                                    <p class="text-xs text-gray-400 truncate">Quick transaction</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'inventory:dashboard' %}"
+                                            class="group flex items-center p-3 rounded-xl border border-gray-600 bg-gray-800 hover:border-cyan-400/80 hover:bg-gray-700/80 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg backdrop-blur-sm">
+                                                <div class="flex-shrink-0 h-9 w-9 rounded-xl bg-cyan-900/80 text-cyan-300 flex items-center justify-center group-hover:bg-cyan-800/90 transition-colors duration-200 mr-3 shadow-sm">
+                                                    <i class="fas fa-tachometer-alt text-sm"></i>
+                                                </div>
+                                                <div class="flex-1 min-w-0">
+                                                    <p class="text-sm font-semibold text-white truncate">Dashboard</p>
+                                                    <p class="text-xs text-gray-400 truncate">Main overview</p>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Section - User Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Theme Toggle Button -->
+                    <button id="theme-toggle" class="theme-toggle bg-white bg-opacity-10 rounded-full p-2 text-white hover:bg-opacity-20 transition-colors duration-200" title="Toggle Dark/Light Theme">
+                        <i class="fas fa-moon text-lg" id="theme-icon"></i>
+                    </button>
+
+                    {% if user.is_authenticated %}
+                        <!-- User menu -->
+                        <div class="relative" x-data="{ open: false }">
+                            <button @click="open = !open" class="bg-white bg-opacity-10 rounded-full p-2 text-white hover:bg-opacity-20 transition-colors duration-200">
+                                <div class="h-8 w-8 rounded-full bg-gold text-maroon flex items-center justify-center font-bold">
+                                    {% if user.avatar %}
+                                    <img src="{{ user.avatar.url }}" alt="User Avatar" class="w-8 h-8 rounded-full">
+                                    {% else %}
+                                    {{ user.username|first|upper }}
+                                    {% endif %}
+                                </div>
+                            </button>
+
+                            <div x-show="open" @click.away="open = false" class="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50">
+                                <div class="py-1">
+                                    <div class="px-4 py-2 text-sm text-gray-700 border-b border-gray-200">
+                                        <div class="font-medium">{{ user.username }}</div>
+                                        <div class="text-xs text-gray-500">{{ user.email }}</div>
+                                    </div>
+                                    <a href="{% url 'account_change_password' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-key mr-2"></i> Change Password
+                                    </a>
+                                    <a href="{% url 'account_email' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-envelope mr-2"></i> Email Settings
+                                    </a>
+                                    <div class="border-t border-gray-200"></div>
+                                    <a href="{% url 'account_logout' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-sign-out-alt mr-2"></i> Sign Out
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="flex space-x-2">
+                            <a href="{% url 'account_login' %}" class="bg-gold hover:bg-yellow-600 text-maroon px-4 py-2 rounded-lg transition-colors duration-200 font-medium">
+                                <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+                            </a>
+                            <a href="{% url 'account_signup' %}" class="bg-white hover:bg-gray-100 text-maroon border border-gold px-4 py-2 rounded-lg transition-colors duration-200 font-medium">
+                                <i class="fas fa-user-plus mr-2"></i>Sign Up
+                            </a>
+                        </div>
+                    {% endif %}
+
+                    <!-- Mobile menu button -->
+                    <button class="md:hidden bg-white bg-opacity-10 rounded-md p-2 text-white hover:bg-opacity-20">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Messages -->
+        {% if messages %}
+            <div class="mb-6 message-container">
+                {% for message in messages %}
+                    <div class="bg-white rounded-lg shadow-md p-4 mb-3 border-l-4 {% if message.tags == 'error' %}border-red-500 bg-red-50{% elif message.tags == 'success' %}border-green-500 bg-green-50{% else %}border-blue-500 bg-blue-50{% endif %}">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                {% if message.tags == 'error' %}
+                                    <i class="fas fa-exclamation-circle text-red-500"></i>
+                                {% elif message.tags == 'success' %}
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                {% else %}
+                                    <i class="fas fa-info-circle text-blue-500"></i>
+                                {% endif %}
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm font-medium text-gray-800">{{ message }}</p>
+                            </div>
+                            <div class="ml-auto">
+                                <button onclick="this.parentElement.parentElement.parentElement.remove()" class="text-gray-400 hover:text-gray-600 transition-colors duration-200">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Breadcrumb Navigation -->
+        {% block breadcrumb %}
+        <div class="mb-6">
+            <nav class="flex" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                    <li class="inline-flex items-center">
+                        <a href="{% url 'landing_page' %}" class="text-gray-700 hover:text-blue-600 dark:text-gray-400 dark:hover:text-white">
+                            <i class="fas fa-home mr-2"></i>Home
+                        </a>
+                    </li>
+                    {% block breadcrumb_items %}
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                            <span class="text-gray-500 dark:text-gray-400">Inventory Management</span>
+                        </div>
+                    </li>
+                    {% endblock %}
+                </ol>
+            </nav>
+        </div>
+        {% endblock %}
+
+        <div class="flex items-center space-x-3">
+            {% block page_actions %}{% endblock %}
+        </div>
+
+        <!-- Page Header -->
+        <div class="mb-8">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden page-header z-10 relative">
+                <div class="p-6 text-white relative">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h1 class="text-3xl font-bold">{% block page_title %}Inventory Management System{% endblock %}</h1>
+                            <p class="text-gold mt-2 font-medium">Inventory Management System</p>
+                        </div>
+                        <div class="hidden md:block">
+                            <div class="flex space-x-4">
+                                <div class="bg-white bg-opacity-20 rounded-lg p-3 transition-transform duration-200 hover:scale-105">
+                                    <i class="fas fa-boxes text-2xl text-gold"></i>
+                                </div>
+                                <div class="bg-white bg-opacity-20 rounded-lg p-3 transition-transform duration-200 hover:scale-105">
+                                    <i class="fas fa-chart-line text-2xl text-gold"></i>
+                                </div>
+                                <div class="bg-white bg-opacity-20 rounded-lg p-3 transition-transform duration-200 hover:scale-105">
+                                    <i class="fas fa-globe text-2xl text-gold"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-maroon to-navy text-white mt-16" 
+    style="background: linear-gradient(to bottom, #1E3A8A, #8B0000); padding-top: 2rem; padding-bottom: 2rem;">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+            <!-- Main Footer Content -->
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <!-- Brand -->
+                <div class="flex items-center space-x-3">
+                    <div class="logo">
+                        <img src="{% static 'assets/img/brand/ciclogo.svg' %}" alt="CIC Logo" class="w-8 h-8">
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold">Coffee Industry Corporation</p>
+                        <p class="text-gold text-xs">Inventory System</p>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="{% url 'landing_page' %}" class="text-gray-300 hover:text-gold text-sm transition-colors duration-200">Home</a>
+                    <a href="{% url 'inventory:dashboard' %}" class="text-gray-300 hover:text-gold text-sm transition-colors duration-200">Dashboard</a>
+                    <a href="{% url 'inventory:item_list' %}" class="text-gray-300 hover:text-gold text-sm transition-colors duration-200">Inventory</a>
+                    <a href="{% url 'inventory:tender_list' %}" class="text-gray-300 hover:text-gold text-sm transition-colors duration-200">Tenders</a>
+                    <a href="{% url 'inventory:report_dashboard' %}" class="text-gray-300 hover:text-gold text-sm transition-colors duration-200">Reports</a>
+                    <a href="{% url 'inventory:workflow_guide' %}" class="text-gray-300 hover:text-gold text-sm transition-colors duration-200">Workflow</a>
+                    <a href="{% url 'inventory:documentation' %}" class="text-gray-300 hover:text-gold text-sm transition-colors duration-200">Docs</a>
+                </div>
+
+                <!-- Social Links -->
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-300 hover:text-gold transition-colors duration-200">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-gold transition-colors duration-200">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-gold transition-colors duration-200">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- Help Guide Links -->
+            <div class="flex flex-wrap items-center justify-center gap-4 md:gap-6">
+                <h3 class="text-sm text-gray-500 font-semibold text-transform: uppercase">Help Guides</h3>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 md:gap-6">
+                <!-- Help Guide -->
+                <a href="{% url 'inventory:inventory_help' %}"
+                    class="group relative flex items-center space-x-2 px-3 py-2 text-gray-300 hover:text-gold transition-all duration-200 hover:bg-gray-800 rounded-lg"
+                    title="Comprehensive help and tutorials">
+                    <i class="fas fa-life-ring text-sm"></i>
+                    <span class="text-sm font-medium">Help Guide</span>
+                    <div
+                        class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
+                        Comprehensive help
+                    </div>
+                </a>
+            
+                <!-- Workflow Guide -->
+                <a href="{% url 'inventory:workflow_guide' %}"
+                    class="group relative flex items-center space-x-2 px-3 py-2 text-gray-300 hover:text-gold transition-all duration-200 hover:bg-gray-800 rounded-lg"
+                    title="Step-by-step workflow instructions">
+                    <i class="fas fa-project-diagram text-sm"></i>
+                    <span class="text-sm font-medium">Workflow</span>
+                    <div
+                        class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
+                        Step-by-step guide
+                    </div>
+                </a>
+            
+                <!-- Depreciation Guide -->
+                <a href="{% url 'inventory:depreciation_guide' %}"
+                    class="group relative flex items-center space-x-2 px-3 py-2 text-gray-300 hover:text-gold transition-all duration-200 hover:bg-gray-800 rounded-lg"
+                    title="Understand asset depreciation">
+                    <i class="fas fa-chart-line text-sm"></i>
+                    <span class="text-sm font-medium">Depreciation</span>
+                    <div
+                        class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
+                        Asset value tracking
+                    </div>
+                </a>
+            
+                <!-- Tender Guide -->
+                <a href="{% url 'inventory:tender_guide' %}"
+                    class="group relative flex items-center space-x-2 px-3 py-2 text-gray-300 hover:text-gold transition-all duration-200 hover:bg-gray-800 rounded-lg"
+                    title="Tender management process">
+                    <i class="fas fa-gavel text-sm"></i>
+                    <span class="text-sm font-medium">Tender Guide</span>
+                    <div
+                        class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
+                        Tender processes
+                    </div>
+                </a>
+            
+                <!-- Asset Classification -->
+                <a href="{% url 'inventory:asset_classification_guide' %}"
+                    class="group relative flex items-center space-x-2 px-3 py-2 text-gray-300 hover:text-gold transition-all duration-200 hover:bg-gray-800 rounded-lg"
+                    title="Asset categorization guide">
+                    <i class="fas fa-tags text-sm"></i>
+                    <span class="text-sm font-medium">Classification</span>
+                    <div
+                        class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
+                        Asset categories
+                    </div>
+                </a>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-gray-600 mt-6 pt-4 text-center">
+                <p class="text-gray-400 text-xs">
+                    &copy; 2025 Coffee Industry Corporation. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Workflow Sidebar Toggle Button -->
+    <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle Workflow Guide">
+        <i class="fas fa-route"></i>
+    </button>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Workflow Sidebar -->
+    <div class="workflow-sidebar" id="workflow-sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-route mr-2"></i>Workflow Guide</h3>
+        </div>
+
+        <div class="sidebar-content">
+            <!-- Role Selector -->
+            <div class="role-selector">
+                <button class="role-btn active" data-role="admin">
+                    <i class="fas fa-user-cog mr-1"></i>Admin
+                </button>
+                <button class="role-btn" data-role="manager">
+                    <i class="fas fa-user-tie mr-1"></i>Manager
+                </button>
+                <button class="role-btn" data-role="officer">
+                    <i class="fas fa-user-shield mr-1"></i>Officer
+                </button>
+                <button class="role-btn" data-role="procurement">
+                    <i class="fas fa-user-tag mr-1"></i>Procurement
+                </button>
+            </div>
+
+            <!-- Admin Workflow Timeline -->
+            <div class="timeline-workflow" id="admin-timeline">
+                <div class="timeline-phase">
+                    <div class="phase-header">
+                        <div class="phase-icon"><i class="fas fa-cog"></i></div>
+                        <div class="phase-title">System Setup</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <div class="step-title">User Account Creation</div>
+                                    <div class="step-description">Create user accounts</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <div class="step-title">Configure Categories</div>
+                                    <div class="step-description">Set up asset categories</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <div class="step-title">Setup Organization</div>
+                                    <div class="step-description">Configure programs & offices</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <div class="step-title">Configure Suppliers</div>
+                                    <div class="step-description">Add supplier information</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-phase">
+                    <div class="phase-header">
+                        <div class="phase-icon"><i class="fas fa-users"></i></div>
+                        <div class="phase-title">User Management</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <div class="step-title">Assign Permissions</div>
+                                    <div class="step-description">Configure user access levels</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">6</div>
+                                <div class="step-content">
+                                    <div class="step-title">Create Checklists</div>
+                                    <div class="step-description">Setup handover procedures</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-phase">
+                    <div class="phase-header">
+                        <div class="phase-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="phase-title">System Monitoring</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">7</div>
+                                <div class="step-content">
+                                    <div class="step-title">Monitor Activity</div>
+                                    <div class="step-description">Track system usage</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">8</div>
+                                <div class="step-content">
+                                    <div class="step-title">Generate Reports</div>
+                                    <div class="step-description">Create system reports</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manager Workflow Timeline -->
+            <div class="timeline-workflow hidden" id="manager-timeline">
+                <div class="timeline-phase">
+                    <div class="phase-header">
+                        <div class="phase-icon"><i class="fas fa-tasks"></i></div>
+                        <div class="phase-title">Daily Operations</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <div class="step-title">Review Dashboard</div>
+                                    <div class="step-description">Check inventory status</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <div class="step-title">Monitor Low Stock</div>
+                                    <div class="step-description">Review items needing reorder</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <div class="step-title">Process Transactions</div>
+                                    <div class="step-description">Record purchases & sales</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-phase">
+                    <div class="phase-header">
+                        <div class="phase-icon"><i class="fas fa-boxes"></i></div>
+                        <div class="phase-title">Asset Management</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <div class="step-title">Add New Assets</div>
+                                    <div class="step-description">Register inventory items</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <div class="step-title">Update Information</div>
+                                    <div class="step-description">Modify asset details</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">6</div>
+                                <div class="step-content">
+                                    <div class="step-title">Manage Depreciation</div>
+                                    <div class="step-description">Track asset values</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-phase">
+                    <div class="phase-header">
+                        <div class="phase-icon"><i class="fas fa-gavel"></i></div>
+                        <div class="phase-title">Tender Management</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">7</div>
+                                <div class="step-content">
+                                    <div class="step-title">Create Tenders</div>
+                                    <div class="step-description">Setup disposal processes</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">8</div>
+                                <div class="step-content">
+                                    <div class="step-title">Assign Items</div>
+                                    <div class="step-description">Select assets for disposal</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">9</div>
+                                <div class="step-content">
+                                    <div class="step-title">Evaluate Bids</div>
+                                    <div class="step-description">Review and award tenders</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Officer Workflow Timeline -->
+            <div class="timeline-workflow hidden" id="officer-timeline">
+                <div class="timeline-phase">
+                    <div class="phase-header">
+                        <div class="phase-icon"><i class="fas fa-user-check"></i></div>
+                        <div class="phase-title">Asset Assignment</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <div class="step-title">Review Assets</div>
+                                    <div class="step-description">Check assigned assets</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <div class="step-title">Update Condition</div>
+                                    <div class="step-description">Report asset status</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <div class="step-title">Request Maintenance</div>
+                                    <div class="step-description">Schedule maintenance</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-phase">
+                    <div class="phase-header">
+                        <div class="phase-icon"><i class="fas fa-sign-out-alt"></i></div>
+                        <div class="phase-title">Offboarding</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <div class="step-title">Complete Checklist</div>
+                                    <div class="step-description">Submit asset handover</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <div class="step-title">Verify Condition</div>
+                                    <div class="step-description">Confirm asset status</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">6</div>
+                                <div class="step-content">
+                                    <div class="step-title">Submit for Approval</div>
+                                    <div class="step-description">Submit completed checklist</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Procurement Workflow Timeline -->
+            <div class="timeline-workflow hidden" id="procurement-timeline">
+                <div class="timeline-phase">
+                    <div class="phase-header">
+                        <div class="phase-icon"><i class="fas fa-shopping-cart"></i></div>
+                        <div class="phase-title">Procurement</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <div class="step-title">Identify Needs</div>
+                                    <div class="step-description">Review procurement requirements</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <div class="step-title">Process Purchases</div>
+                                    <div class="step-description">Record new acquisitions</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <div class="step-title">Update Suppliers</div>
+                                    <div class="step-description">Maintain supplier database</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-phase">
+                    <div class="phase-header">
+                        <div class="phase-icon"><i class="fas fa-handshake"></i></div>
+                        <div class="phase-title">Tender Participation</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <div class="step-title">Review Tenders</div>
+                                    <div class="step-description">Monitor opportunities</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <div class="step-title">Submit Bids</div>
+                                    <div class="step-description">Participate in tenders</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="step-item">
+                                <div class="step-number">6</div>
+                                <div class="step-content">
+                                    <div class="step-title">Track Status</div>
+                                    <div class="step-description">Monitor bid evaluation</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <p><i class="fas fa-lightbulb mr-1"></i>Click steps for quick access</p>
+        </div>
+    </div>
+
+    <!-- Alpine.js for interactivity -->
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+    <!-- Theme Toggle JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const body = document.body;
+            const currentTheme = localStorage.getItem('theme') || 'light';
+
+            if (currentTheme === 'dark') {
+                body.classList.add('dark-theme');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                body.classList.remove('dark-theme');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+
+            themeToggle.addEventListener('click', function() {
+                if (body.classList.contains('dark-theme')) {
+                    body.classList.remove('dark-theme');
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    body.classList.add('dark-theme');
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+        });
+    </script>
+
+    <!-- Workflow Sidebar JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sidebar elements
+            const sidebarToggle = document.getElementById('sidebar-toggle');
+            const sidebarOverlay = document.getElementById('sidebar-overlay');
+            const workflowSidebar = document.getElementById('workflow-sidebar');
+            const roleButtons = document.querySelectorAll('.role-btn');
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            const stepItems = document.querySelectorAll('.step-item');
+
+            let currentRole = 'admin';
+            let sidebarOpen = false;
+
+            // Toggle sidebar function
+            function toggleSidebar() {
+                sidebarOpen = !sidebarOpen;
+
+                if (sidebarOpen) {
+                    workflowSidebar.classList.add('open');
+                    sidebarOverlay.classList.add('active');
+                    sidebarToggle.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+
+                    // Animate timeline items
+                    setTimeout(() => {
+                        animateTimeline();
+                    }, 200);
+                } else {
+                    workflowSidebar.classList.remove('open');
+                    sidebarOverlay.classList.remove('active');
+                    sidebarToggle.classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            // Close sidebar function
+            function closeSidebar() {
+                if (sidebarOpen) {
+                    sidebarOpen = false;
+                    workflowSidebar.classList.remove('open');
+                    sidebarOverlay.classList.remove('active');
+                    sidebarToggle.classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            // Animate timeline items
+            function animateTimeline() {
+                const activeTimeline = document.getElementById(currentRole + '-timeline');
+                const items = activeTimeline.querySelectorAll('.timeline-item');
+
+                items.forEach((item, index) => {
+                    item.classList.add('visible');
+                });
+            }
+
+            // Switch role function
+            function switchRole(role) {
+                if (role === currentRole) return;
+
+                currentRole = role;
+
+                // Update role buttons
+                roleButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.role === role) {
+                        btn.classList.add('active');
+                    }
+                });
+
+                // Hide all timelines
+                document.querySelectorAll('.timeline-workflow').forEach(timeline => {
+                    timeline.classList.add('hidden');
+                });
+
+                // Show selected timeline
+                const selectedTimeline = document.getElementById(role + '-timeline');
+                if (selectedTimeline) {
+                    selectedTimeline.classList.remove('hidden');
+
+                    // Animate new timeline
+                    setTimeout(() => {
+                        const items = selectedTimeline.querySelectorAll('.timeline-item');
+                        items.forEach((item, index) => {
+                            item.classList.remove('visible');
+                            setTimeout(() => {
+                                item.classList.add('visible');
+                            }, index * 100);
+                        });
+                    }, 100);
+                }
+            }
+
+            // Step click handler
+            function handleStepClick(stepElement) {
+                const stepTitle = stepElement.querySelector('.step-title').textContent;
+                const stepDescription = stepElement.querySelector('.step-description').textContent;
+
+                // Add visual feedback
+                stepElement.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    stepElement.style.transform = '';
+                }, 150);
+
+                // Show notification or navigate based on step
+                showStepNotification(stepTitle, stepDescription);
+            }
+
+            // Show step notification
+            function showStepNotification(title, description) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = 'step-notification';
+                notification.innerHTML = `
+                    <div class="step-notification-content">
+                        <div class="step-notification-title">${title}</div>
+                        <div class="step-notification-description">${description}</div>
+                        <div class="step-notification-actions">
+                            <button class="step-notification-btn primary" onclick="this.parentElement.parentElement.parentElement.remove()">
+                                <i class="fas fa-check"></i> Got it
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                // Add notification styles
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: linear-gradient(135deg, #D4AF37, #B8860B);
+                    color: #8B0000;
+                    padding: 20px;
+                    border-radius: 12px;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                    z-index: 10001;
+                    max-width: 300px;
+                    transform: translateX(400px);
+                    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                    border: 2px solid #8B0000;
+                `;
+
+                document.body.appendChild(notification);
+
+                // Animate in
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 100);
+
+                // Auto remove after 5 seconds
+                setTimeout(() => {
+                    if (notification.parentElement) {
+                        notification.style.transform = 'translateX(400px)';
+                        setTimeout(() => {
+                            if (notification.parentElement) {
+                                notification.remove();
+                            }
+                        }, 400);
+                    }
+                }, 5000);
+            }
+
+            // Event listeners
+            sidebarToggle.addEventListener('click', toggleSidebar);
+            sidebarOverlay.addEventListener('click', closeSidebar);
+
+            // Role button clicks
+            roleButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    switchRole(btn.dataset.role);
+                });
+            });
+
+            // Step item clicks
+            stepItems.forEach(step => {
+                step.addEventListener('click', () => {
+                    handleStepClick(step);
+                });
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                // ESC key to close sidebar
+                if (e.key === 'Escape' && sidebarOpen) {
+                    closeSidebar();
+                }
+
+                // Ctrl/Cmd + W to toggle sidebar
+                if ((e.ctrlKey || e.metaKey) && e.key === 'w') {
+                    e.preventDefault();
+                    toggleSidebar();
+                }
+            });
+
+            // Initialize timeline animations
+            setTimeout(() => {
+                animateTimeline();
+            }, 500);
+
+            // Add hover effects for better UX
+            stepItems.forEach(step => {
+                step.addEventListener('mouseenter', () => {
+                    step.style.background = 'rgba(212, 175, 55, 0.15)';
+                    step.style.transform = 'translateX(8px)';
+                });
+
+                step.addEventListener('mouseleave', () => {
+                    step.style.background = '';
+                    step.style.transform = '';
+                });
+            });
+
+            // Add ripple effect to role buttons
+            roleButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const ripple = document.createElement('div');
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.3);
+                        transform: scale(0);
+                        animation: ripple 0.6s linear;
+                        pointer-events: none;
+                    `;
+
+                    const rect = btn.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+
+                    btn.appendChild(ripple);
+
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+
+            // Add CSS for ripple animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+
+                .step-notification-content {
+                    text-align: center;
+                }
+
+                .step-notification-title {
+                    font-weight: bold;
+                    font-size: 16px;
+                    margin-bottom: 8px;
+                }
+
+                .step-notification-description {
+                    font-size: 14px;
+                    margin-bottom: 15px;
+                    opacity: 0.9;
+                }
+
+                .step-notification-actions {
+                    display: flex;
+                    justify-content: center;
+                }
+
+                .step-notification-btn {
+                    background: #8B0000;
+                    color: #D4AF37;
+                    border: none;
+                    padding: 8px 16px;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    font-size: 12px;
+                    font-weight: bold;
+                    transition: all 0.3s ease;
+                    display: flex;
+                    align-items: center;
+                    gap: 5px;
+                }
+
+                .step-notification-btn:hover {
+                    background: #660000;
+                    transform: scale(1.05);
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

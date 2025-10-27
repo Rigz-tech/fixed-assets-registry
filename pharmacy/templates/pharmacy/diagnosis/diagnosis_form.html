@@ -1,0 +1,116 @@
+{% extends '../../contract/layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .form-title {
+        background: linear-gradient(to bottom, slategray, darkblue);
+        width: 50%;
+        margin: auto;
+        border-bottom-right-radius: 7rem;
+        border-bottom-left-radius: 7rem;
+        color: white;
+        font-weight: bolder;
+        letter-spacing: 0.1rem;
+    }
+
+    /* Make all form labels bold */
+    label {
+        font-weight: bold;
+    }
+    .form-footer {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+    
+    .info {
+        font-size: smaller;
+        font-weight: bolder;
+        letter-spacing: 0.1rem;
+        color: slategray;
+    }
+    .model-name {
+        text-transform: uppercase;
+        color: cyan;
+    }
+    .description-textarea {
+        min-height: 100px;
+    }
+</style>
+
+<section class="section bg-soft overflow-hidden z-2 mb-4">
+    {% include "../mega_menu.html" %}
+    <div class="container z-2">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8 col-xl-8">
+                <p class="info"><i class="fas fa-exclamation-circle mr-2"></i>Be diligent that you enter most CORRECT Information!</p>
+                <div class="container mt-4">
+                    <div class="table-responsive-sm shadow-soft rounded">
+                        <div class="form-title mb-4">
+                            <i class="fas fa-plus-circle m-1 p-1 pb-2 pt-2"></i>
+                            {% if object %}Edit{% else %}Add{% endif %} 
+                            <span class="model-name">Diagnosis</span>
+                            Form
+                        </div>
+                        <div class="container rounded pt-2">
+                            <form method="post" class="text-left">
+                                {% csrf_token %}
+                                {{ form.non_field_errors }}
+                            
+                                {% for field in form %}
+                                    <div class="form-group row align-items-center mb-3">
+                                        <label for="{{ field.id_for_label }}" class="col-sm-3 col-form-label">
+                                            {{ field.label }}
+                                            {% if field.field.required %}
+                                                <span class="text-danger">*</span>
+                                            {% endif %}
+                                        </label>
+                                        <div class="col-sm-9">
+                                            {% if field.name == 'description' %}
+                                                <textarea name="{{ field.name }}" id="{{ field.id_for_label }}" 
+                                                    class="form-control description-textarea"
+                                                    {% if field.field.required %}required{% endif %}>
+                                                    {{ field.value|default_if_none:'' }}
+                                                </textarea>
+                                            {% else %}
+                                                {{ field }}
+                                            {% endif %}
+                                            {% if field.help_text %}
+                                                <small class="form-text text-muted">{{ field.help_text }}</small>
+                                            {% endif %}
+                                            {% for error in field.errors %}
+                                                <div class="invalid-feedback d-block">{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            
+                                <div class="mt-4 d-flex form-footer">
+                                    <div>
+                                        <a href="{% url 'pharmacy:diagnosis_list' %}" class="btn btn-primary mb-4">
+                                            <i class="fas fa-home"></i> Home
+                                        </a>
+                                    </div>
+                                    <div>
+                                        <button type="submit" class="btn btn-outline-secondary mb-4">
+                                            <i class="fas fa-save"></i> Save
+                                        </button>
+                                    </div>
+                                    <div>
+                                        <a href="{% if object %}{% url 'pharmacy:diagnosis_detail' object.pk %}{% else %}{% url 'pharmacy:diagnosis_list' %}{% endif %}" 
+                                        class="btn btn-primary mb-4">
+                                            <i class="fas fa-trash-alt"></i> Cancel
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}

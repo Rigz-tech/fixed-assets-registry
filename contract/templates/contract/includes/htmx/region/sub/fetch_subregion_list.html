@@ -1,0 +1,31 @@
+<div id="content" class="content shadow-inset border border-light rounded">
+    <div class="card-header shadow-soft border border-light rounded p3 mb-1" style="margin: auto;">
+      {% for region in subregions %}
+      <div class="content-card">
+      <div><i class="fas fa-globe mr-2"></i>{{ region }}</div>
+      <div class="crud-btn">
+        <div>
+          <button
+          class="btn btn-icon-only btn-pill btn-primary"
+          hx-get="{% url 'sub_region_update' region.pk %}"
+          hx-target="#content"
+          hx-swap="innerHTML">
+          <i class="fas fa-edit"></i>
+        </button>
+        </div>
+        <div>
+          <button
+          class="btn btn-icon-only btn-pill btn-primary"
+          hx-get="{% url 'sub_region_delete' region.pk %}"
+          hx-target="#content"
+          hx-swap="innerHTML">
+          <i class="fas fa-trash"></i>
+        </button>
+        </div>
+      </div>
+    </div>
+    <hr />
+      {% endfor %}
+    </div>
+  </div>
+  

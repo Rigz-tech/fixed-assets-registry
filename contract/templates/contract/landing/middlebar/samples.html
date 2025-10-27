@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Popup Widget</title>
+    <link rel="stylesheet" href="popup-styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="popup-script.js"></script>
+    <style>
+        /* Main styles for notification popups */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .demo-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-controls button {
+            margin: 5px;
+        }
+
+        .demo-scroll-content {
+            margin-top: 20px;
+        }
+
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+        }
+
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+        }
+
+        .popup-content {
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            margin-top: 5px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+        }
+
+        .btn-warning {
+            background-color: #ffc107;
+        }
+
+        .btn-link {
+            background-color: transparent;
+            color: #007bff;
+            text-decoration: underline;
+        }
+
+        .sticky-button {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            padding: 3px 6px;
+            font-size: 12px;
+        }
+
+        /* Specific styles for slide-in layout */
+        .slide-in-right {
+            animation: slideInRight 0.5s;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Specific styles for pane layout */
+        .pane-bottom {
+            animation: paneBottom 0.5s;
+        }
+
+        @keyframes paneBottom {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            background: #d2d4e1;
+            font-family: "Poppins", sans-serif;
+            font-weight: 400;
+            position: relative;
+            overflow-x: hidden;
+            display: grid;
+            place-items: center;
+        }
+
+        a {
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 50em;
+            margin-inline: auto;
+            gap: 3.25rem;
+            position: relative;
+            z-index: 10;
+            align-items: center;
+            padding: 5em 0;
+        }
+
+        section .card {
+            position: relative;
+            z-index: 555;
+            max-width: 38rem;
+            min-height: 20rem;
+            width: 90%;
+            display: grid;
+            place-content: center;
+            place-items: center;
+            text-align: center;
+            position: relative;
+            box-shadow: 0.063em 0.75em 1.563em rgba(0, 0, 0, 0.78);
+            border-radius: 1rem;
+        }
+
+        @media screen and (min-width: 33.75rem) {
+            section .card {
+                min-height: 15rem;
+            }
+        }
+
+        section .card-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0.8em 0.8em 0em 1.5em;
+        }
+
+        section .card-header .close {
+            color: #d9d9d9;
+            width: 1.5rem;
+            cursor: pointer;
+        }
+
+        section .card-body {
+            width: 100%;
+            padding: 0.7em 2em 0.5em 2em;
+            text-align: left;
+        }
+
+        @media screen and (min-width: 33.75rem) {
+            section .card-body {
+                display: flex;
+                text-align: unset;
+            }
+        }
+
+        section .card-body .icon {
+            width: 3rem;
+        }
+
+        @media screen and (min-width: 33.75rem) {
+            section .card-body .icon {
+                width: 4rem;
+            }
+        }
+
+        @media screen and (min-width: 33.75rem) {
+            section .card-body>div {
+                margin-left: 2em;
+            }
+        }
+
+        section .card-body h3 {
+            text-align: left;
+            color: #fff;
+            font-size: 1.2rem;
+            letter-spacing: 0.035em;
+            margin-top: 0.625em;
+            margin-bottom: 0.5em;
+            font-weight: 600;
+        }
+
+        section .card-body p {
+            text-align: left;
+            color: #cccccc;
+            font-size: 1rem;
+            letter-spacing: 0.031rem;
+        }
+
+        section .card .progress {
+            width: 100%;
+            margin-top: 0.938rem;
+        }
+
+        @media screen and (min-width: 33.75rem) {
+            section .card .progress {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        section .card .progress>div {
+            width: 100%;
+        }
+
+        section .card .progress .progress-bar {
+            position: relative;
+            width: 100%;
+            background: #363636;
+            height: 0.35rem;
+            display: block;
+            border-radius: 3.125rem;
+        }
+
+        section .card .progress .progress-bar:after {
+            position: absolute;
+            content: "";
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 100%;
+            display: block;
+            border-radius: 3.125rem;
+        }
+
+        section .card .progress span:first-of-type {
+            color: #cccccc;
+            text-align: right;
+            font-weight: 600;
+            width: 100%;
+            display: block;
+            margin-bottom: 0.313rem;
+            font-size: 0.9rem;
+        }
+
+        section .card .btn-first,
+        section .card .btn-second {
+            background: #222127;
+            color: #fff;
+            border-radius: 0.25em;
+            padding: 0.5rem 1.5rem;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        @media screen and (min-width: 33.75rem) {
+
+            section .card .btn-first,
+            section .card .btn-second {
+                padding: 0.625rem 2.2rem;
+            }
+        }
+
+        section .card .btn-second {
+            margin-left: 2em;
+        }
+
+        section .blue {
+            background: radial-gradient(ellipse at right top, #00458f8f 0%, #151419 45%, #151419 100%);
+            opacity: 0.95;
+            transition: opacity 0.25s ease-in;
+        }
+
+        section .blue:hover {
+            opacity: 1;
+        }
+
+        section .blue .icon {
+            color: #5a81ff;
+        }
+
+        section .blue:before {
+            background: linear-gradient(45deg, #232228, #232228, #232228, #232228, #1890ff) border-box;
+        }
+
+        section .blue .progress-bar:after {
+            width: 68%;
+            background: #5a81ff;
+            background: linear-gradient(90deg, #1d1da3 0%, #4242cf 60%, #5a81ff 100%);
+        }
+
+        section .blue .btn-first {
+            margin-top: 1.5em;
+            margin-bottom: 1em;
+        }
+
+        @media screen and (min-width: 33.75rem) {
+            section .blue .btn-first {
+                margin-left: 2.5em;
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+        }
+
+        section .blue .btn-first:hover {
+            background: #5a81ff;
+        }
+
+        section .green {
+            background: radial-gradient(ellipse at right top, #107667ed 0%, #151419 47%, #151419 100%);
+            opacity: 0.95;
+            transition: opacity 0.25s ease-in;
+        }
+
+        section .green:hover {
+            opacity: 1;
+        }
+
+        section .green .icon {
+            color: #2eea9d;
+        }
+
+        section .green .card-body {
+            align-items: flex-end;
+        }
+
+        section .green:before {
+            background: linear-gradient(45deg, #232228, #232228, #232228, #232228, #01c3a8) border-box;
+        }
+
+        section .green .progress-bar:after {
+            width: 90%;
+            background: #2eea9d;
+        }
+
+        section .green .btn-first {
+            margin-left: 0;
+        }
+
+        section .green .btn-first:hover {
+            background: #ccff00;
+            color: #111;
+        }
+
+        section .green .btn-second:hover {
+            background: #2eea9d;
+        }
+
+        section .red {
+            background: radial-gradient(ellipse at right top, #a63d2a82 0%, #151419 47%, #151419 100%);
+            opacity: 0.95;
+            transition: opacity 0.25s ease-in;
+        }
+
+        section .red:hover {
+            opacity: 1;
+        }
+
+        section .red .icon {
+            color: #fe6c9b;
+        }
+
+        section .red .card-body {
+            align-items: flex-end;
+        }
+
+        section .red:before {
+            background: linear-gradient(45deg, #232228, #232228, #232228, #232228, #a63d2a) border-box;
+        }
+
+        section .red .btn-first {
+            margin-left: 0;
+        }
+
+        section .red .btn-first:hover {
+            background: #ff6d57;
+            color: #111;
+        }
+
+        section .red .btn-second:hover {
+            background: #fe6c9b;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="demo-content">
+        <h1>Notification Popup Demo</h1>
+        <p>This page demonstrates various notification popup triggers:</p>
+
+        <div class="demo-controls">
+            <button id="manualTrigger" class="btn btn-primary">Show Manual Popup</button>
+            <button id="scrollTrigger" class="btn btn-secondary">Enable Scroll Trigger</button>
+            <button id="timeTrigger" class="btn btn-success">Enable Time Trigger (5s)</button>
+            <button id="exitTrigger" class="btn btn-warning">Enable Exit Intent</button>
+        </div>
+
+        <div class="demo-scroll-content">
+            <h2>Scroll down to test scroll trigger</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
+                ex ea commodo consequat.</p>
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est
+                laborum.</p>
+            <div
+                style="height: 200px; background: #f0f0f0; margin: 20px 0; display: flex; align-items: center; justify-content: center;">
+                <span id="scrollElement">Scroll to this element trigger</span>
+            </div>
+            <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam
+                rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt
+                explicabo.</p>
+            <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni
+                dolores eos qui ratione voluptatem sequi nesciunt.</p>
+            <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia
+                non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+        </div>
+    </div>
+
+    <!-- Notification Popup Templates -->
+
+    <!-- Modal Layout -->
+    <div id="notificationModal" class="popup-overlay modal-layout">
+        <div class="popup-container">
+            <div class="popup-header">
+                <h3>🔔 Special Notification</h3>
+                <button class="close-btn" onclick="closePopup('notificationModal')">&times;</button>
+            </div>
+            <div class="popup-content">
+                <p>Don't miss out on our limited-time offer! Get 50% off on all premium features.</p>
+                <div class="popup-actions">
+                    <button class="btn btn-primary" onclick="handleAction('claim')">Claim Now</button>
+                    <button class="btn btn-secondary" onclick="closePopup('notificationModal')">Later</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-in Layout -->
+    <div id="notificationSlideIn" class="popup-overlay slide-in-layout">
+        <div class="popup-container slide-in-right">
+            <div class="popup-header">
+                <h4>📢 New Update Available</h4>
+                <button class="close-btn" onclick="closePopup('notificationSlideIn')">&times;</button>
+            </div>
+            <div class="popup-content">
+                <p>We've just released exciting new features. Update now to access them!</p>
+                <div class="popup-actions">
+                    <button class="btn btn-success" onclick="handleAction('update')">Update Now</button>
+                    <button class="btn btn-link" onclick="closePopup('notificationSlideIn')">Skip</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pane Layout -->
+    <div id="notificationPane" class="popup-overlay pane-layout">
+        <div class="popup-container pane-bottom">
+            <div class="popup-content">
+                <div class="pane-content">
+                    <div class="pane-text">
+                        <h4>🍪 Cookie Notice</h4>
+                        <p>We use cookies to enhance your experience. By continuing to visit this site you agree to our
+                            use of cookies.</p>
+                    </div>
+                    <div class="pane-actions">
+                        <button class="btn btn-primary" onclick="handleAction('accept')">Accept</button>
+                        <button class="btn btn-secondary" onclick="closePopup('notificationPane')">Decline</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Button -->
+    <div id="stickyButton" class="sticky-button">
+        <button onclick="showPopup('notificationModal')">
+            <span class="notification-badge">1</span>
+            🔔
+        </button>
+    </div>
+
+    <section>
+        <div class="card blue">
+            <div class="card-header">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="close">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+            </div>
+            <div class="card-body">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon">
+                    <path fill-rule="evenodd"
+                        d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm.53 5.47a.75.75 0 0 0-1.06 0l-3 3a.75.75 0 1 0 1.06 1.06l1.72-1.72v5.69a.75.75 0 0 0 1.5 0v-5.69l1.72 1.72a.75.75 0 1 0 1.06-1.06l-3-3Z"
+                        clip-rule="evenodd" />
+                </svg>
+                <div>
+
+                    <h3>Just a minute...</h3>
+                    <p>Your file is uploading right now. Just give us a second to finish your upload.</p>
+
+                    <div class="progress">
+                        <div>
+                            <span>68%</span>
+                            <div class="progress-bar"></div>
+                        </div>
+                        <a href="#" class="btn-first">Cancel</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="card green">
+            <div class="card-header">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="close">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+            </div>
+            <div class="card-body">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon">
+                    <path fill-rule="evenodd"
+                        d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
+                        clip-rule="evenodd" />
+                </svg>
+
+                <div>
+
+                    <h3>Your file was uploaded!</h3>
+                    <p>Your file was succesfully uploaded. You can copy the link to your clipboard.</p>
+
+                </div>
+
+            </div>
+            <div class="progress">
+                <a href="#" class="btn-first">Copy Link</a>
+                <a href="#" class="btn-second">Done</a>
+            </div>
+        </div>
+        <div class="card red">
+            <div class="card-header">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="close">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+            </div>
+            <div class="card-body">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon">
+                    <path fill-rule="evenodd"
+                        d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.72 6.97a.75.75 0 1 0-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06L12 13.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L13.06 12l1.72-1.72a.75.75 0 1 0-1.06-1.06L12 10.94l-1.72-1.72Z"
+                        clip-rule="evenodd" />
+                </svg>
+
+                <div>
+
+                    <h3>We are so sorry!</h3>
+                    <p>There was and error and your file could not be uploaded. Would you like to try again?</p>
+
+                </div>
+
+            </div>
+            <div class="progress">
+                <a href="#" class="btn-first">Retry</a>
+                <a href="#" class="btn-second">Cancel</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="popup-script.js"></script>
+
+    <script>
+        // Notification Popup Manager
+        class NotificationPopup {
+            constructor() {
+                this.triggers = {
+                    scroll: false,
+                    time: false,
+                    exitIntent: false
+                };
+                this.isScrollTriggered = false;
+                this.isTimeTriggered = false;
+                this.isExitIntentTriggered = false;
+
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+            }
+
+            setupEventListeners() {
+                // Manual trigger
+                document.getElementById('manualTrigger').addEventListener('click', () => {
+                    this.showPopup('notificationModal');
+                });
+
+                // Scroll trigger
+                document.getElementById('scrollTrigger').addEventListener('click', () => {
+                    this.enableScrollTrigger();
+                });
+
+                // Time trigger
+                document.getElementById('timeTrigger').addEventListener('click', () => {
+                    this.enableTimeTrigger();
+                });
+
+                // Exit intent trigger
+                document.getElementById('exitTrigger').addEventListener('click', () => {
+                    this.enableExitIntentTrigger();
+                });
+
+                // Close popups when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('popup-overlay')) {
+                        this.closePopup(e.target.id);
+                    }
+                });
+            }
+
+            enableScrollTrigger() {
+                if (this.triggers.scroll) return;
+
+                this.triggers.scroll = true;
+
+                const scrollHandler = () => {
+                    if (this.isScrollTriggered) return;
+
+                    const scrollElement = document.getElementById('scrollElement');
+                    const rect = scrollElement.getBoundingClientRect();
+
+                    if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+                        this.isScrollTriggered = true;
+                        this.showPopup('notificationSlideIn');
+                        window.removeEventListener('scroll', scrollHandler);
+                    }
+                };
+
+                window.addEventListener('scroll', scrollHandler);
+                this.showMessage('Scroll trigger enabled! Scroll to the highlighted element.');
+            }
+
+            enableTimeTrigger() {
+                if (this.triggers.time) return;
+
+                this.triggers.time = true;
+
+                setTimeout(() => {
+                    if (!this.isTimeTriggered) {
+                        this.isTimeTriggered = true;
+                        this.showPopup('notificationPane');
+                    }
+                }, 5000);
+
+                this.showMessage('Time trigger enabled! Popup will show in 5 seconds.');
+            }
+
+            enableExitIntentTrigger() {
+                if (this.triggers.exitIntent) return;
+
+                this.triggers.exitIntent = true;
+
+                const exitIntentHandler = (e) => {
+                    if (this.isExitIntentTriggered) return;
+
+                    // Check if mouse is moving towards the top of the page
+                    if (e.clientY <= 0) {
+                        this.isExitIntentTriggered = true;
+                        this.showPopup('notificationModal');
+                        document.removeEventListener('mouseleave', exitIntentHandler);
+                    }
+                };
+
+                document.addEventListener('mouseleave', exitIntentHandler);
+                this.showMessage('Exit intent trigger enabled! Move your mouse to the top of the page to test.');
+            }
+
+            showPopup(popupId) {
+                const popup = document.getElementById(popupId);
+                if (popup) {
+                    popup.style.display = 'flex';
+
+                    // Add fade-in animation
+                    popup.style.opacity = '0';
+                    popup.style.transition = 'opacity 0.3s ease';
+
+                    setTimeout(() => {
+                        popup.style.opacity = '1';
+                    }, 10);
+                }
+            }
+
+            closePopup(popupId) {
+                const popup = document.getElementById(popupId);
+                if (popup) {
+                    popup.style.opacity = '0';
+                    setTimeout(() => {
+                        popup.style.display = 'none';
+                    }, 300);
+                }
+            }
+
+            showMessage(message) {
+                // Create temporary message element
+                const messageEl = document.createElement('div');
+                messageEl.textContent = message;
+                messageEl.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            z-index: 1001;
+            transition: opacity 0.3s ease;
+        `;
+
+                document.body.appendChild(messageEl);
+
+                setTimeout(() => {
+                    messageEl.style.opacity = '0';
+                    setTimeout(() => {
+                        document.body.removeChild(messageEl);
+                    }, 300);
+                }, 3000);
+            }
+        }
+
+        // Global functions for HTML onclick events
+        function showPopup(popupId) {
+            popupManager.showPopup(popupId);
+        }
+
+        function closePopup(popupId) {
+            popupManager.closePopup(popupId);
+        }
+
+        function handleAction(action) {
+            switch (action) {
+                case 'claim':
+                    alert('Offer claimed! This would redirect to your offer page.');
+                    break;
+                case 'update':
+                    alert('Update initiated! This would start the update process.');
+                    break;
+                case 'accept':
+                    alert('Cookies accepted! This would set your cookie preferences.');
+                    break;
+                default:
+                    alert('Action: ' + action);
+            }
+
+            // Close all popups after action
+            document.querySelectorAll('.popup-overlay').forEach(popup => {
+                popup.style.display = 'none';
+            });
+        }
+
+        // Initialize the popup manager when the page loads
+        let popupManager;
+        document.addEventListener('DOMContentLoaded', () => {
+            popupManager = new NotificationPopup();
+        });
+
+        // Additional utility functions
+        function createCustomPopup(title, message, actions = []) {
+            const popupId = 'customPopup_' + Date.now();
+
+            const popupHTML = `
+        <div id="${popupId}" class="popup-overlay modal-layout">
+            <div class="popup-container">
+                <div class="popup-header">
+                    <h3>${title}</h3>
+                    <button class="close-btn" onclick="closePopup('${popupId}')">&times;</button>
+                </div>
+                <div class="popup-content">
+                    <p>${message}</p>
+                    <div class="popup-actions">
+                        ${actions.map(action => `
+                            <button class="btn btn-${action.type || 'primary'}" onclick="${action.onclick}">
+                                ${action.text}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+            document.body.insertAdjacentHTML('beforeend', popupHTML);
+            showPopup(popupId);
+
+            // Auto-remove after closing
+            setTimeout(() => {
+                const popup = document.getElementById(popupId);
+                if (popup && popup.style.display === 'none') {
+                    popup.remove();
+                }
+            }, 1000);
+        }
+
+        // Export for use in other scripts
+        if (typeof module !== 'undefined' && module.exports) {
+            module.exports = { NotificationPopup, createCustomPopup };
+        }
+
+    </script>
+</body>
+
+</html>

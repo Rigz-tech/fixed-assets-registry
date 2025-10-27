@@ -1,0 +1,149 @@
+{% extends 'inventory/base.html' %}
+{% load static %}
+
+{% block title %}My Courses{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-graduation-cap"></i> My Generated Courses
+                    </h3>
+                    <div class="card-tools">
+                        <a href="{% url 'course_generator' %}" class="btn btn-sm btn-success">
+                            <i class="fas fa-plus"></i> Create New Course
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if courses %}
+                        <div class="row">
+                            {% for course in courses %}
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-header bg-primary text-white">
+                                        <h5 class="card-title mb-0">
+                                            <i class="fas fa-book"></i> {{ course.title|truncatechars:30 }}
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p class="card-text">
+                                            <strong>{{ course.subject }}</strong><br>
+                                            <span class="badge badge-{{ course.level|lower }} mb-2">{{ course.level|title }}</span><br>
+                                            <i class="fas fa-clock"></i> {{ course.duration_hours }} hours<br>
+                                            <i class="fas fa-calendar"></i> {{ course.created_at|date:"M d, Y" }}
+                                        </p>
+
+                                        <p class="text-muted">{{ course.description|truncatechars:100 }}</p>
+
+                                        <div class="mb-3">
+                                            <strong>Modules:</strong> {{ course.modules.count }}<br>
+                                            <strong>Downloads:</strong>
+                                            {% for content in course.generated_content.all %}
+                                                {{ content.download_count }}
+                                            {% empty %}
+                                                0
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="btn-group w-100" role="group">
+                                            <a href="{% url 'course_detail' course.id %}"
+                                               class="btn btn-outline-primary btn-sm">
+                                                <i class="fas fa-eye"></i> View
+                                            </a>
+                                            <div class="btn-group" role="group">
+                                                <button type="button" class="btn btn-outline-success btn-sm dropdown-toggle"
+                                                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                    <i class="fas fa-download"></i> Download
+                                                </button>
+                                                <div class="dropdown-menu">
+                                                    {% for content in course.generated_content.all %}
+                                                    <a class="dropdown-item" href="{% url 'download_content' content.id %}">
+                                                        <i class="fas fa-file-{{ content.content_type }}"></i>
+                                                        {{ content.content_type|upper }} ({{ content.file_size|filesizeformat }})
+                                                    </a>
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Pagination -->
+                        {% if courses.has_other_pages %}
+                        <nav aria-label="Course pagination">
+                            <ul class="pagination justify-content-center">
+                                {% if courses.has_previous %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page=1">&laquo; First</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ courses.previous_page_number }}">Previous</a>
+                                    </li>
+                                {% endif %}
+
+                                {% for num in courses.paginator.page_range %}
+                                    {% if courses.number == num %}
+                                        <li class="page-item active">
+                                            <span class="page-link">{{ num }}</span>
+                                        </li>
+                                    {% elif num > courses.number|add:'-3' and num < courses.number|add:'3' %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+
+                                {% if courses.has_next %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ courses.next_page_number }}">Next</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ courses.paginator.num_pages }}">Last &raquo;</a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                        {% endif %}
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-graduation-cap fa-4x text-muted mb-3"></i>
+                            <h4 class="text-muted">No courses generated yet</h4>
+                            <p class="text-muted">Create your first course to get started!</p>
+                            <a href="{% url 'course_generator' %}" class="btn btn-primary btn-lg">
+                                <i class="fas fa-plus"></i> Create Your First Course
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Add loading animation to download buttons
+    $('.dropdown-item').on('click', function() {
+        $(this).html('<i class="fas fa-spinner fa-spin"></i> Downloading...');
+        setTimeout(() => {
+            $(this).html($(this).data('original-text') || $(this).text());
+        }, 2000);
+    });
+
+    // Store original text for dropdown items
+    $('.dropdown-item').each(function() {
+        $(this).data('original-text', $(this).html());
+    });
+});
+</script>
+{% endblock %}

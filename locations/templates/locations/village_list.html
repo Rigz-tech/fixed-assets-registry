@@ -1,0 +1,174 @@
+{% extends "locations/base.html" %}
+
+{% block title %}Villages{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Villages</h5>
+        <a href="{% url 'locations:village_create' %}" class="btn btn-primary btn-sm">Add Village</a>
+    </div>
+    <div class="card-body">
+        <form method="get" class="mb-4">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label for="province" class="form-label">Province</label>
+                    <select name="province" id="province" class="form-select"
+                            hx-get="{% url 'locations:village_list' %}"
+                            hx-target="#village-table"
+                            hx-trigger="change">
+                        <option value="">All Provinces</option>
+                        {% for province in provinces %}
+                        <option value="{{ province.id }}" {% if selected_province == province.id|stringformat:"s" %}selected{% endif %}>
+                            {{ province.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="district" class="form-label">District</label>
+                    <select name="district" id="district" class="form-select"
+                            hx-get="{% url 'locations:village_list' %}"
+                            hx-target="#village-table"
+                            hx-trigger="change"
+                            {% if not selected_province %}disabled{% endif %}>
+                        <option value="">All Districts</option>
+                        {% for district in districts %}
+                        <option value="{{ district.id }}" {% if selected_district == district.id|stringformat:"s" %}selected{% endif %}>
+                            {{ district.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="llgward" class="form-label">LLG Ward</label>
+                    <select name="llgward" id="llgward" class="form-select"
+                            hx-get="{% url 'locations:village_list' %}"
+                            hx-target="#village-table"
+                            hx-trigger="change"
+                            {% if not selected_district %}disabled{% endif %}>
+                        <option value="">All LLG Wards</option>
+                        {% for llgward in llgwards %}
+                        <option value="{{ llgward.id }}" {% if selected_llgward == llgward.id|stringformat:"s" %}selected{% endif %}>
+                            {{ llgward.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </form>
+        
+        <div class="table-responsive" id="village-table">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>LLG Ward</th>
+                        <th>District</th>
+                        <th>Province</th>
+                        <th>Code</th>
+                        <th>Coordinates</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for village in villages %}
+                    <tr>
+                        <td>{{ village.name }}</td>
+                        <td>{{ village.llg_ward.name }}</td>
+                        <td>{{ village.llg_ward.district.name }}</td>
+                        <td>{{ village.llg_ward.district.province.name }}</td>
+                        <td>{{ village.code }}</td>
+                        <td>
+                            {% if village.latitude and village.longitude %}
+                            {{ village.latitude|floatformat:6 }}, {{ village.longitude|floatformat:6 }}
+                            {% else %}
+                            -
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'locations:village_update' village.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a href="{% url 'locations:village_delete' village.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center">No villages found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            {% if is_paginated %}
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if selected_province %}&province={{ selected_province }}{% endif %}{% if selected_district %}&district={{ selected_district }}{% endif %}{% if selected_llgward %}&llgward={{ selected_llgward }}{% endif %}" aria-label="Previous">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    
+                    {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                    <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                    {% else %}
+                    <li class="page-item"><a class="page-link" href="?page={{ num }}{% if selected_province %}&province={{ selected_province }}{% endif %}{% if selected_district %}&district={{ selected_district }}{% endif %}{% if selected_llgward %}&llgward={{ selected_llgward }}{% endif %}">{{ num }}</a></li>
+                    {% endif %}
+                    {% endfor %}
+                    
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if selected_province %}&province={{ selected_province }}{% endif %}{% if selected_district %}&district={{ selected_district }}{% endif %}{% if selected_llgward %}&llgward={{ selected_llgward }}{% endif %}" aria-label="Next">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('province').addEventListener('change', function() {
+        const provinceId = this.value;
+        const districtSelect = document.getElementById('district');
+        const llgwardSelect = document.getElementById('llgward');
+        
+        if (provinceId) {
+            districtSelect.disabled = false;
+            // Load districts via HTMX
+            htmx.ajax('GET', '/locations/ajax/load-districts/?province_id=' + provinceId, {
+                target: '#district',
+                swap: 'innerHTML'
+            });
+        } else {
+            districtSelect.disabled = true;
+            districtSelect.innerHTML = '<option value="">All Districts</option>';
+            
+            llgwardSelect.disabled = true;
+            llgwardSelect.innerHTML = '<option value="">All LLG Wards</option>';
+        }
+    });
+    
+    document.getElementById('district').addEventListener('change', function() {
+        const districtId = this.value;
+        const llgwardSelect = document.getElementById('llgward');
+        
+        if (districtId) {
+            llgwardSelect.disabled = false;
+            // Load LLG Wards via HTMX
+            htmx.ajax('GET', '/locations/ajax/load-llgwards/?district_id=' + districtId, {
+                target: '#llgward',
+                swap: 'innerHTML'
+            });
+        } else {
+            llgwardSelect.disabled = true;
+            llgwardSelect.innerHTML = '<option value="">All LLG Wards</option>';
+        }
+    });
+</script>
+{% endblock %}

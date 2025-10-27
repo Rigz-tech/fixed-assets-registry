@@ -1,0 +1,67 @@
+{% for item in assets %}
+<tr>
+    {% if item.picture %}
+    <td class="avatar-td" 
+    style="background-image: url('{{ item.picture.url }}');">
+    <a href="{% url 'inventory:item_detail' item.pk %}" title="See Item Details"><span class="text-muted badge badge-pill badge-info">{{ item.id }}</span>
+    </a>
+    </td>
+    {% else %}
+    <td>
+        <a href="{% url 'inventory:item_detail' item.pk %}" title="See Item Details"><i class="fas fa-user-circle fa-2x text-muted"></i>
+        <span>{{ item.id }}</span>
+        </a>
+    </td>
+    {% endif %}
+
+    <td class="text-left">
+        <div class="td-content">
+            <a href="{% url 'inventory:item_detail' item.pk %}" title="View Item Details">
+                <div class="full-name">
+                    <div class="btn btn-icon-only btn-sm btn-pill"
+                        style="background-image: url('{{ item.picture.url }}');
+                                background-size: cover;
+                                background-repeat: no-repeat;
+                                background-position: center;"
+                    >
+                    </div>
+                    <div>
+                        <span class="full-name">
+                            {{ item.name }} {{ item.sku }}
+                        </span>
+                    </div>
+                </div>
+            </a>
+            <div class="contact-info">
+                <div>
+                    <a href="{% url 'inventory:item_delete' item.pk %}"
+                        class="btn btn-icon-only btn-primary btn-sm btn-pill">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+                <div>
+                    <div><span class="phone"><i class="fas fa-phone-alt mr-1"></i>{{ item.sku }}</span></div>
+                    <div><span class="email"><i class="fas fa-envelope-open-text mr-1"></i>{{ item.cost_price }}</span></div>
+                    <div><span class="user-type-label"> <i class="fas fa-cogs mr-1"></i>Selling Price:</span> <span class="user-type-data">{{ item.selling_price }}</span></div>
+                </div>
+                <div>
+                    <a href="{% url 'inventory:item_update' item.pk %}" class="btn btn-icon-only btn-primary btn-sm btn-pill">
+                        <i class="fa fa-edit" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+            <div>
+                {% if not item.is_deleted %}
+                <div class="badge badge-danger ml-2">Inactive</div>
+                {% endif %}
+            </div>
+        </div>
+    </td>
+    {% if item.qr_code %}
+    <td class="qr-code-td" style="background-image: url('{{ item.qr_code.url }}');"></td>
+    {% else %}
+    <td>NONE!</td>
+    {% endif %}
+</tr>
+<tr><td></td></tr>
+{% endfor %}

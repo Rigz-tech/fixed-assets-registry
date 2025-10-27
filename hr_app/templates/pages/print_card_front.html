@@ -1,0 +1,297 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print Cards</title>
+    <style>
+        :root {
+            --coffee-brown: #2b1d12;
+            --milk-cream: #f2e8dd;
+            --espresso-shot: #4b3d33;
+            --caramel-syrup: #c29a6d;
+            --cic: linear-gradient(to bottom, #800000, #000080);
+            --cic-reverse: linear-gradient(to bottom, #000080, #800000);
+        }
+
+        /* Reset default styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        html {
+            background-color: rgb(39, 12, 0);
+            overflow: hidden;
+        }
+    
+        body {
+            width: 53.98mm;
+            height: 85.60mm;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--coffee-brown);
+        }
+    
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+    
+        .profile-card {
+            /*width: 200px;
+                height: 300px;*/
+            perspective: 1000px;
+        }
+    
+        .card {
+            width: 53.98mm;
+            height: 85.60mm;
+            /* Swap width and height for portrait orientation */
+            background: var(--cic-reverse);
+            color: var(--milk-cream);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+    
+        .front {
+            width: 53.98mm;
+            height: 85.60mm;
+            position: absolute;
+            backface-visibility: hidden;
+            /*
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #3498db;*/
+            color: #fff;
+            overflow: hidden;
+            transform: rotateY(0deg);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            align-content: space-between;
+            gap: 7px;
+            background: var(--cic);
+            padding: 1px;
+            border-top-right-radius: 10px;
+            border-top-left-radius: 10px;
+        }
+
+        .card-photo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin: 2px;
+            padding: 2px;
+        }
+        .card-info {
+            h2 {
+                font-size: 14px;
+                margin: 0;
+            }
+
+            p {
+                font-size: 12px;
+                margin: 0;
+            }
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            align-items: left;
+            align-content: center;
+            gap: 3px;
+            border-bottom-left-radius: 21%;
+            border-top-right-radius: 7%;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-color: #f0f0f0;
+            color: #201201;
+            font-size: smaller;
+            height: 200px;
+            margin: 0px;
+            background-position: center;
+            position: relative;
+        }
+
+        .card-body-content {
+            background-color: rgba(0, 0, 83, 0.777);
+            height: 70px;
+            width: 77px;
+            border-bottom-right-radius: 77%;
+            /* border-top-right-radius: 25%; */
+        }
+
+        .kopis-logo {
+            width: 77px;
+            height: 77px;
+            border-top-left-radius: 50%;
+            border-top-right-radius: 50%;
+            margin: 0;
+            align-items: left;
+            /*background-color: #800000;*/
+            background-size: cover;
+            background-position: left;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .kopis-logo img {
+            width: 77px;
+            height: 77px;
+            border-radius: 0%;
+            margin: 0;
+            align-items: right;
+            background-size: cover;
+            background-position: right;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+        }
+
+        .card-photo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin: 2px;
+            padding: 2px;
+        }
+
+        .card-photo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin: 0px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 3px;
+            padding: 2px;
+        }
+        .card-photo {
+            background-image: url("{% static 'img/ciclogobyrigzx-02.svg' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            height: 50px;
+            width: 50px;
+            border-top-right-radius: 50%;
+            border-top-left-radius: 10px;
+            border-bottom-right-radius: 50%;
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            align-content: space-between;
+            gap: 7px;
+            background: var(--cic);
+            padding: 1px;
+            border-top-right-radius: 10px;
+            border-top-left-radius: 10px;
+        }
+        .card-body ul {
+            font-size: x-small;
+            color: white;
+            padding: 3px;
+            list-style-type: none;
+        }
+
+        .card-body img {
+            width: 77px;
+            height: 77px;
+            border-radius: 0%;
+            margin: 0;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+        .bags {
+            background-color: green;
+            color: white;
+            border: none;
+            border-top-right-radius: 7px;
+            border-bottom-left-radius: 7px;
+            padding: 1px 4px 1px 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.3s;
+        }
+
+        .holder-type {
+            font-size: smaller;
+        }
+
+        .label-id {
+            font-size: xx-small;
+            color: gray;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="profile-card">
+            <div class="card">
+                <div class="front">
+                    <div class="card-header">
+                        <div class="card-photo"></div>
+                        <div div class="card-info">
+                            <div>
+                                <h2 style="font-size: small;">RESGISTERED ID</h2>
+                            </div>
+                            <div style="font-size: smaller;">{{ grower.grower_status }} <span class="bags">
+                                    {{ grower.greenbean_bags_per_annum }} / {{ grower.coffee_trees }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body" style="background-image: url({{ grower.profile_pic.url }});">
+                        <div class="card-body-content">
+                            <ul>
+                                <li><span class="label-id">Type:</span> {{ grower.coffee_type }}</li>
+                                <li><span class="label-id">Trees:</span> {{ grower.coffee_trees }}</li>
+                                <li><span class="label-id">Parch:</span> {{ grower.parchment_yield_per_annum }} kg</li>
+                                <li><span class="label-id">Bags: </span>{{ grower.greenbean_bags_per_annum }}</li>
+                                <li><span class="label-id">Ha:</span> {{ grower.coffee_ha }}</li>
+                            </ul>
+                            <div class="kopis-logo"><img src="{% static 'img/kopis_logo-02.svg' %}" alt="Profile Pic">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div>
+                            <h4><span class="id">{{ grower.id }}</span> {{ grower.name }}</h4>
+                            <ul style="list-style: none;">
+                                <li style="font-size: x-small; color: silver;">{{ grower.address }}</li>
+                                <li class="holder-type"><span class="label-id">Block: </span>{{ grower.coffee_block_type }}</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

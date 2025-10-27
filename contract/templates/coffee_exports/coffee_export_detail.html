@@ -1,0 +1,11 @@
+{% extends "../contract/layouts/base.html" %}
+
+{% block content %}
+  <h1>Coffee Export Detail</h1>
+  <p>Contract ID: {{ export.contract_id }}</p>
+  <p>Exporter: {{ export.exporter }}</p>
+  <!-- Add more fields as needed -->
+  <a href="{% url 'coffee_export_edit' export.pk %}">Edit</a>
+  <a href="{% url 'coffee_export_delete' export.pk %}">Delete</a>
+  <a href="{% url 'coffee_export_list' %}">Back to List</a>
+{% endblock %}

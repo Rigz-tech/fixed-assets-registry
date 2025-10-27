@@ -1,0 +1,112 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Training Materials - Inventory Management System{% endblock %}
+
+{% block page_title %}Training Materials & Documentation{% endblock %}
+
+{% block content %}
+<div class="bg-white shadow rounded-lg overflow-hidden p-6">
+    <!-- Role Selection -->
+    <div class="mb-6">
+        <h2 class="text-xl font-bold mb-4">Select Your Role for Training Materials</h2>
+        <div class="flex space-x-4 mb-6">
+            <button onclick="showTraining('admin')" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                System Administrator
+            </button>
+            <button onclick="showTraining('manager')" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+                Inventory Manager
+            </button>
+            <button onclick="showTraining('officer')" class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">
+                Asset Officer
+            </button>
+            <button onclick="showTraining('procurement')" class="px-4 py-2 bg-orange-600 text-white rounded hover:bg-orange-700">
+                Procurement Officer
+            </button>
+        </div>
+    </div>
+
+    <!-- Training Materials by Role -->
+    {% for role, materials in training_materials.items %}
+    <div id="training-{{ role }}" class="training-section {% if not forloop.first %}hidden{% endif %}">
+        <h3 class="text-lg font-semibold mb-4 text-{{ role }}-700 capitalize">{{ role }} Training Materials</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for material in materials %}
+            <div class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+                <div class="flex items-start justify-between mb-2">
+                    <h4 class="font-semibold text-gray-800">{{ material.title }}</h4>
+                    <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded capitalize">{{ material.type }}</span>
+                </div>
+                <p class="text-sm text-gray-600 mb-3">{{ material.description }}</p>
+                <a href="{{ material.url }}" class="text-blue-600 hover:underline text-sm flex items-center">
+                    <i class="fas fa-download mr-1"></i>
+                    Download Resource
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-span-2 text-center py-8 text-gray-500">
+                <i class="fas fa-book-open text-4xl mb-2"></i>
+                <p>No training materials available for this role yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- General Resources -->
+    <div class="mt-8 pt-6 border-t">
+        <h3 class="text-lg font-semibold mb-4">General Resources</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a href="{% url 'inventory:workflow_guide' %}" class="block p-4 border rounded-lg hover:shadow-md text-center">
+                <i class="fas fa-map-signs text-blue-600 text-2xl mb-2"></i>
+                <h4 class="font-semibold text-blue-700">Workflow Guide</h4>
+                <p class="text-sm text-gray-600">Step-by-step system usage</p>
+            </a>
+            
+            <a href="#" class="block p-4 border rounded-lg hover:shadow-md text-center">
+                <i class="fas fa-question-circle text-green-600 text-2xl mb-2"></i>
+                <h4 class="font-semibold text-green-700">FAQ & Help</h4>
+                <p class="text-sm text-gray-600">Common questions & answers</p>
+            </a>
+            
+            <a href="#" class="block p-4 border rounded-lg hover:shadow-md text-center">
+                <i class="fas fa-video text-purple-600 text-2xl mb-2"></i>
+                <h4 class="font-semibold text-purple-700">Video Tutorials</h4>
+                <p class="text-sm text-gray-600">Watch how-to guides</p>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+function showTraining(role) {
+    // Hide all training sections
+    document.querySelectorAll('.training-section').forEach(section => {
+        section.classList.add('hidden');
+    });
+    
+    // Show selected training section
+    document.getElementById('training-' + role).classList.remove('hidden');
+    
+    // Update active button styles
+    document.querySelectorAll('button').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-offset-2');
+    });
+    event.target.classList.add('ring-2', 'ring-offset-2', 'ring-blue-500');
+}
+
+// Show admin training by default
+document.addEventListener('DOMContentLoaded', function() {
+    showTraining('admin');
+});
+</script>
+
+<style>
+.training-section {
+    transition: all 0.3s ease;
+}
+.hidden {
+    display: none;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends 'pharmacy/crud_templates/base_list.html' %}
+{% load static %}
+
+{% block list_stylesheets %}
+{{ block.super }}
+<style>
+    .dispensation-card {
+        border-left: 4px solid var(--primary);
+        transition: all 0.3s ease;
+    }
+    .dispensation-card:hover {
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+    .batch-expired {
+        text-decoration: line-through;
+        color: #dc3545;
+    }
+    .notes-short {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 150px;
+    }
+</style>
+{% endblock list_stylesheets %}
+
+{% block list_icon %}fa-prescription-bottle{% endblock %}
+{% block list_title %}DISPENSATIONS{% endblock %}
+{% block list_url %}{% url 'pharmacy:dispensation_list' %}{% endblock %}
+{% block create_url %}{% url 'pharmacy:dispensation_create' %}{% endblock %}
+
+{% block main_title %}
+<i class="fas fa-prescription-bottle mr-2"></i>Dispensations
+{% endblock main_title %}
+
+{% block list_filters %}
+<div class="input-group">
+    <div class="input-group-append" title="Refresh">
+        <a href="{% url 'pharmacy:dispensation_list' %}" class="btn btn-primary">
+            <i class="fas fa-redo"></i>
+        </a>
+    </div>
+    <input type="text" name="q" class="form-control" placeholder="Search dispensations..." value="{{ search_query }}">
+    <select name="patient" class="form-control">
+        <option value="all">All Patients</option>
+        {% for patient in patients %}
+        <option value="{{ patient.id }}" {% if selected_patient == patient.id|stringformat:"s" %}selected{% endif %}>
+            {{ patient.user.get_full_name }}
+        </option>
+        {% endfor %}
+    </select>
+    <select name="prescription" class="form-control">
+        <option value="all">All Prescriptions</option>
+        {% for prescription in prescriptions %}
+        <option value="{{ prescription.id }}" {% if selected_prescription == prescription.id|stringformat:"s" %}selected{% endif %}>
+            RX-{{ prescription.id|stringformat:"06d" }}
+        </option>
+        {% endfor %}
+    </select>
+    <div class="input-group-append">
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+</div>
+<div class="row mt-4" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <select name="drug" class="form-control">
+            <option value="all">All Drugs</option>
+            {% for drug in drugs %}
+            <option value="{{ drug.id }}" {% if selected_drug == drug.id|stringformat:"s" %}selected{% endif %}>
+                {{ drug.name }} ({{ drug.brand_name }})
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <select name="batch" class="form-control">
+            <option value="all">All Batches</option>
+            {% for batch in batches %}
+            <option value="{{ batch.id }}" {% if selected_batch == batch.id|stringformat:"s" %}selected{% endif %}>
+                {{ batch.batch_number }} ({{ batch.drug.name }})
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <select name="dispensed_by" class="form-control">
+            <option value="all">All Staff</option>
+            {% for staff in staff %}
+            <option value="{{ staff.id }}" {% if selected_dispensed_by == staff.id|stringformat:"s" %}selected{% endif %}>
+                {{ staff.user.get_full_name }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <input type="date" name="date_from" class="form-control" placeholder="From Date" value="{{ date_from }}">
+    </div>
+    <div>
+        <input type="date" name="date_to" class="form-control" placeholder="To Date" value="{{ date_to }}">
+    </div>
+</div>
+{% endblock list_filters %}
+
+{% block table_headers %}
+<th class="border-0" scope="col"><i class="fas fa-calendar-alt mr-2"></i>Date</th>
+<th class="border-0" scope="col"><i class="fas fa-user mr-2"></i>Patient</th>
+<th class="border-0" scope="col"><i class="fas fa-prescription mr-2"></i>Prescription</th>
+<th class="border-0" scope="col"><i class="fas fa-pills mr-2"></i>Drug</th>
+<th class="border-0" scope="col"><i class="fas fa-boxes mr-2"></i>Batch</th>
+<th class="border-0" scope="col"><i class="fas fa-hashtag mr-2"></i>Quantity</th>
+<th class="border-0" scope="col"><i class="fas fa-user-md mr-2"></i>Dispensed By</th>
+<th class="border-0" scope="col"><i class="fas fa-info-circle mr-2"></i>Notes</th>
+<th class="border-0" scope="col"><i class="fas fa-tasks mr-2"></i>Actions</th>
+{% endblock table_headers %}
+
+{% block table_body %}
+{% include 'pharmacy/dispensation/partials/dispensation_list_rows.html' %}
+{% endblock table_body %}

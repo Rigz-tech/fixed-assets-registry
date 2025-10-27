@@ -1,0 +1,66 @@
+<!-- User Mini Pill Cards -->
+<div class="row g-2">
+    {% for user in users %}
+    <div class="col-xl-2 col-md-3 col-6">
+        <div class="ls-pill-card text-white shadow-sm position-relative border border-light border-opacity-50">
+            <div class="d-flex flex-column justify-content-center align-items-center gap-2">
+                <i class="fas fa-user-circle fa-3x"></i>
+                <div class="text-center">
+                    <strong class="d-block">{{ user.get_full_name|default:user.username }}</strong>
+                    <small>ID: {{ user.id }}</small>
+                </div>
+            </div>
+            <div class="position-absolute top-0 end-0 p-1">
+                <div class="btn-group btn-group-sm" role="group">
+                    <button type="button" class="btn btn-light"><i class="fas fa-edit"></i></button>
+                    <button type="button" class="btn btn-light"><i class="fas fa-trash-alt"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning text-center mb-0">
+            No users found matching your search.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Pagination -->
+{% if is_paginated %}
+<div class="d-flex justify-content-center mt-3">
+    <ul class="pagination pagination-sm">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+            <a class="page-link"
+                hx-get="{% url 'PartialContent:customuser_list_filter' %}?q={{ search_query }}&id={{ filter_id }}&page={{ page_obj.previous_page_number }}"
+                hx-target="#user-card-body" hx-push-url="false">&laquo;</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+        {% endif %}
+
+        {% for i in paginator.page_range %}
+        {% if page_obj.number == i %}
+        <li class="page-item active"><span class="page-link">{{ i }}</span></li>
+        {% elif i >= page_obj.number|add:'-2' and i <= page_obj.number|add:'2' %} <li class="page-item">
+            <a class="page-link"
+                hx-get="{% url 'PartialContent:customuser_list_filter' %}?q={{ search_query }}&id={{ filter_id }}&page={{ i }}"
+                hx-target="#user-card-body" hx-push-url="false">{{ i }}</a>
+            </li>
+            {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link"
+                    hx-get="{% url 'PartialContent:customuser_list_filter' %}?q={{ search_query }}&id={{ filter_id }}&page={{ page_obj.next_page_number }}"
+                    hx-target="#user-card-body" hx-push-url="false">&raquo;</a>
+            </li>
+            {% else %}
+            <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+            {% endif %}
+    </ul>
+</div>
+{% endif %}

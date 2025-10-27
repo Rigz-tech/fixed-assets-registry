@@ -1,0 +1,173 @@
+        body,
+        html {
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            background: #f4f3f0;
+            /* Light gray background */
+        }
+
+        .page {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            grid-template-rows: 0.2fr 1.5fr 1fr 1fr 0.8fr;
+            grid-template-areas:
+                "navbar navbar navbar navbar"
+                "sidebar main main main"
+                "sidebar section1 section2 section3"
+                "sidebar section4 section4 section4"
+                "footer footer footer footer";
+            gap: 20px;
+            height: 100%;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        nav,
+        main,
+        #sidebar,
+        #section1,
+        #section2,
+        #section3,
+        #section4,
+        footer {
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            background-color: #fff;
+            /* White background */
+            color: #333;
+            /* Dark gray text color */
+            font-weight: bolder;
+        }
+
+        nav:hover,
+        main:hover,
+        #sidebar:hover,
+        #section1:hover,
+        #section2:hover,
+        #section3:hover,
+        #section4:hover,
+        footer:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        nav {
+            grid-area: navbar;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* font-size: 30px; */
+            background-color: #232f3e;
+            /* Dark blue background for the navbar */
+            color: #fff;
+            /* White text color */
+        }
+
+        main {
+            grid-area: main;
+            padding: 20px;
+            background-color: #fff;
+            /* White background 
+            font-size: 30px;*/
+        }
+
+        #sidebar {
+            grid-area: sidebar;
+            padding: 20px;
+            background-color: #fff;
+            /* White background 
+            font-size: 30px; */
+            background: hsla(351, 100%, 25%, 1);
+            background: linear-gradient(90deg, hsla(351, 100%, 25%, 1) 0%, hsla(9, 59%, 7%, 1) 100%);
+            background: -moz-linear-gradient(90deg, hsla(351, 100%, 25%, 1) 0%, hsla(9, 59%, 7%, 1) 100%);
+            background: -webkit-linear-gradient(90deg, hsla(351, 100%, 25%, 1) 0%, hsla(9, 59%, 7%, 1) 100%);
+            filter: progid: DXImageTransform.Microsoft.gradient(startColorstr="#7F0012", endColorstr="#1B0A07", GradientType=1);
+        }
+
+        #section1 {
+            grid-area: section1;
+            padding: 20px;
+            background-color: #fff;
+            /* White background 
+            font-size: 30px; */
+        }
+
+        #section2 {
+            grid-area: section2;
+            padding: 20px;
+            background-color: #fff;
+            /* White background 
+            font-size: 30px; */
+        }
+
+        #section3 {
+            grid-area: section3;
+            padding: 20px;
+            background-color: #fff;
+            /* White background 
+            font-size: 30px; */
+        }
+
+        #section4 {
+            grid-area: section4;
+            padding: 20px;
+            background-color: #fff;
+            /* White background 
+            font-size: 30px; */
+        }
+
+        footer {
+            grid-area: footer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-size: 30px;
+            background-color: #232f3e;
+            /* Dark blue background for the footer */
+            color: #fff;
+            /* White text color */
+            background: hsla(146, 39%, 53%, 1);
+
+            background: linear-gradient(90deg, hsla(146, 39%, 53%, 1) 0%, hsla(266, 62%, 68%, 1) 50%, hsla(265, 68%, 45%, 1) 100%);
+
+            background: -moz-linear-gradient(90deg, hsla(146, 39%, 53%, 1) 0%, hsla(266, 62%, 68%, 1) 50%, hsla(265, 68%, 45%, 1) 100%);
+
+            background: -webkit-linear-gradient(90deg, hsla(146, 39%, 53%, 1) 0%, hsla(266, 62%, 68%, 1) 50%, hsla(265, 68%, 45%, 1) 100%);
+
+            filter: progid: DXImageTransform.Microsoft.gradient(startColorstr="#58B580", endColorstr="#A67BE0", GradientType=1);
+        }
+
+        nav {
+            background: hsla(236, 100%, 8%, 1);
+            background: linear-gradient(90deg, hsla(236, 100%, 8%, 1) 0%, hsla(211, 100%, 28%, 1) 100%);
+            background: -moz-linear-gradient(90deg, hsla(236, 100%, 8%, 1) 0%, hsla(211, 100%, 28%, 1) 100%);
+            background: -webkit-linear-gradient(90deg, hsla(236, 100%, 8%, 1) 0%, hsla(211, 100%, 28%, 1) 100%);
+            filter: progid: DXImageTransform.Microsoft.gradient(startColorstr="#000328", endColorstr="#00458E", GradientType=1);
+        }
+
+        @media (max-width: 768px) {
+            .page {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "navbar"
+                    "main"
+                    "sidebar"
+                    "section1"
+                    "section2"
+                    "section3"
+                    "section4"
+                    "footer";
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }

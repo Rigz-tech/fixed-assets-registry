@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaffClub Project Documentation</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --background-color: #f8f9fa;
+            --text-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav {
+            background: var(--primary-color);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 1.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .nav a:hover {
+            background: var(--secondary-color);
+        }
+
+        .code-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        pre {
+            background: #f4f4f4;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+
+        code {
+            color: #e74c3c;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>StaffClub - Savings & Loans System</h1>
+        
+        <div class="nav">
+            <a href="#models">Data Models</a>
+            <a href="#views">Views</a>
+            <a href="#templates">Templates</a>
+            <a href="#features">Features</a>
+        </div>
+
+        <!-- Data Models Section -->
+        <div id="models" class="code-section">
+            <h2>Enhanced Data Models</h2>
+            
+            <h3>Updated Member Model</h3>
+            <pre><code>class Member(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    bank = models.ForeignKey(Bank, on_delete=models.SET_NULL, null=True)
+    phone = models.CharField(max_length=15)
+    address = models.TextField()
+    date_of_birth = models.DateField()
+    id_number = models.CharField(max_length=20, unique=True)
+    employment_date = models.DateField()
+    monthly_income = models.DecimalField(max_digits=10, decimal_places=2)
+    is_approved = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def get_full_name(self):
+        return self.user.get_full_name()
+
+    def __str__(self):
+        return f"{self.get_full_name()} - {self.id_number}"</code></pre>
+
+            <h3>Notification Model</h3>
+            <pre><code>class Notification(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    message = models.TextField()
+    is_read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    link = models.URLField(blank=True, null=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"Notification for {self.user.username}"</code></pre>
+        </div>
+
+        <!-- Views Section -->
+        <div id="views" class="code-section">
+            <h2>Core Views Implementation</h2>
+            
+            <h3>Member Approval View</h3>
+            <pre><code>@staff_member_required
+def approve_member(request, member_id):
+    member = get_object_or_404(Member, id=member_id)
+    if request.method == 'POST':
+        member.is_approved = True
+        member.save()
+        # Create savings and equity accounts
+        SavingsAccount.objects.create(member=member)
+        EquityAccount.objects.create(member=member)
+        # Send approval email
+        send_mail(
+            'Membership Approved',
+            'Your StaffClub membership has been approved!',
+            settings.DEFAULT_FROM_EMAIL,
+            [member.user.email],
+            fail_silently=False,
+        )
+        return redirect('admin:members_approval_list')
+    return render(request, 'admin/approve_member.html', {'member': member})</code></pre>
+
+            <h3>Transaction View</h3>
+            <pre><code>@login_required
+def create_transaction(request):
+    if request.method == 'POST':
+        form = TransactionForm(request.POST, user=request.user)
+        if form.is_valid():
+            transaction = form.save(commit=False)
+            transaction.save()
+            messages.success(request, 'Transaction completed successfully')
+            return redirect('transaction_history')
+    else:
+        form = TransactionForm(user=request.user)
+    return render(request, 'transactions/create.html', {'form': form})</code></pre>
+        </div>
+
+        <!-- Templates Section -->
+        <div id="templates" class="code-section">
+            <h2>Template Implementation</h2>
+            
+            <h3>Member Dashboard (HTML)</h3>
+            <pre><code>&lt;div class="dashboard"&gt;
+    &lt;div class="stats"&gt;
+        &lt;div class="stat-card"&gt;
+            &lt;h4&gt;Savings Balance&lt;/h4&gt;
+            &lt;p&gt;{{ savings_balance|floatformat:2 }}&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="stat-card"&gt;
+            &lt;h4&gt;Equity Balance&lt;/h4&gt;
+            &lt;p&gt;{{ equity_balance|floatformat:2 }}&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="recent-transactions"&gt;
+        &lt;h3&gt;Recent Transactions&lt;/h3&gt;
+        &lt;table&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;
+                    &lt;th&gt;Date&lt;/th&gt;
+                    &lt;th&gt;Type&lt;/th&gt;
+                    &lt;th&gt;Amount&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                {% for transaction in recent_transactions %}
+                &lt;tr&gt;
+                    &lt;td&gt;{{ transaction.timestamp|date:"M d, Y" }}&lt;/td&gt;
+                    &lt;td&gt;{{ transaction.get_transaction_type_display }}&lt;/td&gt;
+                    &lt;td&gt;{{ transaction.amount }}&lt;/td&gt;
+                &lt;/tr&gt;
+                {% endfor %}
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <!-- Features Section -->
+        <div id="features" class="code-section">
+            <h2>Key Features Implementation</h2>
+            
+            <h3>PDF Generation</h3>
+            <pre><code>from django.http import HttpResponse
+from reportlab.pdfgen import canvas
+from io import BytesIO
+
+def generate_statement_pdf(request):
+    buffer = BytesIO()
+    p = canvas.Canvas(buffer)
+    
+    # Create PDF content
+    p.drawString(100, 800, f"Statement for {request.user.get_full_name()}")
+    p.drawString(100, 780, f"Date: {datetime.now().strftime('%Y-%m-%d')}")
+    
+    # Add transactions
+    y_position = 750
+    for transaction in request.user.transactions.all()[:10]:
+        p.drawString(100, y_position, 
+            f"{transaction.timestamp.date()} - {transaction.get_type_display()}: {transaction.amount}")
+        y_position -= 20
+    
+    p.showPage()
+    p.save()
+    
+    buffer.seek(0)
+    return HttpResponse(buffer, content_type='application/pdf')</code></pre>
+
+            <h3>Email Notifications</h3>
+            <pre><code>from django.core.mail import send_mail
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+
+@receiver(post_save, sender=Member)
+def send_approval_notification(sender, instance, created, **kwargs):
+    if created and not instance.is_approved:
+        send_mail(
+            'New Membership Application',
+            f'New application from {instance.get_full_name()}',
+            settings.DEFAULT_FROM_EMAIL,
+            [settings.ADMIN_EMAIL],
+            fail_silently=False,
+        )</code></pre>
+        </div>
+    </div>
+</body>
+</html>

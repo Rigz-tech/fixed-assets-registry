@@ -1,0 +1,7 @@
+<select name="district" id="id_district" hx-get="{% url 'location:ajax_load_wards' %}" hx-target="#id_llg_ward"
+    hx-trigger="change">
+    <option value="">Select District</option>
+    {% for district in districts %}
+    <option value="{{ district.id }}">{{ district.name }}</option>
+    {% endfor %}
+</select>

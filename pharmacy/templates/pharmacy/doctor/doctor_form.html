@@ -1,0 +1,56 @@
+{% extends '../crud_templates/create.html' %}
+{% load static %}
+{% block form %}
+<div class="container mt-4">
+    <div class="table-responsive-sm shadow-soft rounded">
+        <div class="form-title mb-4"><i class="fas fa-plus-circle m-1 p-1 pb-2 pt-2"></i>Add 
+            <span class="model-name">{{ model_name }}</span>
+            Form
+        </div>
+        <div class="container rounded pt-2">
+            <form method="post" enctype="multipart/form-data" class="text-left">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+            
+                {% for field in form %}
+                    <div class="form-group row align-items-center mb-3">
+                        <label for="{{ field.id_for_label }}" class="col-sm-3 col-form-label">
+                            {{ field.label }}
+                            {% if field.field.required %}
+                                <span class="text-danger">*</span>
+                            {% endif %}
+                        </label>
+                        <div class="col-sm-9">
+                            {{ field }}
+                            {% if field.help_text %}
+                                <small class="form-text text-muted">{{ field.help_text }}</small>
+                            {% endif %}
+                            {% for error in field.errors %}
+                                <div class="invalid-feedback d-block">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            
+                <div class="mt-4 d-flex form-footer">
+                    <div>
+                        <button class="btn btn-primary mb-4">
+                            <i class="fas fa-home"></i> Home
+                        </button>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn btn-outline-secondary mb-4">
+                            <i class="fas fa-save"></i> Save
+                        </button>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary mb-4">
+                            <i class="fas fa-trash-alt"></i> Cancel
+                        </button>
+                    </div>
+                </div>
+            </form>							
+        </div>
+    </div>
+</div>
+{% endblock form %}

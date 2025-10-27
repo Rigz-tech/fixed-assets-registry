@@ -1,0 +1,99 @@
+{% load static %}
+
+{% for item in prescription_items %}
+<tr class="{% if item.is_dispensed %}item-dispensed{% else %}item-pending{% endif %}">
+    <!-- Prescription Column -->
+    <td>
+        <a href="{% url 'pharmacy:prescription_detail' item.prescription.pk %}" title="View Prescription">
+            RX-{{ item.prescription.id|stringformat:"06d" }}
+        </a>
+        <small class="d-block text-muted">
+            {{ item.prescription.date_prescribed|date:"Y-m-d" }}
+        </small>
+    </td>
+
+    <!-- Patient Column -->
+    <td>
+        <a href="{% url 'pharmacy:patient_detail' item.prescription.patient.pk %}" title="View Patient">
+            {{ item.prescription.patient.user.get_full_name }}
+        </a>
+    </td>
+
+    <!-- Drug Column -->
+    <td>
+        <a href="{% url 'pharmacy:drug_detail' item.drug.pk %}" title="View Drug">
+            <strong>{{ item.drug.brand_name }}</strong>
+            <small class="d-block text-muted">{{ item.drug.name }}</small>
+        </a>
+    </td>
+
+    <!-- Dosage Column -->
+    <td>
+        <span class="badge badge-pill badge-info dosage-badge">
+            {% if item.dosage == 'custom' %}
+                {{ item.custom_dosage }}
+            {% else %}
+                {{ item.get_dosage_display }}
+            {% endif %}
+        </span>
+    </td>
+
+    <!-- Frequency Column -->
+    <td>
+        {{ item.get_frequency_display }}
+    </td>
+
+    <!-- Duration Column -->
+    <td>
+        {{ item.duration_days }} days
+    </td>
+
+    <!-- Instructions Column -->
+    <td class="instructions-short" title="{{ item.instructions }}">
+        {{ item.instructions|default:"-"|truncatechars:30 }}
+    </td>
+
+    <!-- Actions Column -->
+    <td>
+        <div class="crud-btns">
+            <!-- View Button -->
+            <div>
+                <a href="{% url 'pharmacy:prescriptionitem_detail' item.pk %}"
+                    class="btn btn-icon-only btn-outline-info btn-sm btn-pill"
+                    title="View Details">
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
+
+            {% if perms.pharmacy.change_prescriptionitem %}
+                <!-- Edit Button -->
+                <div>
+                    <a href="{% url 'pharmacy:prescriptionitem_update' item.pk %}" 
+                        class="btn btn-icon-only btn-warning btn-sm btn-pill"
+                        title="Edit">
+                        <i class="fa fa-edit"></i>
+                    </a>
+                </div>
+            {% endif %}
+
+            {% if perms.pharmacy.dispense_prescriptionitem and not item.is_dispensed %}
+                <!-- Dispense Button -->
+                <div>
+                    <a href="{% url 'pharmacy:prescriptionitem_dispense' item.pk %}" 
+                        class="btn btn-icon-only btn-success btn-sm btn-pill"
+                        title="Dispense">
+                        <i class="fas fa-pills"></i>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="8" class="text-center text-muted py-4">
+        No prescription items found matching your filters.
+        {% if request.GET %}Try adjusting your search criteria.{% endif %}
+    </td>
+</tr>
+{% endfor %}

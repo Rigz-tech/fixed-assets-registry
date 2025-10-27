@@ -1,0 +1,118 @@
+{% extends '../../contract/layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .detail-card {
+        border-radius: 1rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+    .detail-header {
+        background: linear-gradient(to right, #4b6cb7, #182848);
+        color: white;
+        border-top-left-radius: 1rem;
+        border-top-right-radius: 1rem;
+        padding: 1.5rem;
+    }
+    .detail-body {
+        padding: 2rem;
+    }
+    .detail-title {
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+    .detail-label {
+        font-weight: 600;
+        color: #6c757d;
+    }
+    .detail-value {
+        font-size: 1.1rem;
+    }
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+    .icd-code {
+        background-color: #f8f9fa;
+        padding: 0.3rem 0.6rem;
+        border-radius: 0.5rem;
+        font-family: monospace;
+    }
+</style>
+
+<section class="section bg-soft overflow-hidden z-2 mb-4">
+    {% include "../mega_menu.html" %}
+    <div class="container z-2">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8 col-xl-8">
+                <div class="container mt-4">
+                    <div class="detail-card">
+                        <div class="detail-header text-center">
+                            <h2 class="detail-title mb-0">
+                                <i class="fas fa-diagnoses mr-2"></i>
+                                Diagnosis Details
+                            </h2>
+                        </div>
+                        <div class="detail-body">
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <div class="detail-label">Name</div>
+                                        <div class="detail-value">{{ object.name }}</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="detail-label">ICD Code</div>
+                                        <div class="detail-value">
+                                            <span class="icd-code">{{ object.get_code_display }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <div class="detail-label">Created</div>
+                                        <div class="detail-value">{{ object.created_at|date:"Y-m-d H:i" }}</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="detail-label">Last Updated</div>
+                                        <div class="detail-value">{{ object.updated_at|date:"Y-m-d H:i" }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="detail-label">Description</div>
+                                <div class="detail-value">
+                                    {% if object.description %}
+                                        {{ object.description|linebreaks }}
+                                    {% else %}
+                                        <span class="text-muted">No description provided</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="action-buttons">
+                                <a href="{% url 'pharmacy:diagnosis_list' %}" class="btn btn-primary">
+                                    <i class="fas fa-list mr-2"></i> Back to List
+                                </a>
+                                {% if perms.pharmacy.change_diagnosis %}
+                                <a href="{% url 'pharmacy:diagnosis_update' object.pk %}" class="btn btn-warning">
+                                    <i class="fas fa-edit mr-2"></i> Edit
+                                </a>
+                                {% endif %}
+                                {% if perms.pharmacy.delete_diagnosis %}
+                                <a href="{% url 'pharmacy:diagnosis_delete' object.pk %}" class="btn btn-danger">
+                                    <i class="fas fa-trash mr-2"></i> Delete
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}
